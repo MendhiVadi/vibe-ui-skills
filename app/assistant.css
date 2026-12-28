@@ -1,0 +1,85 @@
+/* Gallery assistant. Every selector starts with .vibe-ai, so nothing leaks into app pages or demo tiles.
+   The tokens live on the two root elements (button and panel) because app pages do not load gallery.css. */
+
+.vibe-ai { --page:#f3f1ec; --ink:#191a1d; --dim:#6b6e76; --line:#dcd8cf; --card:#ffffff; --stage:#fbfaf7; --accent:#2f5bea; --warn:#c2410c;
+           --mono:ui-monospace, "Cascadia Code", Consolas, monospace; --out:cubic-bezier(.2,.8,.3,1);
+           box-sizing:border-box; font:450 15.5px/1.5 "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing:normal; text-align:left; }
+.vibe-ai :where(*, *::before, *::after) { box-sizing:border-box; }
+
+/* Round button, stacked above the back-to-top button and centred on it. */
+.vibe-ai.vibe-ai-fab { position:fixed; right:19px; bottom:76px; z-index:45; display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid var(--ink); border-radius:50%;
+          background:var(--ink); color:#fff; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.16); transition:transform 160ms var(--out); }
+.vibe-ai.vibe-ai-fab:hover { transform:translateY(-2px); }
+.vibe-ai.vibe-ai-fab:active { transform:scale(.96); }
+
+.vibe-ai.vibe-ai-panel { position:fixed; right:22px; bottom:134px; z-index:60; display:flex; flex-direction:column; width:400px; height:min(560px, calc(100vh - 290px)); height:min(560px, calc(100dvh - 290px)); min-height:300px;
+            border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); overflow:hidden; box-shadow:0 12px 36px rgba(0,0,0,.14); animation:vibe-ai-in 180ms var(--out); }
+.vibe-ai.vibe-ai-panel[hidden] { display:none; }
+.vibe-ai :where(p, ul) { margin:0; padding:0; }
+
+.vibe-ai .vibe-ai-head { display:flex; align-items:center; gap:6px; padding:8px 8px 8px 16px; border-bottom:1px solid var(--line); background:var(--page); }
+.vibe-ai .vibe-ai-title { flex:1; font:700 12px/1 var(--mono); letter-spacing:.08em; }
+
+.vibe-ai .vibe-ai-btn { flex:none; display:grid; place-items:center; min-width:36px; height:36px; margin:0; padding:0 8px; border:1px solid var(--line); border-radius:8px;
+                    background:#fff; color:var(--ink); font:600 12px/1 var(--mono); cursor:pointer; transition:transform 120ms var(--out); }
+.vibe-ai .vibe-ai-btn[hidden] { display:none; }
+.vibe-ai .vibe-ai-btn:hover { background:#f1eee6; }
+.vibe-ai .vibe-ai-btn:active { transform:scale(.96); }
+.vibe-ai .vibe-ai-btn:disabled, .vibe-ai .vibe-ai-btn[aria-disabled="true"] { opacity:.45; cursor:default; }
+.vibe-ai .vibe-ai-send { background:var(--ink); border-color:var(--ink); color:#fff; }
+.vibe-ai .vibe-ai-send:hover { background:var(--ink); }
+.vibe-ai .vibe-ai-mic[aria-pressed="true"] { position:relative; background:var(--accent); border-color:var(--accent); color:#fff; }
+.vibe-ai .vibe-ai-mic[aria-pressed="true"]::after { content:""; position:absolute; inset:-4px; border:2px solid var(--accent); border-radius:11px; animation:vibe-ai-ring 1.2s var(--out) infinite; pointer-events:none; }
+.vibe-ai .vibe-ai-mute .vibe-ai-off, .vibe-ai .vibe-ai-mute[aria-pressed="true"] .vibe-ai-on { display:none; }
+.vibe-ai .vibe-ai-mute[aria-pressed="true"] .vibe-ai-off { display:inline; }
+.vibe-ai .vibe-ai-mute[aria-pressed="true"] { color:var(--dim); }
+
+.vibe-ai .vibe-ai-log { position:relative; flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:12px; padding:14px; background:var(--stage); }
+.vibe-ai .vibe-ai-intro { color:var(--dim); font-size:14px; line-height:1.45; }
+.vibe-ai .vibe-ai-msg { flex:none; font-size:14px; line-height:1.45; overflow-wrap:anywhere; }
+.vibe-ai .vibe-ai-msg-user { align-self:flex-end; max-width:85%; padding:8px 12px; border-radius:10px; background:var(--ink); color:#fff; }
+.vibe-ai .vibe-ai-msg-error { padding:8px 12px; border:1px solid var(--line); border-left:3px solid var(--warn); border-radius:8px; background:#fff; }
+.vibe-ai .vibe-ai-who { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.vibe-ai .vibe-ai-cards { display:flex; flex-direction:column; gap:8px; margin-top:10px; list-style:none; }
+.vibe-ai .vibe-ai-card { display:grid; grid-template-columns:1fr auto; gap:3px 12px; align-items:start; padding:11px 12px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.vibe-ai .vibe-ai-card-name { grid-column:1; font-size:14.5px; line-height:1.25; font-weight:680; letter-spacing:-.005em; }
+.vibe-ai .vibe-ai-card-section { grid-column:1; font:600 11px/1.35 var(--mono); letter-spacing:.03em; color:var(--dim); }
+.vibe-ai .vibe-ai-card-reason { grid-column:1 / -1; color:#565a63; font-size:13px; line-height:1.42; }
+.vibe-ai .vibe-ai-card-link { grid-column:2; grid-row:1 / span 2; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:600 12px/1 var(--mono); text-decoration:none; white-space:nowrap; }
+.vibe-ai .vibe-ai-card-link:hover { border-color:var(--ink); }
+
+.vibe-ai .vibe-ai-thinking { display:flex; align-items:center; gap:5px; min-height:18px; }
+.vibe-ai .vibe-ai-dot { width:7px; height:7px; border-radius:50%; background:var(--dim); animation:vibe-ai-blink 1s ease-in-out infinite; }
+.vibe-ai .vibe-ai-dot:nth-of-type(2) { animation-delay:.16s; }
+.vibe-ai .vibe-ai-dot:nth-of-type(3) { animation-delay:.32s; }
+
+.vibe-ai .vibe-ai-note { padding:8px 14px; border-top:1px solid var(--line); background:var(--page); color:#4f535b; font-size:13px; line-height:1.4; }
+.vibe-ai .vibe-ai-note:empty { display:none; }
+.vibe-ai .vibe-ai-note-link { color:#2449c4; text-decoration:underline; }
+
+.vibe-ai .vibe-ai-form { display:flex; gap:6px; padding:10px; border-top:1px solid var(--line); background:#fff; }
+.vibe-ai .vibe-ai-input { flex:1; min-width:0; height:36px; padding:0 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:14px; }
+
+.vibe-ai.vibe-ai-fab:focus-visible, .vibe-ai .vibe-ai-btn:focus-visible, .vibe-ai .vibe-ai-input:focus-visible, .vibe-ai .vibe-ai-card-link:focus-visible, .vibe-ai .vibe-ai-note-link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.vibe-ai .vibe-ai-log:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* The tile a card pointed at. */
+.vibe-ai-pick.tile { position:relative; }
+.vibe-ai-pick.tile::after { content:""; position:absolute; inset:0; z-index:20; border:3px solid var(--accent); border-radius:13px; pointer-events:none; animation:vibe-ai-pulse 800ms ease-in-out 3 both; }
+
+@keyframes vibe-ai-in { from { opacity:0; transform:translateY(8px); } }
+@keyframes vibe-ai-blink { 0%, 100% { opacity:.25; } 50% { opacity:1; } }
+@keyframes vibe-ai-ring { from { opacity:.8; transform:scale(.92); } to { opacity:0; transform:scale(1.18); } }
+@keyframes vibe-ai-pulse { 0%, 100% { opacity:1; } 50% { opacity:.25; } }
+
+@media (max-width:520px) {
+  .vibe-ai.vibe-ai-panel { right:0; left:0; bottom:0; width:100%; height:85vh; height:85dvh; border-width:1px 0 0; border-radius:14px 14px 0 0; }
+  .vibe-ai .vibe-ai-input { font-size:16px; }
+}
+@media (max-height:520px) {
+  .vibe-ai.vibe-ai-panel { bottom:8px; height:calc(100vh - 16px); height:calc(100dvh - 16px); min-height:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe-ai.vibe-ai-fab, .vibe-ai .vibe-ai-btn { transition:none; }
+  .vibe-ai.vibe-ai-panel, .vibe-ai .vibe-ai-dot, .vibe-ai .vibe-ai-mic[aria-pressed="true"]::after, .vibe-ai-pick.tile::after { animation:none; }
+}

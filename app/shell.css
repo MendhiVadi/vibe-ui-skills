@@ -1,0 +1,289 @@
+/* Vibe UI app shell. Every selector starts with .vibe- so that nothing leaks into demo pages
+   (gallery pages load this file too). :where() keeps element defaults easy to override. */
+
+.vibe-bar,
+.vibe-page,
+.vibe-toast {
+  --vibe-page: #f3f1ec;
+  --vibe-ink: #191a1d;
+  --vibe-dim: #6b6e76;
+  --vibe-line: #dcd8cf;
+  --vibe-card: #ffffff;
+  --vibe-accent: #2f5bea;
+  --vibe-ok: #1f8a5b;
+  --vibe-warn: #c2410c;
+  --vibe-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --vibe-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  box-sizing: border-box;
+  font-family: var(--vibe-font);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  color: var(--vibe-ink);
+}
+
+.vibe-bar :where(*, *::before, *::after),
+.vibe-page :where(*, *::before, *::after) { box-sizing: border-box; }
+
+.vibe-bar [hidden],
+.vibe-page [hidden] { display: none !important; }
+
+/* Only the app pages: their body carries .vibe-body. */
+.vibe-body { margin: 0; background: #f3f1ec; min-height: 100vh; }
+
+/* ---------- App bar ---------- */
+
+.vibe-bar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--vibe-card);
+  border: 0;
+  border-bottom: 1px solid var(--vibe-line);
+}
+.vibe-bar .vibe-brand { font-weight: 650; font-size: 16px; color: var(--vibe-ink); text-decoration: none; }
+.vibe-bar .vibe-nav { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; }
+.vibe-bar .vibe-nav-link {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--vibe-dim);
+  text-decoration: none;
+}
+.vibe-bar .vibe-nav-link:hover { color: var(--vibe-ink); background: var(--vibe-page); }
+.vibe-bar .vibe-nav-link[aria-current="page"] { color: var(--vibe-accent); font-weight: 600; background: var(--vibe-page); }
+.vibe-bar .vibe-bar-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+/* ---------- Page ---------- */
+
+.vibe-page {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px 72px;
+}
+.vibe-page.vibe-page-wide { max-width: 1240px; }
+
+.vibe-page :where(h1, h2, h3, h4, h5, h6) { line-height: 1.25; margin: 1.4em 0 0.5em; font-weight: 650; }
+.vibe-page :where(h1) { font-size: 28px; margin-top: 0; letter-spacing: -0.01em; }
+.vibe-page :where(h2) { font-size: 19px; }
+.vibe-page :where(h3) { font-size: 16px; }
+.vibe-page :where(h4, h5, h6) { font-size: 15px; }
+.vibe-page :where(p, ul, ol) { margin: 0 0 0.8em; }
+.vibe-page :where(ul, ol) { padding-left: 1.4em; }
+.vibe-page :where(a) { color: var(--vibe-accent); text-underline-offset: 2px; }
+.vibe-page :where(code) {
+  font-family: var(--vibe-mono);
+  font-size: 0.9em;
+  background: var(--vibe-page);
+  border: 1px solid var(--vibe-line);
+  border-radius: 4px;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.vibe-page .vibe-lead,
+.vibe-page .vibe-dim { color: var(--vibe-dim); }
+.vibe-page .vibe-small { font-size: 13px; }
+
+/* ---------- Controls ---------- */
+
+.vibe-page :where(button, .vibe-btn),
+.vibe-bar-tools :where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 550;
+  color: var(--vibe-ink);
+  background: var(--vibe-card);
+  border: 1px solid var(--vibe-line);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.vibe-page :where(button, .vibe-btn):hover,
+.vibe-bar-tools :where(button):hover { border-color: var(--vibe-dim); }
+.vibe-page :where(button):disabled,
+.vibe-bar-tools :where(button):disabled { cursor: not-allowed; color: var(--vibe-dim); background: var(--vibe-page); }
+.vibe-page .vibe-primary { background: var(--vibe-accent); border-color: var(--vibe-accent); color: #fff; }
+.vibe-page .vibe-primary:hover { border-color: var(--vibe-ink); }
+.vibe-page .vibe-primary:disabled { background: var(--vibe-page); border-color: var(--vibe-line); color: var(--vibe-dim); }
+.vibe-page .vibe-danger { color: var(--vibe-warn); }
+
+.vibe-page [aria-busy="true"]::before,
+.vibe-bar [aria-busy="true"]::before,
+.vibe-page .vibe-loading::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: vibe-spin 0.8s linear infinite;
+}
+@keyframes vibe-spin { to { transform: rotate(360deg); } }
+
+.vibe-page :where(label) { display: block; font-weight: 550; margin-bottom: 4px; }
+.vibe-page :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.vibe-bar-tools :where(input) {
+  width: 100%;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--vibe-ink);
+  background: var(--vibe-card);
+  border: 1px solid var(--vibe-line);
+  border-radius: 8px;
+}
+.vibe-page :where(input):read-only { background: var(--vibe-page); }
+
+.vibe-bar :where(a, button, input, select):focus-visible,
+.vibe-page :where(a, button, input, select, textarea, summary, pre, iframe, [tabindex]):focus-visible {
+  outline: 2px solid var(--vibe-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Cards and states ---------- */
+
+.vibe-page .vibe-card {
+  min-width: 0;
+  background: var(--vibe-card);
+  border: 1px solid var(--vibe-line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.vibe-page .vibe-card > :first-child { margin-top: 0; }
+.vibe-page .vibe-card > :last-child { margin-bottom: 0; }
+.vibe-page .vibe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.vibe-page .vibe-stack { display: flex; flex-direction: column; gap: 10px; }
+.vibe-page .vibe-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vibe-page .vibe-badge {
+  display: inline-block;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--vibe-dim);
+  border: 1px solid var(--vibe-line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.vibe-page .vibe-badge-ok { color: var(--vibe-ink); border-color: var(--vibe-ok); }
+.vibe-page .vibe-path { font-family: var(--vibe-mono); font-size: 13px; color: var(--vibe-dim); overflow-wrap: anywhere; margin: 0; }
+.vibe-page .vibe-note { border-left: 3px solid var(--vibe-line); padding-left: 10px; color: var(--vibe-dim); font-size: 13px; margin: 0; }
+.vibe-page .vibe-note-warn { border-left-color: var(--vibe-warn); color: var(--vibe-ink); }
+.vibe-page .vibe-error { border-color: var(--vibe-warn); color: var(--vibe-warn); }
+.vibe-page .vibe-loading { display: flex; align-items: center; gap: 10px; color: var(--vibe-dim); }
+.vibe-page .vibe-results { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--vibe-line); font-size: 13px; max-height: 220px; overflow: auto; }
+.vibe-page .vibe-result-error { color: var(--vibe-warn); }
+.vibe-page .vibe-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Skill browser ---------- */
+
+.vibe-page .vibe-browser { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.vibe-page .vibe-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.vibe-page .vibe-list h2 { margin: 0 0 6px; font-size: 13px; color: var(--vibe-dim); }
+.vibe-page .vibe-list-link {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--vibe-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.vibe-page .vibe-list-link:hover { border-color: var(--vibe-line); }
+.vibe-page .vibe-list-link[aria-current="true"] { background: var(--vibe-card); border-color: var(--vibe-accent); color: var(--vibe-accent); font-weight: 600; }
+.vibe-page .vibe-detail { min-width: 0; scroll-margin-top: 12px; }
+.vibe-page .vibe-frame { display: block; width: 100%; height: 480px; border: 1px solid var(--vibe-line); border-radius: 10px; background: var(--vibe-card); }
+.vibe-page .vibe-doc > summary { cursor: pointer; font-weight: 600; }
+.vibe-page .vibe-doc[open] > summary { margin-bottom: 14px; }
+
+/* ---------- Rendered Markdown ---------- */
+
+.vibe-page .vibe-md { overflow-wrap: anywhere; }
+.vibe-page .vibe-md > :first-child { margin-top: 0; }
+.vibe-page .vibe-md pre {
+  margin: 0 0 1em;
+  padding: 12px;
+  overflow: auto;
+  background: var(--vibe-page);
+  border: 1px solid var(--vibe-line);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: normal;
+}
+.vibe-page .vibe-md pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+.vibe-page .vibe-md blockquote { margin: 0 0 1em; padding-left: 12px; border-left: 3px solid var(--vibe-line); color: var(--vibe-dim); }
+.vibe-page .vibe-md hr { border: 0; border-top: 1px solid var(--vibe-line); }
+.vibe-page .vibe-table { overflow-x: auto; margin: 0 0 1em; }
+.vibe-page .vibe-table table { width: 100%; border-collapse: collapse; font-size: 13px; overflow-wrap: normal; }
+.vibe-page .vibe-table th,
+.vibe-page .vibe-table td { min-width: 90px; padding: 6px 10px; border: 1px solid var(--vibe-line); text-align: left; vertical-align: top; }
+.vibe-page .vibe-table th { background: var(--vibe-page); }
+
+/* ---------- Toast and gallery target ---------- */
+
+.vibe-toast {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  background: var(--vibe-ink);
+  color: #fff;
+  border-radius: 8px;
+}
+.vibe-toast:empty { padding: 0; background: none; pointer-events: none; }
+
+.vibe-target { outline: 3px solid #2f5bea !important; outline-offset: 4px !important; }
+
+@media (max-width: 720px) {
+  .vibe-bar { padding: 10px 12px; }
+  .vibe-bar .vibe-bar-tools { flex-basis: 100%; }
+  .vibe-page { padding: 22px 12px 56px; }
+  .vibe-page .vibe-card { padding: 14px; }
+  .vibe-page .vibe-browser { grid-template-columns: minmax(0, 1fr); }
+  .vibe-page .vibe-frame { height: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-bar *,
+  .vibe-page * { transition: none !important; }
+  .vibe-bar [aria-busy="true"]::before,
+  .vibe-page [aria-busy="true"]::before,
+  .vibe-page .vibe-loading::before { animation: none !important; }
+}

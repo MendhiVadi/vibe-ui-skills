@@ -1,0 +1,51 @@
+{
+  "name": "vibe-ui-skills",
+  "version": "1.0.0",
+  "description": "15 UI and motion skills for AI coding agents, with a setup tool that installs them into Claude Code, Codex, Antigravity and other tools, and a local website to browse them.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MendhiVadi/vibe-ui-skills"
+  },
+  "homepage": "https://github.com/MendhiVadi/vibe-ui-skills",
+  "bugs": "https://github.com/MendhiVadi/vibe-ui-skills/issues",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "ui",
+    "motion",
+    "animation",
+    "claude-code",
+    "codex",
+    "antigravity"
+  ],
+  "bin": {
+    "vibe-ui": "bin/vibe-ui.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "app/",
+    "skills/",
+    "docs/",
+    "setup.cmd",
+    "setup.command",
+    "setup.sh",
+    "start.cmd",
+    "start.command",
+    "start.sh",
+    "install.ps1",
+    "install.sh",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "setup": "node bin/vibe-ui.js setup",
+    "start": "node bin/vibe-ui.js start"
+  }
+}

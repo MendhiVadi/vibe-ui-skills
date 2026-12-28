@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shell.css">
+<style>
+.vibe-settings { box-sizing: border-box; max-width: 36rem; margin: 0 auto; padding: 24px 16px 48px; }
+.vibe-settings *, .vibe-settings *::before, .vibe-settings *::after { box-sizing: border-box; }
+.vibe-settings h1 { font-size: 1.6rem; margin: 0 0 8px; }
+.vibe-settings h2 { font-size: 1.25rem; margin: 24px 0 8px; }
+.vibe-settings h3 { font-size: 1rem; margin: 16px 0 8px; }
+.vibe-settings p { line-height: 1.5; margin: 0 0 12px; overflow-wrap: anywhere; }
+.vibe-settings [hidden] { display: none !important; }
+.vibe-settings-card { background: #ffffff; border: 1px solid #dcd8cf; border-radius: 12px; padding: 16px; margin: 16px 0; }
+.vibe-settings-field { margin: 0 0 16px; }
+.vibe-settings-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.vibe-settings-field input, .vibe-settings-field select { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 1rem; color: #191a1d; background: #ffffff; border: 1px solid #6b6e76; border-radius: 8px; }
+.vibe-settings-field input[readonly] { background: #f3f1ec; }
+.vibe-settings .vibe-settings-hint { color: #5c5f66; font-size: 0.9rem; margin: 6px 0 0; }
+.vibe-settings .vibe-settings-warn { color: #9a3412; font-size: 0.9rem; margin: 6px 0 0; }
+.vibe-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vibe-settings-actions button { min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 600; color: #191a1d; background: #ffffff; border: 1px solid #6b6e76; border-radius: 8px; cursor: pointer; }
+.vibe-settings-actions button[type="submit"] { color: #ffffff; background: #2f5bea; border-color: #2f5bea; }
+.vibe-settings-actions button:disabled { opacity: 0.5; cursor: default; }
+.vibe-settings :focus-visible { outline: 3px solid #2f5bea; outline-offset: 2px; }
+.vibe-settings .vibe-settings-status { min-height: 1.5em; margin: 12px 0 0; font-weight: 600; }
+.vibe-settings .vibe-settings-status[data-kind="ok"] { color: #176c46; }
+.vibe-settings .vibe-settings-status[data-kind="error"] { color: #9a3412; }
+.vibe-settings a { color: #2449c4; }
+</style>
+</head>
+<body class="vibe-body">
+<script src="/shell.js"></script>
+<main class="vibe-page vibe-settings">
+  <h1>Settings</h1>
+
+  <section aria-labelledby="vibe-settings-ai-title">
+  <h2 id="vibe-settings-ai-title">Assistant</h2>
+  <p>The assistant is a chat panel that answers which effect to use and points at tiles in the gallery, using your own Google Gemini API key. Your key is stored in <code>~/.vibe-ui/config.json</code> on this computer and is sent only to Google, when you ask the assistant something or press Test. Each question is sent with the recent conversation and the gallery's list of tiles (names, descriptions and tags). If your browser has its own speech recognition, the assistant's microphone uses it, and your browser may send that audio to its maker.</p>
+
+  <form class="vibe-settings-card" id="vibe-settings-ai-form" method="post" novalidate>
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-ai-key">Gemini API key</label>
+      <input id="vibe-settings-ai-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="vibe-settings-ai-keystate">
+      <p class="vibe-settings-hint" id="vibe-settings-ai-keystate">Checking for a saved key.</p>
+      <p class="vibe-settings-hint" id="vibe-settings-ai-keyhelp" hidden><a target="_blank" rel="noopener noreferrer">Get a Gemini key (opens in a new tab)</a></p>
+    </div>
+
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-ai-model">Model (optional)</label>
+      <input id="vibe-settings-ai-model" type="text" autocomplete="off" spellcheck="false" aria-describedby="vibe-settings-ai-model-hint">
+      <p class="vibe-settings-hint" id="vibe-settings-ai-model-hint">Leave empty to use the default model.</p>
+    </div>
+
+    <div class="vibe-settings-actions">
+      <button type="submit" id="vibe-settings-ai-save" disabled>Save</button>
+      <button type="button" id="vibe-settings-ai-test" disabled>Test</button>
+      <button type="button" id="vibe-settings-ai-remove" disabled>Remove key</button>
+    </div>
+    <p class="vibe-settings-status" id="vibe-settings-ai-status" role="status" aria-live="polite">Loading your settings.</p>
+  </form>
+  </section>
+
+  <section aria-labelledby="vibe-settings-voice-title">
+  <h2 id="vibe-settings-voice-title">Speech-to-text (optional)</h2>
+  <p>This is for voice search in the top bar, and for the assistant's microphone in browsers without built-in speech recognition. It turns a short recording into text and needs an API key from a speech-to-text provider. Typed search works without one.</p>
+
+  <form class="vibe-settings-card" id="vibe-settings-form" method="post" novalidate>
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-provider">Provider</label>
+      <select id="vibe-settings-provider"></select>
+      <p class="vibe-settings-hint" id="vibe-settings-keyhelp" hidden><a target="_blank" rel="noopener noreferrer">Get a key from this provider (opens in a new tab)</a></p>
+    </div>
+
+    <div class="vibe-settings-field" id="vibe-settings-baseurl-field" hidden>
+      <label for="vibe-settings-baseurl">Base URL</label>
+      <input id="vibe-settings-baseurl" type="url" autocomplete="off" spellcheck="false" aria-describedby="vibe-settings-baseurl-hint">
+      <p class="vibe-settings-hint" id="vibe-settings-baseurl-hint">Must start with https://, or http://localhost or http://127.0.0.1 for a speech server on this computer.</p>
+    </div>
+
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-key">API key</label>
+      <input id="vibe-settings-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="vibe-settings-keystate vibe-settings-keywarn">
+      <p class="vibe-settings-hint" id="vibe-settings-keystate">Checking for a saved key.</p>
+      <p class="vibe-settings-warn" id="vibe-settings-keywarn" hidden></p>
+    </div>
+
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-model">Model</label>
+      <input id="vibe-settings-model" type="text" autocomplete="off" spellcheck="false" aria-describedby="vibe-settings-model-hint">
+      <p class="vibe-settings-hint" id="vibe-settings-model-hint">Leave empty to use the provider's default.</p>
+    </div>
+
+    <div class="vibe-settings-field">
+      <label for="vibe-settings-language">Language (optional)</label>
+      <input id="vibe-settings-language" type="text" autocomplete="off" spellcheck="false" maxlength="8" aria-describedby="vibe-settings-language-hint">
+      <p class="vibe-settings-hint" id="vibe-settings-language-hint">A two-letter ISO code, for example en or fr. Leave empty to let the provider work it out.</p>
+    </div>
+
+    <div class="vibe-settings-actions">
+      <button type="submit" id="vibe-settings-save" disabled>Save</button>
+      <button type="button" id="vibe-settings-test" disabled>Test</button>
+      <button type="button" id="vibe-settings-remove" disabled>Remove key</button>
+    </div>
+    <p class="vibe-settings-status" id="vibe-settings-status" role="status" aria-live="polite">Loading your settings.</p>
+  </form>
+
+  <h3>Where your speech-to-text key goes</h3>
+  <p>A saved key is kept on this computer in <code>~/.vibe-ui/config.json</code>. It is sent only to the provider you choose, and it is never shown on this page again.</p>
+  <p>A recording is sent to that provider only when you press the microphone button. Each search is a few seconds of audio, which the provider may charge to your account.</p>
+  </section>
+  <noscript><p>This page needs JavaScript to load and save settings.</p></noscript>
+</main>
+<script src="/settings.js"></script>
+</body>
+</html>

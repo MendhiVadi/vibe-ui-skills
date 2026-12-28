@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers &amp; loaders · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>
+/* shared by number and loader tiles (all scoped under tile ids) */
+[id^="t-"] .stage { font-variant-numeric:tabular-nums; --o:#d83c1a; --b:#5276f0; }
+[id^="t-"] .stage[role="button"] { cursor:pointer; user-select:none; }
+[id^="t-"] .stage[role="button"]:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
+[id^="t-"] .fig { font:800 46px/1.2 system-ui, sans-serif; letter-spacing:-.01em; }
+[id^="t-"] .col { display:inline-block; height:1.2em; overflow:hidden; vertical-align:top; -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); }
+[id^="t-"] .col b, [id^="t-"] .col i { display:block; font:inherit; font-style:normal; }
+[id^="t-"] .col i { height:1.2em; line-height:1.2em; text-align:center; }
+[id^="t-"] .line { display:flex; align-items:center; }
+[id^="t-"] .stack { display:flex; flex-direction:column; align-items:center; gap:10px; }
+[id^="t-"].loop:not(.inview), [id^="t-"].loop:not(.inview) * { animation-play-state:paused !important; }
+
+#t-countup .rule { width:70px; height:4px; background:var(--o); transform-origin:center; }
+#t-odo .box { display:flex; gap:3px; padding:6px; border:2px solid #111; border-radius:14px; font:800 34px/1.2 system-ui; }
+#t-odo .col { width:30px; background:#161616; color:#fff; border-radius:6px; -webkit-mask-image:none; mask-image:none; }
+#t-odo .col:last-child { color:var(--o); }
+#t-flip .cards { display:flex; gap:8px; perspective:300px; }
+#t-flip .card { position:relative; width:52px; height:68px; font:800 46px/68px system-ui; color:#fff; text-align:center; }
+#t-flip .half { position:absolute; left:0; width:100%; height:34px; overflow:hidden; background:#151515; }
+#t-flip .half span { display:block; height:68px; }
+#t-flip .hi { top:0; border-radius:8px 8px 0 0; border-bottom:1px solid #8886; transform-origin:bottom; }
+#t-flip .lo { bottom:0; border-radius:0 0 8px 8px; transform-origin:top; }
+#t-flip .lo span { transform:translateY(-34px); }
+#t-flip .flap { z-index:2; backface-visibility:hidden; }
+#t-slot .win { display:flex; border:3px solid #111; border-radius:14px; padding:0 4px; background:#fff; font:800 42px/1.2 system-ui; }
+#t-slot .col { width:40px; }
+#t-slot .col + .col { border-left:1px solid #ddd; }
+#t-roll .cur { color:var(--o); }
+#t-push .win { height:1.2em; width:.8em; position:relative; overflow:hidden; text-align:center; }
+#t-push .win span { position:absolute; inset:0; }
+#t-push .tri { width:0; height:0; border:9px solid transparent; border-bottom:14px solid var(--o); margin:0 0 7px 10px; transition:transform 120ms linear; }
+#t-push .tri.down { transform:rotate(180deg) translateY(-7px); }
+#t-pop .wrap { position:relative; display:grid; place-items:center; width:110px; height:110px; }
+#t-pop .ring { position:absolute; inset:10px; border:2px dashed #999; border-radius:50%; opacity:0; }
+#t-retype .caret { width:3px; height:44px; background:var(--o); margin-left:4px; }
+#t-ring svg { width:120px; height:120px; }
+#t-ring circle { fill:none; stroke-width:8; }
+#t-ring text { font:800 34px system-ui; }
+#t-prog .wrap { width:200px; padding-top:30px; position:relative; }
+#t-prog .track { height:10px; border-radius:6px; background:#e2ded2; overflow:hidden; }
+#t-prog .fill { height:100%; background:var(--o); transform-origin:left; }
+#t-prog .lbl { position:absolute; top:0; left:0; transform:translateX(-50%); font:800 17px system-ui; }
+#t-gauge svg { width:190px; height:130px; }
+#t-gauge text { font:800 24px system-ui; }
+#t-delta .pill { padding:5px 12px; border-radius:99px; background:var(--o); color:#fff; font:700 14px system-ui; }
+#t-bars .chart { display:flex; align-items:flex-end; gap:14px; height:140px; }
+#t-bars .bar { position:relative; width:34px; height:120px; }
+#t-bars .bar i { position:absolute; inset:0; background:#111; border-radius:6px 6px 0 0; transform-origin:bottom; }
+#t-bars .bar:last-child i { background:var(--o); }
+#t-bars .bar b { position:absolute; bottom:4px; left:0; right:0; text-align:center; font:700 13px system-ui; }
+#t-spark svg { width:210px; height:80px; overflow:visible; }
+#t-big .fig { font-size:74px; }
+#t-badge .bell { position:relative; width:74px; height:74px; }
+#t-badge svg { width:74px; height:74px; transform-origin:50% 8%; }
+#t-badge .count { position:absolute; top:-4px; right:-10px; min-width:30px; height:30px; padding:0 7px; border-radius:15px; background:var(--o); color:#fff; font:800 15px/30px system-ui; text-align:center; }
+#t-rate .stars { position:relative; font-size:36px; line-height:1; color:#ddd8cb; letter-spacing:3px; white-space:nowrap; }
+#t-rate .stars span { position:absolute; left:0; top:0; color:var(--o); }
+#t-dial svg { width:130px; height:130px; }
+
+/* waiting */
+#t-comet .r { position:relative; width:72px; height:72px; animation:comet 1500ms cubic-bezier(.4,.15,.6,.85) infinite; }
+#t-comet .r i { position:absolute; inset:0; border-radius:50%; background:conic-gradient(#0000 40%, var(--b)); -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 7px),#000 calc(100% - 6px)); mask:radial-gradient(farthest-side,#0000 calc(100% - 7px),#000 calc(100% - 6px)); }
+#t-comet .r u { position:absolute; left:31.5px; top:-1.5px; width:9px; height:9px; border-radius:50%; background:#fff; box-shadow:0 0 12px 3px #7d9bff; }
+@keyframes comet { from { transform:rotate(180deg); } to { transform:rotate(540deg); } }
+#t-dots .row { display:flex; gap:12px; padding-top:36px; }
+#t-dots i { width:18px; height:18px; border-radius:50%; background:var(--b); animation:hop 1000ms infinite; animation-delay:calc(var(--i)*110ms); }
+@keyframes hop { 0% { transform:none; background:var(--b); animation-timing-function:cubic-bezier(.2,.7,.4,1); } 30%,38% { transform:translateY(-35px); background:#fff; animation-timing-function:cubic-bezier(.6,0,.8,.3); } 65% { transform:none; background:var(--b); } 72% { transform:scale(1.35,.65); } 82% { transform:scale(.92,1.1); } 92%,100% { transform:none; } }
+#t-liquid .c { position:relative; width:96px; height:96px; border-radius:50%; border:3px solid #3a3c45; overflow:hidden; display:grid; place-items:center; }
+#t-liquid .w { position:absolute; left:0; top:0; width:200%; height:120%; transform:translateY(100%); }
+#t-liquid svg { width:100%; height:100%; fill:var(--b); animation:drift 900ms linear infinite; }
+@keyframes drift { to { transform:translateX(-50%); } }
+#t-liquid .c b { position:relative; font:800 22px system-ui; }
+#t-skel .card { position:relative; width:180px; height:92px; border-radius:10px; background:#1f2027; }
+#t-skel .bones { position:absolute; inset:0; fill:#34363f; }
+#t-skel .shine { position:absolute; inset:0; clip-path:url(#skelclip); overflow:hidden; }
+#t-skel .shine i { display:block; width:100%; height:100%; background:linear-gradient(90deg,#0000,#8d86ff,#0000); animation:sweep 1500ms linear infinite; }
+@keyframes sweep { 0% { transform:translateX(-100%); } 66.7%,100% { transform:translateX(100%); } }
+#t-bars2 .row { display:flex; align-items:center; gap:7px; height:70px; }
+#t-bars2 i { width:6px; height:56px; border-radius:3px; background:var(--b); animation:bump 1500ms ease-in-out infinite both; animation-delay:calc(var(--i)*100ms - 1500ms); }
+@keyframes bump { 0%,40%,100% { transform:scaleY(.12); opacity:.35; } 20% { transform:scaleY(1); opacity:1; } }
+#t-check svg { width:90px; height:90px; overflow:visible; }
+#t-check .arc { fill:none; stroke:var(--b); stroke-width:5; stroke-dasharray:100; stroke-linecap:round; transform:rotate(-90deg); transform-origin:45px 45px; animation:arc 3000ms ease-in-out infinite; }
+#t-check .disc { fill:var(--b); transform-origin:45px 45px; animation:disc 3000ms ease-out infinite; }
+#t-check .tick { fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100; animation:tick 3000ms linear infinite; }
+@keyframes arc { 0% { stroke-dashoffset:100; opacity:1; } 38%,75% { stroke-dashoffset:0; opacity:1; } 95% { stroke-dashoffset:0; opacity:0; } 100% { stroke-dashoffset:100; opacity:0; } }
+@keyframes disc { 0%,38% { transform:scale(0); opacity:1; } 43% { transform:scale(1.08); } 46%,82% { transform:scale(1); opacity:1; } 89%,100% { transform:scale(1); opacity:0; } }
+@keyframes tick { 0%,43% { stroke-dashoffset:100; opacity:0; } 44% { opacity:1; } 49%,82% { stroke-dashoffset:0; opacity:1; } 89%,100% { stroke-dashoffset:0; opacity:0; } }
+#t-btn .stage button { position:relative; width:160px; height:50px; border:0; background:none; color:#fff; font:700 17px system-ui; cursor:pointer; }
+#t-btn .stage button > * { position:absolute; inset:0; display:grid; place-items:center; }
+#t-btn .shape { background:var(--b); clip-path:inset(0 17px round 25px); transition:clip-path 180ms ease-in-out; }
+#t-btn .spin { opacity:0; pointer-events:none; }
+#t-btn .spin svg { width:46px; height:46px; transform:rotate(-90deg); }
+#t-btn .stage button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+#t-btn .stage button[data-s="loading"] .shape { clip-path:inset(0 57px round 25px); opacity:0; }
+#t-btn button[data-s="loading"] .spin { opacity:1; }
+#t-btn button[data-s="loading"] .lbl { opacity:0; }
+#t-btn .lbl { transition:opacity 120ms linear 100ms; }
+#t-glass .g { width:80px; height:110px; animation:flip 3000ms ease-in-out infinite; }
+#t-glass .s1 { transform-origin:40px 55px; animation:drain 3000ms linear infinite; }
+#t-glass .s2 { transform-origin:40px 100px; animation:fill 3000ms linear infinite; }
+#t-glass .stream { stroke-dasharray:3 4; animation:fall 3000ms linear infinite; }
+@keyframes flip { 0%,70% { transform:rotate(0); } 85% { transform:rotate(200deg); } 92%,100% { transform:rotate(180deg); } }
+@keyframes drain { 0% { transform:scaleY(1); } 70%,100% { transform:scaleY(0); } }
+@keyframes fill { 0% { transform:scaleY(0); } 70%,100% { transform:scaleY(1); } }
+@keyframes fall { 0% { stroke-dashoffset:0; opacity:1; } 68% { opacity:1; } 70%,100% { stroke-dashoffset:-140; opacity:0; } }
+#t-inf svg { width:160px; height:80px; overflow:visible; }
+#t-inf path { fill:none; stroke-width:6; stroke-linecap:round; }
+#t-inf .t { stroke:var(--b); stroke-dasharray:18 82; animation:trace 1900ms linear infinite; }
+#t-inf .h { stroke:#fff; stroke-width:9; stroke-dasharray:.1 99.9; animation:trace 1900ms linear infinite; animation-delay:-342ms; filter:drop-shadow(0 0 5px #7d9bff); }
+@keyframes trace { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+#t-grid .g { display:grid; grid-template-columns:repeat(5,14px); gap:4px; }
+#t-grid i { width:14px; height:14px; border-radius:3px; background:#2a2a30; transform:scale(.65); animation:ripple 1500ms ease-in-out infinite; animation-delay:calc(var(--d)*280ms); }
+@keyframes ripple { 0%,36%,100% { background:#2a2a30; transform:scale(.65); } 18% { background:var(--b); transform:scale(1); } }
+#t-think .w { display:flex; align-items:baseline; gap:4px; font:500 24px system-ui; }
+#t-think .txt { background:linear-gradient(100deg,#808085 40%,#fff 50%,#808085 60%) 100% 0/300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 1550ms linear infinite; }
+@keyframes shine { 0% { background-position:100% 0; } 58%,100% { background-position:0 0; } }
+#t-think .w i { width:5px; height:5px; border-radius:50%; background:#808085; animation:tiny 1550ms infinite; animation-delay:calc(var(--i)*100ms); }
+@keyframes tiny { 15% { transform:translateY(-8px); background:#fff; } 30%,100% { transform:none; } }
+#t-cradle .row { display:flex; padding:0 40px; }
+#t-cradle .row span { position:relative; width:18px; height:100px; transform-origin:50% 0; }
+#t-cradle .row span::before { content:""; position:absolute; left:8.5px; top:0; width:1px; height:84px; background:#666a75; }
+#t-cradle .row span::after { content:""; position:absolute; left:.5px; bottom:0; width:17px; height:17px; border-radius:50%; background:#f2f2f2; }
+#t-cradle .row span:first-child::after, #t-cradle .row span:last-child::after { background:var(--b); }
+#t-cradle .row span:first-child { animation:swl 1500ms infinite; }
+#t-cradle .row span:last-child { animation:swr 1500ms infinite; }
+@keyframes swl { 0% { transform:rotate(32deg); animation-timing-function:cubic-bezier(.45,0,1,1); } 25% { transform:rotate(0); } 75% { transform:rotate(0); animation-timing-function:cubic-bezier(0,0,.55,1); } 100% { transform:rotate(32deg); } }
+@keyframes swr { 0%,25% { transform:rotate(0); animation-timing-function:cubic-bezier(0,0,.55,1); } 50% { transform:rotate(-32deg); animation-timing-function:cubic-bezier(.45,0,1,1); } 75%,100% { transform:rotate(0); } }
+#t-orbit .o { position:relative; width:110px; height:110px; transform:rotate(-20deg) scaleY(.45); }
+#t-orbit .o::before { content:""; position:absolute; inset:0; border:2px solid #3a3c45; border-radius:50%; }
+#t-orbit .spin { position:absolute; inset:0; animation:turn 1500ms linear infinite; }
+#t-orbit .spin i { position:absolute; left:49px; top:-6px; width:13px; height:13px; border-radius:50%; background:var(--b); }
+#t-orbit .spin i + i { top:auto; bottom:-6px; background:#9db0ff; }
+#t-orbit .core { position:absolute; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 0 18px #7d9bff; }
+@keyframes turn { to { transform:rotate(360deg); } }
+#t-shuffle .deck { position:relative; width:80px; height:104px; }
+#t-shuffle i { position:absolute; inset:0; border-radius:10px; border:1px solid #fff3; background:#5276f0; animation:shuf 1500ms ease-in-out infinite; animation-delay:calc(var(--i)*-500ms); }
+@keyframes shuf { 0% { transform:none; z-index:3; background:#5276f0; } 15% { transform:translateX(70px) rotate(14deg); z-index:3; } 33% { transform:translate(16px,-16px) scale(.9); z-index:1; background:#2b3a7a; } 66% { transform:translate(8px,-8px) scale(.95); z-index:2; background:#3b52ad; } 100% { transform:none; z-index:3; background:#5276f0; } }
+
+#t-breath-arc .wrap { display:grid; justify-items:center; gap:10px; }
+#t-breath-arc svg { width:72px; height:72px; transform:rotate(-90deg); animation:breath-turn 1500ms linear infinite; }
+#t-breath-arc circle { fill:none; stroke-width:6; }
+#t-breath-arc .track { stroke:#2a2a30; }
+#t-breath-arc .arc { stroke:var(--b); stroke-linecap:round; stroke-dasharray:16.7 83.3; animation:breath-arc 1500ms ease-in-out infinite; }
+#t-breath-arc .wrap span { display:none; font:600 14px system-ui; }
+#t-breath-arc:not(.inview) * { animation-play-state:paused; }
+@keyframes breath-turn { from { transform:rotate(-90deg); } to { transform:rotate(270deg); } }
+@keyframes breath-arc { 0%,100% { stroke-dasharray:16.7 83.3; } 50% { stroke-dasharray:75 25; } }
+#t-btn-progress .wrap { position:relative; display:grid; justify-items:center; gap:12px; width:100%; }
+#t-btn-progress .stage button { position:relative; width:100%; max-width:240px; height:50px; padding:0; border:0; background:none; color:#fff; font:700 17px system-ui; cursor:pointer; }
+#t-btn-progress .stage button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+#t-btn-progress .shape { position:absolute; inset:0; overflow:hidden; background:var(--b); clip-path:inset(0 calc(50% - 75px) round 25px); transition:clip-path 200ms ease-in-out, background-color 200ms ease-in-out; }
+#t-btn-progress .bar { position:absolute; inset:0; background:var(--b); transform:scaleX(0); transform-origin:left; opacity:0; }
+#t-btn-progress .lbl { position:relative; }
+#t-btn-progress .pct { font:700 14px system-ui; visibility:hidden; }
+#t-btn-progress button[data-s="run"] .shape { background:#34363f; clip-path:inset(16px 0 round 9px); transition-duration:230ms; }
+#t-btn-progress button[data-s="run"] .bar { opacity:1; }
+#t-btn-progress button[data-s="run"] .lbl { visibility:hidden; }
+#t-btn-progress button[data-s="run"] + .pct { visibility:visible; }
+@media (prefers-reduced-motion: reduce) {
+  #t-breath-arc svg, #t-breath-arc .arc { animation:none; }
+  #t-breath-arc .arc { stroke-dasharray:75 25; }
+  #t-breath-arc .wrap span { display:block; }
+  #t-btn-progress .shape { transition:none; }
+  #t-btn-progress button[data-s="run"] .shape { background:var(--b); clip-path:inset(0 calc(50% - 75px) round 25px); }
+  #t-btn-progress button[data-s="run"] .bar { display:none; }
+  #t-btn-progress .pct { position:absolute; left:0; right:0; top:15px; text-align:center; line-height:20px; pointer-events:none; }
+}
+
+/* preloaders */
+[id^="t-pre-"] .stage { min-height:270px; padding:0; cursor:pointer; }
+[id^="t-pre-"] .page, [id^="t-pre-"] .veil { position:absolute; inset:0; overflow:hidden; }
+[id^="t-pre-"] .hint { z-index:9; color:#fff; background:#000a; padding:3px 6px; border-radius:4px; opacity:1; }
+#t-pre-moon .veil { background:#050503; color:#edebe4; }
+#t-pre-moon .moon { position:absolute; left:50%; top:50%; width:110px; height:110px; margin:-55px; border-radius:50%; background:#edebe4; overflow:hidden; }
+#t-pre-moon .moon i { position:absolute; inset:0; border-radius:50%; background:#050503; transform:translate(110px,30px); }
+#t-pre-moon .pct { position:absolute; left:18px; top:14px; font:400 34px Georgia, serif; }
+#t-pre-moon .page { background:linear-gradient(#8b8a4a,#b8ad6c); clip-path:circle(0 at 50% 50%); z-index:2; }
+#t-pre-moon .city { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:flex-end; gap:5px; height:60%; padding:0 10px; }
+#t-pre-moon .city i { flex:1; background:#23251a; height:var(--h); }
+#t-pre-peel .page { background:linear-gradient(160deg,#e9a46a,#8a3b52); }
+#t-pre-peel .veil { background:#141414; z-index:2; }
+#t-pre-peel .fold { position:absolute; top:-10%; bottom:-10%; width:50px; left:100%; background:linear-gradient(90deg,#000,#3a3a3a 40%,#ddd); box-shadow:-18px 0 26px #0008; z-index:3; opacity:0; transform:rotate(6deg); }
+#t-pre-peel .mark { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:10px; z-index:4; color:#fff; font:900 34px "Comic Sans MS", cursive; }
+#t-pre-peel .pct { font:700 18px "Comic Sans MS", cursive; border:2px solid #fff; border-radius:50%; padding:3px 18px; }
+#t-pre-stack .veil { background:#15120a; color:#fff; }
+#t-pre-stack .pile, #t-pre-stack .ph { position:absolute; inset:0; }
+#t-pre-stack .ph { border:8px solid #fff; border-radius:6px; box-shadow:0 14px 40px #000a; background:radial-gradient(circle at 68% 34%,#fff1cf 0 9%,#0000 9.5%), linear-gradient(#0000 64%,var(--land) 64%), linear-gradient(var(--sky),var(--glow) 64%); }
+#t-pre-stack .ttl { position:absolute; left:18px; bottom:34px; z-index:2; opacity:0; font:400 34px/1.1 Georgia, serif; text-shadow:0 1px 8px #0008; }
+#t-pre-stack .pct { position:absolute; left:18px; bottom:30px; z-index:2; font:200 46px system-ui; text-shadow:0 1px 8px #000a; }
+#t-pre-flap .veil { background:#f3f1ea; display:grid; place-content:center; justify-items:center; gap:12px; }
+#t-pre-flap .tiles { display:flex; gap:5px; }
+#t-pre-flap .tiles b { width:36px; height:54px; display:grid; place-items:center; background:#2e43a0; color:#fff; font:800 28px system-ui; border-radius:4px; }
+#t-pre-flap u { width:200px; height:1px; background:#2e43a0; }
+#t-pre-line .veil { background:#060a18; color:#fff; z-index:2; }
+#t-pre-line .page { background:#060a18; color:#fff; padding:56px 20px; }
+#t-pre-line .page p { margin:0; font:300 24px/1.25 system-ui; }
+#t-pre-line .page div { position:absolute; left:20px; right:20px; bottom:30px; height:80px; border-radius:8px; background:linear-gradient(120deg,#2f45c8,#0b1f5a 60%,#c98a5a); }
+#t-pre-line .word { position:absolute; left:50%; top:45%; z-index:3; font:200 48px system-ui; color:#fff; transform:translate(-50%,-50%); white-space:nowrap; }
+#t-pre-line .rule { position:absolute; left:15%; right:15%; top:58%; height:3px; background:#2f45c8; transform-origin:left; }
+#t-pre-step .veil { background:#0c0b09; }
+#t-pre-step .win { position:absolute; left:0; right:0; top:50%; height:150px; margin-top:-75px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); }
+#t-pre-step ul { list-style:none; margin:0; padding:60px 0 0; text-align:center; transition:transform 400ms cubic-bezier(.2,.8,.3,1); }
+#t-pre-step li { height:30px; font:600 20px/30px Georgia, serif; font-stretch:condensed; letter-spacing:.08em; color:#66645c; }
+#t-pre-step li.on { color:#d9dc8a; }
+#t-pre-step li.on::before { content:"\25B8  "; }
+#t-pre-step .pct { position:absolute; bottom:10px; right:14px; font:600 12px var(--mono); color:#8a877c; }
+
+/* which loader would you wait for */
+[id^="t-w48-"] .stage { padding:0; display:block; height:180px; min-height:180px; flex:none; background:#fff; cursor:pointer; }
+[id^="t-w48-"] .stage[data-ink="dark"] { background:#0a0a0a; }
+[id^="t-w48-"] .stage[data-ink="dark"] .hint { color:#9a9ea8; }
+[id^="t-w48-"] canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+@media (prefers-reduced-motion: reduce) {
+  [id^="t-"].loop, [id^="t-"].loop * { animation:none !important; transition:none !important; }
+  #t-shuffle i:nth-child(1) { z-index:3; }
+  #t-shuffle i:nth-child(2) { z-index:2; transform:translate(8px,-8px); background:#3b52ad; }
+  #t-shuffle i:nth-child(3) { z-index:1; transform:translate(16px,-16px); background:#2b3a7a; }
+  #t-grid i { transform:scale(.9); }
+  #t-grid i[data-d="0"], #t-grid i[data-d="2"] { background:var(--b); }
+  #t-glass .s1, #t-glass .s2 { transform:scaleY(.5); }
+  #t-liquid .w { transform:translateY(40%); }
+  #t-pre-step ul { transition:none; }
+}
+</style>
+</head>
+<body>
+<section class="intro"><h1>Numbers &amp; loaders</h1><p>Ways to change a number, ways to fill a wait, and six page preloaders. Click a number stage to change it, click again to change it back.</p></section>
+
+<section class="group">
+  <h2>Changing a number</h2><p>First press goes up, next press goes down.</p>
+  <div class="grid">
+    <article class="tile" id="t-countup" data-tags="counter tween total"><div class="stage"><div class="stack"><span class="fig v">18</span><i class="rule"></i></div><span class="hint">click</span></div><footer class="namebox"><b>Count Up (count-up tween)</b><span>The value itself counts, big steps first. ~900 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-odo" data-tags="digits counter"><div class="stage"><div class="box" aria-hidden="true"></div><span class="hint">click</span></div><footer class="namebox"><b>Odometer</b><span>Digits roll in dark slots, right one rolls most. ~800 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-flip" data-tags="split flap clock score"><div class="stage"><div class="cards" aria-hidden="true"></div><span class="hint">click</span></div><footer class="namebox"><b>Flip Card</b><span>Top flap folds over the seam, left digit first. ~350 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-slot" data-tags="reels spin reveal"><div class="stage"><div class="win" aria-hidden="true"></div><span class="hint">click</span></div><footer class="namebox"><b>Slot Machine</b><span>Reels spin and stop ~300 ms apart. ~1.1 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-roll" data-tags="price money"><div class="stage"><div class="fig" aria-hidden="true"></div><span class="hint">click</span></div><footer class="namebox"><b>Digit Roll</b><span>Changed digits roll in columns; symbols stay. ~650 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-push" data-tags="swap score rank"><div class="stage"><div class="line"><span class="fig win v"><span>7</span></span><i class="tri down"></i></div><span class="hint">click</span></div><footer class="namebox"><b>Push Up</b><span>Triangle flips, then the new digit pushes in. ~250 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pop" data-tags="bounce swap"><div class="stage"><div class="wrap"><i class="ring"></i><span class="fig v">24</span></div><span class="hint">click</span></div><footer class="namebox"><b>Pop</b><span>Shrinks away, swaps, grows back with a ring. ~250 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-retype" data-tags="typing caret"><div class="stage"><div class="line"><span class="fig v">1024</span><i class="caret"></i></div><span class="hint">click</span></div><footer class="namebox"><b>Retype</b><span>Deletes then types, ~100 ms per character.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-stagger" data-tags="char stagger digits tilt"><div class="stage"><div class="fig line" aria-hidden="true"></div><span class="hint">click</span></div><footer class="namebox"><b>Stagger (char stagger)</b><span>Digits drop in one by one with a tilt, ~60 ms apart.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-ring" data-tags="countdown timer"><div class="stage"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#e2ded2"/><circle class="a" cx="60" cy="60" r="50" stroke="#d83c1a" pathLength="100" stroke-dasharray="100" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle">10</text></svg><span class="hint">click</span></div><footer class="namebox"><b>Countdown (ring)</b><span>Arc drains ~linear in 1 s, refills in ~450 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-prog" data-tags="progress bar fill value percent"><div class="stage"><div class="wrap"><span class="lbl">24%</span><div class="track"><div class="fill"></div></div></div><span class="hint">click</span></div><footer class="namebox"><b>Progress (fill with value)</b><span>Label rides the fill end. ~1 s ease-in-out.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-gauge" data-tags="needle dial overshoot spring"><div class="stage"><svg viewBox="0 0 190 130" aria-hidden="true"><path d="M20 95A75 75 0 0 1 170 95" fill="none" stroke="#e2ded2" stroke-width="12"/><path class="a" d="M20 95A75 75 0 0 1 170 95" fill="none" stroke="#d83c1a" stroke-width="12" pathLength="100" stroke-dasharray="100 100"/><line class="n" x1="95" y1="95" x2="35" y2="95" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="95" cy="95" r="7" fill="#111"/><text x="95" y="126" text-anchor="middle">40</text></svg><span class="hint">click</span></div><footer class="namebox"><b>Gauge</b><span>Needle springs ~9% past, then settles. ~650 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-delta" data-tags="badge percent change"><div class="stage"><div class="stack"><span class="fig v">1,146</span><span class="pill">▼ 11%</span></div><span class="hint">click</span></div><footer class="namebox"><b>Delta Badge</b><span>Figure counts ~750 ms, then the pill pops ~200 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-bars" data-tags="chart columns"><div class="stage"><div class="chart"></div><span class="hint">click</span></div><footer class="namebox"><b>Bar Labels</b><span>Bars regrow with their values counting. ~1 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-spark" data-tags="line chart trend"><div class="stage"><div class="stack"><span class="fig v">312</span><svg viewBox="0 0 210 80" aria-hidden="true"><path pathLength="100" stroke-dasharray="100" fill="none" stroke="#d83c1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="hint">click</span></div><footer class="namebox"><b>Sparkline</b><span>Line redraws while the value counts. ~900 ms (default).</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-big" data-tags="hero stat"><div class="stage"><span class="fig v">480</span><span class="hint">click</span></div><footer class="namebox"><b>Big Count</b><span>Oversized figure counting up. ~1 s (default).</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-badge" data-tags="notification bell"><div class="stage"><div class="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z" fill="#111"/></svg><span class="count v">2</span></div><span class="hint">click</span></div><footer class="namebox"><b>Badge (notification badge)</b><span>Bell tilts, the count bubble pops to the new number.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-rate" data-tags="stars review"><div class="stage"><div class="stack"><div class="stars" aria-hidden="true">★★★★★<span>★★★★★</span></div><span class="fig v">3.2</span></div><span class="hint">click</span></div><footer class="namebox"><b>Rating</b><span>Stars fill left to right as 3.2 counts to 4.8. ~900 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-dial" data-tags="knob rotary"><div class="stage"><svg viewBox="0 0 130 130" aria-hidden="true"><g class="k"><circle cx="65" cy="65" r="56" fill="#fff" stroke="#111" stroke-width="3"/><line x1="65" y1="14" x2="65" y2="32" stroke="#d83c1a" stroke-width="6" stroke-linecap="round"/></g><text x="65" y="76" text-anchor="middle" style="font:800 30px system-ui">25</text></svg><span class="hint">click</span></div><footer class="namebox"><b>Dial</b><span>Knob turns with the value. ~650 ms spring (default).</span><button data-replay>Replay</button></footer></article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Waiting</h2><p>These loop while on screen. Replay restarts the cycle.</p>
+  <div class="grid">
+    <article class="tile loop" id="t-comet" data-theme="dark" data-tags="spinner ring"><div class="stage" tabindex="0"><div class="r"><i></i><u></u></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Comet Ring</b><span>Glowing head, fading tail, faster over the top. ~1.5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-breath-arc" data-theme="dark" data-tags="spinner arc ring breathing loading"><div class="stage" tabindex="0"><div class="wrap" role="status" aria-label="Loading"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="track" cx="36" cy="36" r="30"/><circle class="arc" cx="36" cy="36" r="30" pathLength="100"/></svg><span aria-hidden="true">Loading</span></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Breathing arc</b><span>Arc stretches ~60° to ~270° as it turns, ~1.5 s. Restored variant.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-dots" data-theme="dark" data-tags="bounce typing"><div class="stage" tabindex="0"><div class="row"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Elastic Dots</b><span>Jump, squash on landing, turn white in air. ~1 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-liquid" data-theme="dark" data-tags="percent water fill progress"><div class="stage" tabindex="0"><div class="c"><div class="w"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8q25-8 50 0t50 0t50 0t50 0V100H0z"/></svg></div><b>0%</b></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Liquid Fill</b><span>Wavy level rises with the percent. ~3 s loop.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-skel" data-theme="dark" data-tags="skeleton shimmer placeholder"><div class="stage" tabindex="0"><div class="card"><svg width="0" height="0" aria-hidden="true"><clipPath id="skelclip"><circle cx="30" cy="30" r="16"/><rect x="56" y="18" width="104" height="9" rx="4"/><rect x="56" y="34" width="72" height="9" rx="4"/><rect x="14" y="58" width="152" height="8" rx="4"/><rect x="14" y="73" width="110" height="8" rx="4"/></clipPath></svg><svg class="bones" viewBox="0 0 180 92" aria-hidden="true"><circle cx="30" cy="30" r="16"/><rect x="56" y="18" width="104" height="9" rx="4"/><rect x="56" y="34" width="72" height="9" rx="4"/><rect x="14" y="58" width="152" height="8" rx="4"/><rect x="14" y="73" width="110" height="8" rx="4"/></svg><div class="shine"><i></i></div></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Skeleton Sweep</b><span>Light band crosses bones only. ~1 s + 0.5 s rest.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-bars2" data-theme="dark" data-tags="wave equaliser"><div class="stage" tabindex="0"><div class="row"></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Pulse Bars</b><span>A tall bump travels left to right. ~1.5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-check" data-theme="dark" data-tags="success tick ring"><div class="stage" tabindex="0"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="disc" cx="45" cy="45" r="40"/><circle class="arc" cx="45" cy="45" r="40" pathLength="100"/><path class="tick" d="M27 46l12 12 24-26" pathLength="100"/></svg><span class="hint">click to restart</span></div><footer class="namebox"><b>Check Morph (ring to check)</b><span>Ring closes, floods, tick draws. ~3 s loop.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-btn" data-theme="dark" data-tags="button loading done export"><div class="stage"><button type="button" data-s="idle"><span class="shape"></span><span class="spin" aria-hidden="true"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#2a2a30" stroke-width="5"/><circle class="p" cx="23" cy="23" r="20" fill="none" stroke="#5276f0" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span><span class="lbl">Export</span></button><span class="hint">click the button</span></div><footer class="namebox"><b>Button Morph</b><span>Idle, ring fills ~1.1 s, widens to Done.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-btn-progress" data-theme="dark" data-tags="button loading progress bar percent done download"><div class="stage"><div class="wrap"><button type="button" data-s="idle" aria-busy="false"><span class="shape" aria-hidden="true"><i class="bar"></i></span><span class="lbl">Download</span></button><span class="pct" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span></div><span class="hint">click the button</span></div><footer class="namebox"><b>Button to progress</b><span>Flattens ~230 ms, fills ~1.65 s, back ~200 ms. Restored variant.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-glass" data-theme="dark" data-tags="sand timer"><div class="stage" tabindex="0"><svg class="g" viewBox="0 0 80 110" aria-hidden="true"><clipPath id="gtop"><path d="M16 10h48c0 22-20 30-24 45-4-15-24-23-24-45z"/></clipPath><clipPath id="gbot"><path d="M16 100h48c0-22-20-30-24-45-4 15-24 23-24 45z"/></clipPath><g clip-path="url(#gtop)"><rect class="s1" x="10" y="20" width="60" height="35" fill="#5276f0"/></g><g clip-path="url(#gbot)"><rect class="s2" x="10" y="68" width="60" height="32" fill="#5276f0"/></g><line class="stream" x1="40" y1="55" x2="40" y2="100" stroke="#5276f0" stroke-width="2"/><path d="M16 10c0 22 20 30 24 45 4-15 24-23 24-45M16 100c0-22 20-30 24-45 4 15 24 23 24 45" fill="none" stroke="#fff6" stroke-width="2"/><path d="M12 8h56M12 102h56" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><span class="hint">click to restart</span></div><footer class="namebox"><b>Hourglass Flip</b><span>Drains ~2.1 s, flips ~0.6 s with overshoot.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-inf" data-theme="dark" data-tags="figure eight trace path"><div class="stage" tabindex="0"><svg viewBox="0 0 160 80" aria-hidden="true"><path stroke="#2a2a30" d="M80 40C100 10 150 8 150 40S100 70 80 40S10 8 10 40S60 70 80 40Z"/><path class="t" pathLength="100" d="M80 40C100 10 150 8 150 40S100 70 80 40S10 8 10 40S60 70 80 40Z"/><path class="h" pathLength="100" d="M80 40C100 10 150 8 150 40S100 70 80 40S10 8 10 40S60 70 80 40Z"/></svg><span class="hint">click to restart</span></div><footer class="namebox"><b>Infinity Trace</b><span>Glowing dot runs a figure eight. ~1.9 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-grid" data-theme="dark" data-tags="squares"><div class="stage" tabindex="0"><div class="g"></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Grid Ripple</b><span>5×5 squares light outward, ~280 ms per ring, 1.5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-think" data-theme="dark" data-tags="ai shimmer text"><div class="stage" tabindex="0"><div class="w"><span class="txt">Thinking</span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Thinking Text (shimmer)</b><span>Highlight sweeps ~0.9 s, three dots hop. ~1.55 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-cradle" data-theme="dark" data-tags="pendulum balls"><div class="stage" tabindex="0"><div class="row"><span></span><span></span><span></span><span></span><span></span></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Newton's Cradle</b><span>End balls swing in turn, strikes swap sides. ~1.5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-orbit" data-theme="dark" data-tags="orbit planets"><div class="stage" tabindex="0"><div style="display:grid;place-items:center"><div class="o" style="grid-area:1/1"><div class="spin"><i></i><i></i></div></div><i class="core" style="grid-area:1/1;position:relative"></i></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Tilted Orbit</b><span>Dots circle a white core on a tilted ring. ~1.5 s (default).</span><button data-replay>Replay</button></footer></article>
+    <article class="tile loop" id="t-shuffle" data-theme="dark" data-tags="cards deck"><div class="stage" tabindex="0"><div class="deck"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div><span class="hint">click to restart</span></div><footer class="namebox"><b>Card Shuffle</b><span>Top card tilts out and goes to the back. ~0.5 s each (default).</span><button data-replay>Replay</button></footer></article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Page preloaders</h2><p>Each plays once when first seen. Click the stage or press Replay to play it again.</p>
+  <div class="grid wide">
+    <article class="tile" id="t-pre-moon" data-tags="percent counter circle reveal preloader"><div class="stage" tabindex="0" role="button" aria-label="Play moon window preloader"><div class="veil"><span class="pct">0%</span><div class="moon"><i></i></div></div><div class="page"><div class="city"><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:55%"></i><i style="--h:100%"></i><i style="--h:65%"></i><i style="--h:80%"></i><i style="--h:35%"></i></div></div><span class="hint">click to play</span></div><footer class="namebox"><b>Moon window (percent + circle reveal)</b><span>Count, moon to crescent ~450 ms, circle opens ~700 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pre-peel" data-tags="page peel preloader"><div class="stage" tabindex="0" role="button" aria-label="Play page turn preloader"><div class="page"></div><div class="veil"></div><i class="fold"></i><div class="mark"><span>FERNLIGHT</span><span class="pct">0%</span></div><span class="hint">click to play</span></div><footer class="namebox"><b>Page turn (page peel)</b><span>Hits 100, holds ~150 ms, sheet peels ~550 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pre-stack" data-tags="photo stack preloader zoom"><div class="stage" tabindex="0" role="button" aria-label="Play photo stack preloader"><div class="veil"><div class="pile"></div><b class="ttl">Long summer</b><span class="pct">40</span></div><span class="hint">click to play</span></div><footer class="namebox"><b>Photo stack</b><span>Steps every ~130 ms, last photo zooms to hero ~550 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pre-flap" data-tags="split flap name letters preloader"><div class="stage" tabindex="0" role="button" aria-label="Play split-flap preloader"><div class="veil"><div class="tiles" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><u></u></div><span class="hint">click to play</span></div><footer class="namebox"><b>Split-flap (name)</b><span>Tiles flip to the name, ~70 ms apart, ~450 ms a word.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pre-line" data-tags="line draw intro logo preloader"><div class="stage" tabindex="0" role="button" aria-label="Play pipe weld preloader"><div class="page"><p>Water, moved</p><p>quietly.</p><div></div></div><div class="veil"><i class="rule"></i></div><span class="word">alder</span><span class="hint">click to play</span></div><footer class="namebox"><b>Pipe weld (line-draw intro)</b><span>Line draws ~1.3 s, logo flies to header ~200 ms.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-pre-step" data-tags="step ticker list preloader"><div class="stage" tabindex="0" role="button" aria-label="Play step ticker preloader"><div class="veil"><div class="win"><ul><li>SEEDS</li><li>SOWING</li><li>FIRST LEAF</li><li>YOU WATER</li><li>BLOOM</li></ul></div><span class="pct">0%</span></div><span class="hint">click to play</span></div><footer class="namebox"><b>Step ticker</b><span>List scrolls a row ~400 ms, every ~550 ms.</span><button data-replay>Replay</button></footer></article>
+  </div>
+</section>
+<section class="group">
+  <h2>Which loader would you wait for</h2><p>Twenty loaders in one red, one ink, one grey. Click a tile to flip it to black; Replay restarts it.</p>
+  <div class="grid small">
+    <article class="tile" id="t-w48-01" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Gooey merge: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Gooey merge</b><span>Three discs melt into one and part at a new angle, ~1.25 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-02" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Gyroscope: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Gyroscope</b><span>Three rings turn on different axes round a black dot.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-03" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Hourglass: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Hourglass</b><span>Drains, then turns over in ~0.4 s. ~5 s cycle.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-04" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Infinity: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Infinity</b><span>A dot laps a figure eight with a thinning red tail, ~2.5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-05" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Endless stairs: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Endless stairs</b><span>A ball hops while the steps keep coming.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-06" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Dot sphere: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Dot sphere</b><span>A globe of dots turns, near dots larger.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-07" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Liquid fill: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Liquid fill</b><span>Two waves rise in a ring, full at ~3 s, empty by ~5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-08" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Folding square: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Folding square</b><span>Four tiles fold into one and back, ~0.3 s apart.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-09" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Newton's cradle (red ends): flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Newton's cradle (red ends)</b><span>Red end balls swing in turn, ~35°, ~1.25 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-10" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Odometer loader: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Odometer loader</b><span>000 rolls to 100 in ~3 s, holds, rolls back.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-11" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Shape morph: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Shape morph</b><span>Triangle, circle, square: ~0.7 s hold, ~0.4 s morph.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-12" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="DNA helix: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>DNA helix</b><span>Rungs turn on a tilted axis, each a step out of phase.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-13" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Heartbeat: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Heartbeat</b><span>A pulse line draws across and repeats.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-14" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Iso shuffle: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Iso shuffle</b><span>Isometric blocks take turns sliding into the free space.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-15" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Pendulum wave: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Pendulum wave</b><span>Pendulums drift in and out of step.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-16" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Button morph: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Button morph</b><span>Submit pill, spinning ring, red check, pill again. ~10 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-17" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Rolling square: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Rolling square</b><span>A square tips corner over corner on a hatched floor.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-18" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Spirograph: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Spirograph</b><span>A dot draws an eight-petal flower, ~5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-19" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Bending bar: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Bending bar</b><span>Line sags, straightens at 100%; tag rides the head. ~5 s.</span><button data-replay>Replay</button></footer></article>
+    <article class="tile" id="t-w48-20" data-tags="loader spinner loading"><div class="stage" tabindex="0" role="button" aria-label="Dot grid ripple: flip between white and black"><canvas aria-hidden="true"></canvas><span class="hint">click: flip</span></div><footer class="namebox"><b>Dot grid ripple</b><span>A square wave spreads over 7×7 dots, ~2.5 s.</span><button data-replay>Replay</button></footer></article>
+  </div>
+</section>
+
+<footer class="end">Timings, easings and colours are estimates.</footer>
+<p id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>
+(() => {
+  const still = () => Gallery.reduce();
+  const byId = id => document.getElementById(id);
+  const q = (id, s) => byId(id).querySelector(s);
+  const E = 'cubic-bezier(.2,.8,.2,1)';
+  function anim(el, frames, opt) { el.getAnimations().forEach(a => a.cancel()); return still() ? null : el.animate(frames, opt); }
+  const frames = new Map();
+  function tween(key, from, to, ms, ease, fn) {
+    cancelAnimationFrame(frames.get(key));
+    if (still() || !ms) return fn(to);
+    let t0;
+    const step = t => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); fn(from + (to - from) * ease(p)); if (p < 1) frames.set(key, requestAnimationFrame(step)); };
+    frames.set(key, requestAnimationFrame(step));
+  }
+  const out4 = p => 1 - (1 - p) ** 4, lin = p => p, io2 = p => p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+  const spring = p => 1 - Math.exp(-6 * p) * Math.cos(8.2 * p);
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+
+  /* number tiles: fn(up, instant) */
+  function number(id, fn) {
+    const tile = byId(id), stage = tile.querySelector('.stage');
+    let up = false;
+    stage.tabIndex = 0; stage.setAttribute('role', 'button');
+    stage.setAttribute('aria-label', 'Change ' + tile.querySelector('.namebox b').textContent);
+    const go = () => { up = !up; const said = fn(up, false); byId('say').textContent = said ?? ''; };
+    stage.addEventListener('click', go);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    Gallery.onReplay(tile, go);
+    fn(false, true);
+  }
+  /* rolling digit columns: strip holds 0-9 three times */
+  function columns(box, text) {
+    box.textContent = '';
+    return [...text].map(ch => {
+      const c = box.appendChild(document.createElement('span'));
+      if (!/\d/.test(ch)) { c.textContent = ch; c.className = 'cur'; return null; }
+      c.className = 'col';
+      const s = c.appendChild(document.createElement('b'));
+      for (let i = 0; i < 30; i++) s.appendChild(document.createElement('i')).textContent = i % 10;
+      s.d = +ch; s.style.transform = at(10 + +ch);
+      return s;
+    }).filter(Boolean);
+  }
+  const at = i => `translateY(${-i * 1.2}em)`;
+  function roll(s, d, up, ms, ease = E, turns = 0) {
+    const from = 10 + s.d;
+    let to = 10 + d;
+    if (up && d < s.d) to += 10;
+    if (!up && d > s.d) to -= 10;
+    to += up ? turns : -turns;
+    s.d = d; s.style.transform = at(10 + d);
+    if (ms && from !== to) anim(s, [{ transform: at(from), filter: 'blur(1px)' }, { transform: at(to), filter: 'blur(0)' }], { duration: ms, easing: ease });
+  }
+  function rolling(id, sel, a, b, timing) {
+    const strips = columns(q(id, sel), a);
+    number(id, (up, instant) => {
+      const text = up ? b : a, digits = text.replace(/\D/g, '');
+      strips.forEach((s, i) => roll(s, +digits[i], up, instant ? 0 : timing(i, strips.length)));
+      return text;
+    });
+  }
+  rolling('t-odo', '.box', '0128', '0136', () => 800);
+  rolling('t-roll', '.fig', '$2,480', '$3,150', (i, n) => 650 - (n - 1 - i) * 100);
+
+  { const strips = columns(q('t-slot', '.win'), '128');
+    number('t-slot', (up, instant) => {
+      const t = up ? '777' : '128';
+      strips.forEach((s, i) => {
+        const d = +t[i], to = 10 + d;
+        s.d = d; s.style.transform = at(to);
+        if (!instant) anim(s, [{ transform: at(to - 10), filter: 'blur(3px)' }, { transform: at(to), filter: 'blur(0)' }], { duration: 500 + i * 300, easing: 'cubic-bezier(.3,.1,.3,1)' });
+      });
+      return t;
+    }); }
+
+  function counter(id, a, b, ms, show = fmt, ease = out4) {
+    let cur = a;
+    number(id, (up, instant) => { const to = up ? b : a; tween(id, cur, to, instant ? 0 : ms, ease, v => { cur = v; show(v, q(id, '.v'), up); }); return String(to); });
+  }
+  counter('t-countup', 18, 36, 950, (v, el) => { el.textContent = fmt(v); q('t-countup', '.rule').style.transform = `scaleX(${.3 + v / 36 * .7})`; });
+  counter('t-big', 480, 9612, 1000, (v, el) => el.textContent = fmt(v));
+
+  { const box = q('t-flip', '.cards');
+    const card = d => { const c = box.appendChild(document.createElement('span')); c.className = 'card'; c.d = d;
+      c.innerHTML = `<span class="half hi"><span>${d}</span></span><span class="half lo"><span>${d}</span></span>`; return c; };
+    const cards = [card('0'), card('9')];
+    const set = (el, d) => el.firstElementChild.textContent = d;
+    number('t-flip', (up, instant) => {
+      const t = up ? '10' : '09';
+      cards.forEach((c, i) => {
+        const [top, bot] = c.children, old = c.d, d = t[i];
+        c.d = d; c.querySelectorAll('.flap').forEach(f => f.remove());
+        set(top, d);
+        if (instant || still() || old === d) { set(bot, d); return; }
+        set(bot, old);
+        const f1 = top.cloneNode(true), f2 = bot.cloneNode(true);
+        f1.classList.add('flap'); f2.classList.add('flap'); set(f1, old); set(f2, d); c.append(f1, f2);
+        const delay = i * 110;
+        f1.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 120, delay, easing: 'ease-in', fill: 'forwards' });
+        f2.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 120, delay: delay + 120, easing: 'ease-in', fill: 'both' })
+          .onfinish = () => { set(bot, d); f1.remove(); f2.remove(); };
+      });
+      return t;
+    }); }
+
+  number('t-push', (up, instant) => {
+    const win = q('t-push', '.win'), v = up ? '8' : '7';
+    q('t-push', '.tri').classList.toggle('down', !up);
+    win.textContent = '';
+    const nu = win.appendChild(document.createElement('span')); nu.textContent = v;
+    if (instant || still()) return v;
+    const old = win.appendChild(document.createElement('span')); old.textContent = up ? '7' : '8';
+    const s = up ? 1 : -1, o = { duration: 250, delay: 60, easing: E, fill: 'both' };
+    old.animate([{ transform: 'none' }, { transform: `translateY(${-100 * s}%)` }], o).onfinish = () => old.remove();
+    nu.animate([{ transform: `translateY(${100 * s}%)` }, { transform: `translateY(${-8 * s}%)`, offset: .7 }, { transform: 'none' }], o);
+    return v;
+  });
+
+  { let t;
+    number('t-pop', (up, instant) => {
+      const el = q('t-pop', '.v'), v = up ? '25' : '24';
+      clearTimeout(t);
+      if (instant || still()) { el.textContent = v; return v; }
+      anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(.05)', offset: .4 }, { transform: 'scale(1.08)', offset: .8 }, { transform: 'scale(1)' }], { duration: 250 });
+      anim(q('t-pop', '.ring'), [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.2)', opacity: 0 }], { duration: 300, delay: 90 });
+      t = setTimeout(() => el.textContent = v, 100);
+      return v;
+    }); }
+
+  { let t;
+    number('t-retype', (up, instant) => {
+      const el = q('t-retype', '.v'), v = up ? '2048' : '1024';
+      clearInterval(t);
+      if (instant || still()) { el.textContent = v; return v; }
+      let typing = false;
+      t = setInterval(() => {
+        if (!typing) { el.textContent = el.textContent.slice(0, -1); typing = !el.textContent; }
+        else { el.textContent = v.slice(0, el.textContent.length + 1); if (el.textContent === v) clearInterval(t); }
+      }, 95);
+      return v;
+    }); }
+
+  number('t-stagger', (up, instant) => {
+    const box = q('t-stagger', '.fig'), v = up ? '256' : '128', s = up ? 1 : -1;
+    box.textContent = '';
+    [...v].forEach((ch, i) => {
+      const el = box.appendChild(document.createElement('span')); el.textContent = ch; el.style.display = 'inline-block';
+      if (!instant) anim(el, [{ transform: `translateY(${s * 34}px) rotate(${s * 14}deg)`, opacity: 0, filter: 'blur(3px)' }, { transform: `translateY(${-s * 5}px)`, opacity: 1, filter: 'blur(0)', offset: .75 }, { transform: 'none' }], { duration: 330, delay: i * 60, easing: 'ease-out', fill: 'backwards' });
+    });
+    return v;
+  });
+
+  { let cur = 10;
+    number('t-ring', (up, instant) => {
+      const to = up ? 3 : 10;
+      tween('ring', cur, to, instant ? 0 : up ? 1000 : 450, up ? lin : out4, v => { cur = v; q('t-ring', '.a').style.strokeDashoffset = 100 - v * 10; q('t-ring', 'text').textContent = Math.ceil(v - .001); });
+      return String(to);
+    }); }
+
+  { let cur = 24;
+    number('t-prog', (up, instant) => {
+      const to = up ? 100 : 24;
+      tween('prog', cur, to, instant ? 0 : 1000, io2, v => { cur = v; q('t-prog', '.fill').style.transform = `scaleX(${v / 100})`; const l = q('t-prog', '.lbl'); l.textContent = Math.round(v) + '%'; l.style.left = v + '%'; });
+      return to + '%';
+    }); }
+
+  { let cur = 40;
+    number('t-gauge', (up, instant) => {
+      const to = up ? 120 : 40;
+      tween('gauge', cur, to, instant ? 0 : 650, spring, v => { cur = v; const f = v / 160; q('t-gauge', '.a').style.strokeDasharray = `${f * 100} 100`; q('t-gauge', '.n').setAttribute('transform', `rotate(${f * 180} 95 95)`); q('t-gauge', 'text').textContent = Math.round(v); });
+      return String(to);
+    }); }
+
+  { let cur = 1146;
+    number('t-delta', (up, instant) => {
+      const to = up ? 1284 : 1146, pill = q('t-delta', '.pill');
+      pill.textContent = up ? '▲ 12%' : '▼ 11%';
+      tween('delta', cur, to, instant ? 0 : 750, out4, v => { cur = v; q('t-delta', '.v').textContent = fmt(v); });
+      if (!instant) anim(pill, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.07)', offset: .7 }, { transform: 'none' }], { duration: 200, delay: 750, fill: 'backwards' });
+      return `${fmt(to)}, ${pill.textContent}`;
+    }); }
+
+  { const chart = q('t-bars', '.chart');
+    chart.innerHTML = '<div class="bar"><i></i><b></b></div>'.repeat(4);
+    const a = [32, 48, 41, 55], b = [54, 70, 63, 96];
+    number('t-bars', (up, instant) => {
+      const vals = up ? b : a;
+      [...chart.children].forEach((bar, i) => {
+        const [fill, lbl] = bar.children, f = vals[i] / 100;
+        fill.style.transform = `scaleY(${f})`;
+        if (!instant) anim(fill, [{ transform: 'scaleY(0)' }, { transform: `scaleY(${f})` }], { duration: 900, delay: i * 70, easing: E, fill: 'backwards' });
+        lbl.style.color = '#fff';
+        tween('bar' + i, 0, vals[i], instant ? 0 : 900, out4, v => lbl.textContent = Math.round(v));
+      });
+      return vals.join(', ');
+    }); }
+
+  { let cur = 312;
+    number('t-spark', (up, instant) => {
+      const to = up ? 486 : 312, path = q('t-spark', 'path');
+      path.setAttribute('d', up ? 'M0 68L30 56L60 62L90 40L120 46L150 26L180 30L210 6' : 'M0 20L30 34L60 22L90 44L120 38L150 58L180 50L210 62');
+      if (!instant) anim(path, [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, easing: E });
+      tween('spark', cur, to, instant ? 0 : 900, out4, v => { cur = v; q('t-spark', '.v').textContent = fmt(v); });
+      return String(to);
+    }); }
+
+  number('t-badge', (up, instant) => {
+    const el = q('t-badge', '.v'), v = up ? '3' : '2';
+    el.textContent = v;
+    if (!instant) {
+      anim(q('t-badge', 'svg'), [{ transform: 'none' }, { transform: 'rotate(18deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], { duration: 500 });
+      anim(el, [{ transform: 'scale(.3)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'none' }], { duration: 250 });
+    }
+    return v + ' notifications';
+  });
+
+  counter('t-rate', 3.2, 4.8, 900, (v, el) => { el.textContent = v.toFixed(1); q('t-rate', '.stars span').style.clipPath = `inset(0 ${100 - v * 20}% 0 0)`; });
+  { let cur = 25;
+    number('t-dial', (up, instant) => {
+      const to = up ? 75 : 25;
+      tween('dial', cur, to, instant ? 0 : 650, spring, v => { cur = v; q('t-dial', '.k').setAttribute('transform', `rotate(${(v - 50) * 2.7} 65 65)`); q('t-dial', 'text').textContent = Math.round(v); });
+      return String(to);
+    }); }
+
+  /* loaders */
+  { const row = q('t-bars2', '.row'); for (let i = 0; i < 10; i++) row.appendChild(document.createElement('i')).style.setProperty('--i', i); }
+  { const g = q('t-grid', '.g'); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) { const i = g.appendChild(document.createElement('i')), d = Math.max(Math.abs(x), Math.abs(y)); i.style.setProperty('--d', d); i.dataset.d = d; } }
+  const restart = tile => tile.querySelector('.stage').getAnimations({ subtree: true }).forEach(a => { a.currentTime = 0; });
+  const asButton = tile => { const stage = tile.querySelector('.stage'); stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', 'Restart ' + tile.querySelector('.namebox b').textContent); };
+  document.querySelectorAll('.tile.loop').forEach(tile => {
+    if (tile.id === 't-btn' || tile.id === 't-liquid') return;
+    Gallery.onReplay(tile, restart);
+    const stage = tile.querySelector('.stage');
+    asButton(tile);
+    stage.addEventListener('click', () => restart(tile));
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restart(tile); } });
+  });
+
+  { const tile = byId('t-breath-arc'), stage = tile.querySelector('.stage');
+    Gallery.onReplay(tile, restart);
+    asButton(tile);
+    stage.addEventListener('click', () => restart(tile));
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restart(tile); } }); }
+
+  { const tile = byId('t-btn-progress'), btn = q('t-btn-progress', '.stage button'), lbl = q('t-btn-progress', '.lbl');
+    const bar = q('t-btn-progress', '.bar'), pct = q('t-btn-progress', '.pct');
+    let timers = [], raf = 0;
+    const set = p => { const n = Math.round(p * 100); bar.style.transform = `scaleX(${p})`; pct.textContent = n + '%'; pct.setAttribute('aria-valuenow', n); };
+    const reset = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); btn.dataset.s = 'idle'; btn.setAttribute('aria-busy', 'false'); lbl.textContent = 'Download'; set(0); };
+    const finish = () => { btn.dataset.s = 'done'; btn.setAttribute('aria-busy', 'false'); lbl.textContent = '✓ Open file'; byId('say').textContent = 'Download complete'; };
+    const run = () => {
+      if (btn.dataset.s === 'run') return;
+      if (btn.dataset.s === 'done') return reset();
+      btn.dataset.s = 'run'; btn.setAttribute('aria-busy', 'true'); byId('say').textContent = 'Downloading';
+      timers.push(setTimeout(() => {
+        let t0;
+        const step = t => {
+          t0 ??= t;
+          const p = Math.min(1, (t - t0) / 1650);
+          set(still() ? Math.floor(p * 4) / 4 : p);
+          if (p < 1) raf = requestAnimationFrame(step); else timers.push(setTimeout(finish, 200));
+        };
+        raf = requestAnimationFrame(step);
+      }, still() ? 0 : 230));
+    };
+    btn.addEventListener('click', run);
+    Gallery.onReplay(tile, reset); }
+
+  { let t = 0, last = 0;
+    const tile = byId('t-liquid'), w = q('t-liquid', '.w'), b = q('t-liquid', 'b');
+    (function step(now) {
+      if (tile.classList.contains('inview')) t += Math.min(100, now - (last || now));
+      last = now;
+      const s = t % 3000;
+      let p = s < 300 ? 0 : s < 1900 ? io2((s - 300) / 1600) : s < 2800 ? 1 : 1 - (s - 2800) / 200;
+      if (still()) p = .6;
+      w.style.transform = `translateY(${(1 - p) * 90 - p * 10}%)`;
+      b.textContent = Math.round(p * 100) + '%';
+      requestAnimationFrame(step);
+    })(0);
+    const re = () => { t = 0; };
+    Gallery.onReplay(tile, re);
+    const stage = tile.querySelector('.stage');
+    asButton(tile);
+    stage.addEventListener('click', re);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); re(); } }); }
+
+  { const tile = byId('t-btn'), btn = q('t-btn', '.stage button'), lbl = q('t-btn', '.lbl'), p = q('t-btn', '.p');
+    let timers = [];
+    const reset = () => { timers.forEach(clearTimeout); timers = []; p.getAnimations().forEach(a => a.cancel()); btn.dataset.s = 'idle'; lbl.textContent = 'Export'; };
+    const run = () => {
+      if (btn.dataset.s === 'loading') return;
+      if (btn.dataset.s === 'done') return reset();
+      btn.dataset.s = 'loading'; byId('say').textContent = 'Exporting';
+      anim(p, [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' });
+      timers.push(setTimeout(() => { btn.dataset.s = 'done'; lbl.textContent = '✓ Done'; byId('say').textContent = 'Done'; }, 1100));
+    };
+    btn.addEventListener('click', run);
+    Gallery.onReplay(tile, () => { reset(); run(); }); }
+
+  /* preloaders: each gets a runner with cancellable waits and animations */
+  function preloader(id, setup, play) {
+    const tile = byId(id), stage = tile.querySelector('.stage');
+    let timers = [], anims = [], ivs = [], seen = false;
+    const ctx = {
+      q: s => tile.querySelector(s),
+      wait: (ms, fn) => timers.push(setTimeout(fn, ms)),
+      every: (ms, fn) => { const i = setInterval(() => { if (fn() === false) clearInterval(i); }, ms); ivs.push(i); },
+      go: (s, frames, o) => { const a = tile.querySelector(s).animate(frames, { fill: 'both', ...o }); anims.push(a); return a; },
+      count: (s, ms, suffix, done) => { let n = 0; const steps = Math.round(ms / 70); ctx.every(70, () => { ctx.q(s).textContent = Math.min(100, Math.round(++n / steps * 100)) + suffix; if (n >= steps) { done(); return false; } }); }
+    };
+    const run = () => {
+      timers.forEach(clearTimeout); ivs.forEach(clearInterval); anims.forEach(a => a.cancel()); timers = []; anims = []; ivs = [];
+      setup(ctx);
+      play(ctx, still());
+    };
+    setup(ctx);
+    stage.addEventListener('click', run);
+    stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+    Gallery.onReplay(tile, run);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !seen) { seen = true; o.disconnect(); run(); } }, { threshold: .6 }).observe(tile);
+  }
+
+  preloader('t-pre-moon', c => { c.q('.pct').textContent = '0%'; }, (c, r) => {
+    if (r) { c.go('.page', [{ clipPath: 'circle(100%)', opacity: 0 }, { clipPath: 'circle(100%)', opacity: 1 }], { duration: 150 }); return; }
+    c.count('.pct', 1300, '%', () => {
+      c.go('.moon i', [{ transform: 'translate(110px,30px)' }, { transform: 'translate(22px,6px)' }], { duration: 450, easing: 'ease-out' });
+      c.go('.moon', [{ transform: 'none' }, { transform: 'translate(-12px,-10px) scale(.85)' }], { duration: 450, easing: 'ease-out' });
+      c.wait(450, () => {
+        c.go('.page', [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(100% at 50% 50%)' }], { duration: 700, easing: 'cubic-bezier(.6,0,.9,.6)' });
+        c.q('.city').querySelectorAll('i').forEach((b, i) => b.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 500, delay: 500 + i * 40, easing: 'ease-out', fill: 'backwards' }));
+      });
+    });
+  });
+
+  preloader('t-pre-peel', c => { c.q('.pct').textContent = '0%'; }, (c, r) => {
+    c.count('.pct', 1200, '%', () => c.wait(150, () => {
+      if (r) { c.go('.veil', [{ opacity: 1 }, { opacity: 0 }], { duration: 150 }); return; }
+      const o = { duration: 550, easing: 'ease-in-out' };
+      c.go('.veil', [{ clipPath: 'polygon(0 0,115% 0,100% 100%,0 100%)' }, { clipPath: 'polygon(0 0,0% 0,-15% 100%,0 100%)' }], o);
+      c.go('.fold', [{ left: '105%', opacity: 1 }, { left: '-20%', opacity: 1 }], o);
+    }));
+  });
+
+  const hues = ['#8a5a3b,#d9b27c', '#2f5d50,#9cc3a5', '#6d3550,#e59a8a', '#2b4a78,#9bc4e2', '#7a6a2c,#e8d58a', '#c0603a,#f2c28b'];
+  /* sky, glow, land for each photo; x %, y %, tilt for where it lands */
+  const scenes = hues.map(h => h.split(','));
+  const spots = [[-14, -8, -9], [12, -11, 7], [-6, 9, 4], [15, 7, -6], [-17, 3, 8], [4, -4, -3], [-9, -12, 5], [10, 12, 9], [0, 0, -2]];
+  const lie = ([x, y, r]) => `translate(${x}%,${y}%) rotate(${r}deg) scale(.34)`;
+  const snap = (c, i) => {
+    const el = c.q('.pile').appendChild(document.createElement('div')), [dark, light] = scenes[i % scenes.length];
+    el.className = 'ph';
+    el.style.cssText = `--sky:${dark};--glow:${light};--land:color-mix(in srgb,${dark} 55%,#000);transform:${lie(spots[i])}`;
+    return el;
+  };
+  preloader('t-pre-stack', c => { c.q('.pile').textContent = ''; snap(c, 0); c.q('.pct').textContent = '40'; }, (c, r) => {
+    const steps = [40, 48, 56, 63, 71, 79, 86, 94, 100]; let i = 0;
+    c.every(130, () => {
+      i++;
+      c.q('.pct').textContent = steps[i];
+      const card = snap(c, i);
+      if (!r) {
+        card.animate([{ transform: lie(spots[i]) + ' scale(1.3)', opacity: 0 }, { transform: lie(spots[i]), opacity: 1 }], 110);
+        c.q('.pct').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 70);
+      }
+      if (i === steps.length - 1) {
+        c.wait(300, () => {
+          /* a little past 1 so the white print border leaves the stage */
+          c.go('.ph:last-child', [{ transform: lie(spots[i]) }, { transform: 'translate(0%,0%) rotate(0deg) scale(1.08)' }], { duration: r ? 1 : 550, easing: 'ease-in-out' });
+          c.go('.pct', [{ transform: 'none', opacity: 1 }, { transform: r ? 'none' : 'translateY(40px)', opacity: 0 }], { duration: r ? 150 : 250 });
+          c.go('.ttl', [{ opacity: 0 }, { opacity: 1 }], { duration: r ? 150 : 250, delay: r ? 0 : 450 });
+        });
+        return false;
+      }
+    });
+  });
+
+  preloader('t-pre-flap', c => [...'STONE'].forEach((ch, i) => c.q('.tiles').children[i].textContent = ch), (c, r) => {
+    const flipTo = (word, at) => c.wait(at, () => [...c.q('.tiles').children].forEach((el, i) => {
+      if (r) { el.textContent = word[i]; return; }
+      let n = 0; const total = 3 + i;
+      c.every(60, () => {
+        el.animate([{ transform: 'scaleY(.2)' }, { transform: 'none' }], 60);
+        el.textContent = ++n >= total ? word[i] : String.fromCharCode(65 + (n * 7 + i * 3) % 26);
+        return n < total;
+      });
+    }));
+    flipTo('WATER', 500); flipTo('BRINE', 1500);
+  });
+
+  preloader('t-pre-line', () => {}, (c, r) => {
+    const home = { left: '50%', top: '45%', transform: 'translate(-50%,-50%) scale(1)' };
+    const head = { left: '20px', top: '26px', transform: 'translate(0%,-50%) scale(.45)', transformOrigin: 'left center' };
+    if (r) { c.go('.veil', [{ opacity: 1 }, { opacity: 0 }], { duration: 150 }); c.go('.word', [head, head], { duration: 1 }); return; }
+    c.go('.word', [{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'backwards' });
+    c.go('.rule', [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1300, delay: 300, easing: 'cubic-bezier(.3,.25,.6,.9)' });
+    c.wait(1600, () => {
+      c.go('.word', [{ ...home, transformOrigin: 'left center' }, head], { duration: 200, easing: 'ease-out' });
+      c.go('.veil', [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+      [...c.q('.page').children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 200 + i * 70, fill: 'backwards' }));
+    });
+  });
+
+  const mark = (c, i) => { const l = c.q('ul').children; [...l].forEach((li, n) => li.classList.toggle('on', n === i)); c.q('ul').style.transform = `translateY(${-i * 30}px)`; c.q('.pct').textContent = Math.round(i / (l.length - 1) * 100) + '%'; };
+  preloader('t-pre-step', c => mark(c, 0), c => { let i = 0; c.every(550, () => { mark(c, ++i); return i < 4; }); });
+
+  /* which loader would you wait for: drawn in a 100 x 90 box */
+  {
+    const TAU = Math.PI * 2, PI = Math.PI;
+    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const io = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+    const dot = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); c.fillStyle = col; c.fill(); };
+    const line = (c, x1, y1, x2, y2, col, w) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.stroke(); };
+    const poly = (c, pts, col) => { c.beginPath(); pts.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.fillStyle = col; c.fill(); };
+    const text = (c, t, x, y, font, col) => { c.font = font + ' system-ui, sans-serif'; c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+    /* each: draw(c, t ms, k {red, ink, grey, bg, pale, tile}); origin is the centre */
+    const LD = [
+      /* 1 Gooey merge */ (c, t, k) => { const u = t / 1250, n = Math.floor(u), f = u - n, d = 27 * Math.abs(Math.cos(PI * f)); c.rotate((n + io(f)) * PI / 3); if (d < 22) { const h = 9 - d * .25; c.fillStyle = k.red; c.fillRect(-d, -h, d * 2, h * 2); } [-d, 0, d].forEach(x => dot(c, x, 0, 9.5, k.red)); },
+      /* 2 Gyroscope */ (c, t, k) => { [[34, k.ink, 0, 2600], [28, k.grey, PI / 3, 2100], [22, k.red, -PI / 3, 1700]].forEach(([r, col, a, ms]) => { c.beginPath(); c.ellipse(0, 0, r, Math.max(.6, r * Math.abs(Math.cos(t / ms * TAU))), a + t / 6000 * TAU, 0, TAU); c.strokeStyle = col; c.lineWidth = 3; c.stroke(); }); dot(c, 0, 0, 5.5, k.ink); },
+      /* 3 Hourglass */ (c, t, k) => { const m = t % 5000, p = cl(m / 4600), flip = io(cl((m - 4600) / 400)); c.rotate(flip * PI); const top = (1 - p) * 28; poly(c, [[-22 * top / 28, -top], [22 * top / 28, -top], [0, 0]], k.red); const b = p * 28; poly(c, [[-22, 30], [22, 30], [22 * (1 - b / 30), 30 - b], [-22 * (1 - b / 30), 30 - b]], k.red); if (p < 1) line(c, 0, 0, 0, 29, k.red, 1.6); c.strokeStyle = k.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-23, -31); c.lineTo(0, 0); c.lineTo(23, -31); c.moveTo(-23, 31); c.lineTo(0, 0); c.lineTo(23, 31); c.stroke(); line(c, -27, -33, 27, -33, k.ink, 4); line(c, -27, 33, 27, 33, k.ink, 4); },
+      /* 4 Infinity */ (c, t, k) => { const at = a => { const d = 1 + Math.sin(a) ** 2; return [40 * Math.cos(a) / d, 40 * Math.sin(a) * Math.cos(a) / d]; }; c.beginPath(); for (let i = 0; i <= 90; i++) c.lineTo(...at(i / 90 * TAU)); c.strokeStyle = k.pale; c.lineWidth = 5; c.stroke(); const h = t / 2500 * TAU; for (let i = 30; i > 0; i--) { const a = at(h - i * .07), b = at(h - (i - 1) * .07); line(c, a[0], a[1], b[0], b[1], k.red, 7 * (1 - i / 31)); } dot(c, ...at(h), 6, k.ink); },
+      /* 5 Endless stairs */ (c, t, k) => { const f = (t % 700) / 700; c.save(); c.beginPath(); c.rect(-40, -36, 80, 72); c.clip(); for (let i = -4; i < 6; i++) { const x = (i - f) * 18, y = -(i - f) * 12; c.fillStyle = k.tile; c.fillRect(x, y + 8, 18, 70); line(c, x, y + 8, x + 18, y + 8, k.ink, 2.5); line(c, x + 18, y + 8, x + 18, y - 4, k.ink, 2.5); } c.restore(); dot(c, -5 + 0, -2 - Math.sin(PI * f) * 20 + (f - .5) * 2, 8, k.red); },
+      /* 6 Dot sphere */ (c, t, k) => { const a = t / 4000 * TAU, n = 70, pts = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), th = i * 2.39996 + a; pts.push([Math.cos(th) * r * 34, y * 34, Math.sin(th) * r]); } pts.sort((p, q) => p[2] - q[2]).forEach(([x, y, z]) => { c.globalAlpha = .25 + .75 * (z + 1) / 2; dot(c, x, y, 1.2 + 1.8 * (z + 1) / 2, k.red); }); c.globalAlpha = 1; },
+      /* 7 Liquid fill */ (c, t, k) => { const m = t % 5000, p = m < 3000 ? io(m / 3000) : 1 - io((m - 3000) / 2000), y = 32 - p * 68; c.save(); c.beginPath(); c.arc(0, 0, 32, 0, TAU); c.clip(); [[.5, t / 220 + 2], [1, t / 160]].forEach(([al, ph]) => { c.beginPath(); c.moveTo(-34, 36); for (let x = -34; x <= 34; x += 3) c.lineTo(x, y + Math.sin(x / 9 + ph) * 3.5 + (al < 1 ? -2 : 0)); c.lineTo(34, 36); c.globalAlpha = al; c.fillStyle = k.red; c.fill(); }); c.globalAlpha = 1; c.restore(); c.beginPath(); c.arc(0, 0, 33, 0, TAU); c.strokeStyle = k.ink; c.lineWidth = 3; c.stroke(); },
+      /* 8 Folding square */ (c, t, k) => { const m = t % 2500; c.rotate(PI / 4); const S = 22, fold = i => { const n = 3 - i; return io(cl((m - n * 300) / 300)) - io(cl((m - 1400 - (i - 1) * 300) / 300)); }; const corner = [[-S, -S], [0, -S], [0, 0], [-S, 0]]; const draw = i => { const [x, y] = corner[i], f = i ? fold(i) : 0; if (f > .995) return; const cs = Math.cos(f * PI); c.save(); if (i) { const [hx, hy] = [[0, -S / 2], [S / 2, 0], [0, S / 2]][i - 1]; c.translate(hx, hy); if (i === 2) c.scale(1, cs); else c.scale(cs, 1); c.translate(-hx, -hy); } c.globalAlpha = cs < 0 ? .45 : 1; c.fillStyle = k.red; c.fillRect(x + .7, y + .7, S - 1.4, S - 1.4); c.restore(); c.globalAlpha = 1; }; [0, 1, 2, 3].forEach(draw); },
+      /* 9 Newton's cradle */ (c, t, k) => { const u = (t % 1250) / 1250, l = u < .5 ? Math.sin(u * 2 * PI) * .61 : 0, r = u >= .5 ? Math.sin((u - .5) * 2 * PI) * .61 : 0; line(c, -36, -30, 36, -30, k.ink, 3); [-24, -12, 0, 12, 24].forEach((x, i) => { const a = i === 0 ? l : i === 4 ? -r : 0, bx = x - Math.sin(a) * 46, by = -30 + Math.cos(a) * 46; line(c, x, -30, bx, by, k.grey, 1); dot(c, bx, by, 6, i === 0 || i === 4 ? k.red : k.ink); }); },
+      /* 10 Odometer */ (c, t, k) => { const m = t % 5000, v = m < 3000 ? 100 * (1 - (1 - m / 3000) ** 3) : m < 3800 ? 100 : m < 4600 ? 100 * (1 - io((m - 3800) / 800)) : 0; const u = v % 10, pos = [Math.floor(v / 100) + cl(v % 100 - 99), Math.floor(v / 10) % 10 + cl(u - 9), u]; pos.forEach((p, i) => { const x = -36 + i * 25; c.save(); c.beginPath(); c.roundRect(x, -20, 22, 40, 5); c.fillStyle = k.tile; c.fill(); c.clip(); const d = Math.floor(p), f = p - d; for (let j = 0; j < 2; j++) text(c, String((d + j) % 10), x + 11, (j - f) * 36, '800 28px', i === 2 ? k.red : k.ink); c.restore(); }); },
+      /* 11 Shape morph */ (c, t, k) => { const u = t / 1100, n = Math.floor(u), m = io(cl((u - n - .636) / .364)); const rad = (s, a) => { if (s === 1) return 27; const sides = s === 0 ? 3 : 4, off = s === 0 ? -PI / 2 : -3 * PI / 4, step = TAU / sides, d = ((a - off) % step + step) % step - step / 2, R = s === 0 ? 36 : 36; return R * Math.cos(step / 2) / Math.cos(d); }; c.rotate((n + m) * TAU / 3); c.beginPath(); for (let i = 0; i < 120; i++) { const a = i / 120 * TAU, r = rad(n % 3, a) * (1 - m) + rad((n + 1) % 3, a) * m + Math.sin(PI * m) * 3; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fillStyle = k.red; c.fill(); },
+      /* 12 DNA helix */ (c, t, k) => { c.rotate(-.45); for (let i = 0; i < 9; i++) { const a = t / 2400 * TAU + i * .55, x = Math.sin(a) * 22, z = Math.cos(a), y = -36 + i * 9; line(c, -x, y, x, y, k.pale, 1.6); const ends = [[x, z, k.red], [-x, -z, k.ink]].sort((p, q) => p[1] - q[1]); ends.forEach(([px, pz, col]) => { c.globalAlpha = .35 + .65 * (pz + 1) / 2; dot(c, px, y, 2.6 + 1.6 * (pz + 1) / 2, col); }); c.globalAlpha = 1; } },
+      /* 13 Heartbeat */ (c, t, k) => { const P = [[-42, 0], [-24, 0], [-18, -7], [-12, 0], [-6, 0], [-1, 9], [5, -28], [11, 18], [15, 0], [22, 0], [28, -9], [34, 0], [42, 0]], p = (t % 1400) / 1400, head = -42 + 84 * cl(p / .8); const path = () => { c.beginPath(); P.forEach(q => c.lineTo(...q)); }; c.lineJoin = 'round'; path(); c.strokeStyle = k.pale; c.lineWidth = 2.5; c.stroke(); c.save(); c.beginPath(); c.rect(-48, -40, head + 48, 80); c.clip(); c.globalAlpha = 1 - cl((p - .85) / .15); path(); c.strokeStyle = k.red; c.lineWidth = 3.5; c.stroke(); c.restore(); let i = 1; while (i < P.length - 1 && P[i][0] < head) i++; const a = P[i - 1], b = P[i]; if (p < .85) dot(c, head, a[1] + (b[1] - a[1]) * cl((head - a[0]) / (b[0] - a[0])), 3.5, k.red); },
+      /* 14 Iso shuffle */ (c, t, k) => { const cells = [[0, 0], [1, 0], [1, 1], [0, 1]], step = Math.floor(t / 600), f = io(cl((t % 600) / 450)); const boxes = [0, 1, 2].map(b => { let slot = b; for (let s = 0; s < step % 12; s++) { const free = (3 - s % 4 + 4) % 4; if (slot === (free + 3) % 4) slot = free; } const free = (3 - step % 4 + 4) % 4; let [x, y] = cells[slot]; if (slot === (free + 3) % 4) { x += (cells[free][0] - x) * f; y += (cells[free][1] - y) * f; } return [x, y, b]; }).sort((p, q) => p[0] + p[1] - q[0] - q[1]); const iso = (x, y, z) => [(x - y) * 17, (x + y) * 9.8 - z - 12]; boxes.forEach(([x, y, b]) => { const h = 16, A = iso(x, y, h), B = iso(x + .92, y, h), C = iso(x + .92, y + .92, h), D = iso(x, y + .92, h), C0 = iso(x + .92, y + .92, 0), B0 = iso(x + .92, y, 0), D0 = iso(x, y + .92, 0), col = [k.red, k.ink, k.grey][b]; poly(c, [A, B, C, D], col); c.globalAlpha = .65; poly(c, [D, C, C0, D0], col); c.globalAlpha = .4; poly(c, [C, B, B0, C0], col); c.globalAlpha = 1; }); },
+      /* 15 Pendulum wave */ (c, t, k) => { line(c, -42, -34, 42, -34, k.ink, 3); for (let i = 0; i < 11; i++) { const x = -36 + i * 7.2, a = .55 * Math.cos(TAU * (t % 15000) / 15000 * (12 + i)), L = 34 + i * 2.6, bx = x + Math.sin(a) * L * .45, by = -34 + Math.cos(a) * L; line(c, x, -34, bx, by, k.grey, .5); dot(c, bx, by, 3.3, i % 5 === 0 ? k.ink : k.red); } },
+      /* 16 Button morph */ (c, t, k) => { const m = t % 10000; const w = m < 2000 ? 76 : m < 2600 ? 76 - 46 * io((m - 2000) / 600) : m < 7600 ? 30 : m < 8300 ? 30 + 46 * io((m - 7600) / 700) : 76; if (m >= 2600 && m < 4300) { c.beginPath(); const a = m / 800 * TAU; c.arc(0, 0, 15, a, a + PI * 1.5); c.strokeStyle = k.red; c.lineWidth = 4; c.lineCap = 'round'; c.stroke(); return; } const grow = m >= 4300 && m < 4700 ? io((m - 4300) / 400) : 1; c.beginPath(); c.roundRect(-w / 2 * grow, -15 * grow, w * grow, 30 * grow, 15 * grow); c.fillStyle = k.red; c.fill(); if (m < 2000 || m >= 8300) text(c, 'Submit', 0, 1, '700 13px', '#fff'); if (m >= 4700 && m < 7600) { const p = cl((m - 4700) / 250); c.beginPath(); c.moveTo(-7, 0); c.lineTo(-7 + 5 * cl(p * 2), 5 * cl(p * 2)); if (p > .5) c.lineTo(-2 + 10 * (p * 2 - 1), 5 - 11 * (p * 2 - 1)); c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineCap = 'round'; c.stroke(); } },
+      /* 17 Rolling square */ (c, t, k) => { const S = 24, u = t / 850, f = io(u - Math.floor(u)), x = -S / 2 - S * f; c.save(); c.beginPath(); c.rect(-40, 16, 80, 9); c.clip(); for (let i = -12; i < 14; i++) { const hx = i * 8 - (S * f) % 8; line(c, hx, 26, hx + 10, 16, k.grey, 1); } c.restore(); line(c, -40, 15, 40, 15, k.ink, 2); c.translate(x + S, 14); c.rotate(f * PI / 2); c.fillStyle = k.red; c.fillRect(-S, -S, S, S); const q = Math.floor(u) % 4, m = [[-18, -18], [-18, -6], [-6, -6], [-6, -18]][q]; dot(c, m[0], m[1], 3, '#fff'); },
+      /* 18 Spirograph */ (c, t, k) => { const m = t % 5600, p = cl(m / 5000); const at = q => { const a = q * TAU, r = 10 + 28 * Math.abs(Math.cos(4 * a)); return [r * Math.cos(a), r * Math.sin(a)]; }; const trace = (to, col, w) => { c.beginPath(); for (let i = 0; i <= 240 * to; i++) c.lineTo(...at(i / 240)); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); }; trace(1, k.pale, 2); trace(p, k.red, 2.2); dot(c, ...at(p), 4, k.ink); },
+      /* 19 Bending bar */ (c, t, k) => { const m = t % 5000, p = m < 3000 ? 1 - (1 - m / 3000) ** 2 : m < 3700 ? 1 : 1 - io((m - 3700) / 1300); const x = -40 + 80 * p, y = 6 + 20 * Math.sin(PI * p) ** .7; const seg = (x2, y2, x3, y3, col) => { c.beginPath(); c.moveTo(x2, y2); c.quadraticCurveTo((x2 + x3) / 2, Math.max(y2, y3) + (y - 6) * .12, x3, y3); c.strokeStyle = col; c.lineWidth = 4.5; c.lineCap = 'round'; c.stroke(); }; seg(x, y, 40, 6, k.pale); if (p > 0) seg(-40, 6, x, y, k.red); dot(c, x, y, 4, k.red); c.beginPath(); c.roundRect(x - 15, y - 28, 30, 17, 4); c.fillStyle = k.ink; c.fill(); poly(c, [[x - 4, y - 12], [x + 4, y - 12], [x, y - 7]], k.ink); text(c, Math.round(p * 100) + '%', x, y - 19, '700 9px', k.bg); },
+      /* 20 Grid ripple */ (c, t, k) => { const front = (t % 2500) / 2500 * 5.5 - .8; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) { const on = cl(1 - Math.abs(Math.max(Math.abs(x), Math.abs(y)) - front)); dot(c, x * 11.5, y * 11.5, 1.8 + 2.8 * on, on > .25 ? k.red : k.grey); } },
+    ];
+    const STILL = [200, 500, 2000, 700, 350, 0, 2200, 0, 160, 3200, 0, 0, 1000, 0, 500, 0, 300, 5000, 1500, 1200];
+    const LIGHT = { red: '#e9260b', ink: '#0a0a0a', grey: '#929292', bg: '#ffffff', pale: '#dcdcdc', tile: '#f0f0f0' };
+    const DARK = { red: '#e9270e', ink: '#ffffff', grey: '#7e7e7e', bg: '#0a0a0a', pale: '#333333', tile: '#1f1f1f' };
+
+    LD.forEach((draw, i) => {
+      const id = 't-w48-' + String(i + 1).padStart(2, '0'), tile = byId(id), st = q(id, '.stage'), cv = q(id, 'canvas'), c = cv.getContext('2d');
+      let w = 0, h = 0, t = 0, last = 0, raf = 0, k = LIGHT;
+      const size = () => {
+        const nw = st.clientWidth, nh = st.clientHeight, r = window.devicePixelRatio || 1;
+        if (!nw) return false;
+        if (nw !== w || nh !== h) { w = nw; h = nh; cv.width = w * r; cv.height = h * r; }
+        return true;
+      };
+      const paint = () => {
+        if (!size()) return;
+        const r = window.devicePixelRatio || 1, z = Math.min(w / 110, h / 105);
+        c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+        c.setTransform(r * z, 0, 0, r * z, r * w / 2, r * h / 2);
+        c.save(); draw(c, still() ? STILL[i] : t, k); c.restore();
+      };
+      /* runs only while the tile is in view */
+      const frame = now => {
+        raf = 0;
+        if (!tile.classList.contains('inview') || still()) return;
+        t += last ? Math.min(100, now - last) : 0; last = now;
+        paint(); raf = requestAnimationFrame(frame);
+      };
+      const wake = () => { paint(); if (!raf && tile.classList.contains('inview') && !still()) { last = 0; raf = requestAnimationFrame(frame); } };
+      new MutationObserver(wake).observe(tile, { attributes: true, attributeFilter: ['class', 'hidden'] });
+      new ResizeObserver(() => { w = 0; paint(); }).observe(st);
+      const flip = () => { k = k === LIGHT ? DARK : LIGHT; st.dataset.ink = k === DARK ? 'dark' : ''; wake(); };
+      st.addEventListener('click', flip);
+      st.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      Gallery.onReplay(tile, () => { t = 0; last = 0; k = LIGHT; st.dataset.ink = ''; wake(); });
+      wake();
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours: studied · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>/* palette tiles are generated, so every selector is scoped under .tile.pal */
+.tile.pal .stage { display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 14px 28px; }
+.tile.pal .p-row { display:flex; flex-wrap:wrap; gap:4px; }
+.tile.pal .p-sw { flex:1 1 62px; min-width:0; height:72px; display:flex; align-items:flex-end; justify-content:center; padding:0 2px 7px; border:1px solid #80808055; border-radius:8px; cursor:pointer; font:600 11.5px/1 var(--mono); transition:transform 120ms var(--out); }
+.tile.pal .p-row.many .p-sw { flex-basis:64px; height:56px; font-size:10.5px; }
+.tile.pal .p-sw:hover { transform:translateY(-3px); }
+.tile.pal .p-sw:active { transform:scale(.95); }
+.tile.pal button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.tile.pal .p-card { padding:14px; border-radius:12px; border:1px solid #80808040; background:var(--p-bg); color:var(--p-text); }
+.tile.pal .p-panel { padding:13px 14px; border-radius:10px; border:1px solid transparent; background:var(--p-surface); }
+.tile.pal .p-panel.edge { border-color:color-mix(in srgb, var(--p-text) 45%, transparent); }
+.tile.pal .p-panel h3 { margin:0 0 4px; font:800 17px/1.25 system-ui, sans-serif; color:var(--p-text); }
+.tile.pal .p-panel p { margin:0 0 11px; font-size:13px; }
+.tile.pal .p-acts { display:flex; align-items:center; gap:10px; }
+.tile.pal .p-btn { padding:7px 13px; border:1px solid transparent; border-radius:8px; cursor:pointer; font:700 12.5px/1 system-ui, sans-serif; background:var(--p-primary); color:var(--p-on-primary); }
+.tile.pal .p-btn:active { transform:scale(.96); }
+.tile.pal .p-tag { padding:3px 8px; border:1px solid transparent; border-radius:99px; font:700 11px/1.3 system-ui, sans-serif; background:var(--p-accent); color:var(--p-on-accent); }
+.tile.pal .p-btn.edge, .tile.pal .p-tag.edge { border-color:var(--p-text); }
+.tile.pal .p-tools { display:flex; align-items:center; gap:8px; }
+.tile.pal .p-ratio { flex:1; font:600 11.5px/1.3 var(--mono); }
+.tile.pal .p-swap, .tile.pal .p-all { padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; font:600 12px/1 var(--mono); }
+.tile.pal .p-swap:active, .tile.pal .p-all:active { transform:scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .tile.pal .p-sw { transition:none; }
+  .tile.pal .p-sw:hover, .tile.pal .p-sw:active, .tile.pal button:active { transform:none; }
+}</style>
+<style>/* later additions */
+.r3 h3.r3-post { margin:22px 0 10px; font:700 14px/1.2 var(--mono); color:var(--ink); }
+.r3 h3.r3-post:has(+ .grid:not(:has(.tile:not([hidden])))) { display:none; }
+.tile.pal.r3 .r3-grad { position:relative; height:120px; border-radius:10px; }
+.tile.pal.r3 .r3-gbtn { position:absolute; right:8px; bottom:8px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; font:600 12px/1 var(--mono); }
+.tile.pal.r3 .hint { color:var(--dim); }
+.tile.pal.r3[data-theme="dark"] .hint { color:#9a9ea8; }
+</style>
+</head>
+<body>
+<section class="intro"><h1>Colours: studied</h1><p>Palettes taught as lessons, seen in demo sites, or used on demo cards. Click a swatch to copy its hex. Swap roles moves the colours around the sample card; Copy all copies the set as CSS variables.</p></section>
+<section class="group">
+  <h2>Taught as palettes</h2><p>Named colours and colour fixes, taught as the lesson.</p>
+  <div class="grid wide" id="g-taught"></div>
+</section>
+<section class="group">
+  <h2>Site and style palettes</h2><p>The look of a demo site, poster, footer, illustration or background.</p>
+  <div class="grid wide" id="g-site"></div>
+</section>
+<section class="group">
+  <h2>UI palettes</h2><p>The colours of grids and demo cards.</p>
+  <div class="grid wide" id="g-ui"></div>
+</section>
+<section class="group r3" id="sec-r3">
+  <h2>New</h2><p>More palettes, grouped in sets. Gradient directions are estimates.</p>
+  <h3 class="r3-post">Set 1</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-smoky-lavender" data-theme="light" data-hex="#17151C,#292531,#45404F,#716879,#AAA2B3,#E2DDE7" data-tags="verified #17151C #292531 #45404F #716879 #AAA2B3 #E2DDE7 elegant, creative, modern">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#17151C;color:#ffffff" data-copy="#17151C" aria-label="Copy #17151C"><span>#17151C</span></button><button type="button" class="p-sw" style="background:#292531;color:#ffffff" data-copy="#292531" aria-label="Copy #292531"><span>#292531</span></button><button type="button" class="p-sw" style="background:#45404F;color:#ffffff" data-copy="#45404F" aria-label="Copy #45404F"><span>#45404F</span></button><button type="button" class="p-sw" style="background:#716879;color:#ffffff" data-copy="#716879" aria-label="Copy #716879"><span>#716879</span></button><button type="button" class="p-sw" style="background:#AAA2B3;color:#000000" data-copy="#AAA2B3" aria-label="Copy #AAA2B3"><span>#AAA2B3</span></button><button type="button" class="p-sw" style="background:#E2DDE7;color:#000000" data-copy="#E2DDE7" aria-label="Copy #E2DDE7"><span>#E2DDE7</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Smoky Lavender</b><span>elegant, creative, modern · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-warm-mocha" data-theme="light" data-hex="#211B1A,#382A28,#60433D,#916B60,#C1A094,#E8D8CE" data-tags="verified #211B1A #382A28 #60433D #916B60 #C1A094 #E8D8CE warm, luxury, timeless">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#211B1A;color:#ffffff" data-copy="#211B1A" aria-label="Copy #211B1A"><span>#211B1A</span></button><button type="button" class="p-sw" style="background:#382A28;color:#ffffff" data-copy="#382A28" aria-label="Copy #382A28"><span>#382A28</span></button><button type="button" class="p-sw" style="background:#60433D;color:#ffffff" data-copy="#60433D" aria-label="Copy #60433D"><span>#60433D</span></button><button type="button" class="p-sw" style="background:#916B60;color:#ffffff" data-copy="#916B60" aria-label="Copy #916B60"><span>#916B60</span></button><button type="button" class="p-sw" style="background:#C1A094;color:#000000" data-copy="#C1A094" aria-label="Copy #C1A094"><span>#C1A094</span></button><button type="button" class="p-sw" style="background:#E8D8CE;color:#000000" data-copy="#E8D8CE" aria-label="Copy #E8D8CE"><span>#E8D8CE</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Warm Mocha</b><span>warm, luxury, timeless · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-forest-olive" data-theme="light" data-hex="#17251F,#344B3A,#65745A,#A6A078,#D6C99A,#F1EBDD" data-tags="verified #17251F #344B3A #65745A #A6A078 #D6C99A #F1EBDD natural, organic, refined">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#17251F;color:#ffffff" data-copy="#17251F" aria-label="Copy #17251F"><span>#17251F</span></button><button type="button" class="p-sw" style="background:#344B3A;color:#ffffff" data-copy="#344B3A" aria-label="Copy #344B3A"><span>#344B3A</span></button><button type="button" class="p-sw" style="background:#65745A;color:#ffffff" data-copy="#65745A" aria-label="Copy #65745A"><span>#65745A</span></button><button type="button" class="p-sw" style="background:#A6A078;color:#000000" data-copy="#A6A078" aria-label="Copy #A6A078"><span>#A6A078</span></button><button type="button" class="p-sw" style="background:#D6C99A;color:#000000" data-copy="#D6C99A" aria-label="Copy #D6C99A"><span>#D6C99A</span></button><button type="button" class="p-sw" style="background:#F1EBDD;color:#000000" data-copy="#F1EBDD" aria-label="Copy #F1EBDD"><span>#F1EBDD</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Forest &amp; Olive</b><span>natural, organic, refined · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-midnight-slate" data-theme="light" data-hex="#111522,#1E263B,#303D59,#536684,#98A9C4,#DCE3EF" data-tags="verified #111522 #1E263B #303D59 #536684 #98A9C4 #DCE3EF professional, technical, premium">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#111522;color:#ffffff" data-copy="#111522" aria-label="Copy #111522"><span>#111522</span></button><button type="button" class="p-sw" style="background:#1E263B;color:#ffffff" data-copy="#1E263B" aria-label="Copy #1E263B"><span>#1E263B</span></button><button type="button" class="p-sw" style="background:#303D59;color:#ffffff" data-copy="#303D59" aria-label="Copy #303D59"><span>#303D59</span></button><button type="button" class="p-sw" style="background:#536684;color:#ffffff" data-copy="#536684" aria-label="Copy #536684"><span>#536684</span></button><button type="button" class="p-sw" style="background:#98A9C4;color:#000000" data-copy="#98A9C4" aria-label="Copy #98A9C4"><span>#98A9C4</span></button><button type="button" class="p-sw" style="background:#DCE3EF;color:#000000" data-copy="#DCE3EF" aria-label="Copy #DCE3EF"><span>#DCE3EF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Midnight Slate</b><span>professional, technical, premium · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-burgundy-rose" data-theme="light" data-hex="#1D1015,#421B29,#702B40,#A64C61,#D28B96,#F1DDE0" data-tags="verified #1D1015 #421B29 #702B40 #A64C61 #D28B96 #F1DDE0 bold, romantic, fashion-forward">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#1D1015;color:#ffffff" data-copy="#1D1015" aria-label="Copy #1D1015"><span>#1D1015</span></button><button type="button" class="p-sw" style="background:#421B29;color:#ffffff" data-copy="#421B29" aria-label="Copy #421B29"><span>#421B29</span></button><button type="button" class="p-sw" style="background:#702B40;color:#ffffff" data-copy="#702B40" aria-label="Copy #702B40"><span>#702B40</span></button><button type="button" class="p-sw" style="background:#A64C61;color:#ffffff" data-copy="#A64C61" aria-label="Copy #A64C61"><span>#A64C61</span></button><button type="button" class="p-sw" style="background:#D28B96;color:#000000" data-copy="#D28B96" aria-label="Copy #D28B96"><span>#D28B96</span></button><button type="button" class="p-sw" style="background:#F1DDE0;color:#000000" data-copy="#F1DDE0" aria-label="Copy #F1DDE0"><span>#F1DDE0</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Burgundy Rose</b><span>bold, romantic, fashion-forward · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-violet-ramp" data-theme="light" data-hex="#0D0B14,#1E1829,#352E46,#6B5F84,#B8AFCC,#F4F2FA" data-tags="verified #0D0B14 #1E1829 #352E46 #6B5F84 #B8AFCC #F4F2FA">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#0D0B14;color:#ffffff" data-copy="#0D0B14" aria-label="Copy #0D0B14"><span>#0D0B14</span></button><button type="button" class="p-sw" style="background:#1E1829;color:#ffffff" data-copy="#1E1829" aria-label="Copy #1E1829"><span>#1E1829</span></button><button type="button" class="p-sw" style="background:#352E46;color:#ffffff" data-copy="#352E46" aria-label="Copy #352E46"><span>#352E46</span></button><button type="button" class="p-sw" style="background:#6B5F84;color:#ffffff" data-copy="#6B5F84" aria-label="Copy #6B5F84"><span>#6B5F84</span></button><button type="button" class="p-sw" style="background:#B8AFCC;color:#000000" data-copy="#B8AFCC" aria-label="Copy #B8AFCC"><span>#B8AFCC</span></button><button type="button" class="p-sw" style="background:#F4F2FA;color:#000000" data-copy="#F4F2FA" aria-label="Copy #F4F2FA"><span>#F4F2FA</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Violet ramp</b><span>one-hue ramp · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 2</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-midnight-gold" data-theme="light" data-hex="#0B132B,#1C2541,#C9A227,#F5F0E1" data-tags="verified #0B132B #1C2541 #C9A227 #F5F0E1 Luxury Brands">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#0B132B;color:#ffffff" data-copy="#0B132B" aria-label="Copy #0B132B"><span>#0B132B</span></button><button type="button" class="p-sw" style="background:#1C2541;color:#ffffff" data-copy="#1C2541" aria-label="Copy #1C2541"><span>#1C2541</span></button><button type="button" class="p-sw" style="background:#C9A227;color:#000000" data-copy="#C9A227" aria-label="Copy #C9A227"><span>#C9A227</span></button><button type="button" class="p-sw" style="background:#F5F0E1;color:#000000" data-copy="#F5F0E1" aria-label="Copy #F5F0E1"><span>#F5F0E1</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Midnight Gold</b><span>Luxury Brands · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-coral-reef" data-theme="light" data-hex="#FF6B6B,#FFA07A,#FFE66D,#2EC4B6" data-tags="verified #FF6B6B #FFA07A #FFE66D #2EC4B6 Summer Posters">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FF6B6B;color:#000000" data-copy="#FF6B6B" aria-label="Copy #FF6B6B"><span>#FF6B6B</span></button><button type="button" class="p-sw" style="background:#FFA07A;color:#000000" data-copy="#FFA07A" aria-label="Copy #FFA07A"><span>#FFA07A</span></button><button type="button" class="p-sw" style="background:#FFE66D;color:#000000" data-copy="#FFE66D" aria-label="Copy #FFE66D"><span>#FFE66D</span></button><button type="button" class="p-sw" style="background:#2EC4B6;color:#000000" data-copy="#2EC4B6" aria-label="Copy #2EC4B6"><span>#2EC4B6</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Coral Reef</b><span>Summer Posters · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-forest-calm" data-theme="light" data-hex="#1B4332,#2D6A4F,#95D5B2,#D8F3DC" data-tags="verified #1B4332 #2D6A4F #95D5B2 #D8F3DC Eco / Wellness">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#1B4332;color:#ffffff" data-copy="#1B4332" aria-label="Copy #1B4332"><span>#1B4332</span></button><button type="button" class="p-sw" style="background:#2D6A4F;color:#ffffff" data-copy="#2D6A4F" aria-label="Copy #2D6A4F"><span>#2D6A4F</span></button><button type="button" class="p-sw" style="background:#95D5B2;color:#000000" data-copy="#95D5B2" aria-label="Copy #95D5B2"><span>#95D5B2</span></button><button type="button" class="p-sw" style="background:#D8F3DC;color:#000000" data-copy="#D8F3DC" aria-label="Copy #D8F3DC"><span>#D8F3DC</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Forest Calm</b><span>Eco / Wellness · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-royal-purple" data-theme="light" data-hex="#3C096C,#7B2CBF,#C77DFF,#E0AAFF" data-tags="verified #3C096C #7B2CBF #C77DFF #E0AAFF Premium Tech">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#3C096C;color:#ffffff" data-copy="#3C096C" aria-label="Copy #3C096C"><span>#3C096C</span></button><button type="button" class="p-sw" style="background:#7B2CBF;color:#ffffff" data-copy="#7B2CBF" aria-label="Copy #7B2CBF"><span>#7B2CBF</span></button><button type="button" class="p-sw" style="background:#C77DFF;color:#000000" data-copy="#C77DFF" aria-label="Copy #C77DFF"><span>#C77DFF</span></button><button type="button" class="p-sw" style="background:#E0AAFF;color:#000000" data-copy="#E0AAFF" aria-label="Copy #E0AAFF"><span>#E0AAFF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Royal Purple</b><span>Premium Tech · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-sunset-glow" data-theme="light" data-hex="#370617,#9D0208,#F48C06,#FFBA08" data-tags="verified #370617 #9D0208 #F48C06 #FFBA08 Travel / Food">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#370617;color:#ffffff" data-copy="#370617" aria-label="Copy #370617"><span>#370617</span></button><button type="button" class="p-sw" style="background:#9D0208;color:#ffffff" data-copy="#9D0208" aria-label="Copy #9D0208"><span>#9D0208</span></button><button type="button" class="p-sw" style="background:#F48C06;color:#000000" data-copy="#F48C06" aria-label="Copy #F48C06"><span>#F48C06</span></button><button type="button" class="p-sw" style="background:#FFBA08;color:#000000" data-copy="#FFBA08" aria-label="Copy #FFBA08"><span>#FFBA08</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Sunset Glow</b><span>Travel / Food · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-ocean-breeze" data-theme="light" data-hex="#03045E,#0077B6,#00B4D8,#CAF0F8" data-tags="verified #03045E #0077B6 #00B4D8 #CAF0F8 Travel / Spa">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#03045E;color:#ffffff" data-copy="#03045E" aria-label="Copy #03045E"><span>#03045E</span></button><button type="button" class="p-sw" style="background:#0077B6;color:#ffffff" data-copy="#0077B6" aria-label="Copy #0077B6"><span>#0077B6</span></button><button type="button" class="p-sw" style="background:#00B4D8;color:#000000" data-copy="#00B4D8" aria-label="Copy #00B4D8"><span>#00B4D8</span></button><button type="button" class="p-sw" style="background:#CAF0F8;color:#000000" data-copy="#CAF0F8" aria-label="Copy #CAF0F8"><span>#CAF0F8</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Ocean Breeze</b><span>Travel / Spa · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-rose-blush" data-theme="light" data-hex="#590D22,#C9184A,#FF8FA3,#FFF0F3" data-tags="verified #590D22 #C9184A #FF8FA3 #FFF0F3 Beauty / Wedding">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#590D22;color:#ffffff" data-copy="#590D22" aria-label="Copy #590D22"><span>#590D22</span></button><button type="button" class="p-sw" style="background:#C9184A;color:#ffffff" data-copy="#C9184A" aria-label="Copy #C9184A"><span>#C9184A</span></button><button type="button" class="p-sw" style="background:#FF8FA3;color:#000000" data-copy="#FF8FA3" aria-label="Copy #FF8FA3"><span>#FF8FA3</span></button><button type="button" class="p-sw" style="background:#FFF0F3;color:#000000" data-copy="#FFF0F3" aria-label="Copy #FFF0F3"><span>#FFF0F3</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Rose Blush</b><span>Beauty / Wedding · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-coffee-house" data-theme="light" data-hex="#3E2723,#6F4E37,#C8A165,#F3E5D8" data-tags="verified #3E2723 #6F4E37 #C8A165 #F3E5D8 Cafe Branding">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#3E2723;color:#ffffff" data-copy="#3E2723" aria-label="Copy #3E2723"><span>#3E2723</span></button><button type="button" class="p-sw" style="background:#6F4E37;color:#ffffff" data-copy="#6F4E37" aria-label="Copy #6F4E37"><span>#6F4E37</span></button><button type="button" class="p-sw" style="background:#C8A165;color:#000000" data-copy="#C8A165" aria-label="Copy #C8A165"><span>#C8A165</span></button><button type="button" class="p-sw" style="background:#F3E5D8;color:#000000" data-copy="#F3E5D8" aria-label="Copy #F3E5D8"><span>#F3E5D8</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Coffee House</b><span>Cafe Branding · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-neon-night" data-theme="light" data-hex="#0D0D0D,#00F5D4,#F15BB5,#FEE440" data-tags="verified #0D0D0D #00F5D4 #F15BB5 #FEE440 Gaming / Music">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#0D0D0D;color:#ffffff" data-copy="#0D0D0D" aria-label="Copy #0D0D0D"><span>#0D0D0D</span></button><button type="button" class="p-sw" style="background:#00F5D4;color:#000000" data-copy="#00F5D4" aria-label="Copy #00F5D4"><span>#00F5D4</span></button><button type="button" class="p-sw" style="background:#F15BB5;color:#000000" data-copy="#F15BB5" aria-label="Copy #F15BB5"><span>#F15BB5</span></button><button type="button" class="p-sw" style="background:#FEE440;color:#000000" data-copy="#FEE440" aria-label="Copy #FEE440"><span>#FEE440</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Neon Night</b><span>Gaming / Music · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-pastel-dream" data-theme="light" data-hex="#FFC8DD,#BDE0FE,#A2D2FF,#CDB4DB" data-tags="verified #FFC8DD #BDE0FE #A2D2FF #CDB4DB Kids / Soft UI">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FFC8DD;color:#000000" data-copy="#FFC8DD" aria-label="Copy #FFC8DD"><span>#FFC8DD</span></button><button type="button" class="p-sw" style="background:#BDE0FE;color:#000000" data-copy="#BDE0FE" aria-label="Copy #BDE0FE"><span>#BDE0FE</span></button><button type="button" class="p-sw" style="background:#A2D2FF;color:#000000" data-copy="#A2D2FF" aria-label="Copy #A2D2FF"><span>#A2D2FF</span></button><button type="button" class="p-sw" style="background:#CDB4DB;color:#000000" data-copy="#CDB4DB" aria-label="Copy #CDB4DB"><span>#CDB4DB</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Pastel Dream</b><span>Kids / Soft UI · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-earthy-terracotta" data-theme="light" data-hex="#7F4F24,#BC6C25,#DDA15E,#FEFAE0" data-tags="verified #7F4F24 #BC6C25 #DDA15E #FEFAE0 Home / Decor">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#7F4F24;color:#ffffff" data-copy="#7F4F24" aria-label="Copy #7F4F24"><span>#7F4F24</span></button><button type="button" class="p-sw" style="background:#BC6C25;color:#000000" data-copy="#BC6C25" aria-label="Copy #BC6C25"><span>#BC6C25</span></button><button type="button" class="p-sw" style="background:#DDA15E;color:#000000" data-copy="#DDA15E" aria-label="Copy #DDA15E"><span>#DDA15E</span></button><button type="button" class="p-sw" style="background:#FEFAE0;color:#000000" data-copy="#FEFAE0" aria-label="Copy #FEFAE0"><span>#FEFAE0</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Earthy Terracotta</b><span>Home / Decor · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-mint-fresh" data-theme="light" data-hex="#004B23,#38B000,#70E000,#CAFD33" data-tags="approximate #004B23 #38B000 #70E000 #CAFD33 Health / Apps; 4th code (measured) #CAFD33">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#004B23;color:#ffffff" data-copy="#004B23" aria-label="Copy #004B23"><span>#004B23</span></button><button type="button" class="p-sw" style="background:#38B000;color:#000000" data-copy="#38B000" aria-label="Copy #38B000"><span>#38B000</span></button><button type="button" class="p-sw" style="background:#70E000;color:#000000" data-copy="#70E000" aria-label="Copy #70E000"><span>#70E000</span></button><button type="button" class="p-sw" style="background:#CAFD33;color:#000000" data-copy="#CAFD33" aria-label="Copy #CAFD33"><span>#CAFD33</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Mint Fresh</b><span>Health / Apps · approximate · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-berry-sorbet" data-theme="light" data-hex="#641220,#85182A,#BD1F36,#F7CAD9" data-tags="verified #641220 #85182A #BD1F36 #F7CAD9 Fashion / Beauty">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#641220;color:#ffffff" data-copy="#641220" aria-label="Copy #641220"><span>#641220</span></button><button type="button" class="p-sw" style="background:#85182A;color:#ffffff" data-copy="#85182A" aria-label="Copy #85182A"><span>#85182A</span></button><button type="button" class="p-sw" style="background:#BD1F36;color:#ffffff" data-copy="#BD1F36" aria-label="Copy #BD1F36"><span>#BD1F36</span></button><button type="button" class="p-sw" style="background:#F7CAD9;color:#000000" data-copy="#F7CAD9" aria-label="Copy #F7CAD9"><span>#F7CAD9</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Berry Sorbet</b><span>Fashion / Beauty · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-slate-minimal" data-theme="light" data-hex="#212529,#495057,#ADB5BD,#F8F9FA" data-tags="verified #212529 #495057 #ADB5BD #F8F9FA Corporate / SaaS">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#212529;color:#ffffff" data-copy="#212529" aria-label="Copy #212529"><span>#212529</span></button><button type="button" class="p-sw" style="background:#495057;color:#ffffff" data-copy="#495057" aria-label="Copy #495057"><span>#495057</span></button><button type="button" class="p-sw" style="background:#ADB5BD;color:#000000" data-copy="#ADB5BD" aria-label="Copy #ADB5BD"><span>#ADB5BD</span></button><button type="button" class="p-sw" style="background:#F8F9FA;color:#000000" data-copy="#F8F9FA" aria-label="Copy #F8F9FA"><span>#F8F9FA</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Slate Minimal</b><span>Corporate / SaaS · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-tropical-punch" data-theme="light" data-hex="#FF006E,#FB5607,#FFBE0B,#8338EC" data-tags="verified #FF006E #FB5607 #FFBE0B #8338EC Events / Fun">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FF006E;color:#000000" data-copy="#FF006E" aria-label="Copy #FF006E"><span>#FF006E</span></button><button type="button" class="p-sw" style="background:#FB5607;color:#000000" data-copy="#FB5607" aria-label="Copy #FB5607"><span>#FB5607</span></button><button type="button" class="p-sw" style="background:#FFBE0B;color:#000000" data-copy="#FFBE0B" aria-label="Copy #FFBE0B"><span>#FFBE0B</span></button><button type="button" class="p-sw" style="background:#8338EC;color:#ffffff" data-copy="#8338EC" aria-label="Copy #8338EC"><span>#8338EC</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Tropical Punch</b><span>Events / Fun · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-vintage-paper" data-theme="light" data-hex="#606C38,#283618,#DDA15E,#FCF8DB" data-tags="approximate #606C38 #283618 #DDA15E #FCF8DB Retro Design; 4th code (measured) #FCF8DB">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#606C38;color:#ffffff" data-copy="#606C38" aria-label="Copy #606C38"><span>#606C38</span></button><button type="button" class="p-sw" style="background:#283618;color:#ffffff" data-copy="#283618" aria-label="Copy #283618"><span>#283618</span></button><button type="button" class="p-sw" style="background:#DDA15E;color:#000000" data-copy="#DDA15E" aria-label="Copy #DDA15E"><span>#DDA15E</span></button><button type="button" class="p-sw" style="background:#FCF8DB;color:#000000" data-copy="#FCF8DB" aria-label="Copy #FCF8DB"><span>#FCF8DB</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Vintage Paper</b><span>Retro Design · approximate · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-ice-blue" data-theme="light" data-hex="#023E8A,#0096C7,#90E0EF,#E0FBFC" data-tags="verified #023E8A #0096C7 #90E0EF #E0FBFC Finance / Trust">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#023E8A;color:#ffffff" data-copy="#023E8A" aria-label="Copy #023E8A"><span>#023E8A</span></button><button type="button" class="p-sw" style="background:#0096C7;color:#000000" data-copy="#0096C7" aria-label="Copy #0096C7"><span>#0096C7</span></button><button type="button" class="p-sw" style="background:#90E0EF;color:#000000" data-copy="#90E0EF" aria-label="Copy #90E0EF"><span>#90E0EF</span></button><button type="button" class="p-sw" style="background:#E0FBFC;color:#000000" data-copy="#E0FBFC" aria-label="Copy #E0FBFC"><span>#E0FBFC</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Ice Blue</b><span>Finance / Trust · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-cherry-noir" data-theme="light" data-hex="#0B090A,#A4161A,#E5383B,#F5F3F4" data-tags="verified #0B090A #A4161A #E5383B #F5F3F4 Bold Editorial">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#0B090A;color:#ffffff" data-copy="#0B090A" aria-label="Copy #0B090A"><span>#0B090A</span></button><button type="button" class="p-sw" style="background:#A4161A;color:#ffffff" data-copy="#A4161A" aria-label="Copy #A4161A"><span>#A4161A</span></button><button type="button" class="p-sw" style="background:#E5383B;color:#000000" data-copy="#E5383B" aria-label="Copy #E5383B"><span>#E5383B</span></button><button type="button" class="p-sw" style="background:#F5F3F4;color:#000000" data-copy="#F5F3F4" aria-label="Copy #F5F3F4"><span>#F5F3F4</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Cherry Noir</b><span>Bold Editorial · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-lavender-fields" data-theme="light" data-hex="#5A189A,#9D4EDD,#E0AAFF,#F3E8FF" data-tags="verified #5A189A #9D4EDD #E0AAFF #F3E8FF Wellness / Spa">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#5A189A;color:#ffffff" data-copy="#5A189A" aria-label="Copy #5A189A"><span>#5A189A</span></button><button type="button" class="p-sw" style="background:#9D4EDD;color:#ffffff" data-copy="#9D4EDD" aria-label="Copy #9D4EDD"><span>#9D4EDD</span></button><button type="button" class="p-sw" style="background:#E0AAFF;color:#000000" data-copy="#E0AAFF" aria-label="Copy #E0AAFF"><span>#E0AAFF</span></button><button type="button" class="p-sw" style="background:#F3E8FF;color:#000000" data-copy="#F3E8FF" aria-label="Copy #F3E8FF"><span>#F3E8FF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Lavender Fields</b><span>Wellness / Spa · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-golden-hour" data-theme="light" data-hex="#582F0E,#7F4F24,#E9C46A,#FAF3D2" data-tags="approximate #582F0E #7F4F24 #E9C46A #FAF3D2 Photography; 4th code (measured) #FAF3D2">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#582F0E;color:#ffffff" data-copy="#582F0E" aria-label="Copy #582F0E"><span>#582F0E</span></button><button type="button" class="p-sw" style="background:#7F4F24;color:#ffffff" data-copy="#7F4F24" aria-label="Copy #7F4F24"><span>#7F4F24</span></button><button type="button" class="p-sw" style="background:#E9C46A;color:#000000" data-copy="#E9C46A" aria-label="Copy #E9C46A"><span>#E9C46A</span></button><button type="button" class="p-sw" style="background:#FAF3D2;color:#000000" data-copy="#FAF3D2" aria-label="Copy #FAF3D2"><span>#FAF3D2</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Golden Hour</b><span>Photography · approximate · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 3</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-glacier-blue" data-theme="light" data-hex="#0A1F44,#0D3E7C,#1579E6,#5BAFF9,#B9DEFF,#EAF6FF" data-tags="verified #0A1F44 #0D3E7C #1579E6 #5BAFF9 #B9DEFF #EAF6FF fresh, modern cool palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#0A1F44;color:#ffffff" data-copy="#0A1F44" aria-label="Copy #0A1F44"><span>#0A1F44</span></button><button type="button" class="p-sw" style="background:#0D3E7C;color:#ffffff" data-copy="#0D3E7C" aria-label="Copy #0D3E7C"><span>#0D3E7C</span></button><button type="button" class="p-sw" style="background:#1579E6;color:#000000" data-copy="#1579E6" aria-label="Copy #1579E6"><span>#1579E6</span></button><button type="button" class="p-sw" style="background:#5BAFF9;color:#000000" data-copy="#5BAFF9" aria-label="Copy #5BAFF9"><span>#5BAFF9</span></button><button type="button" class="p-sw" style="background:#B9DEFF;color:#000000" data-copy="#B9DEFF" aria-label="Copy #B9DEFF"><span>#B9DEFF</span></button><button type="button" class="p-sw" style="background:#EAF6FF;color:#000000" data-copy="#EAF6FF" aria-label="Copy #EAF6FF"><span>#EAF6FF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Glacier Blue</b><span>fresh, modern cool palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-cherry-cola" data-theme="light" data-hex="#2B010B,#540012,#8F001A,#D4193C,#FF6B7A,#FFE7EA" data-tags="verified #2B010B #540012 #8F001A #D4193C #FF6B7A #FFE7EA rich, modern dark red">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#2B010B;color:#ffffff" data-copy="#2B010B" aria-label="Copy #2B010B"><span>#2B010B</span></button><button type="button" class="p-sw" style="background:#540012;color:#ffffff" data-copy="#540012" aria-label="Copy #540012"><span>#540012</span></button><button type="button" class="p-sw" style="background:#8F001A;color:#ffffff" data-copy="#8F001A" aria-label="Copy #8F001A"><span>#8F001A</span></button><button type="button" class="p-sw" style="background:#D4193C;color:#ffffff" data-copy="#D4193C" aria-label="Copy #D4193C"><span>#D4193C</span></button><button type="button" class="p-sw" style="background:#FF6B7A;color:#000000" data-copy="#FF6B7A" aria-label="Copy #FF6B7A"><span>#FF6B7A</span></button><button type="button" class="p-sw" style="background:#FFE7EA;color:#000000" data-copy="#FFE7EA" aria-label="Copy #FFE7EA"><span>#FFE7EA</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Cherry Cola</b><span>rich, modern dark red · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-pistachio" data-theme="light" data-hex="#1B3B1A,#2E5D2C,#5B8F43,#8FCF6A,#C7E9A5,#F3FBE6" data-tags="verified #1B3B1A #2E5D2C #5B8F43 #8FCF6A #C7E9A5 #F3FBE6 fresh, modern green">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#1B3B1A;color:#ffffff" data-copy="#1B3B1A" aria-label="Copy #1B3B1A"><span>#1B3B1A</span></button><button type="button" class="p-sw" style="background:#2E5D2C;color:#ffffff" data-copy="#2E5D2C" aria-label="Copy #2E5D2C"><span>#2E5D2C</span></button><button type="button" class="p-sw" style="background:#5B8F43;color:#000000" data-copy="#5B8F43" aria-label="Copy #5B8F43"><span>#5B8F43</span></button><button type="button" class="p-sw" style="background:#8FCF6A;color:#000000" data-copy="#8FCF6A" aria-label="Copy #8FCF6A"><span>#8FCF6A</span></button><button type="button" class="p-sw" style="background:#C7E9A5;color:#000000" data-copy="#C7E9A5" aria-label="Copy #C7E9A5"><span>#C7E9A5</span></button><button type="button" class="p-sw" style="background:#F3FBE6;color:#000000" data-copy="#F3FBE6" aria-label="Copy #F3FBE6"><span>#F3FBE6</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Pistachio</b><span>fresh, modern green · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-lavender" data-theme="light" data-hex="#4B2E83,#6C44D9,#9671F6,#BCA6FF,#DDD0FF,#F5F2FF" data-tags="verified #4B2E83 #6C44D9 #9671F6 #BCA6FF #DDD0FF #F5F2FF soft, modern purple">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#4B2E83;color:#ffffff" data-copy="#4B2E83" aria-label="Copy #4B2E83"><span>#4B2E83</span></button><button type="button" class="p-sw" style="background:#6C44D9;color:#ffffff" data-copy="#6C44D9" aria-label="Copy #6C44D9"><span>#6C44D9</span></button><button type="button" class="p-sw" style="background:#9671F6;color:#000000" data-copy="#9671F6" aria-label="Copy #9671F6"><span>#9671F6</span></button><button type="button" class="p-sw" style="background:#BCA6FF;color:#000000" data-copy="#BCA6FF" aria-label="Copy #BCA6FF"><span>#BCA6FF</span></button><button type="button" class="p-sw" style="background:#DDD0FF;color:#000000" data-copy="#DDD0FF" aria-label="Copy #DDD0FF"><span>#DDD0FF</span></button><button type="button" class="p-sw" style="background:#F5F2FF;color:#000000" data-copy="#F5F2FF" aria-label="Copy #F5F2FF"><span>#F5F2FF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Lavender</b><span>soft, modern purple · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-tropical-aqua" data-theme="light" data-hex="#004D4D,#007E7A,#00B3A6,#34DCC7,#A6F4EA,#E8FFFB" data-tags="verified #004D4D #007E7A #00B3A6 #34DCC7 #A6F4EA #E8FFFB fresh, modern aqua">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#004D4D;color:#ffffff" data-copy="#004D4D" aria-label="Copy #004D4D"><span>#004D4D</span></button><button type="button" class="p-sw" style="background:#007E7A;color:#ffffff" data-copy="#007E7A" aria-label="Copy #007E7A"><span>#007E7A</span></button><button type="button" class="p-sw" style="background:#00B3A6;color:#000000" data-copy="#00B3A6" aria-label="Copy #00B3A6"><span>#00B3A6</span></button><button type="button" class="p-sw" style="background:#34DCC7;color:#000000" data-copy="#34DCC7" aria-label="Copy #34DCC7"><span>#34DCC7</span></button><button type="button" class="p-sw" style="background:#A6F4EA;color:#000000" data-copy="#A6F4EA" aria-label="Copy #A6F4EA"><span>#A6F4EA</span></button><button type="button" class="p-sw" style="background:#E8FFFB;color:#000000" data-copy="#E8FFFB" aria-label="Copy #E8FFFB"><span>#E8FFFB</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Tropical Aqua</b><span>fresh, modern aqua · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-ruby-red" data-theme="light" data-hex="#5B0A14,#8F0417,#E11D3A,#FF4757,#FFA3AE,#FFE8EB" data-tags="verified #5B0A14 #8F0417 #E11D3A #FF4757 #FFA3AE #FFE8EB bold, modern red">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#5B0A14;color:#ffffff" data-copy="#5B0A14" aria-label="Copy #5B0A14"><span>#5B0A14</span></button><button type="button" class="p-sw" style="background:#8F0417;color:#ffffff" data-copy="#8F0417" aria-label="Copy #8F0417"><span>#8F0417</span></button><button type="button" class="p-sw" style="background:#E11D3A;color:#ffffff" data-copy="#E11D3A" aria-label="Copy #E11D3A"><span>#E11D3A</span></button><button type="button" class="p-sw" style="background:#FF4757;color:#000000" data-copy="#FF4757" aria-label="Copy #FF4757"><span>#FF4757</span></button><button type="button" class="p-sw" style="background:#FFA3AE;color:#000000" data-copy="#FFA3AE" aria-label="Copy #FFA3AE"><span>#FFA3AE</span></button><button type="button" class="p-sw" style="background:#FFE8EB;color:#000000" data-copy="#FFE8EB" aria-label="Copy #FFE8EB"><span>#FFE8EB</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Ruby Red</b><span>bold, modern red · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-desert-sand" data-theme="light" data-hex="#3E2A1F,#6B4426,#A0673A,#D9A870,#F4D9B6,#FFF6E8" data-tags="verified #3E2A1F #6B4426 #A0673A #D9A870 #F4D9B6 #FFF6E8 warm, modern earthy">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#3E2A1F;color:#ffffff" data-copy="#3E2A1F" aria-label="Copy #3E2A1F"><span>#3E2A1F</span></button><button type="button" class="p-sw" style="background:#6B4426;color:#ffffff" data-copy="#6B4426" aria-label="Copy #6B4426"><span>#6B4426</span></button><button type="button" class="p-sw" style="background:#A0673A;color:#ffffff" data-copy="#A0673A" aria-label="Copy #A0673A"><span>#A0673A</span></button><button type="button" class="p-sw" style="background:#D9A870;color:#000000" data-copy="#D9A870" aria-label="Copy #D9A870"><span>#D9A870</span></button><button type="button" class="p-sw" style="background:#F4D9B6;color:#000000" data-copy="#F4D9B6" aria-label="Copy #F4D9B6"><span>#F4D9B6</span></button><button type="button" class="p-sw" style="background:#FFF6E8;color:#000000" data-copy="#FFF6E8" aria-label="Copy #FFF6E8"><span>#FFF6E8</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Desert Sand</b><span>warm, modern earthy · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-electric-cyan" data-theme="light" data-hex="#001F2E,#003E5C,#007EA7,#00C2FF,#7BEFFF,#E6FCFF" data-tags="verified #001F2E #003E5C #007EA7 #00C2FF #7BEFFF #E6FCFF bold, modern cyan">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#001F2E;color:#ffffff" data-copy="#001F2E" aria-label="Copy #001F2E"><span>#001F2E</span></button><button type="button" class="p-sw" style="background:#003E5C;color:#ffffff" data-copy="#003E5C" aria-label="Copy #003E5C"><span>#003E5C</span></button><button type="button" class="p-sw" style="background:#007EA7;color:#ffffff" data-copy="#007EA7" aria-label="Copy #007EA7"><span>#007EA7</span></button><button type="button" class="p-sw" style="background:#00C2FF;color:#000000" data-copy="#00C2FF" aria-label="Copy #00C2FF"><span>#00C2FF</span></button><button type="button" class="p-sw" style="background:#7BEFFF;color:#000000" data-copy="#7BEFFF" aria-label="Copy #7BEFFF"><span>#7BEFFF</span></button><button type="button" class="p-sw" style="background:#E6FCFF;color:#000000" data-copy="#E6FCFF" aria-label="Copy #E6FCFF"><span>#E6FCFF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Electric Cyan</b><span>bold, modern cyan · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-olive-luxe" data-theme="light" data-hex="#2B3A0A,#4D6B17,#7A9F2A,#B4D658,#D9EC9A,#F5FAE6" data-tags="verified #2B3A0A #4D6B17 #7A9F2A #B4D658 #D9EC9A #F5FAE6 rich, modern olive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#2B3A0A;color:#ffffff" data-copy="#2B3A0A" aria-label="Copy #2B3A0A"><span>#2B3A0A</span></button><button type="button" class="p-sw" style="background:#4D6B17;color:#ffffff" data-copy="#4D6B17" aria-label="Copy #4D6B17"><span>#4D6B17</span></button><button type="button" class="p-sw" style="background:#7A9F2A;color:#000000" data-copy="#7A9F2A" aria-label="Copy #7A9F2A"><span>#7A9F2A</span></button><button type="button" class="p-sw" style="background:#B4D658;color:#000000" data-copy="#B4D658" aria-label="Copy #B4D658"><span>#B4D658</span></button><button type="button" class="p-sw" style="background:#D9EC9A;color:#000000" data-copy="#D9EC9A" aria-label="Copy #D9EC9A"><span>#D9EC9A</span></button><button type="button" class="p-sw" style="background:#F5FAE6;color:#000000" data-copy="#F5FAE6" aria-label="Copy #F5FAE6"><span>#F5FAE6</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Olive Luxe</b><span>rich, modern olive · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-peach-sorbet" data-theme="light" data-hex="#7A2E1E,#C24D33,#FF7A59,#FFA98A,#FFD6C2,#FFF4EF" data-tags="verified #7A2E1E #C24D33 #FF7A59 #FFA98A #FFD6C2 #FFF4EF soft, modern peach">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#7A2E1E;color:#ffffff" data-copy="#7A2E1E" aria-label="Copy #7A2E1E"><span>#7A2E1E</span></button><button type="button" class="p-sw" style="background:#C24D33;color:#ffffff" data-copy="#C24D33" aria-label="Copy #C24D33"><span>#C24D33</span></button><button type="button" class="p-sw" style="background:#FF7A59;color:#000000" data-copy="#FF7A59" aria-label="Copy #FF7A59"><span>#FF7A59</span></button><button type="button" class="p-sw" style="background:#FFA98A;color:#000000" data-copy="#FFA98A" aria-label="Copy #FFA98A"><span>#FFA98A</span></button><button type="button" class="p-sw" style="background:#FFD6C2;color:#000000" data-copy="#FFD6C2" aria-label="Copy #FFD6C2"><span>#FFD6C2</span></button><button type="button" class="p-sw" style="background:#FFF4EF;color:#000000" data-copy="#FFF4EF" aria-label="Copy #FFF4EF"><span>#FFF4EF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Peach Sorbet</b><span>soft, modern peach · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 4</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-midnight-emerald" data-theme="light" data-hex="#071D16,#0E3B2E,#174D38,#2E7D5B,#5EBE97,#D6F7E8" data-tags="verified #071D16 #0E3B2E #174D38 #2E7D5B #5EBE97 #D6F7E8 rich, modern green palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#071D16;color:#ffffff" data-copy="#071D16" aria-label="Copy #071D16"><span>#071D16</span></button><button type="button" class="p-sw" style="background:#0E3B2E;color:#ffffff" data-copy="#0E3B2E" aria-label="Copy #0E3B2E"><span>#0E3B2E</span></button><button type="button" class="p-sw" style="background:#174D38;color:#ffffff" data-copy="#174D38" aria-label="Copy #174D38"><span>#174D38</span></button><button type="button" class="p-sw" style="background:#2E7D5B;color:#ffffff" data-copy="#2E7D5B" aria-label="Copy #2E7D5B"><span>#2E7D5B</span></button><button type="button" class="p-sw" style="background:#5EBE97;color:#000000" data-copy="#5EBE97" aria-label="Copy #5EBE97"><span>#5EBE97</span></button><button type="button" class="p-sw" style="background:#D6F7E8;color:#000000" data-copy="#D6F7E8" aria-label="Copy #D6F7E8"><span>#D6F7E8</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Midnight Emerald</b><span>rich, modern green palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-blood-moon" data-theme="light" data-hex="#240A12,#4A1020,#7A1F3D,#B52D50,#E87991,#F9D5DE" data-tags="verified #240A12 #4A1020 #7A1F3D #B52D50 #E87991 #F9D5DE rich, modern red palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#240A12;color:#ffffff" data-copy="#240A12" aria-label="Copy #240A12"><span>#240A12</span></button><button type="button" class="p-sw" style="background:#4A1020;color:#ffffff" data-copy="#4A1020" aria-label="Copy #4A1020"><span>#4A1020</span></button><button type="button" class="p-sw" style="background:#7A1F3D;color:#ffffff" data-copy="#7A1F3D" aria-label="Copy #7A1F3D"><span>#7A1F3D</span></button><button type="button" class="p-sw" style="background:#B52D50;color:#ffffff" data-copy="#B52D50" aria-label="Copy #B52D50"><span>#B52D50</span></button><button type="button" class="p-sw" style="background:#E87991;color:#000000" data-copy="#E87991" aria-label="Copy #E87991"><span>#E87991</span></button><button type="button" class="p-sw" style="background:#F9D5DE;color:#000000" data-copy="#F9D5DE" aria-label="Copy #F9D5DE"><span>#F9D5DE</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Blood Moon</b><span>rich, modern red palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-cyber-abyss" data-theme="light" data-hex="#080F24,#102B55,#164B9A,#2879D0,#72B9F5,#D9EEFF" data-tags="verified #080F24 #102B55 #164B9A #2879D0 #72B9F5 #D9EEFF rich, modern blue palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#080F24;color:#ffffff" data-copy="#080F24" aria-label="Copy #080F24"><span>#080F24</span></button><button type="button" class="p-sw" style="background:#102B55;color:#ffffff" data-copy="#102B55" aria-label="Copy #102B55"><span>#102B55</span></button><button type="button" class="p-sw" style="background:#164B9A;color:#ffffff" data-copy="#164B9A" aria-label="Copy #164B9A"><span>#164B9A</span></button><button type="button" class="p-sw" style="background:#2879D0;color:#000000" data-copy="#2879D0" aria-label="Copy #2879D0"><span>#2879D0</span></button><button type="button" class="p-sw" style="background:#72B9F5;color:#000000" data-copy="#72B9F5" aria-label="Copy #72B9F5"><span>#72B9F5</span></button><button type="button" class="p-sw" style="background:#D9EEFF;color:#000000" data-copy="#D9EEFF" aria-label="Copy #D9EEFF"><span>#D9EEFF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Cyber Abyss</b><span>rich, modern blue palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-toxic-fallout" data-theme="light" data-hex="#0F1F17,#263D20,#4B681F,#83A82D,#C5E66B,#F1FFD5" data-tags="verified #0F1F17 #263D20 #4B681F #83A82D #C5E66B #F1FFD5 rich, modern lime palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#0F1F17;color:#ffffff" data-copy="#0F1F17" aria-label="Copy #0F1F17"><span>#0F1F17</span></button><button type="button" class="p-sw" style="background:#263D20;color:#ffffff" data-copy="#263D20" aria-label="Copy #263D20"><span>#263D20</span></button><button type="button" class="p-sw" style="background:#4B681F;color:#ffffff" data-copy="#4B681F" aria-label="Copy #4B681F"><span>#4B681F</span></button><button type="button" class="p-sw" style="background:#83A82D;color:#000000" data-copy="#83A82D" aria-label="Copy #83A82D"><span>#83A82D</span></button><button type="button" class="p-sw" style="background:#C5E66B;color:#000000" data-copy="#C5E66B" aria-label="Copy #C5E66B"><span>#C5E66B</span></button><button type="button" class="p-sw" style="background:#F1FFD5;color:#000000" data-copy="#F1FFD5" aria-label="Copy #F1FFD5"><span>#F1FFD5</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Toxic Fallout</b><span>rich, modern lime palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-void-purple" data-theme="light" data-hex="#160D24,#30164D,#54258A,#8246C6,#B88BE8,#EBDDFA" data-tags="verified #160D24 #30164D #54258A #8246C6 #B88BE8 #EBDDFA rich, modern purple palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#160D24;color:#ffffff" data-copy="#160D24" aria-label="Copy #160D24"><span>#160D24</span></button><button type="button" class="p-sw" style="background:#30164D;color:#ffffff" data-copy="#30164D" aria-label="Copy #30164D"><span>#30164D</span></button><button type="button" class="p-sw" style="background:#54258A;color:#ffffff" data-copy="#54258A" aria-label="Copy #54258A"><span>#54258A</span></button><button type="button" class="p-sw" style="background:#8246C6;color:#ffffff" data-copy="#8246C6" aria-label="Copy #8246C6"><span>#8246C6</span></button><button type="button" class="p-sw" style="background:#B88BE8;color:#000000" data-copy="#B88BE8" aria-label="Copy #B88BE8"><span>#B88BE8</span></button><button type="button" class="p-sw" style="background:#EBDDFA;color:#000000" data-copy="#EBDDFA" aria-label="Copy #EBDDFA"><span>#EBDDFA</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Void Purple</b><span>rich, modern purple palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-solar-flare" data-theme="light" data-hex="#241000,#542300,#914000,#D16A08,#FFB13B,#FFE7AE" data-tags="verified #241000 #542300 #914000 #D16A08 #FFB13B #FFE7AE rich, modern orange palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#241000;color:#ffffff" data-copy="#241000" aria-label="Copy #241000"><span>#241000</span></button><button type="button" class="p-sw" style="background:#542300;color:#ffffff" data-copy="#542300" aria-label="Copy #542300"><span>#542300</span></button><button type="button" class="p-sw" style="background:#914000;color:#ffffff" data-copy="#914000" aria-label="Copy #914000"><span>#914000</span></button><button type="button" class="p-sw" style="background:#D16A08;color:#000000" data-copy="#D16A08" aria-label="Copy #D16A08"><span>#D16A08</span></button><button type="button" class="p-sw" style="background:#FFB13B;color:#000000" data-copy="#FFB13B" aria-label="Copy #FFB13B"><span>#FFB13B</span></button><button type="button" class="p-sw" style="background:#FFE7AE;color:#000000" data-copy="#FFE7AE" aria-label="Copy #FFE7AE"><span>#FFE7AE</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Solar Flare</b><span>rich, modern orange palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-neon-requiem" data-theme="light" data-hex="#21091D,#50113E,#8D1E68,#D63B9B,#F18BCB,#FBE0F1" data-tags="verified #21091D #50113E #8D1E68 #D63B9B #F18BCB #FBE0F1 rich, modern pink palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#21091D;color:#ffffff" data-copy="#21091D" aria-label="Copy #21091D"><span>#21091D</span></button><button type="button" class="p-sw" style="background:#50113E;color:#ffffff" data-copy="#50113E" aria-label="Copy #50113E"><span>#50113E</span></button><button type="button" class="p-sw" style="background:#8D1E68;color:#ffffff" data-copy="#8D1E68" aria-label="Copy #8D1E68"><span>#8D1E68</span></button><button type="button" class="p-sw" style="background:#D63B9B;color:#000000" data-copy="#D63B9B" aria-label="Copy #D63B9B"><span>#D63B9B</span></button><button type="button" class="p-sw" style="background:#F18BCB;color:#000000" data-copy="#F18BCB" aria-label="Copy #F18BCB"><span>#F18BCB</span></button><button type="button" class="p-sw" style="background:#FBE0F1;color:#000000" data-copy="#FBE0F1" aria-label="Copy #FBE0F1"><span>#FBE0F1</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Neon Requiem</b><span>rich, modern pink palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-chrome-storm" data-theme="light" data-hex="#101316,#282D32,#505961,#858F99,#C1CAD2,#F1F4F6" data-tags="verified #101316 #282D32 #505961 #858F99 #C1CAD2 #F1F4F6 rich, modern grey palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#101316;color:#ffffff" data-copy="#101316" aria-label="Copy #101316"><span>#101316</span></button><button type="button" class="p-sw" style="background:#282D32;color:#ffffff" data-copy="#282D32" aria-label="Copy #282D32"><span>#282D32</span></button><button type="button" class="p-sw" style="background:#505961;color:#ffffff" data-copy="#505961" aria-label="Copy #505961"><span>#505961</span></button><button type="button" class="p-sw" style="background:#858F99;color:#000000" data-copy="#858F99" aria-label="Copy #858F99"><span>#858F99</span></button><button type="button" class="p-sw" style="background:#C1CAD2;color:#000000" data-copy="#C1CAD2" aria-label="Copy #C1CAD2"><span>#C1CAD2</span></button><button type="button" class="p-sw" style="background:#F1F4F6;color:#000000" data-copy="#F1F4F6" aria-label="Copy #F1F4F6"><span>#F1F4F6</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Chrome Storm</b><span>rich, modern grey palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-crimson-eclipse" data-theme="dark" data-hex="#1C080D,#400D18,#70152B,#A92743,#D9687D,#F2C5CD" data-tags="verified #1C080D #400D18 #70152B #A92743 #D9687D #F2C5CD rich, modern red palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#1C080D;color:#ffffff" data-copy="#1C080D" aria-label="Copy #1C080D"><span>#1C080D</span></button><button type="button" class="p-sw" style="background:#400D18;color:#ffffff" data-copy="#400D18" aria-label="Copy #400D18"><span>#400D18</span></button><button type="button" class="p-sw" style="background:#70152B;color:#ffffff" data-copy="#70152B" aria-label="Copy #70152B"><span>#70152B</span></button><button type="button" class="p-sw" style="background:#A92743;color:#ffffff" data-copy="#A92743" aria-label="Copy #A92743"><span>#A92743</span></button><button type="button" class="p-sw" style="background:#D9687D;color:#000000" data-copy="#D9687D" aria-label="Copy #D9687D"><span>#D9687D</span></button><button type="button" class="p-sw" style="background:#F2C5CD;color:#000000" data-copy="#F2C5CD" aria-label="Copy #F2C5CD"><span>#F2C5CD</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Crimson Eclipse</b><span>rich, modern red palette · verified · dark</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-abyssal-teal" data-theme="light" data-hex="#061B20,#0A3540,#116071,#168D9D,#65C6CE,#D5F4F2" data-tags="verified #061B20 #0A3540 #116071 #168D9D #65C6CE #D5F4F2 rich, modern teal palette">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#061B20;color:#ffffff" data-copy="#061B20" aria-label="Copy #061B20"><span>#061B20</span></button><button type="button" class="p-sw" style="background:#0A3540;color:#ffffff" data-copy="#0A3540" aria-label="Copy #0A3540"><span>#0A3540</span></button><button type="button" class="p-sw" style="background:#116071;color:#ffffff" data-copy="#116071" aria-label="Copy #116071"><span>#116071</span></button><button type="button" class="p-sw" style="background:#168D9D;color:#000000" data-copy="#168D9D" aria-label="Copy #168D9D"><span>#168D9D</span></button><button type="button" class="p-sw" style="background:#65C6CE;color:#000000" data-copy="#65C6CE" aria-label="Copy #65C6CE"><span>#65C6CE</span></button><button type="button" class="p-sw" style="background:#D5F4F2;color:#000000" data-copy="#D5F4F2" aria-label="Copy #D5F4F2"><span>#D5F4F2</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Abyssal Teal</b><span>rich, modern teal palette · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 5</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-baby-chrome" data-theme="light" data-hex="#BDE0FE,#D4D4D8,#FAD2E1,#FFFFFF,#334155" data-tags="verified #BDE0FE #D4D4D8 #FAD2E1 #FFFFFF #334155 Baby Blue, Chrome Mist, Powder Pink, Flash White, Deep Slate">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#BDE0FE;color:#000000" data-copy="#BDE0FE" aria-label="Copy #BDE0FE"><span>#BDE0FE</span></button><button type="button" class="p-sw" style="background:#D4D4D8;color:#000000" data-copy="#D4D4D8" aria-label="Copy #D4D4D8"><span>#D4D4D8</span></button><button type="button" class="p-sw" style="background:#FAD2E1;color:#000000" data-copy="#FAD2E1" aria-label="Copy #FAD2E1"><span>#FAD2E1</span></button><button type="button" class="p-sw" style="background:#FFFFFF;color:#000000" data-copy="#FFFFFF" aria-label="Copy #FFFFFF"><span>#FFFFFF</span></button><button type="button" class="p-sw" style="background:#334155;color:#ffffff" data-copy="#334155" aria-label="Copy #334155"><span>#334155</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Baby Chrome</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-pearl-white-to-ink-plum" data-theme="light" data-hex="#FFFFFF,#D8B4FE,#C9D0D6,#A78BFA,#2E1065" data-tags="verified #FFFFFF #D8B4FE #C9D0D6 #A78BFA #2E1065 Pearl White, Lilac Shine, Silver Dust, Soft Violet, Ink Plum">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FFFFFF;color:#000000" data-copy="#FFFFFF" aria-label="Copy #FFFFFF"><span>#FFFFFF</span></button><button type="button" class="p-sw" style="background:#D8B4FE;color:#000000" data-copy="#D8B4FE" aria-label="Copy #D8B4FE"><span>#D8B4FE</span></button><button type="button" class="p-sw" style="background:#C9D0D6;color:#000000" data-copy="#C9D0D6" aria-label="Copy #C9D0D6"><span>#C9D0D6</span></button><button type="button" class="p-sw" style="background:#A78BFA;color:#000000" data-copy="#A78BFA" aria-label="Copy #A78BFA"><span>#A78BFA</span></button><button type="button" class="p-sw" style="background:#2E1065;color:#ffffff" data-copy="#2E1065" aria-label="Copy #2E1065"><span>#2E1065</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Pearl White to Ink Plum</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-mint-glass-to-dark-teal" data-theme="light" data-hex="#CCFBF1,#94A3B8,#67E8F9,#F8FAFC,#0F4C5C" data-tags="verified #CCFBF1 #94A3B8 #67E8F9 #F8FAFC #0F4C5C Mint Glass, Steel Gray, Aqua Glow, Clean White, Dark Teal">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#CCFBF1;color:#000000" data-copy="#CCFBF1" aria-label="Copy #CCFBF1"><span>#CCFBF1</span></button><button type="button" class="p-sw" style="background:#94A3B8;color:#000000" data-copy="#94A3B8" aria-label="Copy #94A3B8"><span>#94A3B8</span></button><button type="button" class="p-sw" style="background:#67E8F9;color:#000000" data-copy="#67E8F9" aria-label="Copy #67E8F9"><span>#67E8F9</span></button><button type="button" class="p-sw" style="background:#F8FAFC;color:#000000" data-copy="#F8FAFC" aria-label="Copy #F8FAFC"><span>#F8FAFC</span></button><button type="button" class="p-sw" style="background:#0F4C5C;color:#ffffff" data-copy="#0F4C5C" aria-label="Copy #0F4C5C"><span>#0F4C5C</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Mint Glass to Dark Teal</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-candy-pink-to-gloss-black" data-theme="light" data-hex="#FFAFCC,#8ECAE6,#FFF275,#C084FC,#09090B" data-tags="verified #FFAFCC #8ECAE6 #FFF275 #C084FC #09090B Candy Pink, Alloy Blue, Lemon Flash, Violet Pop, Gloss Black">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FFAFCC;color:#000000" data-copy="#FFAFCC" aria-label="Copy #FFAFCC"><span>#FFAFCC</span></button><button type="button" class="p-sw" style="background:#8ECAE6;color:#000000" data-copy="#8ECAE6" aria-label="Copy #8ECAE6"><span>#8ECAE6</span></button><button type="button" class="p-sw" style="background:#FFF275;color:#000000" data-copy="#FFF275" aria-label="Copy #FFF275"><span>#FFF275</span></button><button type="button" class="p-sw" style="background:#C084FC;color:#000000" data-copy="#C084FC" aria-label="Copy #C084FC"><span>#C084FC</span></button><button type="button" class="p-sw" style="background:#09090B;color:#ffffff" data-copy="#09090B" aria-label="Copy #09090B"><span>#09090B</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Candy Pink to Gloss Black</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-frost-rose-to-deep-charcoal" data-theme="light" data-hex="#FBCFE8,#F8FBFF,#A8ADB2,#9F2D55,#242424" data-tags="verified #FBCFE8 #F8FBFF #A8ADB2 #9F2D55 #242424 Frost Rose, Ice White, Chrome Gray, Wine Accent, Deep Charcoal">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FBCFE8;color:#000000" data-copy="#FBCFE8" aria-label="Copy #FBCFE8"><span>#FBCFE8</span></button><button type="button" class="p-sw" style="background:#F8FBFF;color:#000000" data-copy="#F8FBFF" aria-label="Copy #F8FBFF"><span>#F8FBFF</span></button><button type="button" class="p-sw" style="background:#A8ADB2;color:#000000" data-copy="#A8ADB2" aria-label="Copy #A8ADB2"><span>#A8ADB2</span></button><button type="button" class="p-sw" style="background:#9F2D55;color:#ffffff" data-copy="#9F2D55" aria-label="Copy #9F2D55"><span>#9F2D55</span></button><button type="button" class="p-sw" style="background:#242424;color:#ffffff" data-copy="#242424" aria-label="Copy #242424"><span>#242424</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Frost Rose to Deep Charcoal</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-titanium-to-night-navy" data-theme="light" data-hex="#CBD5E1,#DBEAFE,#F8F1E8,#3B82F6,#0F172A" data-tags="verified #CBD5E1 #DBEAFE #F8F1E8 #3B82F6 #0F172A Titanium, Cloud Blue, Soft Cream, Blue Action, Night Navy">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#CBD5E1;color:#000000" data-copy="#CBD5E1" aria-label="Copy #CBD5E1"><span>#CBD5E1</span></button><button type="button" class="p-sw" style="background:#DBEAFE;color:#000000" data-copy="#DBEAFE" aria-label="Copy #DBEAFE"><span>#DBEAFE</span></button><button type="button" class="p-sw" style="background:#F8F1E8;color:#000000" data-copy="#F8F1E8" aria-label="Copy #F8F1E8"><span>#F8F1E8</span></button><button type="button" class="p-sw" style="background:#3B82F6;color:#000000" data-copy="#3B82F6" aria-label="Copy #3B82F6"><span>#3B82F6</span></button><button type="button" class="p-sw" style="background:#0F172A;color:#ffffff" data-copy="#0F172A" aria-label="Copy #0F172A"><span>#0F172A</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Titanium to Night Navy</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-lavender-chrome" data-theme="light" data-hex="#E9D5FF,#BAE6FD,#F0ABFC,#FFFFFF,#1E1B4B" data-tags="verified #E9D5FF #BAE6FD #F0ABFC #FFFFFF #1E1B4B Lavender Mist, Chrome Blue, Pink Light, Screen White, Dark Purple">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#E9D5FF;color:#000000" data-copy="#E9D5FF" aria-label="Copy #E9D5FF"><span>#E9D5FF</span></button><button type="button" class="p-sw" style="background:#BAE6FD;color:#000000" data-copy="#BAE6FD" aria-label="Copy #BAE6FD"><span>#BAE6FD</span></button><button type="button" class="p-sw" style="background:#F0ABFC;color:#000000" data-copy="#F0ABFC" aria-label="Copy #F0ABFC"><span>#F0ABFC</span></button><button type="button" class="p-sw" style="background:#FFFFFF;color:#000000" data-copy="#FFFFFF" aria-label="Copy #FFFFFF"><span>#FFFFFF</span></button><button type="button" class="p-sw" style="background:#1E1B4B;color:#ffffff" data-copy="#1E1B4B" aria-label="Copy #1E1B4B"><span>#1E1B4B</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Lavender Chrome</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-peach-blur-to-cocoa-ink" data-theme="light" data-hex="#FED7AA,#E9A8B7,#D1D5DB,#FFF7ED,#3A2A2A" data-tags="verified #FED7AA #E9A8B7 #D1D5DB #FFF7ED #3A2A2A Peach Blur, Rose Chrome, Soft Silver, Cream Glow, Cocoa Ink">
+      <div class="stage">
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FED7AA;color:#000000" data-copy="#FED7AA" aria-label="Copy #FED7AA"><span>#FED7AA</span></button><button type="button" class="p-sw" style="background:#E9A8B7;color:#000000" data-copy="#E9A8B7" aria-label="Copy #E9A8B7"><span>#E9A8B7</span></button><button type="button" class="p-sw" style="background:#D1D5DB;color:#000000" data-copy="#D1D5DB" aria-label="Copy #D1D5DB"><span>#D1D5DB</span></button><button type="button" class="p-sw" style="background:#FFF7ED;color:#000000" data-copy="#FFF7ED" aria-label="Copy #FFF7ED"><span>#FFF7ED</span></button><button type="button" class="p-sw" style="background:#3A2A2A;color:#ffffff" data-copy="#3A2A2A" aria-label="Copy #3A2A2A"><span>#3A2A2A</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Peach Blur to Cocoa Ink</b><span>pastel and chrome set · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 6</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-mint-green-ramp" data-theme="light" data-hex="#0D6E5D,#14A085,#2EC7A4,#6DE7C1,#B5F5DB,#E8FFF5" data-tags="verified #0D6E5D #14A085 #2EC7A4 #6DE7C1 #B5F5DB #E8FFF5 six-step monochrome ramp, dark to light; name is descriptive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#0D6E5D;color:#ffffff" data-copy="#0D6E5D" aria-label="Copy #0D6E5D"><span>#0D6E5D</span></button><button type="button" class="p-sw" style="background:#14A085;color:#000000" data-copy="#14A085" aria-label="Copy #14A085"><span>#14A085</span></button><button type="button" class="p-sw" style="background:#2EC7A4;color:#000000" data-copy="#2EC7A4" aria-label="Copy #2EC7A4"><span>#2EC7A4</span></button><button type="button" class="p-sw" style="background:#6DE7C1;color:#000000" data-copy="#6DE7C1" aria-label="Copy #6DE7C1"><span>#6DE7C1</span></button><button type="button" class="p-sw" style="background:#B5F5DB;color:#000000" data-copy="#B5F5DB" aria-label="Copy #B5F5DB"><span>#B5F5DB</span></button><button type="button" class="p-sw" style="background:#E8FFF5;color:#000000" data-copy="#E8FFF5" aria-label="Copy #E8FFF5"><span>#E8FFF5</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Mint green ramp</b><span>six steps, dark to light · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-lavender-ramp" data-theme="light" data-hex="#B79AFF,#C9AEFF,#D9C5FF,#E6D9FF,#F2ECFF,#FAF7FF" data-tags="verified #B79AFF #C9AEFF #D9C5FF #E6D9FF #F2ECFF #FAF7FF six-step monochrome ramp, dark to light; name is descriptive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#B79AFF;color:#000000" data-copy="#B79AFF" aria-label="Copy #B79AFF"><span>#B79AFF</span></button><button type="button" class="p-sw" style="background:#C9AEFF;color:#000000" data-copy="#C9AEFF" aria-label="Copy #C9AEFF"><span>#C9AEFF</span></button><button type="button" class="p-sw" style="background:#D9C5FF;color:#000000" data-copy="#D9C5FF" aria-label="Copy #D9C5FF"><span>#D9C5FF</span></button><button type="button" class="p-sw" style="background:#E6D9FF;color:#000000" data-copy="#E6D9FF" aria-label="Copy #E6D9FF"><span>#E6D9FF</span></button><button type="button" class="p-sw" style="background:#F2ECFF;color:#000000" data-copy="#F2ECFF" aria-label="Copy #F2ECFF"><span>#F2ECFF</span></button><button type="button" class="p-sw" style="background:#FAF7FF;color:#000000" data-copy="#FAF7FF" aria-label="Copy #FAF7FF"><span>#FAF7FF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Lavender ramp</b><span>six steps, dark to light · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-sky-blue-ramp" data-theme="light" data-hex="#78C6FF,#9DD7FF,#BCE7FF,#D6F0FF,#EAF7FF,#F5FBFF" data-tags="verified #78C6FF #9DD7FF #BCE7FF #D6F0FF #EAF7FF #F5FBFF six-step monochrome ramp, dark to light; name is descriptive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#78C6FF;color:#000000" data-copy="#78C6FF" aria-label="Copy #78C6FF"><span>#78C6FF</span></button><button type="button" class="p-sw" style="background:#9DD7FF;color:#000000" data-copy="#9DD7FF" aria-label="Copy #9DD7FF"><span>#9DD7FF</span></button><button type="button" class="p-sw" style="background:#BCE7FF;color:#000000" data-copy="#BCE7FF" aria-label="Copy #BCE7FF"><span>#BCE7FF</span></button><button type="button" class="p-sw" style="background:#D6F0FF;color:#000000" data-copy="#D6F0FF" aria-label="Copy #D6F0FF"><span>#D6F0FF</span></button><button type="button" class="p-sw" style="background:#EAF7FF;color:#000000" data-copy="#EAF7FF" aria-label="Copy #EAF7FF"><span>#EAF7FF</span></button><button type="button" class="p-sw" style="background:#F5FBFF;color:#000000" data-copy="#F5FBFF" aria-label="Copy #F5FBFF"><span>#F5FBFF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Sky blue ramp</b><span>six steps, dark to light · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-apricot-orange-ramp" data-theme="light" data-hex="#FFB347,#FFC76B,#FFD895,#FFE4B3,#FFF2D9,#FFF9ED" data-tags="verified #FFB347 #FFC76B #FFD895 #FFE4B3 #FFF2D9 #FFF9ED six-step monochrome ramp, dark to light; name is descriptive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#FFB347;color:#000000" data-copy="#FFB347" aria-label="Copy #FFB347"><span>#FFB347</span></button><button type="button" class="p-sw" style="background:#FFC76B;color:#000000" data-copy="#FFC76B" aria-label="Copy #FFC76B"><span>#FFC76B</span></button><button type="button" class="p-sw" style="background:#FFD895;color:#000000" data-copy="#FFD895" aria-label="Copy #FFD895"><span>#FFD895</span></button><button type="button" class="p-sw" style="background:#FFE4B3;color:#000000" data-copy="#FFE4B3" aria-label="Copy #FFE4B3"><span>#FFE4B3</span></button><button type="button" class="p-sw" style="background:#FFF2D9;color:#000000" data-copy="#FFF2D9" aria-label="Copy #FFF2D9"><span>#FFF2D9</span></button><button type="button" class="p-sw" style="background:#FFF9ED;color:#000000" data-copy="#FFF9ED" aria-label="Copy #FFF9ED"><span>#FFF9ED</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Apricot orange ramp</b><span>six steps, dark to light · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-pink-ramp" data-theme="light" data-hex="#FF5CA8,#FF7DB9,#FFA6D0,#FFC7E4,#FFE3F1,#FFF5FA" data-tags="verified #FF5CA8 #FF7DB9 #FFA6D0 #FFC7E4 #FFE3F1 #FFF5FA six-step monochrome ramp, dark to light; name is descriptive">
+      <div class="stage">
+        <div class="p-row many"><button type="button" class="p-sw" style="background:#FF5CA8;color:#000000" data-copy="#FF5CA8" aria-label="Copy #FF5CA8"><span>#FF5CA8</span></button><button type="button" class="p-sw" style="background:#FF7DB9;color:#000000" data-copy="#FF7DB9" aria-label="Copy #FF7DB9"><span>#FF7DB9</span></button><button type="button" class="p-sw" style="background:#FFA6D0;color:#000000" data-copy="#FFA6D0" aria-label="Copy #FFA6D0"><span>#FFA6D0</span></button><button type="button" class="p-sw" style="background:#FFC7E4;color:#000000" data-copy="#FFC7E4" aria-label="Copy #FFC7E4"><span>#FFC7E4</span></button><button type="button" class="p-sw" style="background:#FFE3F1;color:#000000" data-copy="#FFE3F1" aria-label="Copy #FFE3F1"><span>#FFE3F1</span></button><button type="button" class="p-sw" style="background:#FFF5FA;color:#000000" data-copy="#FFF5FA" aria-label="Copy #FFF5FA"><span>#FFF5FA</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Pink ramp</b><span>six steps, dark to light · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+  <h3 class="r3-post">Set 7</h3>
+  <div class="grid wide">
+    <article class="tile pal r3" id="t-r3-gradient-peach-coral-rust-warm" data-theme="light" data-hex="#FFC6A8,#FF7B6B,#C13B1E" data-tags="verified #FFC6A8 #FF7B6B #C13B1E gradient grain">
+      <div class="stage"><div class="r3-grad" style="background:radial-gradient(130% 75% at 50% -8%, #C13B1E 0 12%, #FF7B6B 34%, #FFC6A8 70%)"><button type="button" class="r3-gbtn" data-copy="background: radial-gradient(130% 75% at 50% -8%, #C13B1E 0 12%, #FF7B6B 34%, #FFC6A8 70%);">Copy gradient</button></div>
+        <div class="p-row"><button type="button" class="p-sw" style="background:#FFC6A8;color:#000000" data-copy="#FFC6A8" aria-label="Copy #FFC6A8"><span>#FFC6A8</span></button><button type="button" class="p-sw" style="background:#FF7B6B;color:#000000" data-copy="#FF7B6B" aria-label="Copy #FF7B6B"><span>#FF7B6B</span></button><button type="button" class="p-sw" style="background:#C13B1E;color:#ffffff" data-copy="#C13B1E" aria-label="Copy #C13B1E"><span>#C13B1E</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Gradient: peach, coral, rust (warm)</b><span>radial gradient, geometry estimated · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-gradient-turquoise-teal-navy-trustworthy" data-theme="light" data-hex="#36D9C6,#0D7F7B,#062A4A" data-tags="verified #36D9C6 #0D7F7B #062A4A gradient grain">
+      <div class="stage"><div class="r3-grad" style="background:radial-gradient(75% 70% at 15% 55%, #36D9C6, transparent 70%), linear-gradient(225deg, #062A4A 8%, #0D7F7B 55%, #062A4A)"><button type="button" class="r3-gbtn" data-copy="background: radial-gradient(75% 70% at 15% 55%, #36D9C6, transparent 70%), linear-gradient(225deg, #062A4A 8%, #0D7F7B 55%, #062A4A);">Copy gradient</button></div>
+        <div class="p-row"><button type="button" class="p-sw" style="background:#36D9C6;color:#000000" data-copy="#36D9C6" aria-label="Copy #36D9C6"><span>#36D9C6</span></button><button type="button" class="p-sw" style="background:#0D7F7B;color:#ffffff" data-copy="#0D7F7B" aria-label="Copy #0D7F7B"><span>#0D7F7B</span></button><button type="button" class="p-sw" style="background:#062A4A;color:#ffffff" data-copy="#062A4A" aria-label="Copy #062A4A"><span>#062A4A</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Gradient: turquoise, teal, navy (trustworthy)</b><span>mesh gradient, geometry estimated · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-gradient-oatmeal-taupe-charcoal-expensive" data-theme="light" data-hex="#E6D8C8,#A89A8C,#3A3732" data-tags="verified #E6D8C8 #A89A8C #3A3732 gradient grain">
+      <div class="stage"><div class="r3-grad" style="background:radial-gradient(95% 80% at 65% 0%, #E6D8C8 28%, #A89A8C 55%, #3A3732 90%)"><button type="button" class="r3-gbtn" data-copy="background: radial-gradient(95% 80% at 65% 0%, #E6D8C8 28%, #A89A8C 55%, #3A3732 90%);">Copy gradient</button></div>
+        <div class="p-row"><button type="button" class="p-sw" style="background:#E6D8C8;color:#000000" data-copy="#E6D8C8" aria-label="Copy #E6D8C8"><span>#E6D8C8</span></button><button type="button" class="p-sw" style="background:#A89A8C;color:#000000" data-copy="#A89A8C" aria-label="Copy #A89A8C"><span>#A89A8C</span></button><button type="button" class="p-sw" style="background:#3A3732;color:#ffffff" data-copy="#3A3732" aria-label="Copy #3A3732"><span>#3A3732</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Gradient: oatmeal, taupe, charcoal (expensive)</b><span>radial gradient, geometry estimated · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile pal r3" id="t-r3-gradient-sky-blue-lilac-electric-blue-futuristic" data-theme="light" data-hex="#6FC8FF,#C9A6FF,#2861FF" data-tags="verified #6FC8FF #C9A6FF #2861FF gradient grain">
+      <div class="stage"><div class="r3-grad" style="background:radial-gradient(60% 55% at 100% 0%, #C9A6FF 35%, transparent 75%), radial-gradient(90% 40% at 0% 55%, #6FC8FF, transparent 75%), #2861FF"><button type="button" class="r3-gbtn" data-copy="background: radial-gradient(60% 55% at 100% 0%, #C9A6FF 35%, transparent 75%), radial-gradient(90% 40% at 0% 55%, #6FC8FF, transparent 75%), #2861FF;">Copy gradient</button></div>
+        <div class="p-row"><button type="button" class="p-sw" style="background:#6FC8FF;color:#000000" data-copy="#6FC8FF" aria-label="Copy #6FC8FF"><span>#6FC8FF</span></button><button type="button" class="p-sw" style="background:#C9A6FF;color:#000000" data-copy="#C9A6FF" aria-label="Copy #C9A6FF"><span>#C9A6FF</span></button><button type="button" class="p-sw" style="background:#2861FF;color:#ffffff" data-copy="#2861FF" aria-label="Copy #2861FF"><span>#2861FF</span></button></div>
+        <div class="p-card"><div class="p-panel"><h3>Sample heading</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+      <footer class="namebox"><b>Gradient: sky blue, lilac, electric blue (futuristic)</b><span>mesh gradient, geometry estimated · verified · light</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+<footer class="end">Timings, easings and colours are estimates. Each tile says whether its hex values were printed, measured, estimated or read from code.</footer>
+<script>
+/* each colour: [hex, role hint, colour name] */
+const GROUPS = [
+  { id:"g-taught", palettes:[
+    {"name":"Pastel cloud skincare","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#AFA0D2","bg","Dreamy lavender purple, measured #9F8ABE"],["#E9B5D5","surf","Soft baby pink, measured #F0A5CA"],["#FFE19A","acc/pri","Pastel butter yellow, measured #FAD57C"]]},
+    {"name":"Neon on jet black","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080808","bg","Jet black, measured #0D0A0E"],["#F51A9B","pri/text","Vibrant hot pink, measured #F1107E"],["#00B9F1","acc","Electric cyan blue, measured #02A7EB"]]},
+    {"name":"Heritage teal and crimson","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1686A8","bg","Coastal teal blue, measured #045E81"],["#D71927","pri","Classic crimson red, measured #C71122"],["#8B5A3C","acc","Warm cocoa brown, measured #784735"]]},
+    {"name":"Emerald and tangerine","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0F5C45","bg","Emerald, measured #095045"],["#FFFFFF","text","White, measured #FDFAFE"],["#F28C28","acc/pri","Tangerine, measured #FE8E22"]]},
+    {"name":"Ink navy and coral","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#141B2D","bg","Ink navy, measured #111A2D"],["#F4F1EA","text","Pearl white, measured #F3ECE5"],["#FF5A4E","acc/pri","Electric coral, measured #FF6448"]]},
+    {"name":"Jet black and cherry red","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0B0B0C","bg","Jet black, measured #0C090D"],["#8A8D93","text","Smoke grey, measured #8A8990"],["#C8102E","pri/acc","Cherry red, measured #D7212E"]]},
+    {"name":"Deep sea and sunset orange","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#012438","bg","Deep sea blue, read at small size, measured #002236"],["#DBF4FC","text","Foam white, read at small size, measured #DAF1F8"],["#F16F1B","acc/pri","Sunset orange, measured #E86B19"]]},
+    {"name":"Rose marble, oxblood and jade","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#DCA997","bg","Rose marble, measured #D7A692"],["#5C1310","text","Oxblood, measured #590F0C"],["#23B781","acc","Jade green, measured #1FAF7D"]]},
+    {"name":"Lemon, charcoal and lavender","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#FCDA25","bg","Lemon yellow, measured #FAD91F"],["#2A272C","text","Charcoal, measured #29262C"],["#954BF6","acc/pri","Electric lavender, measured #9345EC"]]},
+    {"name":"Latte, mocha and burgundy","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#B7A89A","bg","Cosmic latte, measured #9D836F"],["#E8DCC6","","Mocha cream, measured #DEC8AB"],["#722F37","text/acc","Deep burgundy, measured #5E1C26"]]},
+    {"name":"Sage, concrete and burnt amber","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#9CAF88","bg","Sage green, measured #808D69"],["#A7A7A7","surf","Concrete grey, measured #8D8A8B"],["#CC5500","acc/pri","Burnt amber, measured #B04006"]]},
+    {"name":"Travel blue, red and sunshine","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#B7D8F5","bg","Baby blue, measured #A7CCF0"],["#E10600","text/pri","Red, measured #C80000"],["#FFD700","acc","Sunshine yellow, measured #FCC40A"]]},
+    {"name":"Colour fixes","status":"read from code","theme":"light","suit":"light","sample":"Field notes","colours":[["#F4F4F4","bg",""],["#E8EEF9","surf",""],["#92400E","acc",""],["#0000FF","pri",""],["#8AB4F8","",""],["#000000","text",""]]},
+    {"name":"Sky blue, cloudy white, amber red","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#0099FF","bg","Sky Blue, measured #0298FC"],["#FDFDFE","surf","Cloudy White, measured #FDFBF7"],["#E8250E","pri/acc","Amber Red, measured #E5230B"]]},
+    {"name":"Red orange, snowy white, punk yellow","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#F42902","bg","Red Orange, measured #F52700"],["#FDFDFF","text","Snowy White, measured #FEFAF7"],["#CCFF00","pri/acc","Yellow Punk, measured #CAFC00"]]},
+    {"name":"Sapphire, ocean blue, neon jade","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0042AC","bg","Sapphire Blue, measured #003FA9"],["#00D3FB","acc","Ocean Blue, measured #01D0F9"],["#83FD80","pri","Neon Jade, measured #84FB7E"]]},
+    {"name":"Soft black, butter cream, antique brass","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#18181A","bg","Soft Black, measured #171619"],["#F3E7CC","text","Butter Cream, measured #F4E3CA"],["#B08A4E","pri/acc","Antique Brass, gradient #917248 to #D8BA89"]]},
+    {"name":"Soft black, butter cream, strawberry pink","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#18181A","bg","Soft Black, measured #171619"],["#F3E7CC","text","Butter Cream, measured #F4E3CA"],["#FF4F86","pri/acc","Strawberry Pink, measured #FC4C80"]]},
+    {"name":"Soft black, butter cream, laser lime","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#18181A","bg","Soft Black, measured #171619"],["#F3E7CC","text","Butter Cream, measured #F4E3CA"],["#C8FF2E","pri/acc","Laser Lime, measured #C6FD2D"]]},
+    {"name":"Space age horizon glow gradient","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#8CEAEF","pri","Aqua glow core, measured #89E5EA"],["#2E4AD1","acc","Ultramarine falloff, measured #2B45CC"],["#090D16","bg","Black field, measured #05070E"]]},
+    {"name":"Neo-Swiss diagonal sweep gradient","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#CFF367","pri","Lime light corner, measured #CCEF63"],["#D72F92","acc","Fuchsia, measured #D32A8F"],["#04321E","bg","Forest green, measured #012F18"]]},
+    {"name":"Ethereal mist gradient","status":"printed hex values","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#CBEAFB","text","Ice blue, measured #C6E4F7"],["#703DC6","pri/acc","Violet, measured #6A39C2"],["#16112B","bg","Midnight, measured #110C27"]]},
+    {"name":"Japanese Swiss offset aura gradient","status":"printed hex values","theme":"light","suit":"light","sample":"Field notes","colours":[["#F7D37B","bg","Butter, measured #F3CD77"],["#CF386D","pri","Raspberry, measured #CB3469"],["#3D1C4F","text","Eggplant"]]}
+  ]},
+  { id:"g-site", palettes:[
+    {"name":"Constructivism poster","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#F2DFC4","bg",""],["#0F0C0A","text",""],["#DA1909","pri",""],["#463B35","",""],["#C2A997","surf",""]]},
+    {"name":"Wabi-sabi clay","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D0BDA9","bg",""],["#412E1F","text",""],["#B2873A","acc",""],["#B09579","",""],["#BAA48E","surf",""],["#997F65","",""],["#68523E","pri",""]]},
+    {"name":"Acid graphics","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#010002","bg",""],["#89FC00","pri/text",""],["#27311E","surf",""],["#576C41","",""],["#8CB160","acc",""]]},
+    {"name":"Surrealist sky room","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#567EA4","",""],["#839CB0","bg",""],["#9F643A","",""],["#834F2A","pri",""],["#A4BB31","acc",""]]},
+    {"name":"Psychedelic swirl","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#480061","bg",""],["#FEDF09","text",""],["#E37A21","acc",""],["#C5165D","pri",""],["#CD5935","",""]]},
+    {"name":"Luxury dusk type","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080503","bg",""],["#120C0A","surf",""],["#FBEEDE","text",""],["#3A2A22","",""],["#5B493E","pri",""]]},
+    {"name":"Memphis confetti","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FEF5E5","bg",""],["#0B0A0B","text",""],["#DE8CA3","pri",""],["#FCE487","acc",""],["#71CAB9","",""]]},
+    {"name":"Victorian parchment","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F3E0BB","bg",""],["#FAEDD2","surf",""],["#571619","",""],["#33120D","text",""],["#63111A","pri",""],["#9B7B53","acc",""]]},
+    {"name":"Cybercore white-lilac","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F5F4FC","bg",""],["#F0EDFB","surf",""],["#E4E5F7","",""],["#CCD0E9","",""],["#B7B7DB","",""],["#7B79C7","acc",""],["#1F2398","pri/text",""],["#3135A6","",""]]},
+    {"name":"Grunge photocopy","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#ECE2D2","bg",""],["#170D0A","text",""],["#DBCFC0","surf",""],["#6C534B","",""],["#927F75","",""],["#C61B17","pri",""],["#89231F","",""]]},
+    {"name":"Bohemian terracotta","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F0DBBB","bg",""],["#A56035","",""],["#C28356","acc",""],["#8D4322","pri",""],["#5A3113","text",""]]},
+    {"name":"Synthwave night","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#190130","bg",""],["#31013D","surf",""],["#57044B","",""],["#BE2B6C","",""],["#9A0761","",""],["#C61373","pri",""],["#E5AB35","acc",""]]},
+    {"name":"Swiss red and black","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FFFFFF","bg",""],["#000000","text",""],["#D80413","pri",""]]},
+    {"name":"Maximalist gold and crimson","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#4A3923","bg",""],["#B37247","",""],["#824D34","surf",""],["#C59160","",""],["#8D262D","",""],["#C49232","acc",""],["#F79DBA","pri",""]]},
+    {"name":"Ethereal blush haze","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F2DDE9","bg",""],["#ECC7CC","acc",""],["#FDF2F7","surf",""],["#FAE6ED","",""],["#EAD4E3","",""],["#F5D5D9","",""]]},
+    {"name":"Cream and cobalt footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F7E2CA","bg",""],["#F6E3CB","",""],["#1045CC","pri",""],["#0640D0","",""],["#1850D5","",""],["#8C9DD2","acc",""],["#293F87","text",""],["#FAE9D6","surf",""]]},
+    {"name":"Long-exposure footer","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0A0A0A","bg",""],["#565568","",""],["#1F171D","surf",""]]},
+    {"name":"Royal blue and sand footer","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#003599","bg",""],["#013296","",""],["#ECD9C4","acc",""],["#F7E3CC","text",""],["#02206A","surf",""],["#9BBDF3","pri",""]]},
+    {"name":"Mist and red accent footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D7E0EB","bg",""],["#E8EFF7","surf",""],["#040D17","text",""],["#13222F","",""],["#8DA0B3","",""],["#6F111B","pri",""],["#8F2836","acc",""],["#666F75","",""]]},
+    {"name":"Pen and ink footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F9F0E3","bg",""],["#3F5E9F","pri",""],["#5E79B2","acc",""],["#2B4377","",""],["#392614","text",""]]},
+    {"name":"Blue-hour footer","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#416B9F","bg",""],["#48709F","",""],["#5A7BA4","",""],["#21271C","surf",""],["#2C3328","",""],["#30362A","",""]]},
+    {"name":"Engraved train footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EEE6D2","bg",""],["#F2E8D5","surf",""],["#515D91","pri",""],["#6D6E81","text",""],["#807D82","",""]]},
+    {"name":"Film-grain dune footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#C1C1C1","bg",""],["#B6B7BA","surf",""],["#2C292A","",""],["#4E4B4A","",""],["#939294","",""],["#251711","text",""]]},
+    {"name":"Brutalist halftone posters","status":"measured, approximate","theme":"dark","suit":"dark or light","sample":"Field notes","colours":[["#0E0A08","bg",""],["#E6E5E3","text",""],["#F5560E","pri",""],["#D35E23","",""],["#85240F","surf",""],["#E09C61","acc",""],["#24A252","",""],["#AE090A","",""]]},
+    {"name":"Duotone anime posters","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1D1E20","bg",""],["#13CDD7","pri/text",""],["#0B6F76","surf",""],["#E42829","",""],["#420D4A","",""],["#81238A","",""],["#EEE019","acc",""],["#83D18E","",""]]},
+    {"name":"Magazine cover posters","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FFFEFE","bg",""],["#1C0055","text",""],["#EA3A56","pri",""],["#CE437F","acc",""],["#3F154F","",""],["#625AA8","",""],["#F1E8E4","surf",""],["#211922","",""]]},
+    {"name":"Space-agency stamp posters","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#EBE3D7","bg",""],["#E2DCC8","surf",""],["#53332E","text",""],["#B8362F","pri",""],["#2D5331","acc",""],["#3E51B9","",""],["#101116","",""],["#414F63","",""]]},
+    {"name":"Torn-paper posters","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#E1E2DD","bg",""],["#3B3B3C","text",""],["#41C36B","acc",""],["#1C18BB","pri",""],["#DDE30A","",""],["#BCB382","surf",""],["#2A2229","",""]]},
+    {"name":"Ethereal glow posters","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#031023","bg",""],["#061E38","surf",""],["#0E6387","pri",""],["#245267","",""],["#503BB0","acc",""],["#ABACA3","text",""],["#5B6B74","",""]]},
+    {"name":"AI mesh gradient (before)","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#ECE0FA","bg",""],["#DDC2FB","surf",""],["#CDA7F9","",""],["#9458E9","pri",""],["#E58ACA","acc",""],["#5C6FCD","",""],["#9F4AA8","",""],["#4A75F0","",""],["#F1ECFA","",""]]},
+    {"name":"Bone and lime (after)","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EEEDE6","bg",""],["#FBFDFD","surf",""],["#D8D7CF","",""],["#0D0E0D","text",""],["#D1FA36","pri/acc",""],["#0B0C0C","",""],["#9D9D95","",""]]},
+    {"name":"Felt fabric background","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#0659DF","bg",""],["#A72519","pri",""],["#9A2118","",""],["#2E4077","",""],["#1C2F6C","",""],["#ECCF90","acc",""]]},
+    {"name":"Fluted glass background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#030004","bg",""],["#0D0D0E","surf",""],["#A1447E","",""],["#CB5985","pri",""],["#672971","",""],["#CADA70","acc",""]]},
+    {"name":"Thermal gradient background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#300C5D","bg",""],["#380F61","",""],["#571B6A","surf",""],["#9D2E77","",""],["#CE4964","pri",""],["#DBA5BA","text",""],["#DF6C3C","",""],["#EBAC55","acc",""]]},
+    {"name":"Water ripple background","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EEEDF3","bg",""],["#D2CFD7","surf",""],["#A6A8BD","",""],["#798BAC","",""],["#475470","text",""],["#68D8DF","pri",""],["#59C3CB","",""],["#D0BC92","acc",""]]},
+    {"name":"Speckled graphite background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#120F13","bg",""],["#262329","surf",""],["#47444B","",""],["#605E65","",""],["#838187","",""]]},
+    {"name":"Amber single-hue landscape","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#EDB878","bg",""],["#D49252","surf",""],["#AB5C1F","pri",""],["#8A4619","",""],["#662C0C","",""],["#441A06","text",""],["#F67C01","acc",""]]},
+    {"name":"Blue single-hue landscape","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#94B3D0","bg",""],["#5B7DA0","",""],["#376490","pri",""],["#17263E","text",""]]},
+    {"name":"Blueprint grid background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#183A7E","bg",""],["#173576","",""],["#1D408A","surf",""],["#152D68","",""],["#3A5B9D","acc",""]]},
+    {"name":"Grainy gradient, teal to coral","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#183239","bg",""],["#213A3F","surf",""],["#2F4544","",""],["#5D5543","",""],["#946D4D","",""],["#EA592E","pri",""],["#E38DC0","acc",""],["#E56C65","",""],["#261E35","",""]]},
+    {"name":"Grass lawn background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#214124","bg",""],["#142E18","surf",""],["#507625","",""],["#608633","",""],["#B3C398","text",""],["#7CB451","pri",""],["#88BF5A","",""],["#427813","",""]]},
+    {"name":"Dithered night background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0E0A11","bg",""],["#070307","",""],["#162537","surf",""],["#3C4858","",""],["#616D79","",""],["#308F83","",""],["#5CB1A1","pri",""],["#BAE5D0","text",""]]},
+    {"name":"Aged paper background","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D3C6B5","bg",""],["#DDD1C0","surf",""],["#BBA897","",""],["#806D61","text",""],["#FAF6F0","",""],["#484050","pri",""]]},
+    {"name":"Contour line background","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#075C6D","bg",""],["#03586A","surf",""],["#2C8583","",""],["#A8C5CC","",""],["#577E48","",""],["#CDE4DE","text",""],["#F1A77A","acc",""]]},
+    {"name":"Cloud sky background","status":"measured, approximate","theme":"dark","suit":"dark or light","sample":"Field notes","colours":[["#275582","bg",""],["#3B77AB","surf",""],["#6F97BC","",""],["#D2DBE6","text",""]]},
+    {"name":"Pixel mosaic greys","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#171419","bg",""],["#695F62","surf",""],["#B4AAAC","",""],["#FAF6F7","text",""]]},
+    {"name":"Lens distortion photos","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F5EBEA","bg",""],["#707F9E","",""],["#9AA0B3","surf",""],["#19151B","text",""],["#50200F","pri",""],["#632611","acc",""]]},
+    {"name":"Stippled ochre background","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#E89F2C","bg",""],["#201918","text",""],["#8D3A1D","pri",""],["#53154C","acc",""],["#230723","",""],["#BF4E3E","",""],["#CF98C4","",""]]},
+    {"name":"Square-dot mint grid","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#DEE5D7","bg",""],["#EBEDE1","surf",""],["#ADA499","",""],["#0C5990","pri",""],["#185485","",""]]},
+    {"name":"Blurred blossom photo","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#ACEAFB","bg",""],["#BBEAFA","",""],["#A16F78","pri",""],["#CEA9B1","acc",""],["#FDF2BC","surf",""],["#CDB490","",""]]},
+    {"name":"Iridescent warm grey","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D3D0CA","bg",""],["#C4BDB9","",""],["#96A7AD","acc",""],["#A8CDD1","",""],["#E2E3E8","surf",""],["#E3D9E0","",""]]},
+    {"name":"Painting-backed cards","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F3EEE4","bg",""],["#F1F1F5","surf",""],["#404753","text",""],["#657173","",""],["#778D8F","",""],["#7D5056","pri",""]]},
+    {"name":"ASCII ink and petrol","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F2EDF0","bg",""],["#F3F0F1","surf",""],["#78798F","",""],["#1B4869","pri/text",""],["#C7D9E6","acc",""]]},
+    {"name":"Op-art rings","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FFFFFF","bg",""],["#FAEDE0","surf",""],["#1C1916","text",""],["#A7A19C","",""]]},
+    {"name":"Silk ribbon on lilac","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EED5F7","bg",""],["#5D365D","surf-dark",""],["#D94597","acc",""],["#BD1084","pri",""],["#610A7D","",""],["#E630AA","",""],["#DA238E","",""],["#6E11E2","",""],["#F6671A","",""],["#220938","text",""],["#FF6710","",""]]},
+    {"name":"Crumpled lime paper","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#AEEE0F","bg",""],["#BBF420","",""],["#C3FA2E","surf",""],["#83C205","",""],["#4D760C","pri",""]]},
+    {"name":"Black smoke","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#010101","bg",""],["#201F1F","surf",""],["#383738","",""],["#605F60","",""],["#AAA8A9","text",""]]},
+    {"name":"Dappled sunlight sand","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#ECC590","bg",""],["#FBDBA5","surf",""],["#D3AE80","",""],["#C3A078","",""],["#513E1F","text",""]]},
+    {"name":"Indigo halftone print","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EFE6DB","bg",""],["#DDD3D1","surf",""],["#50438B","text/pri",""]]},
+    {"name":"Cobalt blurred grain","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0E1949","bg",""],["#113497","surf",""],["#1C49B7","",""],["#7695BE","",""],["#DCEB57","acc/pri",""]]},
+    {"name":"Cutting mat green","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#076252","bg",""],["#075D4D","surf",""],["#035B4B","",""],["#155546","",""],["#729686","acc",""]]},
+    {"name":"Grainy pastel mesh","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F8DDA4","bg",""],["#F5C27D","surf",""],["#F4A58C","",""],["#DC908D","",""],["#6A90C0","pri",""],["#5F627F","",""]]},
+    {"name":"Rainy neon night","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#261C32","bg",""],["#5B1630","surf",""],["#FFFEFE","text",""],["#1E5772","",""],["#A01946","pri",""]]},
+    {"name":"Orange ink sketch","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FBF1EC","bg",""],["#FA5601","pri",""],["#AE3D0A","acc",""]]},
+    {"name":"Night-vision green","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#041203","bg",""],["#052D04","surf",""],["#011C01","",""],["#1D4918","",""],["#3F7E31","pri",""]]},
+    {"name":"Plaster relief","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FEFBF7","bg",""],["#DCD2CE","surf",""],["#CABFBA","",""],["#90807A","",""]]},
+    {"name":"Airplane window cabin","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#2C1109","bg",""],["#0D79D4","pri",""],["#9B7964","",""],["#D7CAC2","text",""],["#6DA5D9","acc",""]]},
+    {"name":"Renaissance collage","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#321F12","bg",""],["#5E2B0E","surf",""],["#6F4A2B","",""],["#C9A278","pri",""],["#B07D4D","",""],["#E9DDCC","text",""]]},
+    {"name":"Drinks site flavours","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#3D1A0C","bg",""],["#5A14C8","pri",""],["#5E8A1E","acc",""],["#D0104F","",""]]},
+    {"name":"Sunglasses shop colourways","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#EE9A1E","acc",""],["#1FCB62","",""],["#3F78E8","pri",""],["#E8417F","",""],["#8B22E8","",""],["#D5143A","",""],["#F0B22C","",""]]},
+    {"name":"Sneaker site scenes","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1A0A0A","bg",""],["#DDE0F2","surf",""],["#14127A","",""],["#ECEAE4","text",""],["#D8FF2A","pri",""],["#E0281A","acc",""]]},
+    {"name":"Bright blue portfolio hero","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#3F52EC","bg",""],["#C8F02C","pri",""],["#FBF4DC","text",""]]},
+    {"name":"Cheap versus premium sites","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F1F1F1","bg",""],["#EEEEF2","surf",""],["#1E1C56","text/pri",""],["#A8A8A8","acc",""]]},
+    {"name":"Comic halftone print","status":"measured, approximate","theme":"dark","suit":"dark or light","sample":"Field notes","colours":[["#11252F","bg",""],["#114352","surf",""],["#E3D3B3","text",""],["#527A83","pri",""],["#88816D","",""],["#99A28F","",""]]},
+    {"name":"Risograph spot inks","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0B5891","bg",""],["#0064A9","surf",""],["#F1C9A2","text",""],["#DA8672","acc/pri",""],["#C5C0AF","",""],["#337990","",""]]},
+    {"name":"Blueprint drawing print","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1C467E","bg",""],["#234D85","surf",""],["#225392","",""],["#2C5C98","",""],["#436FA6","",""],["#638CBE","acc",""]]},
+    {"name":"Linocut carving","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#050A0E","bg",""],["#071013","surf",""],["#E2DACB","text",""],["#395460","pri",""],["#536266","",""]]},
+    {"name":"Woodblock sea print","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#E4D8C4","bg",""],["#D8C39B","surf",""],["#1C2845","text/pri",""],["#D1B48E","",""],["#56606F","acc",""],["#7F7A77","",""]]},
+    {"name":"Flat screen print","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#E3D2B4","bg",""],["#1C2F45","text",""],["#437878","pri",""],["#D08745","acc",""],["#475E59","",""],["#CFB890","surf",""]]},
+    {"name":"Cyanotype print","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#C2D2E0","bg",""],["#A8BED7","surf",""],["#153971","text",""],["#214983","pri",""],["#38609A","acc",""]]},
+    {"name":"Letterpress brick","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EEE0D2","bg",""],["#D6C8BB","surf",""],["#67584E","text",""],["#B1806F","pri",""],["#ABA297","",""]]},
+    {"name":"Postage stamp engraving","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#201E20","bg",""],["#435B8D","pri",""],["#DDD7D0","text",""],["#EEE7DA","",""],["#D8BEB3","acc",""]]},
+    {"name":"Banknote engraving","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EFEAE0","bg",""],["#C0C0B7","surf",""],["#4D5E54","text/pri",""],["#778278","acc",""],["#AFB7AC","",""]]},
+    {"name":"Particle field violet","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0F0A23","bg",""],["#1E1133","surf",""],["#845679","",""],["#B785A8","pri",""]]},
+    {"name":"Liquid morph pearl","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#E8DCE5","bg",""],["#DBE1E6","surf",""],["#A79FA5","pri",""]]},
+    {"name":"Holographic violet and lime","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F3E5F2","bg",""],["#A66BB8","pri",""],["#8CEE78","acc",""]]},
+    {"name":"Neon glow wall","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#4D4966","bg",""],["#AC5DA8","pri",""],["#9F4D96","",""],["#575E7B","surf",""],["#EDD7F0","text",""]]},
+    {"name":"Wireframe lilac on paper","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F2EDE9","bg",""],["#9086C1","pri",""],["#CCC4E7","acc",""]]},
+    {"name":"Glassmorphism blue and pink","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#536EF0","bg",""],["#E561BE","pri",""],["#52E9C9","acc",""],["#D5E2EA","surf",""]]},
+    {"name":"Kinetic type black and red","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#11110E","bg",""],["#F04D33","pri",""],["#F2E9E2","text",""]]},
+    {"name":"Isometric peach and blue","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FDC3C1","bg",""],["#5270C5","pri",""]]},
+    {"name":"Clay 3D soft set","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F9E5D4","bg",""],["#FDF8E4","surf",""],["#85B7E2","pri",""],["#E8BAAA","acc",""],["#887081","",""]]},
+    {"name":"Terminal ASCII greens","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#031B0A","bg",""],["#11441B","surf",""],["#327241","",""],["#5FAB72","pri",""]]},
+    {"name":"Gradient mesh violet","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#694AE8","bg",""],["#C152A0","pri",""],["#1BBBC7","acc",""],["#8647D7","surf",""]]},
+    {"name":"Comic burst orange","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FBAA3E","bg",""],["#531514","text",""],["#FCFDFA","surf",""]]},
+    {"name":"Retro tape sunset","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#240A37","bg",""],["#B04A6C","pri",""],["#7C2F5C","acc",""],["#4F1C4B","surf",""]]},
+    {"name":"Halftone red on paper","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#E9DDB5","bg",""],["#AF262C","pri",""],["#2A101B","text",""]]},
+    {"name":"Bauhaus blocks","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#1A49AF","pri",""],["#E9B922","acc",""],["#EBE3CD","bg",""],["#13244A","text",""]]},
+    {"name":"Drafting blueprint blues","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#104C8B","bg",""],["#094686","surf",""],["#4178AA","acc",""]]},
+    {"name":"Art deco gold on black","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#120A03","bg",""],["#060401","surf",""],["#817457","pri",""]]},
+    {"name":"Neo-brutalism blocks","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FEFDFC","bg",""],["#CAB27B","acc",""],["#181513","text",""],["#9FE0C3","pri",""]]},
+    {"name":"Wine velvet texture","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#4B1625","surf",""],["#3B0B19","bg",""],["#663743","acc",""]]},
+    {"name":"Teal foam bubbles","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#235C6C","surf",""],["#133441","bg",""],["#487782","pri",""],["#BBCACC","text",""]]},
+    {"name":"Bread crust warm ramp","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#E8BA8A","bg",""],["#C3855A","acc",""],["#914B24","pri",""],["#5D2712","text",""]]},
+    {"name":"Green reeded glass","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#C6C9AD","bg",""],["#888C5C","pri",""],["#424926","text",""]]},
+    {"name":"Navy and cream reeded glass","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#031826","bg",""],["#CAC3B2","text",""],["#233732","surf",""]]},
+    {"name":"Torn kraft cardboard","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#B0805B","surf",""],["#996D4B","pri",""],["#4D3527","text",""],["#CCAD96","bg",""]]},
+    {"name":"Wasp nest engraving","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#B2A99B","bg",""],["#676057","",""],["#4C463D","pri",""],["#302A23","text",""]]},
+    {"name":"Amber honeycomb","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#AD834B","pri",""],["#865D30","acc",""],["#341B0D","bg",""]]},
+    {"name":"Bladed grass ramp","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D5DC89","bg",""],["#889857","acc",""],["#567A2B","pri",""],["#3F4B18","text",""]]},
+    {"name":"Crinkled silver foil","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#C7B9BC","bg",""],["#827A7E","acc",""],["#504B50","pri",""],["#302C30","text",""]]},
+    {"name":"Warm skin macro","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#A0786A","pri",""],["#855A4B","acc",""],["#6F473A","surf",""],["#352019","bg",""]]},
+    {"name":"3D name site, midnight navy","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#000A1F","bg",""],["#F6F4F8","text",""],["#B0BFF7","pri/acc",""]]},
+    {"name":"Midnight fog gradient","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#B8B3A9","text",""],["#999A9E","",""],["#A3A99C","acc",""],["#6B7B9C","pri",""],["#6F7C98","",""],["#3A4776","",""],["#1B2850","surf",""],["#091837","",""],["#030714","bg",""]]},
+    {"name":"Cloud sky hero gradient","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#1E88E5","pri",""],["#4398DD","",""],["#74B7EA","acc",""],["#B4C1CA","",""],["#D9D9CF","bg",""]]},
+    {"name":"Sapphire radial glow","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1746C8","pri",""],["#0D3FAA","surf",""],["#020C30","bg",""]]},
+    {"name":"Glass shatter scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#732F13","bg",""],["#BB744B","pri",""],["#F0D7DD","text",""],["#913B33","acc",""]]},
+    {"name":"Printed silk scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#2A2051","bg",""],["#414894","surf",""],["#675A9B","pri",""],["#DBB3AA","text/acc",""]]},
+    {"name":"Flashlight on marble scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#532329","pri",""],["#331F21","surf",""],["#1F0A0C","",""],["#120305","bg",""],["#9F827A","text/acc",""]]},
+    {"name":"Raspberry pour scroll scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#6C0D31","bg",""],["#F4EBD9","text",""],["#CA0C44","pri",""],["#DE3B70","acc",""]]},
+    {"name":"Pond ripple scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#20332C","bg",""],["#426549","pri",""],["#132022","surf",""],["#82A486","acc",""]]},
+    {"name":"Photo trail on paper scene","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#3E323A","text",""],["#F3F2F1","bg",""],["#C8C4B4","surf",""],["#735B51","pri",""]]},
+    {"name":"Rose sunset scroll scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#76444B","",""],["#9F546C","pri",""],["#783850","surf",""],["#392431","bg",""],["#C08091","acc",""]]},
+    {"name":"Crimson follow text scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#781B2E","bg",""],["#FDAAC0","text/acc",""],["#ED3244","pri",""]]},
+    {"name":"Plum liquid glass scene","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#4D1347","bg",""],["#CB2B62","pri",""],["#501634","surf",""],["#E9C08B","acc",""]]},
+    {"name":"Light-switch login page","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#090909","bg",""],["#141411","",""],["#13100C","",""],["#171A28","",""],["#201D16","surf",""],["#3F3A2C","",""],["#2A2422","",""],["#F9F900","pri",""],["#E3C372","acc",""],["#1C1434","",""],["#050505","",""],["#FFEA00","",""],["#7DF9FF","",""]]},
+    {"name":"Naive design posters on crumpled black","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1E1E1E","surf",""],["#181818","bg",""],["#212121","",""],["#92B579","pri",""],["#87B094","",""],["#F2D1AC","acc/text",""]]},
+    {"name":"Water reflection canyon hero","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0150D4","bg",""],["#004AC9","",""],["#003889","surf",""],["#0A3875","",""],["#9A582B","",""],["#A96432","pri/acc",""],["#6A3F25","",""],["#533423","",""],["#58351D","",""],["#5E3820","",""],["#F3EEE2","text",""]]},
+    {"name":"Website effect demo cards","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FDFAFE","bg",""],["#17161C","text",""],["#F4EFEC","surf",""],["#E9F1D8","",""],["#17221B","",""],["#9CC969","pri",""],["#528656","",""],["#FBD752","acc",""],["#99A5C0","",""],["#50586E","",""],["#903E43","",""],["#D19898","",""]]},
+    {"name":"Warm rose room backdrop","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#983A40","pri",""],["#7B3747","acc",""],["#39171D","surf",""],["#27141D","bg",""]]},
+    {"name":"Sticker bomb","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#CC5146","pri","apple red"],["#A1D1A3","","mint"],["#F6F1EF","bg","off-white"],["#F04809","acc","orange"],["#D0AC68","","ochre"]]},
+    {"name":"Technical x-ray","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0C0A0C","bg","black"],["#5E5B5F","surf","grey"],["#D7DAD9","text","white highlight"]]},
+    {"name":"Cross stitch type","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#3B5377","bg","cyanotype blue"],["#678AB2","","sky blue"],["#416820","pri","grass"],["#D7D9C5","text","thread cream"]]},
+    {"name":"Childlike watercolour","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F8ECE7","bg","blush paper"],["#BFD1C4","pri","pale sage"],["#C3B8A4","acc","sand"],["#FBF2ED","surf","cream"]]},
+    {"name":"Aura gradient blooms","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EB5845","pri","coral red"],["#96B05B","","green"],["#DA5B7C","","pink"],["#E5864F","acc","orange"],["#F7DED3","bg","peach"]]},
+    {"name":"Circular cut-out collage","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#242328","bg","charcoal"],["#E6DECF","text","stone"],["#FFFFFF","",""]]},
+    {"name":"Annotated specimen","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#020003","bg","black"],["#F9EFEA","text","cream"],["#1D2A20","surf","deep green"],["#4F5B4B","pri","sage line"]]},
+    {"name":"Riso eco poster","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#B3D182","acc","lime"],["#E78345","pri","orange"],["#498457","","green"],["#94AAB6","","periwinkle grey"],["#EBEEE3","bg","paper"]]},
+    {"name":"Spectral glow portrait","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1E1519","bg","near black"],["#414573","surf","indigo"],["#8695BC","pri","soft blue"],["#545134","acc","olive"]]},
+    {"name":"Flat vector packaging","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#6373AE","pri","periwinkle"],["#BCD3FC","","light blue"],["#583D42","text","brown"],["#6A6B49","","olive"],["#778759","acc","sage"],["#F8F0E6","bg","cream"]]},
+    {"name":"App home screen, AI purple before","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#160C2F","bg",""],["#2A1654","",""],["#351868","surf",""],["#472E7D","",""],["#63228E","",""],["#6637C1","",""],["#982799","",""],["#9756EA","pri",""],["#E3479D","acc",""],["#FCFAFB","text",""]]},
+    {"name":"App home screen, forest photo after","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#181A18","bg",""],["#222923","surf",""],["#373733","",""],["#585B58","",""],["#78836E","acc",""],["#543E2E","",""],["#F3F1F1","text/pri",""],["#151517","",""],["#232020","",""]]},
+    {"name":"Antique brass gradient","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#917248","pri",""],["#B39260","acc",""],["#D8BA89","bg",""],["#A8895B","",""],["#C9AB84","surf",""]]},
+    {"name":"Iridescence effect","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#BEF2FD","",""],["#84EBFD","pri",""],["#B0B1F5","acc",""],["#9088E3","",""],["#6379B8","",""],["#4B5588","text",""],["#EDFAFF","bg",""]]},
+    {"name":"Hyperspeed road effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#121414","surf",""],["#0B0C10","bg",""],["#44729A","",""],["#FFE9FF","text",""],["#D46AD0","pri",""],["#35D5E0","acc",""]]},
+    {"name":"Grid motion photo wall","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0F0F12","bg",""],["#4B544D","surf",""],["#776556","pri",""],["#89937A","acc",""]]},
+    {"name":"Lightning bolt effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080A0A","bg",""],["#121626","surf",""],["#2E3759","",""],["#5566A0","pri",""],["#E0F5FF","text",""]]},
+    {"name":"Gradient blinds effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080A0A","bg",""],["#170A3D","surf",""],["#37176A","",""],["#9052E9","pri",""],["#AB77D5","acc",""],["#FFF8FF","text",""]]},
+    {"name":"Antigravity dash cloud","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0A110D","bg",""],["#5B6CFF","pri",""],["#F26DBA","acc",""],["#E8902A","",""]]},
+    {"name":"Ballpit spheres effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#060708","bg",""],["#ECEBEC","text",""],["#D4D4D4","",""],["#ADAEAF","pri",""],["#808083","",""],["#5D5E61","",""]]},
+    {"name":"Soft aurora ribbon","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080A0A","bg",""],["#875A90","",""],["#F191E2","pri",""],["#FFE9FD","text",""],["#FF2A8A","acc",""],["#1B2A8F","surf",""]]},
+    {"name":"Radar sweep effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#101215","bg",""],["#1B1D1D","surf",""],["#212D27","",""],["#2C6542","",""],["#26864E","pri",""],["#98E9BD","acc/text",""]]},
+    {"name":"Grainient burnt orange","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#250E0A","bg",""],["#41180F","surf",""],["#652511","",""],["#8E3313","",""],["#AB4415","acc",""],["#C35917","pri",""]]},
+    {"name":"Lightfall streaks effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#181A1C","bg",""],["#26272C","surf",""],["#313339","",""],["#45474D","",""],["#696A6F","",""],["#F8F9FC","text/pri",""]]},
+    {"name":"Letter glitch effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#050C08","bg",""],["#0C1110","surf",""],["#29302D","",""],["#5A615D","",""],["#AFB6B2","text",""]]},
+    {"name":"Prism light effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#131515","bg",""],["#3E4E4B","surf",""],["#62828C","",""],["#91C6D6","pri",""],["#ABBDC7","acc",""],["#DBE8EE","text",""]]},
+    {"name":"Magnet lines effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#111215","bg",""],["#161818","surf",""],["#393A3B","",""],["#757679","acc",""],["#ECEEEE","text/pri",""]]},
+    {"name":"Pixel snow effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080A0A","bg",""],["#202224","surf",""],["#555757","",""],["#D7D9D9","text",""]]},
+    {"name":"Holo mirror mosaic","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#101013","bg",""],["#2F2F31","surf",""],["#454547","",""],["#6F6F70","",""],["#B0B1AF","acc",""],["#D2D9D8","pri",""],["#F7FEFA","text",""]]},
+    {"name":"Light rays effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#111217","bg",""],["#1F2227","surf",""],["#31353D","",""],["#5F6471","",""],["#868E9C","pri",""]]},
+    {"name":"Topography contour lines","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#15161A","bg",""],["#222838","surf",""],["#333D55","",""],["#545C7A","",""],["#BCCEFC","pri/text",""]]},
+    {"name":"Orb ring effect","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080A0A","bg",""],["#0F0F21","surf",""],["#484B7B","",""],["#9657E1","pri",""],["#FFFFFF","text",""]]},
+    {"name":"Frosted glass sea footer","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1B1D14","bg",""],["#40362B","surf",""],["#7C9193","acc",""]]},
+    {"name":"Lime parallax footer","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D2ED2E","bg",""],["#65574B","pri",""],["#2E2624","text",""]]}
+  ]},
+  { id:"g-ui", palettes:[
+    {"name":"Dot-grid icon page, light","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F5F5F5","bg",""],["#F6F4F7","surf",""],["#E9E9E9","",""],["#5F5E5F","text",""],["#A09F9F","",""],["#654FEF","pri",""],["#835DED","",""],["#2973E8","",""],["#11A685","",""],["#E5425B","",""],["#EC468A","",""],["#F18228","acc",""],["#272343","",""]]},
+    {"name":"Dot-grid icon page, dark","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#060606","bg",""],["#161616","surf",""],["#E3E3E3","text",""],["#5C5C5D","",""],["#8C8B8C","",""],["#EEECED","pri",""]]},
+    {"name":"UX tips demo card","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EEEDF0","bg",""],["#FDFBFE","surf",""],["#1C1A1F","text",""],["#0F7754","pri",""],["#DD6157","acc",""],["#e2702a","",""],["#15161D","",""],["#ECD7AC","",""],["#6D432B","",""],["#8FAD69","",""],["#F7B993","",""]]},
+    {"name":"UX tips code greys","status":"read from code","theme":"light","suit":"light","sample":"Field notes","colours":[["#6b7280","",""],["#33373e","",""],["#4b5563","text",""],["#e5e7eb","bg",""],["#e2702a","acc",""]]},
+    {"name":"Twenty-principles demo card","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FCFCFC","surf",""],["#F2F0EE","bg",""],["#101010","text/pri",""],["#EA8738","acc",""],["#D44347","",""],["#ECEAE8","",""],["#E3E1DF","",""],["#E7E7E7","",""],["#DB9A7E","",""],["#1E2E4B","",""],["#16213A","",""]]},
+    {"name":"Twenty-principles pastels","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F4C39F","acc",""],["#A9BEDD","",""],["#C8C592","",""],["#B1C1B3","surf",""],["#E7B3C2","",""],["#9EB6D8","",""],["#A6BCA7","",""],["#F49C54","",""],["#101010","text",""],["#FCFCFC","bg",""]]},
+    {"name":"Filmed warm room and captions","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#4F3C25","bg",""],["#D6A96B","acc",""],["#C19053","",""],["#CEA675","",""],["#8B6342","surf",""],["#D9B788","text",""],["#B9AAB0","",""],["#1B140F","",""]]},
+    {"name":"Principles dark cards and lime","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0D0C11","bg",""],["#121116","",""],["#1D1C21","surf",""],["#28282E","",""],["#343339","",""],["#C7F22F","pri",""],["#D3F451","",""],["#31C75A","acc",""],["#19D460","",""],["#44D379","",""],["#AF2B63","",""]]},
+    {"name":"Principles demo wallpapers","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#02011E","bg",""],["#010D49","surf",""],["#19218F","",""],["#0C1F90","",""],["#8364B5","",""],["#EBA1FA","acc",""],["#A0DBF8","",""],["#99A0E3","",""],["#6C1898","",""],["#118083","",""],["#071E2F","",""]]},
+    {"name":"Principles iridescent cover","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FF91AB","",""],["#FFA5AD","bg",""],["#E97CB9","pri",""],["#C599D2","surf",""],["#5D9ABE","",""],["#87C9DC","acc",""]]},
+    {"name":"Named app parts, lime accent","status":"measured, approximate","theme":"dark","suit":"dark or light","sample":"Field notes","colours":[["#000107","bg",""],["#151010","",""],["#161B1F","surf",""],["#D7FD3D","pri",""],["#666DE0","acc",""],["#BF4312","",""],["#B43D0F","",""],["#EA9D60","",""],["#FFFFFF","text",""],["#E7E6E6","",""],["#F6EEED","",""],["#0D251E","",""],["#1B362D","",""],["#183E85","",""],["#A64512","",""],["#B2691F","",""]]},
+    {"name":"Named app parts backdrop washes","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#694911","",""],["#4D3110","bg",""],["#6F531A","",""],["#464138","surf",""],["#344026","",""],["#254645","",""],["#263A2F","",""],["#362F49","",""],["#5A1D1A","",""],["#2D3B54","",""],["#65300F","",""],["#6B2612","",""]]},
+    {"name":"Craft transitions demo card","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F4F4F4","bg",""],["#FBFBFB","surf",""],["#EBEBEC","",""],["#DDE2E2","",""],["#030303","text/pri",""],["#3ABA09","acc",""],["#F4004B","",""],["#C36A5A","",""],["#C2857C","",""],["#E5BE4B","",""],["#F2B478","",""],["#A96356","",""],["#7E5753","",""]]},
+    {"name":"Icon specimen sheet, cream","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F1EEE2","bg",""],["#111111","text",""],["#E8401C","pri/acc",""]]},
+    {"name":"Without/with demo grid","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#121214","bg",""],["#202024","surf",""],["#F7F7F7","text",""],["#8A12F0","pri",""],["#F28A30","acc",""],["#8EFF2E","",""],["#3159F6","",""]]},
+    {"name":"Spacing-rules badges","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#221F1D","bg",""],["#E0245E","pri",""],["#F5D90A","acc",""],["#2EAF5A","",""]]},
+    {"name":"Themed tab-bar apps","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#2A0F2B","bg",""],["#235239","surf",""],["#E0614F","pri",""],["#4A90C2","acc",""],["#17877F","",""]]},
+    {"name":"Named animations card","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F3F0F5","bg",""],["#E9E7EC","surf",""],["#100E12","text/pri",""],["#40DD5A","",""],["#E30840","",""],["#F05F40","acc",""],["#2F63F0","",""],["#F2B2B2","",""]]},
+    {"name":"Website preloader scenes","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#050503","bg",""],["#EDEBE4","text",""],["#E8B820","acc",""],["#141414","surf",""],["#15120A","",""],["#2E43A0","pri",""],["#060A18","",""],["#2F45C8","",""],["#0C0B09","",""],["#D9DC8A","",""]]},
+    {"name":"Dark checkout form","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0B0C0C","bg",""],["#3A3A3E","surf",""],["#2F6BF6","pri",""],["#F0606E","",""],["#F5C04A","acc",""],["#1FA855","",""]]},
+    {"name":"Do and don't cards, lavender","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F6F4F9","bg",""],["#2456F5","pri",""],["#141216","text",""],["#F9D743","acc",""]]},
+    {"name":"Number specimen sheet","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F1EEE2","bg",""],["#111111","text",""],["#D83C1A","pri/acc",""]]},
+    {"name":"Waiting-states dark grid","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#030305","bg",""],["#5276F0","pri",""],["#F2F2F2","text",""],["#2A2A30","surf",""],["#808085","",""]]},
+    {"name":"Form transitions card","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F5F5F4","bg",""],["#3ECF10","pri",""],["#9B2C2C","",""],["#6B6B6B","text",""],["#D6004B","acc",""]]},
+    {"name":"Principles greens and lime","status":"estimated","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#222222","bg",""],["#1ED760","pri",""],["#D4FF3F","acc",""]]},
+    {"name":"Design-terms demo cards","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#F1F1EF","bg",""],["#111111","text/pri",""],["#F0C49C","surf",""],["#D4804C","acc",""]]},
+    {"name":"Micro-animation specimen sheet","status":"estimated","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#F8F6F2","bg",""],["#0C0C0C","text",""],["#17A673","",""],["#1668D8","pri",""],["#5B4BD0","",""],["#E8802A","acc",""],["#D8324A","",""],["#E63B6A","",""],["#17B060","",""],["#F07A1E","",""]]},
+    {"name":"Before/after tip cards","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#D5D9E0","bg",""],["#15171B","text/pri",""],["#178A55","acc",""],["#D23F3F","",""]]},
+    {"name":"Tactile widgets, light and dark","status":"estimated","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#FBF0E6","bg",""],["#F08A2A","pri",""],["#8B2CF5","acc",""],["#0D0620","text",""]]},
+    {"name":"Micro-interaction cards","status":"estimated","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#F0ECE0","bg",""],["#F2F3EC","surf",""],["#141C2E","text",""],["#1560C0","pri",""],["#2B3AE0","acc",""],["#EDE6DA","",""]]},
+    {"name":"Vocabulary demo cards","status":"estimated","theme":"light","suit":"light","sample":"Field notes","colours":[["#D5D4DA","bg",""],["#141215","text/pri",""],["#2557F5","acc",""],["#D32030","",""],["#2BB649","",""],["#F9CE45","",""],["#E8603F","",""]]},
+    {"name":"Icon motion, light and dark","status":"estimated","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#F7F6F7","bg",""],["#1C1B29","text",""],["#050505","",""],["#151515","",""],["#E8832E","acc",""],["#22B98A","",""],["#6C4BE0","pri",""],["#CF3D66","",""],["#3B7BD8","",""]]},
+    {"name":"Art-style showcase page","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EDE7DD","bg",""],["#F1EBE1","surf",""],["#E9E3D9","",""],["#212022","text/pri",""],["#DB8759","acc",""],["#4F4B47","",""],["#9D968C","",""],["#E29A76","",""]]},
+    {"name":"Transition demo surfaces","status":"measured, approximate","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#0F1111","text",""],["#F6F6F6","bg",""],["#F0F1EF","",""],["#FDFDFD","surf",""],["#0033CE","pri",""],["#E81C37","acc",""],["#EC153B","",""],["#E8E5EA","",""],["#6F8FC8","",""]]},
+    {"name":"Water reflection backdrop","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#1B5261","surf",""],["#154A58","",""],["#1C1D22","bg",""]]},
+    {"name":"Space age poster backdrop","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#080C23","bg",""],["#121F59","surf",""],["#23389F","pri",""]]},
+    {"name":"Neo-Swiss poster backdrop","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#D9F17F","bg",""],["#326833","text",""],["#C03587","pri",""]]},
+    {"name":"Aura arch poster backdrop","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F7CE79","bg",""],["#E27469","acc",""],["#D5436C","pri",""],["#250C36","text",""]]},
+    {"name":"Ten transitions demo cards","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#EDEEF4","bg",""],["#FDFAFE","surf",""],["#15141B","text",""],["#FF6A2B","pri",""],["#2a2d34","",""],["#EF776A","acc",""],["#F9CA8F","",""],["#6875C1","",""],["#82A5A8","",""]]},
+    {"name":"Menu timing demo cards","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FBFBFB","bg",""],["#FFFFFF","surf",""],["#F7F7F7","",""],["#0B0F13","text",""],["#2A6BE0","pri",""],["#7BAFF3","acc",""]]},
+    {"name":"Twenty transitions demo card","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F4F4F4","bg",""],["#FBFBFB","surf",""],["#090809","text/pri",""],["#32B400","","success"],["#AC6845","","error"],["#EF0050","acc","like"],["#121215","",""],["#212224","",""],["#343437","",""]]},
+    {"name":"Monochrome dock toolbar","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0F110E","bg",""],["#141613","surf",""],["#222322","",""],["#2D2E2D","",""],["#383937","",""],["#4A4B4A","",""],["#676767","",""],["#D9D9D9","text/pri",""],["#B6B6B6","acc",""]]},
+    {"name":"Red title and timer overlay","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#BC1A1D","pri/acc","title red"],["#FFFFFF","text","list text"],["#020103","bg","timer box"]]},
+    {"name":"Polish notes before and after card","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FCFCFC","surf",""],["#F2F0EE","bg",""],["#18181A","text",""],["#000000","",""],["#131315","",""],["#2E5BFE","pri",""],["#FC7233","acc",""],["#01928E","",""],["#B89E83","",""],["#8DA196","",""],["#A597B7","",""],["#E4E9FB","",""],["#E4EFE9","",""],["#DA6462","",""],["#398E67","",""],["#F1A684","",""]]},
+    {"name":"Background effects page, navy and lilac","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#07080F","bg",""],["#1F1B45","surf",""],["#FBFAFD","text",""],["#BDABFD","pri",""],["#A7F4DD","acc",""]]},
+    {"name":"Animation tips dotted panel","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#FDFDFD","surf",""],["#F2F2F2","bg",""],["#111015","text",""],["#16151A","",""],["#1C1A1F","",""],["#2E52B2","pri",""],["#3058BE","",""],["#3664DD","",""],["#DA343E","acc",""],["#161217","",""],["#9CCDB2","",""]]},
+    {"name":"Layout density warm table","status":"measured, approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#F5F1ED","bg",""],["#FFFFFF","surf",""],["#FDFDFD","",""],["#E8E6DE","",""],["#3D3C3F","text",""],["#B8B6B2","",""],["#2450DC","pri",""],["#ABD6BF","",""],["#FFE3B8","acc",""],["#B0C1F7","",""],["#178A55","",""],["#8A4BC8","",""]]},
+    {"name":"Submenu demo, dark with violet","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#111215","bg",""],["#17181C","surf",""],["#26272C","",""],["#9D84EE","pri",""],["#302949","",""],["#312C47","",""],["#203D6E","",""],["#3A4879","",""],["#E5605C","acc",""],["#5FD08A","",""]]},
+    {"name":"Dark interface elevation ladder","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#000000","bg","level 0"],["#1B1A1D","surf","level 1"],["#39383B","","level 2"],["#474649","","level 3"],["#0090F7","pri","primary button"],["#333439","","wrong state"],["#B88036","acc","countdown arc"]]},
+    {"name":"Elevation plate greys","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#292929","bg","low"],["#5F5D61","surf","mid"],["#A8A6A9","pri","high"]]},
+    {"name":"Grainy near-black backdrop","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0A0B0E","bg",""],["#08090C","",""],["#0D0D11","surf",""]]},
+    {"name":"Cursor moments grid, lime and violet","status":"measured, approximate","theme":"dark","suit":"dark","sample":"Field notes","colours":[["#0D0E13","bg",""],["#0F1015","surf",""],["#0B0C11","",""],["#EAEAE8","text",""],["#C9E338","pri",""],["#C9E339","",""],["#D0F040","",""],["#847AEB","acc",""],["#7471D1","",""],["#585493","",""],["#5C641E","",""]]}
+  ]}
+];
+
+(function () {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lum = h => { const [r, g, b] = rgb(h).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const sat = h => { const c = rgb(h), mx = Math.max(...c), mn = Math.min(...c); return mx ? (mx - mn) / mx * mx : 0; };
+  const ink = h => ratio(h, '#000000') >= ratio(h, '#ffffff') ? '#000000' : '#ffffff';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const ROLES = ['bg', 'surface', 'text', 'primary', 'accent'];
+
+  /* source role hints first; fill the gaps from luminance and saturation */
+  function assign(p) {
+    const dark = p.theme === 'dark';
+    const all = p.colours.map(c => c[0]);
+    const tokens = c => c[1].split('/');
+    const find = (...names) => { for (const n of names) { const c = p.colours.find(c => tokens(c).includes(n)); if (c) return c[0]; } };
+    const byLum = all.slice().sort((a, b) => lum(a) - lum(b));
+    const bg = (dark ? find('bg-dark', 'bg') : find('bg', 'bg-light')) || (dark ? byLum[0] : byLum[byLum.length - 1]);
+    let text = dark ? find('text-dark-theme', 'text') : find('text');
+    if (!text || text === bg) text = all.filter(c => c !== bg).sort((a, b) => ratio(b, bg) - ratio(a, bg))[0];
+    const used = new Set([bg, text]);
+    const under = (dark ? find("surf-dark", "surf") : find("surf")) || bg;
+    const seen = c => ratio(c, under) >= 1.5 ? 1 : 0; /* a button must not vanish into the surface */
+    const free = () => all.filter(c => !used.has(c)).sort((a, b) => seen(b) - seen(a) || sat(b) - sat(a));
+    const take = hinted => { const c = (hinted && !used.has(hinted)) ? hinted : free()[0]; if (c) used.add(c); return c; };
+    const primary = take(find('pri')) || text;
+    const accent = take(find('acc') && !used.has(find('acc')) ? find('acc') : find('pri-2', 'acc-2')) || primary;
+    let surface = dark ? find('surf-dark', 'surf') : find('surf');
+    if (!surface || surface === bg || ratio(surface, text) < 3) {
+      /* nearest tone to the background that still leaves the text readable */
+      surface = all.filter(c => !used.has(c) && ratio(c, text) >= 3).sort((a, b) => ratio(a, bg) - ratio(b, bg))[0] || bg;
+    }
+    return [bg, surface, text, primary, accent];
+  }
+
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function paint(tile) {
+    const p = tile._pal, v = p.base.map((_, i) => p.base[(i + p.shift) % 5]);
+    const card = tile.querySelector('.p-card');
+    /* text must read on the panel: take the palette's best colour, else black or white for the sample only */
+    if (ratio(v[2], v[1]) < 3) v[2] = p.colours.map(c => c[0]).sort((a, b) => ratio(b, v[1]) - ratio(a, v[1]))[0];
+    const fallback = ratio(v[2], v[1]) < 3 ? ink(v[1]) : null, shown = fallback || v[2];
+    ROLES.forEach((r, i) => card.style.setProperty('--p-' + r, i === 2 ? shown : v[i]));
+    tile.querySelector('.p-panel').classList.toggle('edge', ratio(v[1], v[0]) < 1.05);
+    tile.querySelector('.p-btn').classList.toggle('edge', ratio(v[3], v[1]) < 1.5);
+    tile.querySelector('.p-tag').classList.toggle('edge', ratio(v[4], v[1]) < 1.5);
+    card.style.setProperty('--p-on-primary', ink(v[3]));
+    card.style.setProperty('--p-on-accent', ink(v[4]));
+    const k = ratio(shown, v[1]);
+    const note = fallback ? ' · ' + (fallback === '#000000' ? 'black' : 'white') + ' fallback' : k < 4.5 ? ' · large text only' : '';
+    tile.querySelector('.p-ratio').textContent = 'text on surface ' + k.toFixed(1) + ':1' + note;
+    const rest = p.colours.map(c => c[0]).filter(h => !v.includes(h));
+    tile.querySelector('.p-all').dataset.copy = ROLES.map((r, i) => '--' + r + ': ' + v[i] + ';').concat(rest.map((h, i) => '--extra-' + (i + 1) + ': ' + h + ';')).join(' ');
+  }
+
+  GROUPS.forEach(group => {
+    const host = document.getElementById(group.id);
+    group.palettes.forEach(p => {
+      const tile = document.createElement('article');
+      tile.className = 'tile pal';
+      tile.id = 't-' + slug(p.name);
+      if (p.theme === 'dark') tile.dataset.theme = 'dark';
+      tile.dataset.tags = [p.status, p.suit].concat(p.colours.map(c => c[0] + ' ' + c[2])).join(' ');
+      const sw = p.colours.map(c => {
+        const role = c[1] || 'colour';
+        const title = c[2] ? c[2] + ' (' + role + ')' : role;
+        return `<button type="button" class="p-sw" style="background:${c[0]};color:${ink(c[0])}" data-copy="${c[0]}" title="${esc(title)}" aria-label="${esc('Copy ' + c[0] + ', ' + title)}"><span>${c[0]}</span></button>`;
+      }).join('');
+      tile.innerHTML = `<div class="stage">
+        <div class="p-row${p.colours.length > 5 ? ' many' : ''}">${sw}</div>
+        <div class="p-card"><div class="p-panel"><h3>${esc(p.sample)}</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+        <footer class="namebox"><b>${esc(p.name)}</b><span>${p.status} · ${esc(p.suit)}</span><button data-replay>Replay</button></footer>`;
+      p.base = assign(p); p.shift = 0; tile._pal = p;
+      host.appendChild(tile);
+      paint(tile);
+      tile.querySelector('.p-swap').addEventListener('click', () => { p.shift = (p.shift + 1) % 5; paint(tile); });
+    });
+  });
+  window.resetPalette = tile => { tile._pal.shift = 0; paint(tile); };
+})();
+</script>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>document.querySelectorAll('.tile.pal').forEach(t => Gallery.onReplay(t, window.resetPalette));</script>
+<script>/* run 3 palette tiles: roles, contrast, swap, copy all */
+(function () {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lum = h => { const [r, g, b] = rgb(h).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const sat = h => { const c = rgb(h); return Math.max(...c) - Math.min(...c); };
+  const ink = h => ratio(h, '#000000') >= ratio(h, '#ffffff') ? '#000000' : '#ffffff';
+  const ROLES = ['bg', 'surface', 'text', 'primary', 'accent'];
+  document.querySelectorAll('.tile.pal.r3').forEach(tile => {
+    const all = tile.dataset.hex.split(','), by = all.slice().sort((a, b) => lum(a) - lum(b));
+    if (tile.dataset.theme !== 'dark') by.reverse();
+    const bg = by[0], surface = by[1];
+    const text = all.slice().sort((a, b) => ratio(b, surface) - ratio(a, surface))[0];
+    const rest = all.filter(c => c !== bg && c !== surface && c !== text).sort((a, b) => sat(b) - sat(a));
+    const primary = rest[0] || text, accent = rest[1] || primary;
+    const base = [bg, surface, text, primary, accent];
+    const card = tile.querySelector('.p-card');
+    let shift = 0;
+    function paint() {
+      const v = base.map((_, i) => base[(i + shift) % 5]);
+      const ok = ratio(v[2], v[1]) >= 4.5, shown = ok ? v[2] : ink(v[1]);
+      ROLES.forEach((r, i) => card.style.setProperty('--p-' + r, i === 2 ? shown : v[i]));
+      card.style.setProperty('--p-on-primary', ink(v[3]));
+      card.style.setProperty('--p-on-accent', ink(v[4]));
+      tile.querySelector('.p-panel').classList.toggle('edge', ratio(v[1], v[0]) < 1.05);
+      tile.querySelector('.p-btn').classList.toggle('edge', ratio(v[3], v[1]) < 1.5);
+      tile.querySelector('.p-tag').classList.toggle('edge', ratio(v[4], v[1]) < 1.5);
+      tile.querySelector('.p-ratio').textContent = 'text on surface ' + ratio(shown, v[1]).toFixed(1) + ':1' + (ok ? '' : ' · ' + (shown === '#000000' ? 'black' : 'white') + ' fallback');
+      const extra = all.filter(h => !v.includes(h));
+      tile.querySelector('.p-all').dataset.copy = ROLES.map((r, i) => '--' + r + ': ' + v[i] + ';').concat(extra.map((h, i) => '--extra-' + (i + 1) + ': ' + h + ';')).join(' ');
+    }
+    tile.querySelector('.p-swap').addEventListener('click', () => { shift = (shift + 1) % 5; paint(); });
+    paint();
+    Gallery.onReplay(tile, () => { shift = 0; paint(); });
+  });
+})();
+</script>
+</body>
+</html>

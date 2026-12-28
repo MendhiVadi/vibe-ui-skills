@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills - Vibe UI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shell.css">
+</head>
+<body class="vibe-body">
+  <main class="vibe-page vibe-page-wide">
+    <h1>Skills</h1>
+    <p class="vibe-lead">Choose a skill to read what it tells your tool to do and to try its example.</p>
+    <p id="status" class="vibe-sr" role="status" aria-live="polite"></p>
+    <div class="vibe-browser">
+      <nav id="list" aria-label="Skills">
+        <p class="vibe-loading">Loading skills</p>
+      </nav>
+      <section id="detail" class="vibe-detail" tabindex="-1" aria-label="Selected skill"></section>
+    </div>
+  </main>
+  <script src="/shell.js"></script>
+  <script src="/skills.js"></script>
+</body>
+</html>

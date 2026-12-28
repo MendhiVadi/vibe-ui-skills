@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls &amp; forms · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>/* this page's demo styles, every selector scoped under a tile id (#t-...) */
+@property --pl { syntax:'<length>'; inherits:false; initial-value:0px; }
+@property --pr { syntax:'<length>'; inherits:false; initial-value:0px; }
+
+/* shared bases, zero specificity so each tile can override */
+:where([id^="t-"]) :where(.stage button, .stage input) { font:inherit; color:inherit; }
+:where([id^="t-"]) :where(.stage button) { border:0; cursor:pointer; background:#efeade; padding:8px 14px; border-radius:10px; -webkit-tap-highlight-color:transparent; }
+:where([id^="t-"]) :where(.stage input:not([type="checkbox"], [type="radio"], [type="range"])) { width:100%; height:40px; padding:0 34px 0 10px; border:1px solid #cfc6b4; border-radius:10px; background:#fff; color:#23211d; }
+:where([id^="t-"]) :where(.stage button, .stage input):focus-visible { outline:2px solid #0f6b66; outline-offset:2px; }
+:where([id^="t-"]) :where(.col) { display:grid; justify-items:center; gap:10px; width:100%; max-width:236px; }
+:where([id^="t-"]) :where(.small) { font-size:12.5px; color:#6d675c; margin:0; text-align:center; }
+:where([id^="t-"]) :where(.sr) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+/* 1 press */
+#t-press .b { height:46px; padding:0 30px; border-radius:99px; background:#1c1b19; color:#fff; font-weight:700; transition:transform 80ms var(--out); }
+#t-press .b:active, #t-press .b.down { transform:scale(.96); transition-duration:90ms; }
+
+/* 2 plain toggle */
+#t-toggle .sw { position:relative; width:56px; height:30px; padding:0; border-radius:99px; background:#cfdcd2; transition:background-color 130ms linear; }
+#t-toggle .sw i { position:absolute; left:2px; top:2px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 1px 3px #0004; transition:transform 130ms var(--out); }
+#t-toggle .sw[aria-checked="true"] { background:#17855f; }
+#t-toggle .sw[aria-checked="true"] i { transform:translateX(26px); }
+
+/* 3 squash toggle */
+#t-squash .sw { position:relative; width:112px; height:60px; padding:0; border-radius:99px; background:#d8d1c3; transition:background-color 350ms linear 100ms; }
+#t-squash .shade { position:absolute; inset:4px; filter:drop-shadow(0 2px 3px #0004); }
+#t-squash .knob { position:absolute; inset:0; background:#fff; clip-path:inset(0px 52px 0px 0px round 26px); }
+#t-squash .sw[aria-checked="true"] { background:#0f6b66; }
+#t-squash .sw[aria-checked="true"] .knob { clip-path:inset(0px 0px 0px 52px round 26px); }
+
+/* 4 checkbox */
+#t-check label { position:relative; display:flex; align-items:center; gap:12px; cursor:pointer; }
+#t-check input { appearance:none; margin:0; width:28px; height:28px; border:2px solid #c9d3e4; border-radius:8px; cursor:pointer; transition:background-color 100ms linear, border-color 100ms linear; }
+#t-check input:checked { background:#1668d8; border-color:#1668d8; }
+#t-check svg { position:absolute; left:0; top:50%; margin-top:-14px; width:28px; height:28px; pointer-events:none; }
+#t-check path { fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 1; stroke-dashoffset:1; opacity:0; transition:opacity 130ms linear, stroke-dashoffset 0s 130ms; }
+#t-check input:checked + svg path { stroke-dashoffset:0; opacity:1; transition:opacity 0s 100ms, stroke-dashoffset 150ms ease-out 100ms; }
+
+/* 5 radio */
+#t-radio fieldset { border:0; margin:0; padding:0; display:grid; gap:12px; }
+#t-radio label { display:flex; align-items:center; gap:10px; cursor:pointer; }
+#t-radio input { appearance:none; margin:0; width:22px; height:22px; border-radius:50%; border:2px solid #cfcbe8; position:relative; cursor:pointer; transition:border-color 150ms linear; }
+#t-radio input::after { content:""; position:absolute; inset:4px; border-radius:50%; background:#5b4bd0; opacity:0; transition:opacity 150ms linear; }
+#t-radio input:checked { border-color:#5b4bd0; }
+#t-radio input:checked::after { opacity:1; }
+
+/* 6 slider */
+#t-slider input { appearance:none; width:200px; height:26px; margin:0; background:transparent; cursor:pointer; --p:20%; }
+#t-slider input::-webkit-slider-runnable-track { height:6px; border-radius:99px; background:linear-gradient(90deg,#e8802a var(--p), #e7e0d2 var(--p)); }
+#t-slider input::-webkit-slider-thumb { appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:#fff; border:4px solid #e8802a; }
+#t-slider input::-moz-range-track { height:6px; border-radius:99px; background:#e7e0d2; }
+#t-slider input::-moz-range-progress { height:6px; border-radius:99px; background:#e8802a; }
+#t-slider input::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:#fff; border:4px solid #e8802a; }
+#t-slider output { font:700 22px var(--mono); }
+
+/* 7 stepper */
+#t-stepper .st { display:flex; align-items:center; gap:4px; padding:5px; border-radius:99px; background:#fff; box-shadow:0 3px 12px #0000001f; }
+#t-stepper .stage button { width:40px; height:40px; padding:0; border-radius:50%; font-size:22px; line-height:1; }
+#t-stepper .stage button:active { transform:scale(.94); }
+#t-stepper .num { position:relative; width:46px; height:32px; overflow:hidden; font:800 22px/32px system-ui; text-align:center; font-variant-numeric:tabular-nums; }
+#t-stepper .num span { position:absolute; inset:0; }
+
+/* 8 plus to minus */
+#t-plusminus .q { display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; max-width:236px; padding:16px; border-radius:12px; background:#2a2c31; color:#fff; text-align:left; font-weight:600; }
+#t-plusminus .ic { position:relative; flex:none; width:22px; height:22px; }
+#t-plusminus .ic i { position:absolute; left:2px; top:10px; width:18px; height:2px; background:currentColor; transition:transform 140ms cubic-bezier(.4,0,.8,1); }
+#t-plusminus .ic i + i { transform:rotate(90deg); }
+#t-plusminus .q[aria-expanded="true"] .ic i + i { transform:rotate(0deg); }
+
+/* 9 short burger */
+#t-burger .m { display:flex; align-items:center; gap:14px; padding:14px 18px; background:transparent; color:#fff; font-weight:700; letter-spacing:.3em; }
+#t-burger .ic { display:grid; gap:9px; width:48px; }
+#t-burger .ic i { height:2px; background:#fff; transform-origin:left; transition:transform 150ms var(--out); }
+#t-burger .tx { transition:opacity 150ms var(--out); }
+#t-burger .m:focus-visible { outline-color:#8fe0d8; }
+#t-burger .m:hover .ic i:first-child, #t-burger .m:focus-visible .ic i:first-child, #t-burger .m.demo .ic i:first-child { transform:scaleX(.7); }
+#t-burger .m:hover .tx, #t-burger .m:focus-visible .tx, #t-burger .m.demo .tx { opacity:.5; }
+
+/* 10 sliding tab pill */
+#t-tabpill .seg { position:relative; display:flex; padding:4px; border-radius:99px; background:#17181c; }
+#t-tabpill .pill { position:absolute; inset:4px 0; background:#fff; --pr:160px; --pl:4px; clip-path:inset(0px var(--pr) 0px var(--pl) round 99px); }
+#t-tabpill .stage button { position:relative; padding:9px 11px; background:none; border-radius:99px; color:#b9bcc4; font-size:13px; transition:color 150ms linear; }
+#t-tabpill .stage button[aria-pressed="true"] { color:#17181c; }
+
+/* 11 stretchy pill */
+#t-stretchy .seg { position:relative; display:flex; width:100%; max-width:236px; padding:4px; border-radius:99px; background:#f0ecf4; }
+#t-stretchy .pill { position:absolute; inset:4px 0; background:#fff; box-shadow:inset 0 0 0 1px #0f6b6655; --pr:172px; --pl:4px; clip-path:inset(0px var(--pr) 0px var(--pl) round 99px); }
+#t-stretchy .stage button { position:relative; flex:1; padding:10px 0; background:none; border-radius:99px; color:#77707f; font-size:13px; transition:color 150ms linear; }
+#t-stretchy .stage button[aria-pressed="true"] { color:#17151a; font-weight:700; transition-delay:200ms; }
+
+/* 12 segmented control */
+#t-segment .seg { position:relative; display:grid; grid-template-columns:repeat(3,72px); padding:4px; border:0; margin:0; border-radius:99px; background:#dbe7f7; }
+#t-segment .thumb { position:absolute; top:4px; bottom:4px; left:4px; width:72px; border-radius:99px; background:#fff; box-shadow:0 1px 4px #0003; transition:transform 200ms cubic-bezier(.45,0,.25,1); }
+#t-segment .thumb::after { content:""; position:absolute; left:50%; bottom:3px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#1668d8; }
+#t-segment label { position:relative; text-align:center; padding:10px 0 12px; border-radius:99px; cursor:pointer; font-size:13px; }
+#t-segment input { position:absolute; opacity:0; pointer-events:none; }
+#t-segment label:has(:focus-visible) { outline:2px solid #0f6b66; outline-offset:1px; }
+
+/* 13 floating highlight */
+#t-float .seg { position:relative; display:flex; padding:6px; border-radius:99px; background:#ffffff1a; box-shadow:0 10px 24px #0008, inset 0 0 0 1px #ffffff22; }
+#t-float .pill { position:absolute; inset:6px 0; background:#ffffff2b; --pr:144px; --pl:6px; clip-path:inset(0px var(--pr) 0px var(--pl) round 99px); }
+#t-float .stage button { position:relative; display:grid; justify-items:center; gap:2px; width:68px; padding:6px 0; background:none; border-radius:99px; color:#a7abb5; font-size:11px; transition:color 200ms linear; }
+#t-float .stage button[aria-pressed="true"] { color:#ff8a70; }
+#t-float .stage button:focus-visible { outline-color:#8fe0d8; }
+#t-float svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+/* 14 size picker */
+#t-size .wrap { display:grid; grid-template-columns:40px 1fr 90px; align-items:end; gap:10px; width:100%; max-width:236px; }
+#t-size .dots { display:flex; flex-direction:column; align-items:center; align-self:center; gap:2px; }
+#t-size .dots button { display:grid; place-items:center; width:30px; padding:3px 0; background:none; }
+#t-size .dots i { width:8px; height:8px; border-radius:99px; background:#cfc6b4; transition:height 220ms var(--out), background-color 220ms linear; }
+#t-size .dots [aria-pressed="true"] i { height:24px; background:#e8802a; }
+#t-size .txt { align-self:center; font:800 24px/30px system-ui; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#t-size .txt span { display:inline-block; }
+#t-size .art { justify-self:center; width:84px; height:120px; border:5px solid #23211d; background:linear-gradient(160deg,#f6d9a8 0 45%,#d9664a 45% 70%,#3d5a54 70%); transform-origin:bottom; transform:scale(.45); transition:transform 220ms var(--out); }
+
+/* 15 dial step */
+#t-dialstep .list { position:relative; width:220px; height:168px; overflow:clip; }
+#t-dialstep .mark { position:absolute; left:4px; top:71px; width:26px; height:26px; border:2px solid #23211d; border-radius:50%; }
+#t-dialstep .mark::before { content:""; position:absolute; inset:7px; border-radius:50%; background:#23211d; }
+#t-dialstep .mark::after { content:""; position:absolute; inset:-9px; border-radius:50%; border:2px solid transparent; border-right-color:#8a8375; }
+#t-dialstep .it { position:absolute; left:46px; top:60px; width:170px; height:48px; padding:4px 6px; background:none; text-align:left; color:#8a8375; transform-origin:left center; transition:transform 300ms var(--out), opacity 300ms var(--out), color 200ms linear; }
+#t-dialstep .it b { display:block; font-weight:500; font-size:16px; line-height:22px; }
+#t-dialstep .it small { display:block; font-size:11.5px; line-height:16px; opacity:0; transition:opacity 80ms linear; }
+#t-dialstep .it[aria-current="true"] { color:#1c1b19; }
+#t-dialstep .it[aria-current="true"] b { font-weight:800; }
+#t-dialstep .it[aria-current="true"] small { opacity:1; transition:opacity 130ms linear 170ms; }
+
+/* 16 turn the dial */
+#t-dial .dial { position:relative; width:160px; height:160px; border-radius:50%; touch-action:none; cursor:grab; }
+#t-dial .dial:focus-within { outline:2px solid #ffb066; outline-offset:2px; }
+#t-dial svg { width:160px; height:160px; }
+#t-dial line { stroke:#4a4d57; stroke-width:3; stroke-linecap:round; }
+#t-dial line.on { stroke:#f08a2a; }
+#t-dial .kn { fill:#f4f1ea; }
+#t-dial output { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font:800 30px/1 system-ui; font-variant-numeric:tabular-nums; }
+#t-dial output small { display:block; margin-top:4px; font:500 11px system-ui; color:#9a9ea8; }
+
+/* 17 expanding button */
+#t-expand .add { position:relative; width:160px; height:40px; padding:0 0 0 28px; border-radius:20px; background:#0f6b66; color:#fff; white-space:nowrap; clip-path:inset(0px calc(50% - 20px) round 20px); transition:clip-path 150ms var(--out) 30ms; }
+#t-expand .add i { position:absolute; left:10px; top:10px; width:20px; height:20px; transform:translateX(60px); transition:transform 150ms var(--out) 30ms; }
+#t-expand .add i::before, #t-expand .add i::after { content:""; position:absolute; left:3px; right:3px; top:9px; height:2px; background:currentColor; }
+#t-expand .add i::after { transform:rotate(90deg); }
+#t-expand .add b { font-weight:600; opacity:0; transition:opacity 80ms linear; }
+#t-expand .add:focus-visible, #t-expand .add.demo { clip-path:inset(-6px round 26px); transition:clip-path 180ms var(--out); }
+#t-expand .add:focus-visible i, #t-expand .add.demo i { transform:none; transition:transform 180ms var(--out); }
+#t-expand .add:focus-visible b, #t-expand .add.demo b { opacity:1; transition:opacity 130ms linear 50ms; }
+@media (hover:hover) {
+  #t-expand .add:hover { clip-path:inset(-6px round 26px); transition:clip-path 180ms var(--out); }
+  #t-expand .add:hover i { transform:none; transition:transform 180ms var(--out); }
+  #t-expand .add:hover b { opacity:1; transition:opacity 130ms linear 50ms; }
+}
+@media (hover:none) {
+  #t-expand .add { clip-path:inset(0 round 20px); }
+  #t-expand .add i { transform:none; }
+  #t-expand .add b { opacity:1; }
+}
+
+/* 18 search expand */
+#t-search .bar { position:relative; width:232px; height:44px; }
+#t-search .chip { position:absolute; top:3px; left:97px; width:38px; height:38px; display:grid; place-items:center; background:#efeade; border-radius:50%; transform:translateX(-49px); transition:transform 550ms cubic-bezier(.25,.7,.3,1); }
+#t-search .chip.r { transform:translateX(49px); }
+#t-search .field { position:absolute; left:46px; top:0; width:140px; height:44px; pointer-events:none; }
+#t-search .field button, #t-search .field input { pointer-events:auto; }
+#t-search .shape { position:absolute; inset:0; border-radius:22px; background:#efeade; box-shadow:inset 0 0 0 2px transparent; clip-path:inset(0px 48px round 22px); transition:clip-path 550ms cubic-bezier(.25,.7,.3,1); }
+#t-search .go { position:absolute; left:0; top:0; width:44px; height:44px; padding:0; border-radius:50%; background:none; display:grid; place-items:center; transform:translateX(48px); transition:transform 550ms cubic-bezier(.25,.7,.3,1); }
+#t-search input { position:absolute; left:40px; top:6px; width:88px; height:32px; padding:0 4px; border:0; background:transparent; opacity:0; visibility:hidden; transition:opacity 100ms linear, visibility 0s 100ms; }
+#t-search .bar.open .chip { transform:translateX(-97px); }
+#t-search .bar.open .chip.r { transform:translateX(97px); }
+#t-search .bar.open .shape { clip-path:inset(0px 0px round 22px); box-shadow:inset 0 0 0 2px #23211d; }
+#t-search .bar.open .go { transform:none; }
+#t-search .stage input:focus-visible { outline:none; }
+#t-search .bar.open:has(input:focus-visible) .shape { box-shadow:inset 0 0 0 3px #0f6b66; }
+#t-search .bar.open input { opacity:1; visibility:visible; transition:opacity 120ms linear 480ms, visibility 0s; }
+#t-search svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* 19 hold to delete */
+#t-hold .h { position:relative; overflow:hidden; isolation:isolate; width:220px; height:50px; border-radius:12px; background:#efeade; color:#93264a; font-weight:700; touch-action:none; user-select:none; -webkit-user-select:none; }
+#t-hold .h i { position:absolute; inset:0; z-index:-1; background:#f1ccd8; transform-origin:left; transform:scaleX(0); }
+#t-hold .h[aria-disabled="true"] { cursor:default; }
+#t-hold .undo { padding:4px 10px; font-size:12.5px; }
+#t-hold .undo[hidden] { display:none; }
+
+/* 20 slide to confirm */
+#t-slide .track { position:relative; width:220px; height:48px; border-radius:99px; background:#eadfd1; overflow:hidden; }
+#t-slide .fill { position:absolute; inset:0; background:#f08a2a; clip-path:inset(0px 172px 0px 0px round 99px); }
+#t-slide .lb { position:absolute; inset:0; display:grid; place-items:center; font-weight:700; font-size:14px; pointer-events:none; }
+#t-slide .lb.go { padding-left:30px; transition:opacity 80ms linear; }
+#t-slide .lb.ok { padding-right:30px; color:#fff; clip-path:inset(0px 100% 0px 0px); }
+#t-slide .knob { position:absolute; left:4px; top:4px; width:40px; height:40px; padding:0; border-radius:50%; background:#fff; box-shadow:0 2px 6px #0004; font-size:19px; touch-action:none; cursor:grab; }
+#t-slide .knob:focus-visible { outline:3px solid #23211d; outline-offset:-3px; }
+#t-slide .knob span { position:absolute; inset:0; display:grid; place-items:center; transition:opacity 150ms linear; }
+#t-slide .knob span + span { opacity:0; }
+#t-slide.done .lb.go { opacity:0; }
+#t-slide.moving .lb.go { opacity:0; }
+#t-slide.done .lb.ok { clip-path:inset(0px 0% 0px 0px); transition:clip-path 180ms var(--out) 500ms; }
+#t-slide.done .knob span { opacity:0; transition-delay:500ms; }
+#t-slide.done .knob span + span { opacity:1; }
+#t-slide .sub { display:flex; align-items:center; gap:6px; }
+#t-slide .dot { width:8px; height:8px; border-radius:50%; background:#d8324a; visibility:hidden; }
+#t-slide.done .dot { visibility:visible; animation:t-slide-live 1s ease-in-out infinite; }
+#t-slide:not(.inview) .dot { animation-play-state:paused; }
+@keyframes t-slide-live { 50% { opacity:.3; transform:scale(.7); } }
+
+/* 21 row inset */
+#t-row .tbl { position:relative; width:100%; max-width:236px; }
+#t-row .hl { position:absolute; left:0; right:0; top:0; height:44px; border-radius:10px; background:#fff; transition:transform 150ms cubic-bezier(.45,0,.55,1); }
+#t-row .stage button { position:relative; display:flex; justify-content:space-between; align-items:center; width:100%; height:44px; padding:0 8px; background:none; color:#e8e9ec; font-size:13.5px; transition:color 150ms linear; }
+#t-row .stage button span { transition:transform 150ms cubic-bezier(.45,0,.55,1); }
+#t-row .stage button[aria-pressed="true"] { color:#15161a; }
+#t-row .stage button[aria-pressed="true"] span:first-child { transform:translateX(12px); }
+#t-row .stage button[aria-pressed="true"] span:last-child { transform:translateX(-12px); }
+#t-row .stage button:focus-visible { outline-color:#8fe0d8; outline-offset:-2px; }
+
+/* 22 checklist strike */
+#t-strike .list { display:grid; gap:4px; width:100%; max-width:220px; }
+#t-strike .row { display:flex; align-items:center; gap:10px; padding:7px 6px; background:none; text-align:left; }
+#t-strike svg { flex:none; width:24px; height:24px; }
+#t-strike circle { fill:#0f6b6600; stroke:#cfc6b4; stroke-width:2; transition:fill 120ms linear, stroke 200ms ease-out; }
+#t-strike path { fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 1; stroke-dashoffset:1; opacity:0; }
+#t-strike .tx { position:relative; }
+#t-strike .tx::after { content:""; position:absolute; left:0; right:0; top:52%; height:1.5px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 120ms linear; }
+#t-strike .row[aria-pressed="true"] circle { stroke:#0f6b66; fill:#0f6b66; transition:fill 120ms linear 500ms, stroke 200ms ease-out; }
+#t-strike .row[aria-pressed="true"] path { stroke-dashoffset:0; opacity:1; transition:opacity 0s 500ms, stroke-dashoffset 200ms var(--out) 500ms; }
+#t-strike .row[aria-pressed="true"] .tx { color:#8a8375; transition:color 200ms linear 500ms; }
+#t-strike .row[aria-pressed="true"] .tx::after { transform:scaleX(1); transition:transform 200ms var(--out) 500ms; }
+#t-strike .count { display:flex; justify-content:flex-end; font:700 13px/18px var(--mono); }
+#t-strike .roll { display:inline-block; position:relative; width:1ch; height:18px; overflow:hidden; }
+#t-strike .roll span { position:absolute; inset:0; }
+
+/* 23 timer reset */
+#t-timer .card { display:grid; gap:10px; width:200px; }
+#t-timer .time { display:flex; height:48px; overflow:hidden; font:800 40px/48px system-ui; font-variant-numeric:tabular-nums; }
+#t-timer .time span { display:inline-block; }
+#t-timer .bar { height:7px; border-radius:99px; background:#e7e0d2; overflow:hidden; }
+#t-timer .bar i { display:block; height:100%; background:#f08a2a; transform:scaleX(0); transform-origin:left; }
+#t-timer .foot { display:flex; justify-content:space-between; align-items:center; }
+#t-timer .st { font-weight:700; }
+#t-timer .stage button { width:44px; height:44px; padding:0; border-radius:50%; background:#23211d; color:#fff; display:grid; place-items:center; }
+#t-timer svg { width:18px; height:18px; fill:currentColor; }
+
+/* 24 enabled submit, scroll to first error */
+#t-submit .wrap { width:232px; }
+#t-submit .badge { display:block; width:max-content; margin:0 auto 5px; padding:2px 10px; border-radius:99px; background:#f6e0a8; color:#5c3c00; font-size:12px; font-weight:700; visibility:hidden; }
+#t-submit .badge.on { visibility:visible; }
+#t-submit form { position:relative; height:160px; overflow-y:auto; padding:12px; border:1px solid #d8d1c3; border-radius:14px; background:#fff; font-size:13px; }
+#t-submit .line { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed #d8d1c3; color:#6d675c; }
+#t-submit .f { margin:14px 0; }
+#t-submit label { display:block; margin-bottom:4px; font-weight:700; }
+#t-submit input { font-family:var(--mono); }
+#t-submit input:focus-visible { outline:3px solid #0f6b66; outline-offset:0; }
+#t-submit .f.bad input { border-color:#a8341f; }
+#t-submit .f.ok input { border-color:#2f7a32; }
+#t-submit .msg { min-height:18px; margin:4px 0 0; color:#8a5a00; font-weight:700; }
+#t-submit .f.ok .msg { color:#2f7a32; }
+#t-submit .send { width:100%; height:42px; margin-top:40px; background:#0f6b66; color:#fff; font-weight:700; transition:background-color 150ms linear; }
+#t-submit .send.done { background:#2f7a32; }
+
+/* 25 inline error rewrite */
+#t-rewrite .col { gap:6px; justify-items:stretch; }
+#t-rewrite input { font-family:var(--mono); }
+#t-rewrite input[aria-invalid="true"] { border-color:#c2384a; }
+#t-rewrite .old { position:relative; justify-self:start; margin:0; color:#b4283c; font-size:13px; visibility:hidden; transition:opacity 200ms linear; }
+#t-rewrite .old::after { content:""; position:absolute; left:0; right:0; top:52%; height:1.5px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 200ms var(--out); }
+#t-rewrite .new { min-height:22px; margin:0; color:#8a5a00; font-size:15.5px; font-weight:800; }
+#t-rewrite .show .old { visibility:visible; }
+#t-rewrite .fixed .old { opacity:.45; }
+#t-rewrite .struck .old::after { transform:scaleX(1); }
+
+/* 26 missing-digit slots */
+#t-slots .box { position:relative; width:200px; }
+#t-slots input { height:46px; padding:0 0 0 12px; font:600 18px var(--mono); letter-spacing:0; }
+#t-slots .ghost { position:absolute; left:13px; top:13px; display:flex; font:600 18px var(--mono); pointer-events:none; }
+#t-slots .ghost i { width:1ch; height:20px; border:1px dashed #8a5a00; border-radius:3px; background:#f6e0a855; }
+#t-slots .msg { min-height:20px; font-weight:700; color:#8a5a00; }
+
+/* 27 field success check */
+#t-fieldok label { justify-self:start; font-weight:700; }
+#t-fieldok .box { position:relative; width:100%; }
+#t-fieldok input { font:600 17px var(--mono); transition:border-color 200ms linear; }
+#t-fieldok input:focus-visible { outline:2px solid #2f5bea; outline-offset:1px; }
+#t-fieldok .ring { position:absolute; inset:-3px; border:3px solid #1fa855; border-radius:12px; opacity:0; pointer-events:none; }
+#t-fieldok svg { position:absolute; right:10px; top:10px; width:20px; height:20px; fill:none; stroke:#1fa855; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:0; }
+#t-fieldok path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 200ms ease-out; }
+#t-fieldok .col.ok svg { opacity:1; }
+#t-fieldok .col.ok path { stroke-dashoffset:0; }
+#t-fieldok .col.ok input { border-color:#1fa855; transition-delay:100ms; outline-color:#1fa855; }
+#t-fieldok .hn { justify-self:start; text-align:left; transition:opacity 200ms linear 100ms; }
+#t-fieldok .col.ok .hn { opacity:0; }
+#t-fieldok .below { transition:transform 200ms var(--out) 100ms; }
+#t-fieldok .col.ok .below { transform:translateY(-22px); }
+
+/* 28 button loading to success */
+#t-loading .b { position:relative; width:200px; height:52px; background:none; color:#fff; font-weight:700; border-radius:14px; }
+#t-loading .bg { position:absolute; inset:0; background:#2f6bf6; clip-path:inset(0px 0px round 14px); transition:background-color 150ms linear, clip-path 150ms ease-out; }
+#t-loading .l { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; opacity:0; filter:blur(4px); transition:opacity 150ms linear, filter 150ms linear; }
+#t-loading [data-s="idle"] .a, #t-loading [data-s="busy"] .c, #t-loading [data-s="done"] .d { opacity:1; filter:none; }
+#t-loading [data-s="busy"] .bg { clip-path:inset(0px 10px round 14px); }
+#t-loading [data-s="done"] .bg { clip-path:inset(0px 10px round 14px); background:#178a47; }
+#t-loading .spin { width:16px; height:16px; border:2px solid #ffffff66; border-top-color:#fff; border-radius:50%; }
+#t-loading [data-s="busy"] .spin { animation:t-loading-spin 700ms linear infinite; }
+@keyframes t-loading-spin { to { transform:rotate(360deg); } }
+
+/* 29 tap ripple */
+#t-ripple .pad { position:relative; overflow:hidden; width:220px; height:120px; border-radius:14px; background:#3a3a3e; color:#c9cad0; font-weight:700; }
+#t-ripple .pad:focus-visible { outline-color:#8fe0d8; }
+#t-ripple .rp { position:absolute; width:90px; height:90px; margin:-45px 0 0 -45px; border:2px solid #fff; border-radius:50%; pointer-events:none; opacity:0; }
+
+/* 30 error shake */
+#t-shake .col { justify-items:stretch; }
+#t-shake .row { display:flex; gap:8px; }
+#t-shake input { min-width:0; font:600 17px var(--mono); }
+#t-shake .row > button { background:#23211d; color:#fff; font-weight:700; }
+#t-shake .res { display:flex; align-items:center; justify-content:center; gap:8px; min-height:26px; font-weight:700; color:#b4283c; font-size:13.5px; }
+#t-shake .res i { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#d8324a; color:#fff; font-style:normal; visibility:hidden; }
+#t-shake .res.no i { visibility:visible; }
+#t-shake .res.yes { color:#2f7a32; }
+#t-shake .res.yes i { visibility:visible; background:#17855f; }
+#t-shake input[aria-invalid="true"] { border-color:#d8324a; }
+
+/* 31 focus ring */
+#t-focus .col { justify-items:stretch; max-width:200px; }
+#t-focus .col > * { outline:3px solid transparent; outline-offset:2px; }
+#t-focus .col > button { background:#0f6b66; color:#fff; font-weight:700; }
+#t-focus .col > a { justify-self:center; padding:2px 8px; border-radius:6px; color:#0f6b66; font-size:13px; }
+#t-focus .col > :focus-visible, #t-focus .col > .ring { outline:3px solid #2f6bf6; outline-offset:2px; }
+
+/* ---------- dock and toolbar ---------- */
+[id^="t-dock-"] .stage { background:#141613; color:#d9d9d9; min-height:220px; }
+[id^="t-dock-"] .hint { color:#8b8d88; }
+[id^="t-dock-"] .dk { position:relative; display:flex; gap:6px; padding:6px; border-radius:16px; background:#202220; border:1px solid #ffffff14; box-shadow:inset 0 1px 0 #ffffff0f, 0 6px 14px #00000080; }
+[id^="t-dock-"] .stage .ico { flex:none; width:35px; height:35px; padding:0; border:0; border-radius:10px; background:linear-gradient(180deg,#2d2e2d,#222322); color:#8d8f8a; display:grid; place-items:center; }
+[id^="t-dock-"] .stage .ico.lit { background:linear-gradient(180deg,#d9d9d9,#b6b6b6); color:#141613; box-shadow:0 4px 0 #00000059, 0 10px 18px #00000073; }
+[id^="t-dock-"] .stage svg { width:52%; height:52%; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+[id^="t-dock-"] .stage :focus-visible { outline:2px solid #8fe0d8; outline-offset:2px; }
+
+#t-dock-magnet .dk { height:49px; align-items:flex-end; }
+#t-dock-magnet .stage .ico { position:relative; }
+#t-dock-magnet .tip { position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%); padding:4px 8px; border-radius:6px; background:#d9d9d9; color:#141613; font:600 11px system-ui; white-space:nowrap; opacity:0; pointer-events:none; }
+#t-dock-magnet .ico.lit .tip { opacity:1; }
+
+#t-dock-spring .wrap { position:relative; padding-top:96px; }
+#t-dock-spring .win { position:absolute; left:50%; bottom:34px; width:150px; height:88px; margin-left:-75px; border-radius:10px; background:#2a2c29; border:1px solid #ffffff1f; padding:8px 10px; text-align:left; font:600 11.5px system-ui; transform-origin:50% 100%; transform:scale(.55); opacity:0; visibility:hidden; transition:transform 220ms var(--out), opacity 100ms linear, visibility 0s 220ms; }
+#t-dock-spring .win em { display:block; font-style:normal; letter-spacing:2px; font-size:9px; color:#777; }
+#t-dock-spring .win u { display:block; height:7px; margin-top:8px; border-radius:4px; background:#ffffff1f; }
+#t-dock-spring .wrap.open .win { transform:none; opacity:1; visibility:visible; transition:transform 220ms var(--out) 40ms, opacity 100ms linear 40ms; }
+#t-dock-spring .stage .ico { position:relative; transition:transform 220ms var(--out); }
+#t-dock-spring .stage .wrap.open .ico.launch { transform:translateY(-20px); }
+
+#t-dock-island .isle { position:relative; display:block; width:210px; height:66px; padding:0; border-radius:33px; background:#050605; color:#eee; overflow:hidden; box-shadow:0 8px 20px #00000080; transition:width 200ms var(--out), height 200ms var(--out); text-align:left; }
+#t-dock-island .isle.mini { width:92px; height:35px; transition:width 900ms cubic-bezier(.16,1,.3,1), height 900ms cubic-bezier(.16,1,.3,1); }
+#t-dock-island .disc { position:absolute; left:8px; top:50%; width:28px; height:28px; margin-top:-14px; border-radius:50%; background:radial-gradient(#141613 0 4px,transparent 5px), conic-gradient(#d9d9d9,#555,#d9d9d9); }
+#t-dock-island .txt { position:absolute; left:46px; top:12px; width:120px; font:600 12px/15px system-ui; transition:opacity 150ms linear 60ms; }
+#t-dock-island .txt small { display:block; font-weight:400; color:#8b8d88; font-size:10.5px; }
+#t-dock-island .pz { position:absolute; right:18px; top:18px; width:9px; height:12px; border:solid #d9d9d9; border-width:0 3px; transition:opacity 150ms linear 130ms; }
+#t-dock-island .prog { position:absolute; left:46px; right:18px; bottom:10px; height:3px; border-radius:2px; background:#ffffff26; overflow:hidden; transition:opacity 150ms linear 130ms; }
+#t-dock-island .prog i { display:block; height:100%; background:#d9d9d9; transform-origin:left; transform:scaleX(.2); }
+#t-dock-island.inview .prog i { animation:dk-prog 6s linear infinite; }
+@keyframes dk-prog { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+#t-dock-island .eq { position:absolute; right:16px; top:50%; height:16px; margin-top:-8px; display:flex; gap:3px; align-items:center; opacity:0; transition:opacity 100ms linear; }
+#t-dock-island .eq i { width:3px; height:100%; border-radius:2px; background:#d9d9d9; transform:scaleY(.4); }
+#t-dock-island.inview .mini .eq i { animation:dk-eq 340ms ease-in-out infinite alternate; }
+#t-dock-island .eq i:nth-child(2) { animation-delay:-120ms !important; } #t-dock-island .eq i:nth-child(3) { animation-delay:-250ms !important; } #t-dock-island .eq i:nth-child(4) { animation-delay:-60ms !important; } #t-dock-island .eq i:nth-child(5) { animation-delay:-190ms !important; }
+@keyframes dk-eq { from { transform:scaleY(.2); } to { transform:scaleY(1); } }
+#t-dock-island .mini .txt, #t-dock-island .mini .pz, #t-dock-island .mini .prog { opacity:0; transition-delay:0ms; transition-duration:120ms; }
+#t-dock-island .mini .txt { transition-delay:400ms; }
+#t-dock-island .mini .eq { opacity:1; transition:opacity 200ms linear 600ms; }
+
+#t-dock-search .field { position:relative; display:flex; align-items:center; width:46px; height:42px; border-radius:12px; background:#202220; border:1px solid #ffffff1a; overflow:hidden; transition:width 600ms var(--out); }
+#t-dock-search .field.open { width:210px; }
+#t-dock-search .stage button { flex:none; width:44px; height:40px; padding:0; border:0; background:none; color:#d9d9d9; display:grid; place-items:center; }
+#t-dock-search .stage button svg, #t-dock-search .stage .doc { width:18px; height:18px; }
+#t-dock-search .typed { font-size:14px; white-space:nowrap; }
+#t-dock-search .stage .doc { position:absolute; right:12px; color:#8d8f8a; opacity:0; transition:opacity 120ms linear; }
+#t-dock-search .field.open .doc { opacity:1; transition:opacity 150ms linear 600ms; }
+
+#t-dock-active .dk { margin-bottom:9px; }
+#t-dock-active .pillx { position:absolute; left:6px; top:6px; width:38px; height:38px; border-radius:10px; background:linear-gradient(180deg,#d9d9d9,#b6b6b6); transition:transform 200ms cubic-bezier(.45,0,.55,1); }
+#t-dock-active .under { position:absolute; left:17px; bottom:-10px; width:16px; height:3px; border-radius:2px; background:#fff; transition:transform 200ms cubic-bezier(.45,0,.55,1); }
+#t-dock-active .stage .ico { position:relative; width:38px; height:38px; background:none; transition:color 150ms linear; }
+#t-dock-active .stage .ico[aria-pressed="true"] { color:#141613; }
+
+#t-dock-expand .dk { width:215px; height:50px; justify-content:flex-start; gap:6px; overflow:hidden; transition:width 800ms cubic-bezier(.45,.15,.55,.85); }
+#t-dock-expand .dk.shut { width:50px; }
+#t-dock-expand .stage .ico { width:47px; height:36px; font:700 15px Georgia, serif; transition:opacity 150ms linear; }
+#t-dock-expand .stage .ico:first-child { width:36px; }
+
+#t-dock-expand .stage .ico:nth-child(2) { transition-delay:200ms; } #t-dock-expand .stage .ico:nth-child(3) { transition-delay:350ms; } #t-dock-expand .stage .ico:nth-child(4) { transition-delay:500ms; }
+#t-dock-expand .stage .dk.shut .ico:nth-child(n+2) { opacity:0; pointer-events:none; }
+#t-dock-expand .stage .dk.shut .ico:nth-child(4) { transition-delay:0ms; } #t-dock-expand .stage .dk.shut .ico:nth-child(3) { transition-delay:130ms; } #t-dock-expand .stage .dk.shut .ico:nth-child(2) { transition-delay:260ms; }
+
+#t-dock-reorder .dk { width:213px; height:49px; }
+#t-dock-reorder .stage .ico { position:absolute; left:6px; top:6px; touch-action:none; cursor:grab; transition:transform 200ms var(--out), background-color 600ms linear; }
+#t-dock-reorder .stage .ico.lit { z-index:2; cursor:grabbing; }
+#t-dock-reorder .stage .ico.drag { transition:none; }
+
+#t-dock-pin .wrap { position:relative; width:200px; height:150px; }
+#t-dock-pin .dk { position:absolute; left:14px; bottom:4px; }
+#t-dock-pin .slot { width:35px; height:35px; border-radius:10px; border:1px solid #ffffff59; display:grid; place-items:center; color:#aaa; font-size:18px; }
+#t-dock-pin .slot.near { border-color:#fff; background:#ffffff14; }
+#t-dock-pin .stage .doc { position:absolute; left:0; top:0; z-index:2; touch-action:none; cursor:grab; overflow:visible; filter:brightness(1); }
+#t-dock-pin .stage .doc.drag { cursor:grabbing; }
+#t-dock-pin .badge { position:absolute; right:-6px; top:-6px; width:15px; height:15px; border-radius:50%; background:#fff; color:#141613; font:800 10px/15px system-ui; transform:scale(0); transition:transform 80ms ease-out; }
+#t-dock-pin .doc.pinned .badge { transform:none; }
+
+/* ---------- pull-string light ---------- */
+#t-lamp .stage { min-height:330px; padding:0; display:block; background:#050505; transition:background-color 800ms ease; }
+#t-lamp .room { position:absolute; inset:0; }
+#t-lamp.lit .stage { background:#111; }
+#t-lamp .glow { position:absolute; left:-190px; top:-190px; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle,#ffe6782b,transparent 70%); opacity:0; transform:scale(.5); transition:opacity 800ms ease-out, transform 800ms ease-out; pointer-events:none; }
+#t-lamp.lit .glow { opacity:1; transform:scale(1.5); }
+#t-lamp .beam { position:absolute; left:10px; top:96px; bottom:30px; width:140px; clip-path:polygon(33% 0,67% 0,100% 100%,0 100%); background:linear-gradient(#ffdc828c,transparent); filter:blur(4px); opacity:0; transition:opacity 100ms linear; }
+#t-lamp .pool { position:absolute; left:14px; bottom:20px; width:132px; height:20px; border-radius:50%; background:#ffdc8240; filter:blur(6px); opacity:0; transition:opacity 100ms linear; }
+#t-lamp.lit .beam, #t-lamp.lit .pool { opacity:1; transition-delay:60ms; }
+#t-lamp .shadehead { position:absolute; left:50px; top:56px; width:60px; height:40px; background:#2b2a27; clip-path:polygon(22% 0,78% 0,100% 100%,0 100%); }
+#t-lamp .rim { position:absolute; left:52px; top:94px; width:56px; height:4px; border-radius:3px; background:#3a3833; }
+#t-lamp.lit .rim { background:#fff3c4; box-shadow:0 0 30px 8px #ffdc8cb3; }
+#t-lamp .stem { position:absolute; left:78px; top:96px; bottom:30px; width:4px; background:#2b2a27; }
+#t-lamp .base { position:absolute; left:56px; bottom:24px; width:48px; height:8px; border-radius:8px 8px 2px 2px; background:#2b2a27; }
+#t-lamp .cord { position:absolute; left:104px; top:92px; width:2px; height:2px; overflow:visible; pointer-events:none; }
+#t-lamp .cord path { fill:none; stroke:#8a8578; stroke-width:2; stroke-linecap:round; }
+#t-lamp .stage .pull { position:absolute; left:92px; top:126px; z-index:2; width:26px; height:36px; padding:6px 7px; border:0; background:none; border-radius:12px; touch-action:none; cursor:grab; }
+#t-lamp .pull i { display:block; width:12px; height:24px; border-radius:8px; background:#f3ead3; }
+#t-lamp .stage .pull:focus-visible { outline:2px solid #ffd873; }
+#t-lamp .cardx { position:absolute; z-index:1; right:12px; top:40px; width:132px; padding:14px 12px; border-radius:16px; background:#ffffff12; border:1px solid #ffffff1a; backdrop-filter:blur(12px); box-shadow:0 12px 30px #0006; color:#fff; text-align:left; opacity:0; filter:blur(10px); visibility:hidden; transition:opacity 280ms ease-out, filter 280ms ease-out, visibility 0s 280ms; }
+#t-lamp.lit .cardx { opacity:1; filter:none; visibility:visible; transition:opacity 280ms ease-out 150ms, filter 280ms ease-out 150ms; }
+#t-lamp .cardx strong { display:block; font-size:15px; }
+#t-lamp .cardx small { display:block; margin:2px 0 8px; font-size:9.5px; line-height:1.35; color:#c9c4b4; }
+#t-lamp .stage .cardx input { height:28px; margin-bottom:6px; padding:0 8px; border:1px solid #ffffff14; border-radius:7px; background:#2a2422; color:#fff; font-size:11px; }
+#t-lamp .stage .cardx button { width:100%; margin-top:2px; padding:7px; border-radius:7px; background:#f9f900; color:#141200; font:700 11.5px system-ui; }
+#t-lamp .fly { position:absolute; width:var(--s); height:var(--s); border-radius:50%; background:#ffea00; box-shadow:0 0 10px 3px #ffea0080; opacity:0; pointer-events:none; transition:opacity 500ms linear; }
+#t-lamp.lit .fly { opacity:.9; }
+#t-lamp .say { position:absolute; left:0; right:0; top:14px; text-align:center; font:500 11.5px system-ui; color:#8a867b; }
+#t-lamp.lit .say { visibility:hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  [id^="t-dock-"] .stage *, #t-lamp .stage, #t-lamp .stage * { animation:none !important; transition-duration:1ms !important; transition-delay:0ms !important; }
+  #t-press .b { transition:none; }
+  #t-press .b:active, #t-press .b.down { transform:none; background:#4a4740; }
+  #t-toggle .sw i { transition:none; }
+  #t-squash .sw { transition:background-color 100ms linear; }
+  #t-check path, #t-check input:checked + svg path { transition:none; }
+  #t-plusminus .ic i, #t-burger .ic i { transition:none; }
+  #t-segment .thumb, #t-dialstep .it, #t-row .hl, #t-row .stage button span { transition:none; }
+  #t-size .dots i, #t-size .art { transition:none; }
+  #t-expand .add, #t-expand .add i { transition:none !important; }
+  #t-search .chip, #t-search .shape, #t-search .go { transition:none !important; }
+  #t-slide.done .lb.ok { transition:none; }
+  #t-slide.done .dot, #t-loading [data-s="busy"] .spin { animation:none; }
+  #t-strike path, #t-strike .row[aria-pressed="true"] path, #t-strike .tx::after, #t-strike .row[aria-pressed="true"] .tx::after { transition:none; }
+  #t-fieldok path, #t-fieldok .below, #t-rewrite .old::after { transition:none; }
+  #t-loading .bg { transition:background-color 120ms linear; }
+  #t-loading .l { filter:none; transition:opacity 120ms linear; }
+}
+</style>
+<style>
+/* run 3 tiles, all scoped to .r3 */
+.r3 .box { font:600 14px/1.2 system-ui,sans-serif; color:#fff; user-select:none; }
+.r3 .box button { border:0; cursor:pointer; font:inherit; color:inherit; background:none; }
+.r3 button:focus-visible, .r3 .wheel:focus-visible { outline:2px solid #7aa2ff; outline-offset:3px; }
+.r3 .help { margin:10px 0 0; font-weight:500; font-size:12px; color:#9a9ea8; text-align:center; }
+.r3 .row { display:flex; align-items:center; gap:14px; padding:8px; border-radius:99px; background:#111; border:1px solid #343434; }
+.r3 .row .k { width:46px; height:46px; border-radius:50%; font-size:22px; background:#373737; transition:transform 200ms cubic-bezier(.2,.8,.3,1); }
+.r3 .row .plus { background:linear-gradient(180deg,#F4F4F4,#BDBDBD); color:#111; }
+.r3 .row .k:active, .r3 .row .k.down { transform:scale(.9); }
+.r3 .win { position:relative; width:52px; height:40px; overflow:hidden; font-size:32px; line-height:40px; text-align:center; }
+.r3 .win .num { position:absolute; inset:0; }
+.r3 .wheel { position:relative; width:130px; height:150px; overflow:hidden; border-radius:12px; border:1px solid #343434; background:#181818; touch-action:none; cursor:grab; }
+.r3 .band { position:absolute; left:8px; right:8px; top:57px; height:36px; border-radius:8px; background:#373737; }
+.r3 .reel { position:absolute; left:0; right:0; top:57px; transition:transform 150ms cubic-bezier(.2,.8,.3,1); }
+.r3 .reel span { display:block; height:36px; line-height:36px; text-align:center; font-size:22px; opacity:.3; transform:scale(.72); transition:opacity 150ms linear, transform 150ms ease-out; }
+.r3 .reel span.n1 { opacity:.55; transform:scale(.85); }
+.r3 .reel span.n0 { opacity:1; transform:none; }
+.r3 .col2 { display:grid; justify-items:center; }
+.r3 .track { position:relative; display:grid; grid-template-columns:repeat(4,56px); padding:4px; border-radius:12px; background:#111; border:1px solid #343434; }
+.r3 .track.two { grid-template-columns:repeat(2,86px); }
+.r3 .track .thumb { position:absolute; left:4px; top:4px; bottom:4px; width:56px; border-radius:9px; background:linear-gradient(180deg,#F4F4F4,#BDBDBD); transform-origin:left; transition:transform 150ms ease-out; }
+.r3 .track.two .thumb { width:86px; }
+.r3 .box .track button { position:relative; height:34px; transition:color 150ms linear; }
+.r3 .box .track button[aria-pressed="true"] { color:#111; }
+.r3 .field.still, .r3 .box .field { display:flex; align-items:baseline; justify-content:space-between; width:170px; padding:9px 14px; border-radius:10px; border:1px solid #373737; background:#242424; font-size:20px; }
+.r3 .field.still { margin-top:12px; }
+.r3 .field small { font-size:12px; color:#9a9ea8; }
+.r3 .entry { display:grid; justify-items:center; gap:8px; }
+.r3 .entry.open .val { background:#4b6fb8; border-radius:4px; }
+.r3 .pad { display:grid; grid-template-columns:repeat(3,54px); gap:4px; visibility:hidden; opacity:0; }
+.r3 .entry.open .pad { visibility:visible; opacity:1; }
+.r3 .box .pad button { height:25px; border-radius:7px; background:#272727; }
+.r3 .box .pad button.flash { background:#fff; color:#111; }
+.r3 .stock { display:grid; justify-items:center; }
+.r3 .cap { font-size:10.5px; letter-spacing:.1em; color:#9a9ea8; }
+.r3 .blocks { position:relative; display:flex; gap:5px; margin-top:34px; touch-action:none; }
+.r3 .box .blocks button { width:22px; height:62px; padding:0; border-radius:5px; background:#242424; border:1px solid #343434; transition:background-color 130ms linear; }
+.r3 .box .blocks button.f { background:linear-gradient(180deg,#F4F4F4,#BDBDBD); }
+.r3 .blocks output { position:absolute; left:0; bottom:70px; width:22px; height:22px; border-radius:6px; background:#fff; color:#111; font-size:12px; line-height:22px; text-align:center; transition:transform 130ms ease-out; }
+
+/* button hovers: .on is set on hover, focus, click and Replay */
+.r3 .bg { position:absolute; inset:0; }
+.r3 .hb { position:relative; display:flex; align-items:center; justify-content:center; padding:0; border:0; background:none; cursor:pointer; font:650 14px/1 system-ui,sans-serif; white-space:nowrap; }
+.r3 .hb span, .r3 .hb i { font-style:normal; }
+
+.r3 #t-r3-forward .hb { width:210px; height:54px; border-radius:8px; background:#131F2A; color:#fff; overflow:hidden; box-shadow:0 18px 24px -12px #0006; }
+.r3 #t-r3-forward .lime { position:absolute; left:6px; top:6px; bottom:6px; width:42px; border-radius:5px; background:#CBDE00; transition:left 200ms cubic-bezier(.2,.8,.3,1), top 200ms, bottom 200ms, width 200ms cubic-bezier(.2,.8,.3,1); }
+.r3 #t-r3-forward .on .lime { left:0; top:0; bottom:0; width:100%; transition-duration:250ms; }
+.r3 #t-r3-forward .t { position:relative; padding-left:36px; transition:opacity 180ms linear; }
+.r3 #t-r3-forward .on .t { opacity:0; }
+.r3 #t-r3-forward .chev { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-around; color:#131F2A; font-size:28px; opacity:0; transition:opacity 180ms linear; }
+.r3 #t-r3-forward .on .chev { opacity:1; }
+.r3 #t-r3-forward .on .chev i { animation:r3-chev 800ms linear infinite; animation-delay:calc(var(--i) * 80ms); }
+@keyframes r3-chev { 0%,60%,100% { opacity:.25 } 30% { opacity:1 } }
+
+.r3 #t-r3-liquid .hb { width:200px; height:48px; justify-content:flex-start; }
+.r3 #t-r3-liquid .goo { position:absolute; inset:-14px -30px; filter:url(#r3-goo); }
+.r3 #t-r3-liquid .goo i { position:absolute; top:14px; height:48px; border-radius:99px; background:#FBFBFB; }
+.r3 #t-r3-liquid .p { left:30px; width:150px; }
+.r3 #t-r3-liquid .c { left:170px; width:48px; transition:transform 250ms ease-in-out; }
+.r3 #t-r3-liquid .on .c { transform:translateX(24px); transition-duration:300ms; }
+.r3 #t-r3-liquid .t { position:relative; width:150px; text-align:center; color:#111; }
+.r3 #t-r3-liquid .a { position:absolute; left:140px; top:0; width:48px; line-height:48px; color:#111; font-size:19px; text-align:center; transition:transform 250ms ease-in-out; }
+.r3 #t-r3-liquid .on .a { transform:translateX(24px) rotate(45deg); transition-duration:300ms; }
+
+.r3 #t-r3-bouncy .hb { width:206px; height:46px; color:#fff; }
+.r3 #t-r3-bouncy .ar, .r3 #t-r3-bouncy .lb { position:absolute; left:0; top:0; height:46px; line-height:46px; text-align:center; border-radius:9px; background:#0037FE; transition:transform 300ms cubic-bezier(.34,1.56,.64,1); }
+.r3 #t-r3-bouncy .ar { width:46px; }
+.r3 #t-r3-bouncy .lb { width:156px; transform:translateX(50px); }
+.r3 #t-r3-bouncy .on .ar { transform:translateX(160px) scale(1.08); }
+.r3 #t-r3-bouncy .on .lb { transform:translateX(0) rotate(-4deg); }
+
+.r3 #t-r3-pixel .hb { width:200px; height:50px; justify-content:space-between; border:1px solid #222; color:#222; cursor:crosshair; }
+.r3 #t-r3-pixel .px { position:absolute; inset:0; display:grid; grid-template-columns:repeat(20,1fr); }
+.r3 #t-r3-pixel .px i { background:#222; opacity:0; transition:opacity 1ms linear var(--d); }
+.r3 #t-r3-pixel .on .px i { opacity:1; }
+.r3 #t-r3-pixel .t { position:relative; flex:1; text-align:center; transition:color 100ms linear 175ms; }
+.r3 #t-r3-pixel .a { position:relative; width:48px; line-height:48px; border-left:1px dashed #888; transition:color 100ms linear 175ms; }
+.r3 #t-r3-pixel .on .t, .r3 #t-r3-pixel .on .a { color:#F3F3EC; }
+
+.r3 #t-r3-bud .hb { width:200px; height:46px; color:#fff; }
+.r3 #t-r3-bud .pl, .r3 #t-r3-bud .ci { position:absolute; top:0; height:46px; line-height:46px; border-radius:99px; background:#0F0E13; text-align:center; transition:transform 150ms ease-out; }
+.r3 #t-r3-bud .pl { left:25px; width:150px; z-index:1; }
+.r3 #t-r3-bud .ci { left:129px; width:46px; transform:scale(.6); }
+.r3 #t-r3-bud .on .pl { transform:translateX(-25px); transition-duration:280ms; }
+.r3 #t-r3-bud .on .ci { transform:translateX(25px); transition-duration:280ms; }
+
+.r3 #t-r3-swap .hb { width:202px; height:46px; color:#111; }
+.r3 #t-r3-swap .pl { position:absolute; left:0; top:0; width:150px; line-height:46px; border-radius:99px; background:#fff; transition:transform 250ms ease-in-out; }
+.r3 #t-r3-swap .cl, .r3 #t-r3-swap .cr { position:absolute; top:0; width:46px; line-height:46px; border-radius:50%; background:#D4D200; font-size:18px; transition:transform 250ms ease-in-out; }
+.r3 #t-r3-swap .cr { right:0; }
+.r3 #t-r3-swap .cl { left:0; transform:scale(0); }
+.r3 #t-r3-swap .on .pl { transform:translateX(52px); }
+.r3 #t-r3-swap .on .cr { transform:scale(0); }
+.r3 #t-r3-swap .on .cl { transform:none; }
+
+.r3 #t-r3-shift .hb { width:200px; height:48px; border-radius:99px; background:#2E2E2Ae6; border:1px solid #fff2; color:#fff; overflow:hidden; }
+.r3 #t-r3-shift .t, .r3 #t-r3-shift .a1, .r3 #t-r3-shift .a2 { position:absolute; transition:transform 200ms ease-out, opacity 200ms ease-out; }
+.r3 #t-r3-shift .t { transform:translateX(-10px); }
+.r3 #t-r3-shift .a2 { right:38px; }
+.r3 #t-r3-shift .a1 { left:38px; transform:translateX(-50px); opacity:0; }
+.r3 #t-r3-shift .on .t { transform:translateX(12px); }
+.r3 #t-r3-shift .on .a1 { transform:none; opacity:1; }
+.r3 #t-r3-shift .on .a2 { transform:translateX(50px); opacity:0; }
+
+.r3 #t-r3-roll .hb { width:170px; height:46px; border-radius:99px; background:#7CB65A; color:#10200a; transition:background-color 200ms ease-in-out, transform 200ms ease-in-out; }
+.r3 #t-r3-roll .hb.on { background:#F2D146; transform:scale(1.03); }
+.r3 #t-r3-roll .clip { display:block; height:18px; overflow:hidden; }
+.r3 #t-r3-roll .r { display:block; height:18px; line-height:18px; transition:transform 200ms ease-in-out; }
+.r3 #t-r3-roll .on .r { transform:translateY(-100%); }
+
+.r3 #t-r3-glass .hb { width:200px; height:50px; border-radius:14px; background:#ffffff1f; backdrop-filter:blur(10px) saturate(150%); border:1px solid #ffffff33; box-shadow:0 10px 24px #0003; color:#fff; }
+.r3 #t-r3-glass .ic, .r3 #t-r3-glass .t, .r3 #t-r3-glass .a { position:absolute; transition:transform 200ms ease-out, opacity 200ms ease-out; }
+.r3 #t-r3-glass .ic { left:28px; font-size:17px; }
+.r3 #t-r3-glass .t { transform:translateX(12px); }
+.r3 #t-r3-glass .a { right:28px; opacity:0; transform:translateX(12px); }
+.r3 #t-r3-glass .on .ic { opacity:0; }
+.r3 #t-r3-glass .on .t { transform:translateX(-12px); }
+.r3 #t-r3-glass .on .a { opacity:1; transform:none; }
+
+.r3 #t-r3-viewfinder .hb { width:200px; height:50px; background:#FEFAF7; color:#31231B; transition:background-color 200ms ease-out; gap:12px; }
+.r3 #t-r3-viewfinder .hb.on { background:#e9e4e0; }
+.r3 #t-r3-viewfinder .br { position:absolute; width:10px; height:10px; border:0 solid #c9a37e; transition:transform 200ms ease-out; }
+.r3 #t-r3-viewfinder .tl { left:4px; top:4px; border-width:2px 0 0 2px; }
+.r3 #t-r3-viewfinder .tr { right:4px; top:4px; border-width:2px 2px 0 0; }
+.r3 #t-r3-viewfinder .bl { left:4px; bottom:4px; border-width:0 0 2px 2px; }
+.r3 #t-r3-viewfinder .brr { right:4px; bottom:4px; border-width:0 2px 2px 0; }
+.r3 #t-r3-viewfinder .on .tl { transform:translate(-9px,-9px); }
+.r3 #t-r3-viewfinder .on .tr { transform:translate(9px,-9px); }
+.r3 #t-r3-viewfinder .on .bl { transform:translate(-9px,9px); }
+.r3 #t-r3-viewfinder .on .brr { transform:translate(9px,9px); }
+.r3 #t-r3-viewfinder .sweep { position:absolute; inset:0; background:linear-gradient(100deg,transparent 40%,#c9a37e55 50%,transparent 60%) no-repeat; background-size:300% 100%; background-position:100% 0; }
+.r3 #t-r3-viewfinder .on .sweep { background-position:0 0; transition:background-position 200ms ease-out; }
+.r3 #t-r3-viewfinder .arw { position:relative; display:block; width:18px; height:18px; overflow:hidden; }
+.r3 #t-r3-viewfinder .arw span { position:absolute; left:0; top:0; line-height:18px; transition:transform 200ms ease-out; }
+.r3 #t-r3-viewfinder .arw span + span { transform:translateX(-22px); }
+.r3 #t-r3-viewfinder .on .arw span { transform:translateX(22px); }
+.r3 #t-r3-viewfinder .on .arw span + span { transform:none; }
+
+.r3 #t-r3-dock .hb { width:204px; height:48px; color:#25180E; }
+.r3 #t-r3-dock .pl { position:absolute; left:0; top:0; width:100%; height:48px; border-radius:99px; background:#EDCAB3; clip-path:inset(0 56px 0 0 round 99px); transition:clip-path 380ms ease-in-out; }
+.r3 #t-r3-dock .on .pl { clip-path:inset(0 0 0 0 round 99px); }
+.r3 #t-r3-dock .t { position:absolute; left:0; width:148px; text-align:center; }
+.r3 #t-r3-dock .ci { position:absolute; right:0; top:0; width:48px; line-height:48px; border-radius:50%; background:#4E3124; color:#fff; transition:transform 380ms ease-in-out; }
+.r3 #t-r3-dock .on .ci { transform:translateX(-5px) scale(.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .r3 .tile .stage * { transition-duration:1ms !important; transition-delay:0ms !important; animation:none !important; }
+}
+</style>
+</head>
+<body>
+<section class="intro"><h1>Controls &amp; forms</h1><p>Buttons, switches, pickers, confirms and form feedback. Each one is a real control: click it or reach it with Tab and use Space, Enter or the arrow keys.</p></section>
+
+<section class="group">
+  <h2>Press and toggle</h2><p>Short answers, mostly 80 to 300 ms.</p>
+  <div class="grid">
+    <article class="tile" id="t-press" data-tags="button press scale tap">
+      <div class="stage"><button class="b" type="button">Save changes</button><span class="hint">hold</span></div>
+      <footer class="namebox"><b>Button press scale</b><span>Scales to 0.96 while held. ~90 ms down, ~80 ms up.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-toggle" data-tags="switch toggle">
+      <div class="stage"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Sync"><i></i></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Toggle (plain)</b><span>Knob slides, track colour crossfades. ~130 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-squash" data-tags="switch squishy stretch toggle">
+      <div class="stage"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Night mode"><span class="shade"><span class="knob"></span></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Toggle squash</b><span>Knob stretches ~1.9x, holds, trailing edge follows. ~580 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-check" data-tags="checkbox tick">
+      <div class="stage"><label><input type="checkbox"><svg viewBox="0 0 22 22" aria-hidden="true"><path pathLength="1" d="M5.5 11.5l4 4 7-8"/></svg>Email me the digest</label><span class="hint">click or Space</span></div>
+      <footer class="namebox"><b>Checkbox draw</b><span>Box fills ~100 ms, then the tick draws ~150 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-radio" data-tags="radio selection fade">
+      <div class="stage"><fieldset><legend class="sr">Delivery</legend>
+        <label><input type="radio" name="rd" checked>Pick up</label><label><input type="radio" name="rd">Courier</label><label><input type="radio" name="rd">Post</label>
+      </fieldset><span class="hint">click or arrows</span></div>
+      <footer class="namebox"><b>Radio crossfade</b><span>Selection fades in place, no travelling dot. ~150 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-slider" data-tags="range thumb slider">
+      <div class="stage"><div class="col"><output>20</output><input type="range" min="0" max="100" value="20" aria-label="Volume"></div><span class="hint">drag or arrows</span></div>
+      <footer class="namebox"><b>Slider thumb</b><span>Ring thumb and fill glide ~400 ms when set by code.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-stepper" data-tags="quantity plus minus number roll">
+      <div class="stage"><div class="st" role="group" aria-label="Guests"><button type="button" data-d="-1" aria-label="Fewer">−</button><div class="num" aria-live="polite"><span>2</span></div><button type="button" data-d="1" aria-label="More">+</button></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Stepper</b><span>Number rolls vertically between fixed buttons. ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-plusminus" data-tags="faq accordion icon morph">
+      <div class="stage"><button class="q" type="button" aria-expanded="false">Can I move my booking?<span class="ic" aria-hidden="true"><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Plus-to-minus morph</b><span>Vertical bar folds flat onto the other. ~140 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-burger" data-theme="dark" data-tags="menu hamburger hover short burger">
+      <div class="stage"><button class="m" type="button"><span class="ic" aria-hidden="true"><i></i><i></i></span><span class="tx">MENU</span></button><span class="hint">hover or focus</span></div>
+      <footer class="namebox"><b>Burger shorten</b><span>Top line shortens to ~70%, label dims. ~150 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Selection</h2><p>Show what changed by moving the marker to it.</p>
+  <div class="grid">
+    <article class="tile" id="t-tabpill" data-tags="tabs indicator">
+      <div class="stage"><div class="seg" role="group" aria-label="View"><i class="pill"></i><button type="button" aria-pressed="true">Overview</button><button type="button" aria-pressed="false">Tasks</button><button type="button" aria-pressed="false">Activity</button></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Sliding tab pill</b><span>Position and width move together. ~270 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-stretchy" data-tags="gliding tab elastic segmented">
+      <div class="stage"><div class="seg" role="group" aria-label="Range"><i class="pill"></i><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">Month</button><button type="button" aria-pressed="false">Year</button></div><span class="hint">click a far item</span></div>
+      <footer class="namebox"><b>Stretchy pill (Gliding tab)</b><span>Front edge ~300 ms, back starts 300 ms later, ~500 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-segment" data-tags="interruptible retarget segment thumb">
+      <div class="stage"><fieldset class="seg"><legend class="sr">Plan length</legend><i class="thumb"></i>
+        <label><input type="radio" name="sg" checked>Week</label><label><input type="radio" name="sg">Month</label><label><input type="radio" name="sg">Year</label></fieldset><span class="hint">click fast, or arrows</span></div>
+      <footer class="namebox"><b>Segmented control (interruptible)</b><span>Thumb retargets mid-flight. ~200 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-float" data-theme="dark" data-tags="floating pill tab bar capsule">
+      <div class="stage"><div class="seg" role="group" aria-label="Sections"><i class="pill"></i>
+        <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button>
+        <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M15 5l5 14"/></svg>Library</button>
+        <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Search</button></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Floating highlight (Floating pill)</b><span>Capsule glides inside a detached bar. ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-size" data-tags="option picker dots digit roll">
+      <div class="stage"><div class="wrap"><div class="dots" role="group" aria-label="Print size"></div><div class="txt" aria-live="polite"></div><div class="art" aria-hidden="true"></div></div><span class="hint">click a dot</span></div>
+      <footer class="namebox"><b>Pick a size (option picker)</b><span>Dot stretches to a pill, changed digits roll. ~220 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dialstep" data-tags="rotary list curve">
+      <div class="stage"><div class="list"><span class="mark" aria-hidden="true"></span></div><span class="hint">click an item</span></div>
+      <footer class="namebox"><b>Dial step</b><span>List moves one ~48 px step up a curve. ~300 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dial" data-theme="dark" data-tags="knob radial rotary">
+      <div class="stage"><div class="dial"><svg viewBox="0 0 160 160" aria-hidden="true"><g class="ticks"></g><circle class="kn" r="9"/></svg><output></output><input class="sr" type="range" min="0" max="100" value="55" aria-label="Warmth"></div><span class="hint">drag or arrows</span></div>
+      <footer class="namebox"><b>Turn the dial</b><span>Knob, ~270° ticks and number locked. Sweep ~1.6 s.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Expand and confirm</h2><p>Open on intent, or ask for a longer gesture before acting.</p>
+  <div class="grid">
+    <article class="tile" id="t-expand" data-tags="expanding button fab pill">
+      <div class="stage"><button class="add" type="button"><i aria-hidden="true"></i><b>New project</b></button><span class="hint">hover or Tab</span></div>
+      <footer class="namebox"><b>Expanding button</b><span>Circle widens to a pill. ~180 ms open, ~150 ms close.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-search" data-tags="search unroll expand field">
+      <div class="stage"><div class="bar">
+        <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M6 17V11a6 6 0 0112 0v6zM10 20h4"/></svg></span>
+        <div class="field"><span class="shape"></span><button class="go" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button><input type="text" placeholder="Search" aria-label="Search text" autocomplete="off"></div>
+        <span class="chip r" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><circle cx="12" cy="9" r="4"/><path d="M5 20c1-4 13-4 14 0"/></svg></span>
+      </div><span class="hint">click, Esc closes</span></div>
+      <footer class="namebox"><b>Search expand (Search unroll)</b><span>Icon widens to a field, neighbours part. ~550 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-hold" data-tags="hold to confirm destructive">
+      <div class="stage"><div class="col"><button class="h" type="button"><i aria-hidden="true"></i><span>Hold to delete</span></button><p class="small" role="status">Release early to cancel.</p><button class="undo" type="button" hidden>Restore</button></div><span class="hint">hold, or Space/Enter</span></div>
+      <footer class="namebox"><b>Hold to delete</b><span>Fill ~2.3 s linear, drains ~500 ms on release.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-slide" data-tags="slide to post swipe confirm">
+      <div class="stage"><div class="col"><div class="track"><span class="fill"></span><span class="lb go">Slide to post</span><span class="lb ok" aria-hidden="true">Posted</span><button class="knob" type="button" aria-label="Slide to post. Drag, or press Enter"><span aria-hidden="true">→</span><span aria-hidden="true">✓</span></button></div><p class="small sub" role="status"><i class="dot"></i><span class="when">Tonight, 9:00 pm</span></p></div><span class="hint">drag, or Enter</span></div>
+      <footer class="namebox"><b>Slide to confirm (Slide to post)</b><span>Knob and fill travel ~480 ms, label wipes in.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-row" data-theme="dark" data-tags="table hover highlight inset">
+      <div class="stage"><div class="tbl"><span class="hl"></span>
+        <button type="button" aria-pressed="true"><span>Studio</span><span>from 420</span></button><button type="button" aria-pressed="false"><span>One room</span><span>from 610</span></button><button type="button" aria-pressed="false"><span>Two rooms</span><span>from 840</span></button></div><span class="hint">hover or press</span></div>
+      <footer class="namebox"><b>Row inset</b><span>Highlight slides, text steps in ~12 px. ~150 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-strike" data-tags="checklist check it off todo">
+      <div class="stage"><div class="list">
+        <button class="row" type="button" aria-pressed="false"></button><button class="row" type="button" aria-pressed="false"></button><button class="row" type="button" aria-pressed="false"></button>
+        <div class="count" aria-live="polite"><span class="roll"><span>0</span></span>/3</div></div><span class="hint">click a task</span></div>
+      <footer class="namebox"><b>Checklist strike (Check it off)</b><span>Ring cue, ~300 ms hold, then tick and strike ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-timer" data-tags="countdown time a pose reset">
+      <div class="stage"><div class="card"><div class="time" role="timer" aria-label="Time left"></div><div class="bar"><i></i></div><div class="foot"><span class="st" role="status">Ready</span><button type="button" aria-label="Start timer"></button></div></div><span class="hint">press play</span></div>
+      <footer class="namebox"><b>Timer reset (Time a pose)</b><span>Digits roll ~200 ms; bar drains back ~220 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Form feedback</h2><p>Keep submit enabled, take people to the problem and say how to fix it.</p>
+  <div class="grid">
+    <article class="tile" id="t-submit" data-tags="enabled submit scroll to first error focus disabled">
+      <div class="stage"><div class="wrap"><span class="badge" role="status">1 field to fix</span>
+        <form novalidate>
+          <div class="line"><span>Herb box</span><span>24.00</span></div>
+          <div class="f"><label for="sb-tel">Phone (10 digits)</label><input id="sb-tel" inputmode="numeric" autocomplete="off" value="98765432" aria-describedby="sb-msg"><p class="msg" id="sb-msg"></p></div>
+          <div class="line"><span>Soil refill</span><span>6.50</span></div><div class="line"><span>Courier</span><span>4.00</span></div><div class="line"><span>Total</span><span>34.50</span></div>
+          <button class="send">Place order</button>
+        </form></div><span class="hint">press Place order</span></div>
+      <footer class="namebox"><b>Scroll to first error</b><span>Submit stays enabled; ~450 ms scroll, then focus.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-rewrite" data-tags="inline error message digits missing">
+      <div class="stage"><div class="col"><input inputmode="numeric" autocomplete="off" value="98765432" aria-label="Phone, 10 digits" aria-describedby="rw-msg"><div class="msgs"><p class="old">Invalid phone</p><p class="new" id="rw-msg" role="status"></p></div><button type="button">Check number</button></div><span class="hint">check, then type</span></div>
+      <footer class="namebox"><b>Inline error that rewrites</b><span>"2 digits missing" fades in ~200 ms, old one dims.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-slots" data-tags="format hint ghost digits phone">
+      <div class="stage"><div class="col"><div class="box"><input inputmode="numeric" autocomplete="off" maxlength="10" value="98765432" aria-label="Phone, 10 digits" aria-describedby="sl-msg"><span class="ghost" aria-hidden="true"></span></div><p class="small msg" id="sl-msg" role="status"></p></div><span class="hint">type digits</span></div>
+      <footer class="namebox"><b>Missing-digit slots</b><span>One empty box per missing digit. ~200 ms after ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-fieldok" data-tags="success check green ring valid">
+      <div class="stage"><div class="col"><label for="ok-in">Door code</label><div class="box"><input id="ok-in" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="ok-hn"><span class="ring"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg></div><p class="small hn" id="ok-hn">Type 4 digits</p><p class="small below">Used by the courier only.</p><span class="sr" role="status"></span></div><span class="hint">type 4 digits</span></div>
+      <footer class="namebox"><b>Field success check</b><span>Tick ~200 ms, green ring holds ~500 ms, hint closes.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-loading" data-tags="spinner done place order submit state">
+      <div class="stage"><div><button class="b" type="button" data-s="idle"><span class="bg"></span><span class="l a">Place order</span><span class="l c" aria-hidden="true"><span class="spin"></span>Placing..</span><span class="l d" aria-hidden="true">✓ Done</span></button><span class="sr" role="status"></span></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Button loading to success</b><span>Label and colour swap ~150 ms; load ~300 ms in demo.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-ripple" data-theme="dark" data-tags="tap ring feedback">
+      <div class="stage"><button class="pad" type="button">Tap anywhere · <span class="n">0</span><span class="rp"></span></button><span class="hint">tap</span></div>
+      <footer class="namebox"><b>Tap ripple</b><span>Thin ring grows ~90 px from the tap and fades. ~350 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-shake" data-tags="wrong code reject">
+      <div class="stage"><form class="col" novalidate><div class="row"><input inputmode="numeric" autocomplete="off" maxlength="4" value="1234" aria-label="Unlock code (2580)"><button>Unlock</button></div><div class="res" role="status"><i aria-hidden="true">✕</i><span>Code is 2580</span></div></form><span class="hint">press Unlock</span></div>
+      <footer class="namebox"><b>Error shake</b><span>Right, left, right, dying away. ~4 px, ~400 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-focus" data-tags="focus visible outline keyboard tab">
+      <div class="stage"><div class="col"><input aria-label="Name" placeholder="Name"><button type="button">Continue</button><a href="#t-focus">Need help?</a></div><span class="hint">click in, press Tab</span></div>
+      <footer class="namebox"><b>Focus ring</b><span>3 px rounded outline that jumps instantly.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Dock and toolbar</h2><p>Eight dock interactions: motion, expansion, feedback and customisation.</p>
+  <div class="grid">
+    <article class="tile" id="t-dock-magnet" data-theme="dark" data-tags="magnify hover dock macos">
+      <div class="stage"><div class="dk"><button class="ico" type="button" aria-label="Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><em class="tip" style="font-style:normal">Apps</em></button><button class="ico" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><em class="tip" style="font-style:normal">Search</em></button><button class="ico" type="button" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><em class="tip" style="font-style:normal">Files</em></button><button class="ico" type="button" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12"/><circle cx="6" cy="17" r="3"/><circle cx="16" cy="15" r="3"/></svg><em class="tip" style="font-style:normal">Music</em></button><button class="ico" type="button" aria-label="Photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/></svg><em class="tip" style="font-style:normal">Photos</em></button></div><span class="hint">sweep across</span></div>
+      <footer class="namebox"><b>Magnetic dock</b><span>Icon under the pointer grows to ~1.45x and lifts; neighbours follow.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-spring" data-theme="dark" data-tags="open window launcher folder">
+      <div class="stage"><div class="wrap"><div class="win"><em>&#9679;&#9679;&#9679;</em>Files<u></u><u></u></div><div class="dk"><button class="ico" type="button" aria-label="Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button class="ico" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button><button class="ico launch" type="button" aria-label="Files" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></button><button class="ico" type="button" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l10-2v12"/><circle cx="6" cy="17" r="3"/><circle cx="16" cy="15" r="3"/></svg></button><button class="ico" type="button" aria-label="Photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 5"/></svg></button></div></div><span class="hint">click the folder</span></div>
+      <footer class="namebox"><b>Spring launch</b><span>Folder lights and lifts ~20 px as a window grows out of the dock. ~220 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-island" data-theme="dark" data-tags="now playing pill morph music">
+      <div class="stage"><button class="isle" type="button" aria-expanded="true" aria-label="Now playing: collapse or expand"><i class="disc"></i><span class="txt">Studio Sessions<small>Now playing</small></span><i class="pz"></i><span class="prog"><i></i></span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Dynamic island</b><span>Capsule collapses ~900 ms to an equaliser, expands ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-search" data-theme="dark" data-tags="search expand typewriter">
+      <div class="stage"><div class="field"><button type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button><span class="typed" aria-live="polite"></span><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Quick search</b><span>Square button widens to a field ~600 ms, then types ~200 ms a letter.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-active" data-theme="dark" data-tags="sliding pill tab selected">
+      <div class="stage"><div class="dk" role="group" aria-label="View"><i class="pillx"></i><i class="under"></i><button class="ico" type="button" aria-label="Grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button class="ico" type="button" aria-label="Folder" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></button><button class="ico" type="button" aria-label="Light" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/></svg></button></div><span class="hint">click an icon</span></div>
+      <footer class="namebox"><b>Active indicator</b><span>One square and an underline slide to the chosen icon. ~200 ms a step.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-expand" data-theme="dark" data-tags="collapse format bold toolbar">
+      <div class="stage"><div class="dk" role="toolbar" aria-label="Format"><button class="ico" type="button" aria-label="Bold, shows or hides the toolbar" aria-expanded="true">B</button><button class="ico" type="button" aria-label="Italic"><i>I</i></button><button class="ico" type="button" aria-label="Underline"><u>U</u></button><button class="ico" type="button" aria-label="Link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 11l-3 3a3 3 0 0 0 4 4l3-3M15 13l3-3a3 3 0 0 0-4-4l-3 3"/></svg></button></div><span class="hint">click B</span></div>
+      <footer class="namebox"><b>Expanding toolbar</b><span>Bar closes to B, buttons leaving right to left. ~800 ms each way.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-reorder" data-theme="dark" data-tags="drag sort dock">
+      <div class="stage"><div class="dk"></div><span class="hint">drag (or arrows)</span></div>
+      <footer class="namebox"><b>Reorder icons</b><span>Held icon lifts and lights; others slide ~200 ms to open a gap.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-dock-pin" data-theme="dark" data-tags="drag to pin slot badge">
+      <div class="stage"><div class="wrap"><button class="ico doc" type="button" aria-label="Notes file. Drag to the empty slot, or press Enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><em class="badge" style="font-style:normal">&#10003;</em></button><div class="dk"><button class="ico" type="button" aria-label="Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button class="ico" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button><button class="ico" type="button" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></button><span class="slot" aria-hidden="true">+</span></div></div><span class="hint">drag the file down</span></div>
+      <footer class="namebox"><b>Pin shortcut</b><span>Drag a file into the + slot; it snaps in and a check pops.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Light switch</h2><p>A login page you turn on by pulling a string.</p>
+  <div class="grid">
+    <article class="tile" id="t-lamp" data-theme="dark" data-tags="lamp pull cord login switch light">
+      <div class="stage"><div class="room"><div class="glow"></div><p class="say">Pull the string to turn on the login form</p><div class="beam"></div><div class="pool"></div><div class="stem"></div><div class="base"></div><div class="shadehead"></div><div class="rim"></div><svg class="cord" aria-hidden="true"><path d="M0 0L0 40"/></svg><button class="pull" type="button" role="switch" aria-checked="false" aria-label="Lamp pull string"><i></i></button><form class="cardx" novalidate><strong>Welcome back</strong><small>Enter your details to access your account</small><input type="text" placeholder="Username" aria-label="Username" autocomplete="off"><input type="text" placeholder="Email address" aria-label="Email address" autocomplete="off"><input type="password" placeholder="Password" aria-label="Password" autocomplete="off"><button>Sign in</button></form></div><span class="hint">pull the string down</span></div>
+      <footer class="namebox"><b>Pull-string light switch login</b><span>Pull past ~30 px; room warms ~800 ms, card sharpens ~280 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group r3">
+  <h2>New</h2><p>Six quantity selectors and eleven button hovers. Timings are estimates.</p>
+  <div class="grid">
+    <article class="tile" id="t-r3-stepper" data-tags="quantity stepper number roll" data-theme="dark">
+      <div class="stage"><div class="box row"><button type="button" class="k minus" aria-label="Decrease">&#8722;</button><span class="win" aria-live="polite"><span class="num">2</span></span><button type="button" class="k plus" aria-label="Increase">+</button></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Tactile Stepper</b><span>Press ~200 ms; digit rolls out of a window ~150 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-picker" data-tags="quantity wheel picker swipe" data-theme="dark">
+      <div class="stage"><div class="box wheel" tabindex="0" role="spinbutton" aria-label="Quantity" aria-valuemin="1" aria-valuemax="12" aria-valuenow="2"><i class="band"></i><div class="reel"></div></div><span class="hint">drag or scroll</span></div>
+      <footer class="namebox"><b>Scroll Picker</b><span>Wheel under a fixed band; ~150 ms a step, decelerates and snaps (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-presets" data-tags="quantity segmented preset slide" data-theme="dark">
+      <div class="stage"><div class="box col2"><div class="track"><i class="thumb"></i><button type="button" aria-pressed="true">3</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="false">24</button></div><p class="help" aria-live="polite">3 units selected</p></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Quick Presets</b><span>White tile slides to the preset ~150 ms ease-out (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-entry" data-tags="quantity keypad input" data-theme="dark">
+      <div class="stage"><div class="box entry"><button type="button" class="field" aria-expanded="false"><span class="val">12</span><small>pcs</small></button><div class="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="del">&#9003;</button><button type="button" data-k="0">0</button><button type="button" data-k="ok">&#10003;</button></div></div><span class="hint">click the field</span></div>
+      <footer class="namebox"><b>Direct Entry</b><span>Inline keypad; key flashes white ~200 ms, instant value swap (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-stock" data-tags="quantity block meter drag" data-theme="dark">
+      <div class="stage"><div class="box stock"><small class="cap">8 AVAILABLE</small><div class="blocks"><output>8</output><button type="button" aria-label="Select 1"></button><button type="button" aria-label="Select 2"></button><button type="button" aria-label="Select 3"></button><button type="button" aria-label="Select 4"></button><button type="button" aria-label="Select 5"></button><button type="button" aria-label="Select 6"></button><button type="button" aria-label="Select 7"></button><button type="button" aria-label="Select 8"></button></div><p class="help" aria-live="polite">8 selected / 8 available</p></div><span class="hint">click or drag</span></div>
+      <footer class="namebox"><b>Stock Selector</b><span>Blocks fill one by one, bubble follows; ~130 to 200 ms each (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-unit" data-tags="quantity unit toggle" data-theme="dark">
+      <div class="stage"><div class="box col2"><div class="track two"><i class="thumb"></i><button type="button" aria-pressed="true">Pieces</button><button type="button" aria-pressed="false">Cases</button></div><div class="field still"><span class="val">24</span><small>pcs</small></div><p class="help">24 pieces, 12 per case</p></div><span class="hint">click</span></div>
+      <footer class="namebox"><b>Case &amp; Unit</b><span>Thumb stretches as it slides ~150 ms ease-out (estimate); conversion stays.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-forward" data-tags="chevrons fill expand button hover">
+      <div class="stage"><div class="bg" style="background:#D5E5F7"></div><button type="button" class="hb"><span class="lime"></span><span class="chev" aria-hidden="true"><i style="--i:0">&#8250;</i><i style="--i:1">&#8250;</i><i style="--i:2">&#8250;</i><i style="--i:3">&#8250;</i><i style="--i:4">&#8250;</i><i style="--i:5">&#8250;</i><i style="--i:6">&#8250;</i><i style="--i:7">&#8250;</i></span><span class="t">Book a call</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Fast forward button</b><span>Lime tile stretches over the button ~250 ms, chevrons run; back ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-liquid" data-tags="gooey detach button hover">
+      <div class="stage"><div class="bg" style="background:#161616"></div><button type="button" class="hb"><span class="goo" aria-hidden="true"><i class="p"></i><i class="c"></i></span><span class="t">Explore more</span><span class="a">&#8599;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Liquid arrow button</b><span>Gooey neck stretches and snaps ~300 ms in, ~250 ms back, ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-bouncy" data-tags="spring tilt side swap button hover">
+      <div class="stage"><div class="bg" style="background:#F1F1F1"></div><button type="button" class="hb"><span class="ar">&#8594;</span><span class="lb">See the team</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Bouncy button</b><span>Arrow and label swap sides, label tilts ~4&#176;, ~300 ms springy (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-pixel" data-tags="pixel mask dissolve button hover">
+      <div class="stage"><div class="bg" style="background:#F3F3EC"></div><button type="button" class="hb"><span class="px" aria-hidden="true"></span><span class="t">View work</span><span class="a">&#8594;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Pixel dissolve button</b><span>Random square pixels fill ~350 ms, drain ~350 ms, stepped.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-bud" data-tags="bud circle button hover">
+      <div class="stage"><div class="bg" style="background:#FAF9FE"></div><button type="button" class="hb"><span class="pl">Discover now</span><span class="ci">&#8594;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Arrow reveal button</b><span>Circle buds off the right, pill shifts left; ~250 to 300 ms in, ~150 ms out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-swap" data-tags="side swap circle button hover">
+      <div class="stage"><div class="bg" style="background:#F35107"></div><button type="button" class="hb"><span class="cl">&#8594;</span><span class="pl">Get started</span><span class="cr">&#8599;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Side swap button</b><span>Right circle shrinks, left one grows, pill slides; ~250 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-shift" data-tags="arrow loop button hover">
+      <div class="stage"><div class="bg" style="background:linear-gradient(135deg,#121208,#1F231A)"></div><button type="button" class="hb"><span class="a1">&#8594;</span><span class="t">Join for free</span><span class="a2">&#8594;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Arrow shift button</b><span>Arrow exits right as a new one enters before the label, ~200 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-roll" data-tags="text rollover button hover">
+      <div class="stage"><div class="bg" style="background:linear-gradient(135deg,#3F1707,#5E320A)"></div><button type="button" class="hb"><span class="clip"><span class="r">Read more</span><span class="r" aria-hidden="true">Read more</span></span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Rollover button</b><span>Label rolls inside the pill, green to yellow, ~200 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-glass" data-tags="glass icon swap button hover">
+      <div class="stage"><div class="bg" style="background:linear-gradient(120deg,#163E88,#1B2168 55%,#433E7A)"></div><button type="button" class="hb"><span class="ic" aria-hidden="true">&#9635;</span><span class="t">Download app</span><span class="a">&#8594;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Liquid glass button</b><span>Left icon fades, label slides, arrow enters; ~200 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-viewfinder" data-tags="corner brackets button hover">
+      <div class="stage"><div class="bg" style="background:linear-gradient(135deg,#31231B,#A35942)"></div><button type="button" class="hb"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><span class="sweep"></span><span class="t">Open gallery</span><span class="arw"><span>&#8594;</span><span>&#8594;</span></span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Viewfinder button</b><span>Corner brackets step outside, light sweep, arrow replaced; ~200 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-dock" data-tags="dock merge button hover">
+      <div class="stage"><div class="bg" style="background:#25180E"></div><button type="button" class="hb"><span class="pl"></span><span class="t">Say hello</span><span class="ci">&#8594;</span></button><span class="hint">hover or click</span></div>
+      <footer class="namebox"><b>Dock button</b><span>Arrow circle slides into the pill as it widens, ~350 to 400 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<footer class="end">Timings, easings and colours are estimates.</footer>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>/* this page's behaviour */
+(() => {
+const T = id => document.getElementById(id);
+const q = (id, sel) => T(id).querySelector(sel);
+const qa = (id, sel) => [...T(id).querySelectorAll(sel)];
+const rm = () => Gallery.reduce();
+const R = (id, fn) => Gallery.onReplay(T(id), fn);
+const OUT = 'cubic-bezier(.2,.8,.3,1)';
+const bag = {};                                   // per-tile timers, cleared on every new run
+const wipe = k => { (bag[k] || []).forEach(clearTimeout); bag[k] = []; };
+const at = (k, ms, fn) => (bag[k] ||= []).push(setTimeout(fn, ms));
+const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const frames = {};
+function tween(key, ms, step, done) {
+  cancelAnimationFrame(frames[key]);
+  if (rm() || !ms) { step(1); done && done(); return; }
+  const t0 = performance.now();
+  frames[key] = requestAnimationFrame(function f(now) {
+    const p = Math.min(1, Math.max(0, (now - t0) / ms));
+    step(p);
+    if (p < 1) frames[key] = requestAnimationFrame(f); else done && done();
+  });
+}
+function roll(el, ms, dir = 1) {                  // new text comes from below (dir 1) or above
+  if (!rm()) el.animate([{ transform:`translateY(${dir * 100}%)`, filter:'blur(3px)', opacity:0 }, { transform:'none', filter:'none', opacity:1 }], { duration:ms, easing:OUT });
+}
+function flash(el, cls, ms, k) { wipe(k); el.classList.add(cls); at(k, ms, () => el.classList.remove(cls)); }
+
+/* 1 press */
+const press = q('t-press', '.b');
+press.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') press.classList.add('down'); });
+['keyup', 'blur'].forEach(t => press.addEventListener(t, () => press.classList.remove('down')));
+R('t-press', () => flash(press, 'down', 260, 'press'));
+
+/* 2 + 3 toggles */
+const flip = el => el.setAttribute('aria-checked', String(el.getAttribute('aria-checked') !== 'true'));
+const plain = q('t-toggle', '.sw');
+plain.addEventListener('click', () => flip(plain));
+R('t-toggle', () => plain.click());
+
+const squash = q('t-squash', '.sw'), knob = q('t-squash', '.knob');
+squash.addEventListener('click', () => {
+  const from = getComputedStyle(knob).clipPath;
+  knob.getAnimations().forEach(a => a.cancel());
+  flip(squash);
+  if (rm()) return;
+  const on = squash.getAttribute('aria-checked') === 'true';
+  const long = on ? 'inset(0px 5px 0px 0px round 26px)' : 'inset(0px 0px 0px 5px round 26px)';
+  knob.animate([{ clipPath:from, easing:'cubic-bezier(.5,0,.3,1)' }, { clipPath:long, offset:.34 },
+    { clipPath:long, offset:.57, easing:OUT }, { clipPath:getComputedStyle(knob).clipPath }], { duration:580 });
+});
+R('t-squash', () => squash.click());
+
+/* 4 checkbox */
+const cb = q('t-check', 'input');
+R('t-check', () => { wipe('check'); cb.checked = false; at('check', 250, () => cb.checked = true); });
+
+/* 5 radio */
+const radios = qa('t-radio', 'input');
+R('t-radio', () => { radios[(radios.findIndex(r => r.checked) + 1) % radios.length].checked = true; });
+
+/* 6 slider */
+const sl = q('t-slider', 'input'), slo = q('t-slider', 'output');
+const slSet = v => { sl.value = v; sl.style.setProperty('--p', v + '%'); slo.textContent = Math.round(v); };
+sl.addEventListener('input', () => { cancelAnimationFrame(frames.slider); slSet(+sl.value); });
+R('t-slider', () => { const from = +sl.value, to = from < 50 ? 85 : 15; tween('slider', 400, p => slSet(from + (to - from) * inOut(p))); });
+
+/* 7 stepper */
+const num = q('t-stepper', '.num');
+let guests = 2;
+function step(d) {
+  const next = Math.max(0, Math.min(99, guests + d));
+  if (next === guests) return;
+  guests = next;
+  const old = num.lastElementChild, el = document.createElement('span');
+  [...num.children].slice(0, -1).forEach(c => c.remove());
+  el.textContent = guests; num.append(el); roll(el, 200, d);
+  if (rm()) return old.remove();
+  old.animate([{ transform:'none' }, { transform:`translateY(${-d * 100}%)`, opacity:0 }], { duration:200, easing:OUT, fill:'forwards' }).onfinish = () => old.remove();
+}
+qa('t-stepper', 'button[data-d]').forEach(b => b.addEventListener('click', () => step(+b.dataset.d)));
+R('t-stepper', () => step(guests >= 9 ? -1 : 1));
+
+/* 8 plus to minus */
+const pm = q('t-plusminus', '.q');
+pm.addEventListener('click', () => pm.setAttribute('aria-expanded', String(pm.getAttribute('aria-expanded') !== 'true')));
+R('t-plusminus', () => pm.click());
+
+/* 9 burger */
+const burger = q('t-burger', '.m');
+burger.addEventListener('click', () => flash(burger, 'demo', 900, 'burger'));
+R('t-burger', () => flash(burger, 'demo', 900, 'burger'));
+
+/* 10, 11, 13 pills: two inset edges; timing = [leading ms, trailing ms, trailing delay] */
+function pills(id, timing) {
+  const root = q(id, '.seg'), pill = root.querySelector('.pill'), items = [...root.querySelectorAll('button')];
+  let now = 0;
+  function place(i, move) {
+    const b = items[i];
+    if (!b.offsetWidth) return;
+    const [a, z, d] = timing, fwd = i > now;
+    const lead = fwd ? '--pr' : '--pl', trail = fwd ? '--pl' : '--pr';
+    pill.style.transition = move && !rm() ? `${lead} ${a}ms ${OUT}, ${trail} ${z}ms ${OUT} ${d}ms` : 'none';
+    pill.style.setProperty('--pl', b.offsetLeft + 'px');
+    pill.style.setProperty('--pr', root.clientWidth - b.offsetLeft - b.offsetWidth + 'px');
+    items.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    now = i;
+  }
+  items.forEach((b, i) => b.addEventListener('click', () => { if (i !== now) place(i, true); }));
+  let width = 0;
+  new ResizeObserver(() => { if (root.clientWidth !== width) { width = root.clientWidth; place(now, false); } }).observe(root);
+  return { items, get now() { return now; } };
+}
+const tp = pills('t-tabpill', [270, 270, 0]);
+R('t-tabpill', () => tp.items[(tp.now + 2) % 3].click());
+const sp = pills('t-stretchy', [300, 500, 300]);
+R('t-stretchy', () => sp.items[sp.now === 0 ? 3 : 0].click());
+const fp = pills('t-float', [200, 200, 0]);
+R('t-float', () => fp.items[(fp.now + 1) % 3].click());
+
+/* 12 segmented, interruptible */
+const sg = qa('t-segment', 'input'), thumb = q('t-segment', '.thumb');
+const sgMove = () => thumb.style.transform = `translateX(${sg.findIndex(r => r.checked) * 72}px)`;
+sg.forEach(r => r.addEventListener('change', () => { wipe('seg'); sgMove(); }));
+const sgPick = i => { sg[i].checked = true; sgMove(); };
+sgMove();
+R('t-segment', () => { wipe('seg'); sgPick(0); at('seg', 300, () => sgPick(2)); at('seg', 390, () => sgPick(1)); });
+
+/* 14 size picker */
+const sizes = ['30×40', '50×70', '60×90', '70×100'], scales = [.45, .66, .83, 1];
+const dots = q('t-size', '.dots'), txt = q('t-size', '.txt'), art = q('t-size', '.art');
+let size = -1;
+function pick(i) {
+  const prev = size < 0 ? '' : sizes[size];
+  txt.textContent = '';
+  [...sizes[i]].forEach((c, n) => { const s = document.createElement('span'); s.textContent = c; txt.append(s); if (prev && prev[n] !== c) roll(s, 220, i > size ? 1 : -1); });
+  size = i;
+  art.style.transform = `scale(${scales[i]})`;
+  [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+}
+sizes.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', s); b.innerHTML = '<i></i>';
+  b.addEventListener('click', () => { if (i !== size) pick(i); });
+  dots.append(b);
+});
+pick(0);
+R('t-size', () => pick((size + 1) % sizes.length));
+
+/* 15 dial step */
+const list = q('t-dialstep', '.list');
+const names = [['Classic', '45 min · 40'], ['Deep tissue', '60 min · 55'], ['Warm stone', '75 min · 68'], ['Sports', '50 min · 52'], ['Foot and calf', '30 min · 28'], ['Head and neck', '30 min · 30']];
+const its = names.map(([n, d], i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'it'; b.innerHTML = `<b>${n}</b><small>${d}</small>`;
+  b.addEventListener('click', () => turn(i));
+  list.append(b);
+  return b;
+});
+function turn(i) {
+  its.forEach((b, n) => {
+    const d = n - i, far = Math.abs(d);
+    b.style.transform = `translate(${-far * far * 6}px, ${d * 48}px) scale(${1 - Math.min(far, 3) * .06})`;
+    b.style.opacity = far > 1 ? .25 : 1;
+    b.style.visibility = far > 2 ? 'hidden' : 'visible';
+    b.tabIndex = far > 1 ? -1 : 0;
+    b.setAttribute('aria-current', String(n === i));
+  });
+  turn.at = i;
+}
+turn(0);
+R('t-dialstep', () => turn((turn.at + 1) % its.length));
+
+/* 16 turn the dial */
+const dial = q('t-dial', '.dial'), dIn = q('t-dial', 'input'), ticks = q('t-dial', '.ticks'), dk = q('t-dial', '.kn'), dOut = q('t-dial', 'output');
+const NT = 28, ang = f => (135 + f * 270) * Math.PI / 180;
+for (let i = 0; i < NT; i++) {
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'), a = ang(i / (NT - 1));
+  l.setAttribute('x1', 80 + 62 * Math.cos(a)); l.setAttribute('y1', 80 + 62 * Math.sin(a));
+  l.setAttribute('x2', 80 + 72 * Math.cos(a)); l.setAttribute('y2', 80 + 72 * Math.sin(a));
+  ticks.append(l);
+}
+function dSet(v) {
+  dIn.value = v;
+  const f = v / 100, a = ang(f);
+  [...ticks.children].forEach((l, i) => l.classList.toggle('on', i / (NT - 1) <= f));
+  dk.setAttribute('cx', 80 + 50 * Math.cos(a)); dk.setAttribute('cy', 80 + 50 * Math.sin(a));
+  dOut.innerHTML = `<span>${Math.round(v)}<small>Warmth</small></span>`;
+}
+function dPoint(e) {
+  cancelAnimationFrame(frames.dial);
+  const r = dial.getBoundingClientRect();
+  let deg = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+  deg = (deg - 135 + 720) % 360;
+  if (deg > 270) deg = deg > 315 ? 0 : 270;
+  dSet(Math.round(deg / 2.7));
+}
+dial.addEventListener('pointerdown', e => { e.preventDefault(); dial.setPointerCapture(e.pointerId); dIn.focus({ preventScroll:true }); dPoint(e); });
+dial.addEventListener('pointermove', e => { if (dial.hasPointerCapture(e.pointerId)) dPoint(e); });
+dIn.addEventListener('input', () => dSet(+dIn.value));
+dSet(55);
+R('t-dial', () => tween('dial', 1600, p => dSet(22 + 60 * inOut(p))));
+
+/* 17 expanding button */
+const add = q('t-expand', '.add');
+R('t-expand', () => flash(add, 'demo', 1300, 'expand'));
+
+/* 18 search expand */
+const sbar = q('t-search', '.bar'), go = q('t-search', '.go'), sin = q('t-search', 'input');
+function search(open, focus) {
+  sbar.classList.toggle('open', open);
+  go.setAttribute('aria-expanded', String(open));
+  if (!open) { sin.value = ''; if (focus) go.focus({ preventScroll:true }); }
+  else if (focus) { wipe('search'); at('search', 60, () => sin.focus({ preventScroll:true })); }
+}
+go.addEventListener('click', () => search(!sbar.classList.contains('open'), true));
+sbar.addEventListener('keydown', e => { if (e.key === 'Escape' && sbar.classList.contains('open')) { wipe('search'); search(false, true); } });
+sbar.addEventListener('focusout', e => { if (!sbar.contains(e.relatedTarget) && !sin.value && e.target === sin) search(false); });
+R('t-search', () => { wipe('search'); search(false); at('search', 600, () => search(true)); });
+
+/* 19 hold to delete */
+const hb = q('t-hold', '.h'), hfill = hb.querySelector('i'), htx = hb.querySelector('span'), hnote = q('t-hold', 'p'), undo = q('t-hold', '.undo');
+let ha = null, holding = false, gone = false, armed = false;
+const level = () => new DOMMatrix(getComputedStyle(hfill).transform).a;
+function fillTo(to, duration, easing) {
+  const from = level();
+  ha?.cancel();
+  ha = hfill.animate([{ transform:`scaleX(${from})` }, { transform:`scaleX(${to})` }], { duration, easing, fill:'forwards' });
+  return ha;
+}
+function finish() {
+  gone = true; holding = false; armed = false;
+  htx.textContent = 'Deleted'; hnote.textContent = 'Draft removed.';
+  hb.setAttribute('aria-disabled', 'true'); undo.hidden = false;
+}
+function start() {
+  if (gone || holding) return;
+  wipe('hold'); holding = true;
+  fillTo(1, 2300 * (1 - level()), 'linear').onfinish = finish;
+}
+function stop() {
+  if (!holding || gone) return;
+  holding = false;
+  fillTo(0, rm() ? 0 : 500, OUT);
+}
+function hreset() {
+  wipe('hold'); gone = holding = armed = false; ha?.cancel();
+  hb.removeAttribute('aria-disabled'); undo.hidden = true;
+  htx.textContent = 'Hold to delete'; hnote.textContent = 'Release early to cancel.';
+}
+hb.addEventListener('pointerdown', e => { if (e.button === 0) start(); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => hb.addEventListener(t, stop));
+hb.addEventListener('contextmenu', e => e.preventDefault());
+hb.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return stop();
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!e.repeat) start();
+});
+hb.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+hb.addEventListener('blur', () => { stop(); if (!gone && armed) { armed = false; htx.textContent = 'Hold to delete'; } });
+hb.addEventListener('click', e => {            // screen readers send a click with no hold: two-step confirm
+  if (e.detail !== 0 || gone || holding || e.pointerType) return;
+  if (!armed) { armed = true; htx.textContent = 'Activate again to delete'; return; }
+  fillTo(1, 0, 'linear'); finish();
+});
+undo.addEventListener('click', () => { hreset(); hb.focus(); });
+R('t-hold', () => {                            // a short hold that is let go, then a full one
+  hreset();
+  start(); holding = false;
+  const mine = ha;
+  at('hold', 900, () => { if (ha === mine) fillTo(0, rm() ? 0 : 500, OUT); });
+  at('hold', 1600, () => { start(); });
+});
+
+/* 20 slide to confirm */
+const tile = T('t-slide'), kb = q('t-slide', '.knob'), sfill = q('t-slide', '.fill'), when = q('t-slide', '.when');
+const TRAVEL = 172;
+let sx = 0, sdone = false, drag = null, moved = false;
+function sset(x) {
+  sx = x;
+  kb.style.transform = `translateX(${x}px)`;
+  sfill.style.clipPath = `inset(0px ${x ? TRAVEL - x : TRAVEL + 48}px 0px 0px round 99px)`;
+  tile.classList.toggle('moving', x > 4);
+}
+function sfinish() {
+  sdone = true; tile.classList.add('done'); kb.setAttribute('aria-label', 'Posted. Press to reset');
+  wipe('slide'); at('slide', rm() ? 0 : 650, () => when.textContent = 'Live just now');
+}
+function sreset() {
+  wipe('slide'); cancelAnimationFrame(frames.slide);
+  sdone = false; tile.classList.remove('done'); sset(0);
+  when.textContent = 'Tonight, 9:00 pm'; kb.setAttribute('aria-label', 'Slide to post. Drag, or press Enter');
+}
+function sauto(to) {
+  const from = sx;
+  tween('slide', 480, p => sset(from + (to - from) * inOut(p)), () => { if (to === TRAVEL) sfinish(); });
+}
+kb.addEventListener('pointerdown', e => {
+  moved = false;
+  if (sdone || e.button !== 0) return;
+  cancelAnimationFrame(frames.slide);
+  drag = e.clientX - sx; kb.setPointerCapture(e.pointerId);
+});
+kb.addEventListener('pointermove', e => { if (drag !== null) { moved = true; sset(Math.max(0, Math.min(TRAVEL, e.clientX - drag))); } });
+const release = () => { if (drag === null) return; drag = null; if (sx >= TRAVEL - 6) { sset(TRAVEL); sfinish(); } else sauto(0); };
+kb.addEventListener('pointerup', release);
+kb.addEventListener('pointercancel', release);
+kb.addEventListener('click', e => {
+  if (sdone) { if (!moved) sreset(); return; }
+  if (e.detail === 0) sauto(TRAVEL);           // keyboard or assistive tech
+});
+sset(0);
+R('t-slide', () => { sreset(); at('slide', 250, () => sauto(TRAVEL)); });
+
+/* 21 row inset */
+const rows = qa('t-row', '.tbl button'), hl = q('t-row', '.hl');
+function rowSel(i) {
+  rowSel.at = i; hl.style.transform = `translateY(${i * 44}px)`;
+  rows.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+}
+rows.forEach((b, i) => ['pointerenter', 'focus', 'click'].forEach(t => b.addEventListener(t, () => rowSel(i))));
+rowSel(0);
+R('t-row', () => rowSel((rowSel.at + 1) % rows.length));
+
+/* 22 checklist strike */
+const tasks = qa('t-strike', '.row'), cnt = q('t-strike', '.roll');
+['Water the ferns', 'Trim the basil', 'Order soil'].forEach((label, i) => {
+  tasks[i].innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7 12.5l3.5 3.5 6.5-7.5"/></svg><span class="tx">${label}</span>`;
+});
+function tally(delay) {
+  wipe('tally');
+  at('tally', delay, () => {
+    const n = tasks.filter(t => t.getAttribute('aria-pressed') === 'true').length;
+    if (cnt.textContent === String(n)) return;
+    const s = document.createElement('span'); s.textContent = n;
+    cnt.replaceChildren(s); roll(s, 300);
+  });
+}
+function mark(b, on) { b.setAttribute('aria-pressed', String(on)); tally(on && !rm() ? 500 : 0); }
+tasks.forEach(b => b.addEventListener('click', () => { wipe('strike'); mark(b, b.getAttribute('aria-pressed') !== 'true'); }));
+R('t-strike', () => { wipe('strike'); tasks.forEach(b => mark(b, false)); tasks.forEach((b, i) => at('strike', 300 + i * 700, () => mark(b, true))); });
+
+/* 23 timer reset */
+const time = q('t-timer', '.time'), tbar = q('t-timer', '.bar i'), tst = q('t-timer', '.st'), tbtn = q('t-timer', 'button');
+const PLAY = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3v12H4zM11 3h3v12h-3z"/></svg>';
+const LEN = 5000;
+let spent = 0, running = false;
+function show(sec, move) {
+  const s = '0:0' + sec, prev = time.textContent;
+  if (s === prev) return;
+  time.textContent = '';
+  [...s].forEach((c, i) => { const el = document.createElement('span'); el.textContent = c; time.append(el); if (move && prev[i] !== c) roll(el, 200); });
+}
+function tset(playing) { running = playing; tbtn.innerHTML = playing ? PAUSE : PLAY; tbtn.setAttribute('aria-label', playing ? 'Pause timer' : 'Start timer'); }
+function trun() {
+  wipe('timer'); tset(true); tst.textContent = 'Drawing';
+  if (spent >= LEN) spent = 0;
+  const t0 = performance.now() - spent;
+  cancelAnimationFrame(frames.timer);
+  frames.timer = requestAnimationFrame(function f(now) {
+    spent = Math.min(LEN, Math.max(0, now - t0));
+    tbar.style.transform = `scaleX(${spent / LEN})`;
+    show(Math.ceil((LEN - spent) / 1000), true);
+    if (spent < LEN) { frames.timer = requestAnimationFrame(f); return; }
+    running = false;
+    at('timer', 200, () => { tst.textContent = 'Nice line'; tset(false); });
+    at('timer', 1500, () => { spent = 0; tween('timer', 220, p => tbar.style.transform = `scaleX(${1 - inOut(p)})`); show(LEN / 1000, true); tst.textContent = 'Ready'; });
+  });
+}
+tbtn.addEventListener('click', () => {
+  if (running) { cancelAnimationFrame(frames.timer); tset(false); tst.textContent = 'Paused'; } else trun();
+});
+show(5); tset(false);
+R('t-timer', () => { wipe('timer'); cancelAnimationFrame(frames.timer); spent = 2000; trun(); });
+
+/* 24 enabled submit */
+const form = q('t-submit', 'form'), tel = q('t-submit', 'input'), sf = q('t-submit', '.f'), smsg = q('t-submit', '.msg'), badge = q('t-submit', '.badge'), send = q('t-submit', '.send');
+const digits = v => v.replace(/\D/g, '').length;
+const fix = v => { const n = digits(v), d = Math.abs(10 - n); return !d ? '' : !n ? 'Type your 10 digit number' : `${d} digit${d > 1 ? 's' : ''} ${n < 10 ? 'missing' : 'too many'}`; };
+let tried = false;
+function sbCheck() {
+  const why = fix(tel.value), text = !why ? '✓ Looks right' : tried ? why : '';
+  if (text && text !== smsg.textContent && !rm()) smsg.animate([{ opacity:0 }, { opacity:1 }], { duration:200, easing:'ease-out' });
+  smsg.textContent = tried ? text : '';
+  sf.className = 'f' + (!tried ? '' : why ? ' bad' : ' ok');
+  tel.setAttribute('aria-invalid', String(tried && !!why));
+  badge.classList.toggle('on', tried && !!why);
+  return !why;
+}
+function sbGo() {
+  const from = form.scrollTop, to = Math.max(0, Math.min(sf.offsetTop + sf.offsetHeight / 2 - form.clientHeight / 2, form.scrollHeight - form.clientHeight));
+  tween('submit', 450, p => form.scrollTop = from + (to - from) * inOut(p), () => {
+    tel.focus({ preventScroll:true });
+    tel.setSelectionRange(tel.value.length, tel.value.length);
+    if (!rm()) tel.animate([{ outlineColor:'transparent' }, { outlineColor:'#0f6b66' }], { duration:100 });
+  });
+}
+const sbIdle = () => { send.textContent = 'Place order'; send.classList.remove('done'); };
+tel.addEventListener('input', () => { sbIdle(); if (tried) sbCheck(); });
+form.addEventListener('submit', e => {
+  e.preventDefault(); tried = true;
+  if (!sbCheck()) return sbGo();
+  send.textContent = '✓ Done'; send.classList.add('done');
+});
+R('t-submit', () => {
+  wipe('submit'); cancelAnimationFrame(frames.submit);
+  tried = false; tel.value = '98765432'; sbCheck(); sbIdle();
+  form.scrollTop = form.scrollHeight;
+  at('submit', 500, () => form.requestSubmit());
+});
+requestAnimationFrame(() => form.scrollTop = form.scrollHeight);
+
+/* 25 inline error rewrite */
+const rwIn = q('t-rewrite', 'input'), msgs = q('t-rewrite', '.msgs'), rwNew = q('t-rewrite', '.new'), rwBtn = q('t-rewrite', 'button');
+function rwText() {
+  const why = fix(rwIn.value), text = why || '✓ Number is complete';
+  if (text !== rwNew.textContent) { rwNew.textContent = text; if (!rm()) rwNew.animate([{ opacity:0 }, { opacity:1 }], { duration:200, easing:'ease-out' }); }
+  rwIn.setAttribute('aria-invalid', String(!!why));
+}
+function rwClear() { wipe('rewrite'); msgs.className = 'msgs'; rwNew.textContent = ''; rwIn.removeAttribute('aria-invalid'); }
+function rwRun() {
+  rwClear(); msgs.classList.add('show'); rwIn.setAttribute('aria-invalid', 'true');
+  at('rewrite', 600, () => { msgs.classList.add('fixed'); rwText(); });
+  at('rewrite', 1600, () => msgs.classList.add('struck'));
+}
+rwBtn.addEventListener('click', rwRun);
+rwIn.addEventListener('input', () => { if (msgs.classList.contains('show')) { wipe('rewrite'); msgs.classList.add('fixed', 'struck'); rwText(); } });
+R('t-rewrite', () => { rwIn.value = '98765432'; rwRun(); });
+
+/* 26 missing-digit slots */
+const slIn = q('t-slots', 'input'), ghost = q('t-slots', '.ghost'), slMsg = q('t-slots', '.msg');
+function slots(grow) {
+  slIn.value = slIn.value.replace(/\D/g, '').slice(0, 10);
+  const n = slIn.value.length, missing = n ? 10 - n : 0, had = ghost.children.length;
+  ghost.style.transform = `translateX(${n}ch)`;
+  ghost.innerHTML = '<i></i>'.repeat(missing);
+  slMsg.textContent = !n ? 'Type your 10 digit number' : missing ? `${missing} digit${missing > 1 ? 's' : ''} missing` : '✓ All 10 digits';
+  if (rm() || !(grow || (!had && missing))) return;
+  slMsg.animate([{ opacity:0 }, { opacity:1 }], { duration:200, easing:'ease-out' });
+  [...ghost.children].forEach(s => s.animate([{ transform:'scale(.3)', opacity:0 }, { transform:'none', opacity:1 }], { duration:200, delay:200, easing:OUT, fill:'backwards' }));
+}
+slIn.addEventListener('input', () => slots(false));
+slots(false);
+R('t-slots', () => { slIn.value = '98765432'; slots(true); });
+
+/* 27 field success check */
+const okIn = q('t-fieldok', 'input'), okCol = q('t-fieldok', '.col'), okRing = q('t-fieldok', '.ring'), okLive = q('t-fieldok', '.sr');
+function okCheck() {
+  okIn.value = okIn.value.replace(/\D/g, '').slice(0, 4);
+  const good = okIn.value.length === 4, was = okCol.classList.contains('ok');
+  okCol.classList.toggle('ok', good);
+  okIn.setAttribute('aria-invalid', 'false');
+  okLive.textContent = good ? 'Code accepted' : '';
+  if (!good) okRing.getAnimations().forEach(a => a.cancel());
+  else if (!was) okRing.animate([{ opacity:1 }, { opacity:1, offset:.72 }, { opacity:0 }], { duration:700, delay:100 });
+}
+okIn.addEventListener('input', () => { wipe('fieldok'); okCheck(); });
+R('t-fieldok', () => { wipe('fieldok'); okIn.value = ''; okCheck(); [...'4816'].forEach((c, i) => at('fieldok', 350 + i * 180, () => { okIn.value += c; okCheck(); })); });
+
+/* 28 button loading to success */
+const lb = q('t-loading', '.b'), lLive = q('t-loading', '.sr');
+function load() {
+  if (lb.dataset.s === 'busy') return;
+  wipe('load');
+  lb.dataset.s = 'busy'; lb.setAttribute('aria-disabled', 'true'); lLive.textContent = 'Placing order';
+  at('load', 450, () => { lb.dataset.s = 'done'; lLive.textContent = 'Done'; });   // 150 ms swap + ~300 ms loading
+  at('load', 2200, () => { lb.dataset.s = 'idle'; lb.removeAttribute('aria-disabled'); lLive.textContent = ''; });
+}
+lb.addEventListener('click', () => { if (lb.dataset.s === 'idle') load(); });
+R('t-loading', () => { wipe('load'); lb.dataset.s = 'idle'; at('load', 200, load); });
+
+/* 29 tap ripple */
+const pad = q('t-ripple', '.pad'), rp = q('t-ripple', '.rp'), tapN = q('t-ripple', '.n');
+function ripple(x, y) {
+  tapN.textContent = +tapN.textContent + 1;
+  rp.style.left = x + 'px'; rp.style.top = y + 'px';
+  rp.getAnimations().forEach(a => a.cancel());
+  rp.animate(rm() ? [{ opacity:.6 }, { opacity:0 }] : [{ transform:'scale(.1)', opacity:.9 }, { transform:'scale(1)', opacity:0 }], { duration:350, easing:OUT });
+}
+pad.addEventListener('click', e => {
+  const r = pad.getBoundingClientRect();
+  ripple(e.detail ? e.clientX - r.left : r.width / 2, e.detail ? e.clientY - r.top : r.height / 2);
+});
+R('t-ripple', () => ripple(pad.clientWidth * .3, pad.clientHeight * .5));
+
+/* 30 error shake */
+const shForm = q('t-shake', 'form'), shIn = q('t-shake', 'input'), res = q('t-shake', '.res'), resI = res.querySelector('i'), resT = res.querySelector('span');
+function unlock() {
+  const good = shIn.value === '2580';
+  res.className = 'res ' + (good ? 'yes' : 'no');
+  resI.textContent = good ? '✓' : '✕';
+  resT.textContent = good ? 'Unlocked' : 'Wrong code. Try 2580';
+  shIn.setAttribute('aria-invalid', String(!good));
+  if (good || rm()) return;
+  const k = [0, 4, -4, 3, -2, 1, 0].map(x => ({ transform:`translateX(${x}px)` }));
+  [shIn, resI].forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.animate(k, { duration:400 }); });
+}
+shForm.addEventListener('submit', e => { e.preventDefault(); unlock(); });
+shIn.addEventListener('input', () => { res.className = 'res'; resT.textContent = 'Code is 2580'; shIn.removeAttribute('aria-invalid'); });
+R('t-shake', () => { shIn.value = '1234'; unlock(); });
+
+/* 31 focus ring */
+const stops = [...q('t-focus', '.col').children];
+q('t-focus', 'a').addEventListener('click', e => e.preventDefault());
+R('t-focus', () => {
+  wipe('focus'); stops.forEach(s => s.classList.remove('ring'));
+  stops.forEach((s, i) => { at('focus', i * 600, () => s.classList.add('ring')); at('focus', (i + 1) * 600, () => s.classList.remove('ring')); });
+});
+})();
+</script>
+<script>
+/* ---------- dock, toolbar and lamp ---------- */
+(() => {
+  const T = id => document.getElementById(id);
+  const q = (id, s) => T(id).querySelector(s);
+  const qa = (id, s) => [...T(id).querySelectorAll(s)];
+  const rm = () => Gallery.reduce();
+  const bag = {};
+  const wipe = k => { (bag[k] || []).forEach(clearTimeout); bag[k] = []; };
+  const at = (k, ms, fn) => (bag[k] ||= []).push(setTimeout(fn, ms));
+  const R = (id, fn) => Gallery.onReplay(T(id), fn);
+
+  /* magnetic dock: scale = 1 + .45 * max(0, 1 - distance / 90), smoothed by a spring (300 / 25) */
+  {
+    const dk = q('t-dock-magnet', '.dk'), ics = qa('t-dock-magnet', '.ico');
+    const s = ics.map(() => 1), v = ics.map(() => 0);
+    let mx = null, raf = 0, sweep = 0, last = 0;
+    const centre = i => 24.5 + i * 41;                 // resting layout, so growth does not feed back
+    const goal = i => mx === null ? 1 : .87 + .58 * Math.max(0, 1 - Math.abs(mx - centre(i)) / 90);
+    const frame = now => {
+      const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
+      let moving = false, best = -1;
+      ics.forEach((b, i) => {
+        const g = goal(i);
+        if (rm()) { s[i] = g; v[i] = 0; } else { v[i] += ((g - s[i]) * 300 - v[i] * 25) * dt; s[i] += v[i] * dt; }
+        if (Math.abs(g - s[i]) > .002 || Math.abs(v[i]) > .01) moving = true;
+        if (mx !== null && (best < 0 || s[i] > s[best])) best = i;
+        const lift = Math.max(0, (s[i] - 1) / .45);
+        b.style.width = b.style.height = 35 * s[i] + 'px';
+        b.style.transform = `translateY(${-12 * lift}px)`;
+      });
+      ics.forEach((b, i) => b.classList.toggle('lit', i === best));
+      raf = moving ? requestAnimationFrame(frame) : 0;
+    };
+    const set = x => { mx = x; if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const cancel = () => { cancelAnimationFrame(sweep); sweep = 0; };
+    dk.addEventListener('pointermove', e => { cancel(); const r = dk.getBoundingClientRect(); set(e.clientX - (r.left + r.width / 2) + 106.5); });
+    dk.addEventListener('pointerleave', () => set(null));
+    ics.forEach((b, i) => { b.addEventListener('focus', () => { if (b.matches(':focus-visible')) set(centre(i)); }); b.addEventListener('blur', () => set(null)); });
+    R('t-dock-magnet', () => {
+      cancel();
+      const t0 = performance.now();
+      sweep = requestAnimationFrame(function f(now) {
+        const p = Math.min(1, Math.max(0, (now - t0) / 2400));
+        set(p < 1 ? centre(0) + 164 * (p < .5 ? p * 2 : 2 - p * 2) : null);
+        if (p < 1) sweep = requestAnimationFrame(f);
+      });
+    });
+  }
+  /* spring launch */
+  {
+    const wrap = q('t-dock-spring', '.wrap'), b = q('t-dock-spring', '.launch');
+    const set = o => { wrap.classList.toggle('open', o); b.classList.toggle('lit', o); b.setAttribute('aria-expanded', o); };
+    b.addEventListener('click', () => { wipe('spring'); set(!wrap.classList.contains('open')); });
+    R('t-dock-spring', () => { wipe('spring'); set(false); at('spring', 400, () => set(true)); });
+  }
+  /* dynamic island */
+  {
+    const b = q('t-dock-island', '.isle'), bar = q('t-dock-island', '.prog i');
+    const set = open => { b.classList.toggle('mini', !open); b.setAttribute('aria-expanded', open); };
+    b.addEventListener('click', () => { wipe('isle'); set(b.classList.contains('mini')); });
+    R('t-dock-island', () => { wipe('isle'); set(true); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; at('isle', 600, () => set(false)); at('isle', 2400, () => set(true)); });
+  }
+  /* quick search: width first, then icon, then typing; text clears before it shrinks */
+  {
+    const field = q('t-dock-search', '.field'), b = q('t-dock-search', 'button'), out = q('t-dock-search', '.typed');
+    const set = open => {
+      wipe('qs'); out.textContent = ''; b.setAttribute('aria-expanded', open); field.classList.toggle('open', open);
+      if (open) [...'Notes'].forEach((c, i) => at('qs', (rm() ? 0 : 800) + i * 200, () => out.textContent += c));
+    };
+    b.addEventListener('click', () => set(!field.classList.contains('open')));
+    R('t-dock-search', () => { set(false); at('qs', 650, () => set(true)); });
+  }
+  /* active indicator */
+  {
+    const items = qa('t-dock-active', '.ico'), pill = q('t-dock-active', '.pillx'), under = q('t-dock-active', '.under');
+    let cur = 2;
+    const set = (i, move = true) => {
+      const ms = Math.abs(i - cur) > 1 ? 450 : 200, x = i * 44;
+      const from = getComputedStyle(pill).transform;
+      pill.getAnimations().forEach(a => a.cancel());
+      pill.style.transitionDuration = under.style.transitionDuration = (move ? ms : 0) + 'ms';
+      pill.style.transform = under.style.transform = `translateX(${x}px)`;
+      if (move && !rm() && i !== cur) pill.animate([{ scale:'1 1' }, { scale:'1.06 1', offset:.5 }, { scale:'1 1' }], { duration:ms });
+      items.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); cur = i;
+    };
+    set(2, false);
+    items.forEach((b, i) => b.addEventListener('click', () => { wipe('act'); set(i); }));
+    R('t-dock-active', () => { wipe('act'); set(2, false); at('act', 300, () => set(1)); at('act', 1000, () => set(0)); at('act', 1800, () => set(2)); });
+  }
+  /* expanding toolbar */
+  {
+    const dk = q('t-dock-expand', '.dk'), first = q('t-dock-expand', '.ico');
+    const rest = qa('t-dock-expand', '.ico').slice(1);
+    const set = open => { dk.classList.toggle('shut', !open); first.setAttribute('aria-expanded', open); first.classList.toggle('lit', !open); rest.forEach(b => b.tabIndex = open ? 0 : -1); };
+    first.addEventListener('click', () => { wipe('bar'); set(dk.classList.contains('shut')); });
+    rest.forEach(b => b.addEventListener('click', () => b.classList.toggle('lit')));
+    R('t-dock-expand', () => { wipe('bar'); rest.forEach(b => b.classList.remove('lit')); set(true); at('bar', 400, () => set(false)); at('bar', 1900, () => set(true)); });
+  }
+  /* reorder icons */
+  {
+    const dk = q('t-dock-reorder', '.dk'), W = 41;
+    const art = [['Apps', 't-dock-magnet', 0], ['Search', 't-dock-magnet', 1], ['Files', 't-dock-magnet', 2], ['Music', 't-dock-magnet', 3], ['Photos', 't-dock-magnet', 4]];
+    let order = [], drag = null;
+    const place = () => order.forEach((b, i) => { if (b !== drag?.b) b.style.transform = `translateX(${i * W}px)`; });
+    const sync = () => {
+      if (drag) return;
+      const f = document.activeElement;
+      order.forEach((b, i) => { if (dk.children[i] !== b) dk.insertBefore(b, dk.children[i]); });
+      if (dk.contains(f) && document.activeElement !== f) f.focus({ preventScroll:true });
+    };
+    const syncSoon = ms => { wipe('reod'); at('reod', ms, sync); };
+    const move = (b, to) => { to = Math.max(0, Math.min(order.length - 1, to)); order.splice(order.indexOf(b), 1); order.splice(to, 0, b); place(); };
+    const lift = (b, x) => { b.classList.add('lit'); b.style.transform = `translate(${x}px,-12px) scale(1.17)`; };
+    const drop = b => { b.classList.remove('lit', 'drag'); b.style.transitionDuration = '400ms, 600ms'; place(); at('reo', 420, () => b.style.transitionDuration = ''); syncSoon(450); };
+    const build = () => {
+      drag = null;
+      order = art.map(([n, from, i]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ico'; b.setAttribute('aria-label', n + ', drag or use arrow keys');
+        b.append(qa(from, '.ico')[i].querySelector('svg').cloneNode(true)); return b;
+      });
+      dk.replaceChildren(...order); place();
+    };
+    dk.addEventListener('pointerdown', e => {
+      const b = e.target.closest('.ico'); if (!b || e.button) return;
+      wipe('reo'); drag = { b, px:e.clientX, start:order.indexOf(b) * W }; b.setPointerCapture(e.pointerId); lift(b, drag.start);
+    });
+    dk.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const x = Math.max(-6, Math.min((order.length - 1) * W + 6, drag.start + e.clientX - drag.px));
+      drag.b.classList.add('drag'); lift(drag.b, x);
+      const to = Math.round(x / W);
+      if (to !== order.indexOf(drag.b)) move(drag.b, to);
+    });
+    const end = () => { if (!drag) return; const b = drag.b; drag = null; drop(b); };
+    dk.addEventListener('pointerup', end); dk.addEventListener('pointercancel', end);
+    dk.addEventListener('keydown', e => {
+      const d = { ArrowLeft:-1, ArrowRight:1 }[e.key]; if (!d) return;
+      e.preventDefault(); const b = e.target.closest('.ico'); move(b, order.indexOf(b) + d); syncSoon(220);
+    });
+    build();
+    R('t-dock-reorder', () => {
+      wipe('reo'); wipe('reod'); build();
+      const b = order[1];
+      at('reo', 300, () => lift(b, W));
+      [2, 3, 4].forEach((i, n) => at('reo', 900 + n * 250, () => { move(b, i); lift(b, i * W); }));
+      at('reo', 1900, () => drop(b));
+    });
+  }
+  /* pin shortcut */
+  {
+    const wrap = q('t-dock-pin', '.wrap'), doc = q('t-dock-pin', '.doc'), slot = q('t-dock-pin', '.slot');
+    const HOME = { x:82, y:14 };
+    let x = 0, y = 0, grab = null, pinned = false, moved = false;
+    const target = () => { const a = wrap.getBoundingClientRect(), b = slot.getBoundingClientRect(); return { x:b.left - a.left, y:b.top - a.top }; };
+    const put = (nx, ny, ms) => { x = nx; y = ny; doc.style.transition = ms && !rm() ? `transform ${ms}ms cubic-bezier(.2,.8,.3,1)` : 'none'; doc.style.transform = `translate(${x}px,${y}px)`; };
+    const settle = (p, ms) => {
+      wipe('pin'); pinned = p; doc.classList.remove('pinned'); slot.classList.remove('near'); doc.style.filter = '';
+      const to = p ? target() : HOME; put(to.x, to.y, ms);
+      doc.classList.toggle('lit', false);
+      if (p) at('pin', rm() ? 0 : ms, () => doc.classList.add('pinned'));
+    };
+    const dist = () => { const s = target(); return Math.hypot(x - s.x, y - s.y); };
+    doc.addEventListener('pointerdown', e => {
+      if (e.button) return; wipe('pin'); moved = false; doc.classList.remove('pinned'); doc.classList.add('drag');
+      grab = { px:e.clientX - x, py:e.clientY - y }; doc.setPointerCapture(e.pointerId);
+    });
+    doc.addEventListener('pointermove', e => {
+      if (!grab) return; moved = true;
+      put(Math.max(-10, Math.min(175, e.clientX - grab.px)), Math.max(-10, Math.min(125, e.clientY - grab.py)), 0);
+      const d = dist();
+      doc.style.filter = `brightness(${1 + Math.max(0, 1 - d / 120) * .9})`;
+      slot.classList.toggle('near', d < 34);
+    });
+    const end = () => { if (!grab) return; grab = null; doc.classList.remove('drag'); if (moved) settle(dist() < 34, 180); };
+    doc.addEventListener('pointerup', end); doc.addEventListener('pointercancel', end);
+    doc.addEventListener('click', e => { if (e.detail === 0 || !moved) settle(!pinned, 600); });
+    new ResizeObserver(() => { if (wrap.offsetWidth) settle(pinned, 0); }).observe(wrap);
+    R('t-dock-pin', () => { settle(false, 0); at('pin', 350, () => settle(true, 600)); });
+  }
+
+  /* pull-string light switch: toggles when pulled more than 30 px, string springs back */
+  {
+    const t = T('t-lamp'), room = q('t-lamp', '.room'), pull = q('t-lamp', '.pull'), path = q('t-lamp', '.cord path'), card = q('t-lamp', '.cardx');
+    const REST = 40;
+    let x = 0, y = 0, grab = null, raf = 0, on = false, moved = false;
+    const draw = () => { path.setAttribute('d', `M0 0L${x} ${REST + y}`); pull.style.transform = `translate(${x}px,${y}px)`; };
+    const light = v => { on = v; t.classList.toggle('lit', v); pull.setAttribute('aria-checked', v); card.inert = !v; };
+    const spring = () => {
+      cancelAnimationFrame(raf);
+      if (rm()) { x = y = 0; return draw(); }
+      let vx = 0, vy = 0, last = performance.now();
+      raf = requestAnimationFrame(function f(now) {
+        const dt = Math.min(.032, Math.max(0, (now - last) / 1000)); last = now;
+        vx += (-x * 600 - vx * 18) * dt; vy += (-y * 600 - vy * 18) * dt; x += vx * dt; y += vy * dt; draw();
+        if (Math.abs(x) + Math.abs(y) > .3 || Math.abs(vx) + Math.abs(vy) > 4) raf = requestAnimationFrame(f); else { x = y = 0; draw(); }
+      });
+    };
+    pull.addEventListener('pointerdown', e => {
+      if (e.button) return; wipe('lamp'); cancelAnimationFrame(raf); moved = false;
+      grab = { px:e.clientX - x, py:e.clientY - y }; pull.setPointerCapture(e.pointerId);
+    });
+    pull.addEventListener('pointermove', e => {
+      if (!grab) return; moved = true;
+      x = Math.max(-40, Math.min(40, e.clientX - grab.px)); y = Math.max(-10, Math.min(80, e.clientY - grab.py)); draw();
+    });
+    const end = () => { if (!grab) return; grab = null; if (y > 30) light(!on); spring(); };
+    pull.addEventListener('pointerup', end); pull.addEventListener('pointercancel', end);
+    const tug = () => { cancelAnimationFrame(raf); y = 36; x = 0; draw(); at('lamp', 140, () => { light(!on); spring(); }); };
+    pull.addEventListener('click', e => { if (e.detail === 0) tug(); });          // keyboard
+    card.addEventListener('submit', e => e.preventDefault());
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('i'); f.className = 'fly'; f.style.setProperty('--s', 3 + Math.random() * 3 + 'px');
+      room.append(f);
+      const at6 = Array.from({ length:6 }, () => ({ left:Math.random() * 96 + '%', top:Math.random() * 94 + '%' }));
+      Object.assign(f.style, at6[0]);
+      if (!rm()) f.drift = f.animate([...at6, at6[0]], { duration:35000 + Math.random() * 30000, delay:Math.random() * 3000, iterations:Infinity });
+    }
+    const flies = qa('t-lamp', '.fly');
+    const sync = () => flies.forEach(f => on && t.classList.contains('inview') ? f.drift?.play() : f.drift?.pause());
+    new MutationObserver(sync).observe(t, { attributes:true, attributeFilter:['class'] });
+    light(false); draw(); sync();
+    R('t-lamp', () => {
+      wipe('lamp'); cancelAnimationFrame(raf); x = y = 0; draw(); light(false); card.reset();
+      at('lamp', 500, () => {
+        if (rm()) return light(true);
+        const t0 = performance.now();
+        raf = requestAnimationFrame(function f(now) {
+          const p = Math.min(1, Math.max(0, (now - t0) / 600)); y = 46 * Math.sin(p * Math.PI / 2); draw();
+          if (p < 1) raf = requestAnimationFrame(f); else { light(true); spring(); }
+        });
+      });
+    });
+  }
+})();
+</script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="r3-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter></svg>
+<script>
+(() => {
+  const T = s => document.getElementById('t-r3-' + s);
+  const bag = {};
+  const wipe = k => { (bag[k] || []).forEach(clearTimeout); bag[k] = []; };
+  const at = (k, ms, fn) => (bag[k] ||= []).push(setTimeout(fn, ms));
+  const R = (s, fn) => Gallery.onReplay(T(s), () => { wipe(s); fn(); });
+
+  // Tactile Stepper
+  const st = T('stepper'), win = st.querySelector('.win'), ease = 'cubic-bezier(.2,.8,.3,1)';
+  let n = 2;
+  const roll = d => {
+    const v = Math.max(1, Math.min(99, n + d)); if (v === n) return; n = v;
+    const old = win.lastElementChild;
+    const nu = old.cloneNode(); nu.textContent = n;
+    win.append(nu);
+    if (Gallery.reduce()) return old.remove();
+    nu.animate([{ transform:`translateY(${d > 0 ? 100 : -100}%)` }, { transform:'none' }], { duration:150, easing:ease });
+    old.animate([{ transform:'none' }, { transform:`translateY(${d > 0 ? -100 : 100}%)` }], { duration:150, easing:ease, fill:'forwards' });
+    setTimeout(() => old.remove(), 160);
+  };
+  st.querySelector('.minus').addEventListener('click', () => roll(-1));
+  st.querySelector('.plus').addEventListener('click', () => roll(1));
+  R('stepper', () => { const b = st.querySelector('.plus'); b.classList.add('down'); roll(1); at('stepper', 200, () => b.classList.remove('down')); });
+
+  // Scroll Picker
+  const pk = T('picker'), wheel = pk.querySelector('.wheel'), reel = pk.querySelector('.reel');
+  for (let i = 1; i <= 12; i++) { const s = document.createElement('span'); s.textContent = i; reel.append(s); }
+  let w = 2, y0 = null, w0 = 2;
+  const spin = v => {
+    w = Math.max(1, Math.min(12, v));
+    reel.style.transform = `translateY(${-(w - 1) * 36}px)`;
+    [...reel.children].forEach((c, i) => c.className = Math.abs(i + 1 - w) < 2 ? 'n' + Math.abs(i + 1 - w) : '');
+    wheel.setAttribute('aria-valuenow', w);
+  };
+  wheel.addEventListener('pointerdown', e => { y0 = e.clientY; w0 = w; wheel.setPointerCapture(e.pointerId); });
+  wheel.addEventListener('pointermove', e => { if (y0 !== null) spin(w0 + Math.round((y0 - e.clientY) / 30)); });
+  wheel.addEventListener('pointerup', () => y0 = null);
+  wheel.addEventListener('pointercancel', () => y0 = null);
+  wheel.addEventListener('wheel', e => { e.preventDefault(); spin(w + Math.sign(e.deltaY)); }, { passive:false });
+  wheel.addEventListener('keydown', e => { const d = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0; if (d) { e.preventDefault(); spin(w + d); } });
+  spin(2);
+  R('picker', () => { spin(2); [3, 4, 5, 6].forEach((v, i) => at('picker', 300 + [0, 90, 190, 320][i], () => spin(v))); });
+
+  // Quick Presets and Case & Unit: sliding thumb
+  const seg = (slug, step, onPick) => {
+    const t = T(slug), th = t.querySelector('.thumb'), bs = [...t.querySelectorAll('.track button')];
+    let cur = 0;
+    const pick = i => {
+      if (i === cur) return;
+      if (slug === 'unit' && !Gallery.reduce()) th.animate([{ transform:`translateX(${cur * step}px)` }, { offset:.5, transform:`translateX(${step * .25}px) scaleX(1.5)` }, { transform:`translateX(${i * step}px)` }], { duration:150, easing:'ease-out' });
+      cur = i; th.style.transform = `translateX(${i * step}px)`;
+      bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      onPick(t, i, bs[i]);
+    };
+    bs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    return pick;
+  };
+  const preset = seg('presets', 56, (t, i, b) => t.querySelector('.help').textContent = b.textContent + ' units selected');
+  R('presets', () => { preset(0); at('presets', 400, () => preset(2)); });
+  const unit = seg('unit', 86, (t, i) => { t.querySelector('.val').textContent = i ? 2 : 24; t.querySelector('.field small').textContent = i ? 'cases' : 'pcs'; });
+  R('unit', () => { unit(0); at('unit', 400, () => unit(1)); });
+
+  // Direct Entry
+  const en = T('entry'), box = en.querySelector('.entry'), field = en.querySelector('.field'), val = en.querySelector('.val');
+  let fresh = true;
+  const open = o => { box.classList.toggle('open', o); field.setAttribute('aria-expanded', o); fresh = true; };
+  const key = k => {
+    const b = en.querySelector(`[data-k="${k}"]`); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 200);
+    if (k === 'ok') return void at('entry', 200, () => open(false));
+    if (k === 'del') { val.textContent = val.textContent.slice(0, -1) || '0'; fresh = false; return; }
+    val.textContent = fresh || val.textContent === '0' ? k : (val.textContent + k).slice(0, 4); fresh = false;
+  };
+  field.addEventListener('click', () => open(!box.classList.contains('open')));
+  en.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
+  R('entry', () => { val.textContent = '12'; open(false); at('entry', 300, () => open(true)); at('entry', 900, () => key('4')); at('entry', 1500, () => key('ok')); });
+
+  // Stock Selector
+  const sk = T('stock'), blocks = [...sk.querySelectorAll('.blocks button')], out = sk.querySelector('output');
+  const fill = v => {
+    blocks.forEach((b, i) => { b.classList.toggle('f', i < v); b.setAttribute('aria-pressed', i < v); });
+    out.textContent = v; out.style.transform = `translateX(${(v - 1) * 27}px)`;
+    sk.querySelector('.help').textContent = v + ' selected / 8 available';
+  };
+  let drag = false;
+  const row = sk.querySelector('.blocks');
+  const from = e => fill(Math.max(1, Math.min(8, Math.floor((e.clientX - row.getBoundingClientRect().left) / 27) + 1)));
+  row.addEventListener('pointerdown', e => { drag = true; row.setPointerCapture(e.pointerId); from(e); });
+  row.addEventListener('pointermove', e => { if (drag) from(e); });
+  row.addEventListener('pointerup', () => drag = false);
+  row.addEventListener('pointercancel', () => drag = false);
+  blocks.forEach((b, i) => b.addEventListener('click', e => { if (e.detail === 0) fill(i + 1); }));
+  fill(8);
+  R('stock', () => { fill(8); [7, 6, 5, 4, 3].forEach((v, i) => at('stock', 300 + i * 160, () => fill(v))); });
+
+  // Pixel dissolve cells: random delays across ~350 ms
+  const px = T('pixel').querySelector('.px');
+  for (let i = 0; i < 100; i++) { const c = document.createElement('i'); c.style.setProperty('--d', Math.round(Math.random() * 350) + 'ms'); px.append(c); }
+
+  // Button hovers
+  ['forward', 'liquid', 'bouncy', 'pixel', 'bud', 'swap', 'shift', 'roll', 'glass', 'viewfinder', 'dock'].forEach(s => {
+    const b = T(s).querySelector('.hb');
+    const set = v => b.classList.toggle('on', v);
+    let mouse = false;
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { wipe(s); set(true); } });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+    b.addEventListener('pointerdown', e => mouse = e.pointerType === 'mouse');
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) set(true); });
+    b.addEventListener('blur', () => set(false));
+    b.addEventListener('click', () => { if (!mouse) set(!b.classList.contains('on')); mouse = false; });
+    R(s, () => { set(false); at(s, 250, () => set(true)); at(s, 1800, () => set(false)); });
+  });
+})();
+</script>
+</body>
+</html>

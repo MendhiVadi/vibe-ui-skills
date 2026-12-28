@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion words · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>
+/* Shared demo parts, scoped to tile ids. Each demo is a 300 x 180 button. */
+[id^="t-"] .demo { position:relative; display:block; width:300px; height:180px; flex:none; padding:0; border:0; border-radius:8px; background:none; cursor:pointer;
+  color:#23312c; font:600 13px/1.2 system-ui, sans-serif; text-align:left; -webkit-tap-highlight-color:transparent; }
+[id^="t-"] .demo:focus-visible { outline:2px solid #2f5bea; outline-offset:4px; }
+[id^="t-"] .demo :is(span, svg, b) { position:absolute; display:block; pointer-events:none; }
+[id^="t-"] .demo svg { overflow:visible; }
+[id^="t-"] .floor { left:0; right:0; top:170px; height:2px; background:#c9c2b4; }
+[id^="t-"] .sq { width:44px; height:44px; top:126px; border-radius:8px; background:#0f766e; transform-origin:bottom; }
+[id^="t-"] .dot { width:30px; height:30px; border-radius:50%; background:#0f766e; }
+[id^="t-"] .ghost { width:10px; height:10px; border-radius:50%; background:#b9b1a3; }
+[id^="t-"] .lbl { font:600 12px/1.2 ui-monospace, Consolas, monospace; white-space:nowrap; }
+[id^="t-"] .pill { left:95px; top:66px; width:110px; height:44px; line-height:44px; text-align:center; border-radius:10px; background:#23312c; color:#fff; font-weight:700; }
+
+#t-squash .sq { left:130px; top:130px; width:40px; height:40px; border-radius:50%; transform:translateY(-125px) scale(.89,1.13); }
+#t-staging .card { width:66px; height:90px; top:45px; border-radius:10px; background:#fff; border:1px solid #c9c2b4; }
+#t-staging .card span { left:12px; top:24px; width:40px; height:40px; border-radius:7px; background:#c9c2b4; }
+#t-staging .c1 span { background:#0f766e; }
+#t-arcs .ghost { opacity:0; }
+#t-arcs .dot { left:0; top:140px; }
+#t-follow .body { left:25px; top:24px; width:70px; height:56px; }
+#t-follow .head { width:70px; height:56px; border-radius:16px; background:#3457d5; }
+#t-follow .eye { top:20px; width:10px; height:10px; border-radius:50%; background:#fff; }
+#t-follow .tail { left:32px; top:54px; width:6px; height:90px; border-radius:3px; background:#d8572a; transform-origin:top; }
+#t-slow .dot { left:0; top:75px; }
+#t-timing .dot { left:0; }
+#t-secondary .bit { left:146px; top:84px; width:8px; height:8px; border-radius:50%; opacity:0; }
+#t-exaggeration .grey { left:60px; top:60px; width:60px; height:60px; border-radius:12px; background:#b9b1a3; color:#fff; text-align:center; line-height:60px; font-size:26px; }
+#t-exaggeration .big { left:180px; top:60px; width:60px; height:60px; border-radius:12px; background:#c8323f; color:#fff; text-align:center; line-height:60px; font-size:26px; transform:scale(.55); }
+#t-pose svg { width:70px; height:100px; top:40px; fill:none; stroke:#c9c2b4; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+#t-pose .p0 { stroke:#3457d5; }
+#t-solid .scene { left:105px; top:45px; width:90px; height:90px; perspective:520px; }
+#t-solid .cube { inset:0; transform-style:preserve-3d; transform:rotateX(-24deg) rotateY(45deg); }
+#t-solid .face { inset:0; border-radius:3px; backface-visibility:hidden; }
+#t-solid .f1 { background:#3457d5; transform:translateZ(45px); }
+#t-solid .f2 { background:#23399a; transform:rotateY(90deg) translateZ(45px); }
+#t-solid .f3 { background:#3457d5; transform:rotateY(180deg) translateZ(45px); }
+#t-solid .f4 { background:#23399a; transform:rotateY(-90deg) translateZ(45px); }
+#t-solid .f5 { background:#8ea4f0; transform:rotateX(90deg) translateZ(45px); }
+#t-appeal svg { left:87px; top:27px; width:126px; height:126px; }
+#t-appeal .smile { opacity:0; }
+#t-appeal .eyes { transform-origin:63px 50px; }
+#t-fitts .big { left:30px; top:92px; width:150px; height:58px; line-height:58px; text-align:center; border-radius:12px; background:#23312c; color:#fff; font-size:18px; }
+#t-fitts .small { left:262px; top:14px; width:28px; height:18px; line-height:18px; text-align:center; border-radius:4px; background:#23312c; color:#fff; font-size:9px; }
+#t-fitts svg { left:0; top:0; width:20px; height:24px; transform:translate(235px, 45px); }
+#t-hick .opt { width:64px; height:42px; border-radius:8px; background:#cfccc4; }
+#t-hick .keep { background:#3457d5; }
+#t-miller .chip { top:72px; width:22px; height:34px; line-height:34px; text-align:center; border-radius:6px; background:#dfe6fb; font-size:15px; }
+#t-jakob .card { top:25px; width:120px; height:130px; border-radius:10px; background:#fff; border:1px solid #d9d4c8; }
+#t-jakob .pic { left:12px; top:36px; width:96px; height:52px; border-radius:6px; background:#e7e3d9; }
+#t-jakob .line { left:12px; top:98px; width:70px; height:8px; border-radius:4px; background:#e7e3d9; }
+#t-jakob .cart { width:24px; height:24px; border-radius:7px; background:#3457d5; }
+#t-jakob .cart svg { inset:4px; width:16px; height:16px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#t-jakob .ref { left:88px; top:8px; }
+#t-jakob .mover { left:8px; top:98px; }
+#t-postel .field { left:30px; width:240px; height:40px; line-height:36px; border-radius:9px; border:2px solid #1f8a5b; background:#fff; padding-left:12px; font:600 14px/36px ui-monospace, Consolas, monospace; }
+#t-postel .field b { right:12px; top:0; color:#1f8a5b; }
+#t-doherty .pill { top:40px; }
+#t-doherty .rail, #t-doherty .fill { left:15px; top:115px; width:270px; height:8px; border-radius:4px; background:#e2dccf; }
+#t-doherty .fill { background:#3457d5; transform-origin:left; transform:scaleX(0); }
+#t-doherty .lbl { left:15px; top:135px; }
+#t-tap .area { left:88px; top:28px; width:125px; height:125px; border:2px dashed #3457d5; background:#3457d51a; border-radius:50%; transform:scale(.32); }
+#t-tap .x { left:139px; top:79px; width:22px; text-align:center; font-size:22px; line-height:22px; }
+#t-tap .finger { left:172px; top:100px; width:26px; height:26px; border-radius:50%; background:rgba(25,26,29,.3); }
+#t-seen .floor { top:140px; }
+#t-seen .sq { top:96px; }
+#t-seen .lbl { top:150px; width:80px; text-align:center; }
+
+@media (max-width:400px) { [id^="t-"] .demo { transform:scale(.82); margin:0 -27px; } }
+@media (prefers-reduced-motion: reduce) {
+  [id^="t-"] .demo * { transition:none !important; }
+}
+</style>
+<style>
+/* run 3 tiles, all scoped to .r3. .go is the played state. */
+.r3 .x { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:246px; height:170px; padding:0; border:0; border-radius:10px; background:none; cursor:pointer; overflow:hidden; color:#23312c; font:700 14px/1.2 system-ui,sans-serif; }
+.r3 .x:focus-visible { outline:2px solid #2f5bea; outline-offset:4px; }
+.r3 .x i, .r3 .x b { font-style:normal; }
+.r3 .big { font-size:52px; font-weight:800; }
+.r3 #t-r3-kinetic .big i { display:inline-block; }
+.r3 #t-r3-kinetic .go i { animation:r3-hop 350ms cubic-bezier(.3,.7,.4,1) calc(var(--i) * 70ms) both; }
+.r3 #t-r3-kinetic .go i:last-child { animation-name:r3-hop2; }
+@keyframes r3-hop { 45% { transform:translateY(-18px) } 80% { transform:translateY(3px) } }
+@keyframes r3-hop2 { 45% { transform:translateY(-34px) } 80% { transform:translateY(5px) } }
+.r3 .ab { position:relative; isolation:isolate; }
+.r3 .ab::before, .r3 .ab::after { content:attr(data-t); position:absolute; inset:0; mix-blend-mode:multiply; opacity:0; }
+.r3 .ab::before { color:#ff2a4d; }
+.r3 .ab::after { color:#00b7e8; }
+.r3 .go .ab::before { animation:r3-abl 1s ease-in-out both; }
+.r3 .go .ab::after { animation:r3-abr 1s ease-in-out both; }
+@keyframes r3-abl { 0%,100% { transform:none; opacity:0 } 25%,75% { opacity:1 } 50% { transform:translateX(-8px); opacity:1 } }
+@keyframes r3-abr { 0%,100% { transform:none; opacity:0 } 25%,75% { opacity:1 } 50% { transform:translateX(8px); opacity:1 } }
+.r3 .blob { position:absolute; width:90px; height:90px; border-radius:50%; }
+.r3 .b1 { left:30px; top:20px; background:#f0825c; }
+.r3 .b2 { right:30px; bottom:15px; background:#3457d5; }
+.r3 .frost { position:relative; padding:24px 34px; border-radius:14px; background:rgba(255,255,255,.2); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 20px #0002; transform:translateX(-45px); transition:transform 500ms ease-in-out; }
+.r3 .go .frost { transform:translateX(40px); }
+.r3 .disc { position:relative; width:110px; height:110px; border-radius:50%; background:#111; }
+.r3 .tri { position:absolute; left:38px; top:35px; width:34px; height:40px; background:#fff; clip-path:polygon(0 0,100% 50%,0 100%); transition:transform 450ms ease-out; }
+.r3 .guide { position:absolute; left:55px; top:-12px; bottom:-12px; border-left:2px dashed #2f5bea; }
+.r3 .go .tri { transform:translateX(6px); }
+.r3 .rr { fill:#23312c; transition:opacity 200ms linear; }
+.r3 .sqc { fill:#0f766e; opacity:0; transition:opacity 200ms linear; }
+.r3 .go .sqc { opacity:1; }
+.r3 .go .rr { opacity:0; }
+.r3 .mask { display:block; overflow:hidden; font-size:34px; line-height:1.3; }
+.r3 .mask i { display:block; }
+.r3 .go .mask i { animation:r3-rise 280ms ease-out both; }
+.r3 .go .mask + .mask i { animation-delay:200ms; }
+@keyframes r3-rise { from { transform:translateY(105%) } }
+.r3 .mesh { position:absolute; inset:0; background:#f2bf95; overflow:hidden; }
+.r3 .mesh i { position:absolute; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle,var(--c) 0,transparent 68%); animation:r3-drift 6s ease-in-out infinite alternate; }
+.r3 .mesh i:nth-child(1) { --c:#E9725A; left:-60px; top:-60px; }
+.r3 .mesh i:nth-child(2) { --c:#eb6fa8; right:-60px; top:-40px; animation-delay:-2s; }
+.r3 .mesh i:nth-child(3) { --c:#8a5cf6; left:40px; bottom:-90px; animation-delay:-4s; }
+.r3 .mesh i:nth-child(4) { --c:#ff9e3d; right:-30px; bottom:-60px; animation-delay:-1s; }
+@keyframes r3-drift { to { transform:translate(45px,30px) } }
+.r3 .scene { position:absolute; inset:0; background:#dcebe4; }
+.r3 .scene i { position:absolute; animation:r3-pan 4s ease-in-out infinite alternate; }
+.r3 .sun { left:170px; top:22px; width:34px; height:34px; border-radius:50%; background:#f0a35c; --d:-6px; }
+.r3 .far { left:-40px; right:-40px; bottom:0; height:100px; background:#8fb5a2; clip-path:polygon(0 100%,0 60%,18% 10%,34% 55%,52% 20%,72% 65%,86% 30%,100% 55%,100% 100%); --d:-14px; }
+.r3 .near { left:-60px; right:-60px; bottom:0; height:70px; background:#1f5c46; clip-path:polygon(0 100%,0 50%,12% 20%,26% 70%,45% 40%,60% 80%,78% 25%,100% 60%,100% 100%); --d:-44px; }
+@keyframes r3-pan { from { transform:translateX(calc(var(--d) * -1)) } to { transform:translateX(var(--d)) } }
+.r3 .tile:not(.inview) .x.loop i { animation-play-state:paused; }
+.r3 canvas { width:225px; height:140px; image-rendering:pixelated; border-radius:6px; }
+.r3 .bento { display:grid; grid-template-columns:repeat(4,52px); grid-template-rows:repeat(2,60px); gap:8px; }
+.r3 .bento i { display:grid; place-items:center; border-radius:12px; background:#dfe6fb; font-size:22px; }
+.r3 .bento i:nth-child(1) { grid-area:1 / 1 / 3 / 3; background:#111; color:#fff; font-size:40px; }
+.r3 .bento i:nth-child(2) { grid-column:3 / 5; background:#f0825c; }
+.r3 .bento i:nth-child(3) { background:#b8f5c8; }
+.r3 .go .bento i { animation:r3-pop 300ms ease-out both; }
+@keyframes r3-pop { from { opacity:0; transform:scale(.85) } }
+.r3 .cards { display:flex; gap:8px; padding-top:10px; overflow:hidden; }
+.r3 .cards i { width:40px; height:60px; border-radius:10px; background:#0f766e; }
+.r3 .go .cards i { animation:r3-up 250ms ease-out calc(var(--i) * 100ms) both; }
+@keyframes r3-up { from { transform:translateY(110%); opacity:0 } }
+.r3 .target, .r3 .mover { position:absolute; left:28px; top:60px; width:50px; height:50px; border-radius:16px; }
+.r3 .target { border:2px dashed #888; transform:translateX(130px); }
+.r3 .mover { background:#111; }
+.r3 .go .mover { transform:translateX(130px); animation:r3-over 700ms cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes r3-over { from { transform:none } }
+.r3 .go svg .art { filter:url(#r3-duo); }
+.r3 .nums { position:relative; display:grid; padding:0 6px; font:700 30px/1.35 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.r3 .nums i { position:absolute; top:-6px; bottom:-6px; width:1px; background:#1f8a5b; transform-origin:top; }
+.r3 .nums i:nth-of-type(1) { left:0; }
+.r3 .nums i:nth-of-type(2) { right:41px; }
+.r3 .nums i:nth-of-type(3) { right:0; }
+.r3 .go .nums i { animation:r3-draw 500ms ease-out both; }
+@keyframes r3-draw { from { transform:scaleY(0) } }
+.r3 #t-r3-rubber .x { background:#f1eee6; justify-content:flex-start; touch-action:none; cursor:grab; }
+.r3 .list { display:grid; width:100%; transition:transform 200ms ease-out; }
+.r3 .list i { display:block; padding:11px 16px; border-bottom:1px solid #d9d4c8; background:#fff; text-align:left; }
+.r3 .drag .list { transition:none; }
+.r3 .half { position:relative; width:230px; height:140px; border-radius:8px; background:#f4f0e8; overflow:hidden; --s:7px; }
+.r3 .half::before { content:""; position:absolute; inset:0; background:radial-gradient(circle,#14215c 38%,#0000 42%) 0 0/var(--s) var(--s); -webkit-mask:radial-gradient(circle at 35% 40%,#000,#0001 75%); mask:radial-gradient(circle at 35% 40%,#000,#0001 75%); }
+.r3 .go .half { --s:13px; }
+.r3 .var { font-family:"Segoe UI Variable Display","Segoe UI Variable",system-ui,sans-serif; font-weight:200; }
+.r3 .rail { display:block; width:180px; height:6px; margin-top:16px; border-radius:3px; background:#d9d4c8; }
+.r3 .rail i { display:block; width:16px; height:16px; margin-top:-5px; border-radius:50%; background:#111; }
+.r3 .go .var { font-weight:800; animation:r3-wght 1.2s linear both; }
+.r3 .go .rail i { transform:translateX(164px); animation:r3-over 1.2s linear both; }
+@keyframes r3-wght { from { font-weight:200 } }
+.r3 .ring { position:absolute; left:48px; top:10px; width:150px; height:150px; border-radius:50%; background:repeating-conic-gradient(#1f8a5b 0 4deg,#0000 4deg 24deg); -webkit-mask:radial-gradient(circle,#0000 64px,#000 65px); mask:radial-gradient(circle,#0000 64px,#000 65px); }
+.r3 .knob { position:relative; width:100px; height:100px; border-radius:50%; background:conic-gradient(#eee,#999,#eee,#888,#ddd,#999,#eee); box-shadow:0 10px 18px #0005, inset 0 0 0 3px #fff8; }
+.r3 .knob i { position:absolute; inset:0; transform:rotate(-120deg); transition:transform 700ms ease-in-out; }
+.r3 .knob i::after { content:""; position:absolute; left:47px; top:10px; width:6px; height:22px; border-radius:3px; background:#222; }
+.r3 .go .knob i { transform:rotate(100deg); }
+.r3 .photo { position:absolute; inset:0; display:block; background:linear-gradient(165deg,#e5e8e4,#b9c2b6 50%,#7d8378); }
+.r3 .veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,20,15,.85),#0000 80%); opacity:0; transition:opacity 250ms ease-out; }
+.r3 .go .veil { opacity:1; }
+.r3 .photo b { position:absolute; left:0; right:0; top:26px; color:#fff; font-size:22px; }
+.r3 .tiles { display:grid; grid-template-columns:repeat(3,48px); gap:8px; }
+.r3 .tiles i { height:44px; border-radius:8px; background:#3457d5; transition:opacity 400ms ease-out; }
+.r3 .go .tiles i:not(.keep) { opacity:0; }
+
+/* word styles */
+.r3 .word { position:relative; font:900 58px/1.1 "Arial Black",system-ui,sans-serif; letter-spacing:.01em; }
+.r3 .sticker { position:relative; padding:6px 20px; border:6px solid #fff; border-radius:28px; background:#D64118; color:#fff; font:900 52px/1.1 system-ui,sans-serif; box-shadow:0 8px 14px #0003; transform:rotate(-4deg); }
+.r3 .sticker i { position:absolute; right:-6px; top:-6px; width:66px; height:66px; background:linear-gradient(225deg,#fbfaf7 0 50%,#d8d5cf 50%); border-radius:0 0 0 22px; box-shadow:-3px 3px 8px #0002; transform:scale(0); transform-origin:top right; }
+.r3 .go .sticker i { animation:r3-peel 1.1s ease-in-out both; }
+@keyframes r3-peel { 50% { transform:scale(1) } }
+.r3 .word.script { font:700 68px/1.3 "Segoe Script","Brush Script MT",cursive; color:#D64118; padding:0 8px; }
+.r3 .go .script { animation:r3-write 500ms linear both; }
+@keyframes r3-write { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+.r3 .liq { color:#0000; -webkit-text-stroke:2px #100B07; }
+.r3 .liq::after { content:attr(data-t); position:absolute; inset:0; color:#D64118; -webkit-text-stroke:0; clip-path:inset(30% 0 0 0); }
+.r3 .go .liq::after { animation:r3-rise2 1s ease-in-out both; }
+@keyframes r3-rise2 { from { clip-path:inset(100% 0 0 0) } }
+.r3 .word.ransom { display:flex; gap:4px; font-size:40px; }
+.r3 .ransom i { display:block; width:46px; line-height:60px; text-align:center; background:#100B07; color:#F1EBE0; transform:rotate(-6deg); box-shadow:2px 3px 0 #0002; }
+.r3 .ransom i:nth-child(2) { background:#D64118; color:#fff; font-family:Georgia,serif; transform:rotate(5deg); }
+.r3 .ransom i:nth-child(3) { background:#fff; color:#100B07; font-family:"Courier New",monospace; transform:rotate(-2deg); }
+.r3 .ransom i:nth-child(4) { background:#F9E2D2; color:#D64118; font-family:Impact,sans-serif; transform:rotate(8deg); }
+.r3 .go .ransom i { animation:r3-hard 1ms steps(1) calc(var(--i) * 200ms) both; }
+@keyframes r3-hard { from { opacity:0 } }
+.r3 #t-r3-chalk .x { background:#22282a; }
+.r3 #t-r3-chalk text { font:800 66px system-ui,sans-serif; fill:#f2f2eecc; stroke:#f2f2ee; stroke-width:2; stroke-dasharray:420; }
+.r3 #t-r3-chalk .go text { animation:r3-chalk 600ms linear both; }
+@keyframes r3-chalk { from { stroke-dashoffset:420; fill-opacity:0 } }
+.r3 .tape { display:flex; gap:14px; padding:10px 20px; background:#D64118; color:#fff; font:700 28px/1.2 ui-monospace,Consolas,monospace; box-shadow:0 4px 8px #0003; }
+.r3 .tape i { display:block; }
+.r3 .go .tape { animation:r3-write 400ms steps(8) both; }
+.r3 .go .tape i { animation:r3-hard 1ms steps(1) calc(400ms + var(--i) * 150ms) both; }
+.r3 .word.iso { color:#100B07; transition:transform 300ms ease-in-out, text-shadow 300ms ease-in-out; text-shadow:0 0 0 #D64118,0 0 0 #D64118,0 0 0 #E79D82,0 0 0 #E79D82; }
+.r3 .go .word.iso { transform:rotate(-12deg) skewX(-18deg) scaleY(.86); text-shadow:3px 3px 0 #D64118,6px 6px 0 #D64118,9px 9px 0 #E79D82,12px 12px 0 #E79D82; }
+.r3 #t-r3-led .x { background:#100B07; }
+.r3 .led { display:grid; grid-template-columns:repeat(19,10px); grid-auto-rows:10px; gap:2px; }
+.r3 .led i { border-radius:50%; background:#2c211d; }
+.r3 .led i.l { background:#ff3b22; box-shadow:0 0 6px #ff3b22; }
+.r3 .go .led i.l { animation:r3-lit 1ms steps(1) calc(var(--i) * 42ms) both; }
+@keyframes r3-lit { from { background:#2c211d; box-shadow:none } }
+.r3 .word.reed { color:#D64118; padding:0 14px; }
+.r3 .reed i { position:absolute; top:0; bottom:0; left:40%; width:55%; background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 2px,transparent 2px 6px); backdrop-filter:blur(2px); transition:transform 700ms ease-in-out; }
+.r3 .go .reed i { transform:translateX(-60%); }
+.r3 .word.chrome { color:#0000; background:linear-gradient(175deg,#fff 0 30%,#9aa0a8 45%,#3c4048 50%,#c8ccd2 60%,#fff 75%,#80858e); -webkit-background-clip:text; background-clip:text; -webkit-text-stroke:2px #3c4048; }
+.r3 .go .chrome { animation:r3-shine 900ms ease-in-out both; }
+@keyframes r3-shine { from { background-position:0 -64px } }
+
+@media (prefers-reduced-motion: reduce) {
+  .r3 .x *, .r3 .x *::before, .r3 .x *::after { animation:none !important; transition:none !important; }
+  .r3 .go .ab::before { opacity:1; transform:translateX(-5px); }
+  .r3 .go .ab::after { opacity:1; transform:translateX(5px); }
+}
+</style>
+</head>
+<body>
+<section class="intro"><h1>Motion words</h1><p>Twenty words for asking for motion precisely, each with a tiny demo. Click a demo or press Replay. Pick one main word and at most one helper.</p></section>
+
+<section class="group">
+  <h2>Animation principles</h2><p>Words 1 to 12: how a thing moves.</p>
+  <div class="grid wide">
+    <article class="tile" id="t-anticipation" data-tags="punchy wind up step back">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Anticipation"><span class="floor"></span><span class="sq" style="left:50px"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Anticipation</b><span>Small step back first. 0.2 s wind, 0.1 s hold, 0.3 s move.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-squash" data-tags="bouncy bounce soft ball">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Squash and stretch"><span class="floor"></span><span class="sq"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Squash and stretch</b><span>Deforms like something soft. Fall ~380 ms, rise ~330 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-staging" data-tags="focus draw the eye blur">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Staging"><span class="card c0" style="left:40px"><span></span></span><span class="card c1" style="left:117px"><span></span></span><span class="card c2" style="left:194px"><span></span></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Staging</b><span>One thing gets the attention: 1.2x, rest fade. ~250 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-arcs" data-tags="curve natural path toss">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Moving in arcs"><span class="dot"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Moving in arcs</b><span>Travels on a curve, leaving a trail. ~600 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-follow" data-tags="alive playful tail lag wobble">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Follow through"><span class="body"><span class="head"></span><span class="eye" style="left:18px"></span><span class="eye" style="left:42px"></span><span class="tail"></span></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Follow through</b><span>Loose parts stop later. Head 250 ms, tail ~800 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-slow" data-tags="smooth ease in out">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Slow in, slow out"><span class="dot"></span><span class="lbl" style="left:0;top:118px">slow</span><span class="lbl" style="left:136px;top:118px">fast</span><span class="lbl" style="left:272px;top:118px">slow</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Slow in, slow out</b><span>Easy start, easy stop. 270 px in ~800 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-timing" data-tags="snappy duration speed">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Timing"><span class="lbl" style="left:0;top:28px">150 ms</span><span class="lbl" style="left:0;top:108px">700 ms</span><span class="dot a" style="top:50px;background:#1f8a5b"></span><span class="dot b" style="top:130px;background:#c8323f"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Timing</b><span>How long it takes: 150 ms vs 700 ms, both ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-secondary" data-tags="burst particles like pop">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Secondary action"><span class="pill">Keep</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Secondary action</b><span>A small extra: ~10% pop, then 10 dots for ~600 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-exaggeration" data-tags="bouncy overshoot spring">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Exaggeration"><span class="grey">1</span><span class="big">1</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Exaggeration</b><span>Bigger than life: 0.55x, peak 1.65x, rest 1.35x. ~650 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-pose" data-tags="keyframes stick figure">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Pose to pose">
+        <svg class="p0" style="left:25px" viewBox="0 0 70 100"><circle cx="35" cy="16" r="10"/><path d="M35 27v35M35 40 14 18M35 40l21-22M35 62 20 94M35 62l15 32"/></svg>
+        <svg class="p1" style="left:115px" viewBox="0 0 70 100"><circle cx="35" cy="16" r="10"/><path d="M35 27v35M8 40h54M35 62 20 94M35 62l15 32"/></svg>
+        <svg class="p2" style="left:205px" viewBox="0 0 70 100"><circle cx="35" cy="16" r="10"/><path d="M35 27v35M35 38 18 54M35 38l18 12M35 62 14 90M35 62l16 14 4 18"/></svg>
+      </button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Pose to pose</b><span>Set key moments first: 3 poses, ~270 ms each.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-solid" data-tags="3d cube weight depth rotate">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Solid drawing"><span class="scene"><span class="cube"><span class="face f1"></span><span class="face f2"></span><span class="face f3"></span><span class="face f4"></span><span class="face f5"></span></span></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Solid drawing</b><span>Weight and depth: 3-tone cube, ~95° per second, linear.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-appeal" data-tags="face smile blink character">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Appeal"><svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="62" fill="#f6c945"/><g class="eyes" fill="#23312c"><circle cx="43" cy="50" r="7"/><circle cx="83" cy="50" r="7"/></g><path class="flat" d="M42 85h42" stroke="#23312c" stroke-width="6" stroke-linecap="round" fill="none"/><path class="smile" d="M38 80q25 26 50 0" stroke="#23312c" stroke-width="6" stroke-linecap="round" fill="none"/></svg></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Appeal</b><span>Nice to look at: smile ~100 ms, pause, blink ~100 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Usability laws and habits</h2><p>Words 13 to 20: these are mostly about layout, choice and response time.</p>
+  <div class="grid wide">
+    <article class="tile" id="t-fitts" data-tags="target size cursor button">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Fitts's law"><span class="big">OK</span><span class="small">OK</span><svg viewBox="0 0 20 24"><path d="M2 2v17l5-4 3 7 4-2-3-6h7Z" fill="#fff" stroke="#23312c" stroke-width="2" stroke-linejoin="round"/></svg></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Fitts's law</b><span>Big and close is faster. Cursor ~250 ms, instant swap.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-hick" data-tags="choices options fade">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Hick's law"></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Hick's law</b><span>Fewer choices, faster pick: 12 to 2, fade ~200 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-miller" data-tags="chunking groups digits">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Miller's law"></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Miller's law</b><span>Small groups are easier: split 2, 2, 3, 3 in ~150 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-jakob" data-tags="convention expected place cart">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Jakob's law">
+        <span class="card" style="left:22px"><span class="pic"></span><span class="line"></span><span class="cart ref"><svg viewBox="0 0 16 16"><path d="M1 2h2l2 8h7l2-6H4M6 13.500h.1M11 13.500h.1"/></svg></span></span>
+        <span class="card" style="left:158px"><span class="pic"></span><span class="line" style="left:40px"></span><span class="cart mover"><svg viewBox="0 0 16 16"><path d="M1 2h2l2 8h7l2-6H4M6 13.500h.1M11 13.500h.1"/></svg></span></span>
+      </button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Jakob's law</b><span>Put it where people expect it. Move ~300 ms ease-in-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-postel" data-tags="input formats forgiving phone">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Postel's law"><span class="field" style="top:14px">555 010 0199<b>&#10003;</b></span><span class="field" style="top:68px">(555) 010-0199<b>&#10003;</b></span><span class="field" style="top:122px">555.010.0199<b>&#10003;</b></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Postel's law</b><span>Accept it however typed: ~100 ms fades, 150 ms apart.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-doherty" data-tags="400 ms response loading progress">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Doherty threshold"><span class="pill">Loading</span><span class="rail"></span><span class="fill"></span><span class="lbl">0 ms</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Doherty threshold</b><span>Answer in under 400 ms. Linear ~400 ms fill, then green.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-tap" data-tags="hit area touch target finger">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Bigger tap areas"><span class="area"></span><span class="x">&#10005;</span><span class="finger"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Bigger tap areas</b><span>Fingers aren't pixels: 40 to 125 px hit area, ~250 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-seen" data-tags="frequency calm less annoying hop">
+      <div class="stage"><button class="demo" type="button" aria-label="Play Seen often, move less"><span class="floor"></span><span class="sq h0" style="left:30px"></span><span class="sq h1" style="left:128px"></span><span class="sq h2" style="left:226px"></span><span class="lbl" style="left:12px">1st time</span><span class="lbl" style="left:110px">10th time</span><span class="lbl" style="left:208px">100th time</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Seen often, move less</b><span>Calmer each view: hop 60, 24, then 5 px. ~600 ms.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<section class="group r3">
+  <h2>New</h2><p>Twenty design words, then ten word styles. Timings are estimates.</p>
+  <div class="grid">
+    <article class="tile" id="t-r3-kinetic" data-tags="kinetic type letters hop">
+      <div class="stage"><button class="x" type="button" aria-label="Play Kinetic typography"><span class="big"><i style="--i:0">j</i><i style="--i:1">u</i><i style="--i:2">m</i><i style="--i:3">p</i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Kinetic typography</b><span>Words that move: letters hop left to right, ~350 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-aberration" data-tags="rgb split colour fringe">
+      <div class="stage"><button class="x" type="button" aria-label="Play Chromatic aberration"><span class="big ab" data-t="SPLIT">SPLIT</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Chromatic aberration</b><span>Colour copies split at the edges and close again, ~1 s (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-glassmorph" data-tags="frosted glass blur">
+      <div class="stage"><button class="x" type="button" aria-label="Play Glassmorphism"><i class="blob b1"></i><i class="blob b2"></i><span class="frost">Frosted</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Glassmorphism</b><span>Frosted glass over a picture: 8 px backdrop blur.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-optical" data-tags="play triangle centre nudge">
+      <div class="stage"><button class="x" type="button" aria-label="Play Optical alignment"><span class="disc"><i class="guide"></i><i class="tri"></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Optical alignment</b><span>Moved until it looks centred; nudge under 500 ms ease-out (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-squircle" data-tags="superellipse corner shape">
+      <div class="stage"><button class="x" type="button" aria-label="Play Squircle"><svg viewBox="0 0 100 100" width="130" height="130"><rect class="rr" x="5" y="5" width="90" height="90" rx="22"/><path class="sqc" d="M50 5C86 5 95 14 95 50S86 95 50 95 5 86 5 50 14 5 50 5Z"/></svg></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Squircle</b><span>Half square, half circle: a superellipse corner. Click to compare.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-masked" data-tags="clip rise reveal">
+      <div class="stage"><button class="x" type="button" aria-label="Play Masked reveal"><span class="mask"><i>Out of</i></span><span class="mask"><i>nowhere</i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Masked reveal</b><span>Lines rise from below a clip line, ~280 ms, ~200 ms apart (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-mesh" data-tags="gradient blobs flow">
+      <div class="stage"><button class="x loop" type="button" aria-label="Play Mesh gradient"><span class="mesh"><i></i><i></i><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Mesh gradient</b><span>Soft colour points drift and the field flows with them; continuous.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-parallax" data-tags="depth layers scroll">
+      <div class="stage"><button class="x loop" type="button" aria-label="Play Parallax"><span class="scene"><i class="sun"></i><i class="far"></i><i class="near"></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Parallax</b><span>Near layer moves further than the far one; continuous (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-dither" data-tags="bayer dots one bit">
+      <div class="stage"><button class="x" type="button" aria-label="Play Dithering"><canvas width="90" height="56"></canvas></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Dithering</b><span>Shades made from ordered black dots (4 x 4 Bayer). Click to compare.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-bento" data-tags="layout cards grid">
+      <div class="stage"><button class="x" type="button" aria-label="Play Bento grid"><span class="bento"><i>Aa</i><i></i><i>+</i><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Bento grid</b><span>Unequal rounded boxes packed into one rectangle.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-stagger" data-tags="sequence delay cards">
+      <div class="stage"><button class="x" type="button" aria-label="Play Stagger"><span class="cards"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Stagger</b><span>Cards rise one after another: ~250 ms each, ~100 ms apart (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-overshoot" data-tags="back out spring">
+      <div class="stage"><button class="x" type="button" aria-label="Play Overshoot"><i class="target"></i><i class="mover"></i></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Overshoot</b><span>Passes the target and returns, ~700 ms, ~15 to 20% back-out (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-duotone" data-tags="two tone filter">
+      <div class="stage"><button class="x" type="button" aria-label="Play Duotone"><svg viewBox="0 0 160 100" width="220" height="138"><filter id="r3-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".2 .95"/><feFuncG type="table" tableValues=".16 .85"/><feFuncB type="table" tableValues=".25 .45"/></feComponentTransfer></filter><g class="art"><rect width="160" height="100" fill="#8fc3e8"/><circle cx="118" cy="30" r="16" fill="#ffd45c"/><path d="M0 100V70L45 35 90 80 120 55l40 35v10Z" fill="#2f6b4a"/><path d="M0 100V82q50-18 90 2t70-4v20Z" fill="#16322a"/></g></svg></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Duotone</b><span>A picture remapped to two colours. Click to compare.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-tabular" data-tags="monospaced numbers align">
+      <div class="stage"><button class="x" type="button" aria-label="Play Tabular figures"><span class="nums"><b>1,111.10</b><b>8,880.45</b><b>4,207.99</b><i></i><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Tabular figures</b><span>Equal-width digits line up; guides draw in.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-rubber" data-tags="overscroll drag resistance">
+      <div class="stage"><button class="x" type="button" aria-label="Play Rubber banding"><span class="list"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i></span></button><span class="hint">drag or click</span></div>
+      <footer class="namebox"><b>Rubber banding</b><span>Drag past the end with resistance; snaps back ~200 ms ease-out.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-halftone" data-tags="print dots screen">
+      <div class="stage"><button class="x" type="button" aria-label="Play Halftone"><span class="half"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Halftone</b><span>Tone made from dot size: navy dots on cream. Click to coarsen.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-variable" data-tags="weight axis slider">
+      <div class="stage"><button class="x" type="button" aria-label="Play Variable font"><span class="big var">Weight</span><span class="rail"><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Variable font</b><span>Weight slides thin to heavy ~1.2 s linear; needs a variable font.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-skeuo" data-tags="realistic knob metal">
+      <div class="stage"><button class="x" type="button" aria-label="Play Skeuomorphism"><span class="ring"></span><span class="knob"><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Skeuomorphism</b><span>Looks like the real object: a brushed metal knob turns.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-scrim" data-tags="gradient overlay contrast">
+      <div class="stage"><button class="x" type="button" aria-label="Play Scrim"><span class="photo"><i class="veil"></i><b>Readable title</b></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Scrim</b><span>Dark fade behind text makes it readable, ~250 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-negative" data-tags="whitespace focus empty">
+      <div class="stage"><button class="x" type="button" aria-label="Play Negative space"><span class="tiles"><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Negative space</b><span>Clear the neighbours and one item gets all the attention.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-sticker" data-tags="peel die cut type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Sticker (word style)"><span class="sticker">PLAY<i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Sticker (word style)</b><span>Die-cut corner peels back and lays flat, ~1.1 s ease-in-out (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-script" data-tags="handwriting write on type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Script (word style)"><span class="word script">Play</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Script (word style)</b><span>Writes on left to right like a pen, ~500 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-liquid" data-tags="fill outline type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Liquid (word style)"><span class="word liq" data-t="PLAY">PLAY</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Liquid (word style)</b><span>Fill rises inside outlined letters, ~1 s (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-ransom" data-tags="cut paper collage type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Ransom (word style)"><span class="word ransom"><i style="--i:0">P</i><i style="--i:1">L</i><i style="--i:2">A</i><i style="--i:3">Y</i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Ransom (word style)</b><span>Cut-paper letters pop in, hard steps ~200 ms apart (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-chalk" data-tags="slate rough draw type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Chalk (word style)"><svg viewBox="0 0 220 100" width="240" height="109"><filter id="r3-chalk"><feTurbulence baseFrequency=".9" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><text x="110" y="74" text-anchor="middle" filter="url(#r3-chalk)">PLAY</text></svg></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Chalk (word style)</b><span>Rough white strokes draw onto slate, ~600 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-label" data-tags="label printer tape type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Label (word style)"><span class="tape"><i style="--i:0">P</i><i style="--i:1">L</i><i style="--i:2">A</i><i style="--i:3">Y</i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Label (word style)</b><span>Tape extends and spaced letters print on in steps, ~1 s (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-iso" data-tags="3d block layers type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Isometric (word style)"><span class="word iso">PLAY</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Isometric (word style)</b><span>Flat word tilts into a stacked block, ~300 ms a change (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-led" data-tags="dot matrix light type">
+      <div class="stage"><button class="x" type="button" aria-label="Play LED (word style)"><span class="led"></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>LED (word style)</b><span>Red dot letters light one column at a time, ~800 ms (estimate).</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-reeded" data-tags="fluted ribbed glass type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Reeded Glass (word style)"><span class="word reed">PLAY<i></i></span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Reeded Glass (word style)</b><span>Ribbed bands over the letters; the sliding here is an added demo.</span><button data-replay>Replay</button></footer>
+    </article>
+    <article class="tile" id="t-r3-chrome" data-tags="metal shine type">
+      <div class="stage"><button class="x" type="button" aria-label="Play Chrome (word style)"><span class="word chrome">PLAY</span></button><span class="hint">click</span></div>
+      <footer class="namebox"><b>Chrome (word style)</b><span>Hard-stop metal bands inside an outline; the shine sweep is added.</span><button data-replay>Replay</button></footer>
+    </article>
+  </div>
+</section>
+
+<footer class="end">Timings, easings and colours are estimates.</footer>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>
+(() => {
+  const OUT = 'cubic-bezier(.2,.8,.3,1)', LAUNCH = 'cubic-bezier(.16,1,.3,1)', INOUT = 'cubic-bezier(.65,0,.35,1)';
+  const FALL = 'cubic-bezier(.55,0,1,.45)', RISE = 'cubic-bezier(0,.55,.45,1)';
+  const A = (el, frames, opts) => el.animate(frames, typeof opts === 'number' ? { duration:opts, fill:'both' } : { fill:'both', ...opts });
+  const demo = id => document.querySelector(`#${id} .demo`);
+  const add = (parent, cls, css, text = '') => { const s = document.createElement('span'); s.className = cls; s.style.cssText = css; s.textContent = text; parent.append(s); return s; };
+  const smooth = t => t * t * (3 - 2 * t);
+  const arcAt = p => `translate(${270 * p}px, ${-520 * p * (1 - p)}px)`;   // 270 wide, 130 high
+
+  // Repeated parts
+  for (let i = 1; i <= 9; i++) { const p = smooth(i / 10); add(demo('t-arcs'), 'ghost', `left:${10 + 270 * p}px;top:${150 - 520 * p * (1 - p)}px`); }
+  demo('t-arcs').append(demo('t-arcs').querySelector('.dot'));
+  for (let i = 0; i <= 10; i++) add(demo('t-slow'), 'ghost', `left:${10 + 270 * smooth(i / 10)}px;top:85px`);
+  demo('t-slow').append(demo('t-slow').querySelector('.dot'));
+  for (let i = 0; i < 10; i++) add(demo('t-secondary'), 'bit', `background:${['#0f766e', '#d8572a', '#1f8a5b', '#d9a520', '#3457d5'][i % 5]}`);
+  for (let i = 0; i < 12; i++) add(demo('t-hick'), 'opt' + (i === 5 || i === 6 ? ' keep' : ''), `left:${10 + (i % 4) * 72}px;top:${17 + Math.floor(i / 4) * 52}px`);
+  const groups = [2, 2, 3, 3];
+  [...'5550100199'].forEach((d, i) => add(demo('t-miller'), 'chip', `left:${31 + i * 24}px`, d));
+
+  // One player per tile: q = first match, qa = all matches, inside that demo.
+  const players = {
+    't-anticipation': q => A(q('.sq'), [{ offset:0, transform:'translateX(0) skewX(0deg)', easing:OUT },
+      { offset:.333, transform:'translateX(-50px) skewX(14deg)' }, { offset:.5, transform:'translateX(-50px) skewX(14deg)', easing:LAUNCH },
+      { offset:.8, transform:'translateX(185px) skewX(-10deg)', easing:OUT }, { offset:1, transform:'translateX(195px) skewX(0deg)' }], 600),
+    't-squash': q => A(q('.sq'), [{ offset:0, transform:'translateY(-125px) scale(.89,1.13)', easing:FALL },
+      { offset:.507, transform:'translateY(0) scale(1.28,.78)' }, { offset:.56, transform:'translateY(0) scale(1.28,.78)', easing:RISE },
+      { offset:1, transform:'translateY(-125px) scale(.89,1.13)' }], { duration:750, iterations:2 }),
+    't-staging': q => [0, 1, 2].forEach(i => A(q('.c' + i), i === 1
+      ? [{ transform:'none', boxShadow:'0 2px 4px rgba(0,0,0,.05)' }, { transform:'scale(1.2)', boxShadow:'0 12px 24px rgba(0,0,0,.2)' }]
+      : [{ opacity:1, filter:'blur(0px)' }, { opacity:.35, filter:'blur(3px)' }], { duration:250, delay:200, easing:OUT })),
+    't-arcs': (q, qa) => { A(q('.dot'), Array.from({ length:31 }, (_, i) => ({ transform:arcAt(smooth(i / 30)) })), 600);
+      qa('.ghost').forEach((g, i) => A(g, [{ opacity:0 }, { opacity:1 }], { duration:1, delay:(i + 1) * 58 })); },
+    't-follow': q => { A(q('.body'), [{ transform:'none' }, { transform:'translateX(180px)' }], { duration:250, easing:OUT });
+      A(q('.tail'), [0, 30, 0, -18, 10, -5, 0].map((d, i) => ({ offset:[0, .12, .36, .52, .68, .84, 1][i], transform:`rotate(${d}deg)`, easing:'ease-in-out' })), 800); },
+    't-slow': q => A(q('.dot'), [{ transform:'none' }, { transform:'translateX(270px)' }], { duration:800, easing:INOUT }),
+    't-timing': q => [['.a', 150], ['.b', 700]].forEach(([s, d]) => A(q(s), [{ transform:'none' }, { transform:'translateX(270px)' }], { duration:d, easing:OUT })),
+    't-secondary': (q, qa) => { A(q('.pill'), [{ transform:'none' }, { offset:.32, transform:'scale(1.1)' }, { transform:'none' }], { duration:220, easing:OUT });
+      qa('.bit').forEach((b, i) => { const a = i * Math.PI / 5, at = r => `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`;
+        A(b, [{ opacity:1, transform:at(55) }, { offset:.6, opacity:1, transform:at(76) }, { opacity:0, transform:at(80) + ' scale(.3)' }], { duration:560, delay:70, easing:OUT, fill:'forwards' }); }); },
+    't-exaggeration': q => A(q('.big'), [{ offset:0, transform:'scale(.55) rotate(0deg)' }, { offset:.15, transform:'scale(.55) rotate(0deg)', easing:OUT },
+      { offset:.42, transform:'scale(1.65) rotate(7deg)', easing:'ease-in-out' }, { offset:.77, transform:'scale(1.2) rotate(-4deg)', easing:'ease-in-out' },
+      { offset:1, transform:'scale(1.35) rotate(0deg)' }], 650),
+    // Three instant switches, ~270 ms each; the last pose stays lit.
+    't-pose': q => [0, 1, 2].forEach(i => {
+      const on = '#3457d5', off = '#c9c2b4';
+      A(q('.p' + i), [0, 1, 2].map(k => ({ offset:k / 3, stroke:k === i ? on : off, easing:'steps(1,end)' })).concat({ offset:1, stroke:i === 2 ? on : off }), 810);
+    }),
+    't-solid': q => A(q('.cube'), [{ transform:'rotateX(-24deg) rotateY(45deg)' }, { transform:'rotateX(-24deg) rotateY(405deg)' }], { duration:3800, easing:'linear' }),
+    't-appeal': q => { A(q('.flat'), [{ opacity:1 }, { opacity:0 }], { duration:100, delay:150 });
+      A(q('.smile'), [{ opacity:0 }, { opacity:1 }], { duration:100, delay:150 });
+      A(q('.eyes'), [{ transform:'scaleY(1)' }, { transform:'scaleY(.1)' }, { transform:'scaleY(1)' }], { duration:100, delay:450 }); },
+    't-fitts': q => { A(q('svg'), [{ transform:'translate(235px, 45px)' }, { transform:'translate(138px, 126px)' }], { duration:250, delay:100, easing:OUT });
+      A(q('.big'), [{ backgroundColor:'#1f8a5b' }, { backgroundColor:'#1f8a5b' }], { duration:1, delay:500, fill:'forwards' });
+      const big = q('.big'); big.textContent = 'OK';
+      const a = A(big, [{ opacity:1 }, { opacity:1 }], 500); a.finished.then(() => big.textContent = 'Done', () => {}); },
+    't-hick': (q, qa) => qa('.opt:not(.keep)').forEach(o => A(o, [{ opacity:1 }, { opacity:0 }], { duration:200, delay:250 })),
+    't-miller': (q, qa) => {
+      const tint = ['#dfe6fb', '#f9dcdc', '#d9f0de', '#fbeec4'];
+      let i = 0;
+      const chips = qa('.chip');
+      groups.forEach((n, g) => { for (let k = 0; k < n; k++, i++)
+        A(chips[i], [{ transform:'none', backgroundColor:'#dfe6fb' }, { transform:`translateX(${(g - 1.5) * 10}px)`, backgroundColor:tint[g] }], { duration:150, delay:250, easing:OUT }); });
+    },
+    't-jakob': q => A(q('.mover'), [{ transform:'none' }, { transform:'translate(80px, -90px)' }], { duration:300, delay:250, easing:INOUT }),
+    't-postel': (q, qa) => qa('.field').forEach((f, i) => A(f, [{ opacity:0 }, { opacity:1 }], { duration:100, delay:100 + i * 150 })),
+    't-doherty': q => {
+      const btn = q('.pill'), label = q('.lbl'), bar = q('.fill');
+      const a = A(bar, [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], { duration:400, easing:'linear' });
+      btn.textContent = 'Loading';
+      const tick = () => {
+        if (a.playState === 'idle') return;            // replaced by a newer run
+        const done = a.playState === 'finished';
+        label.textContent = (done ? 400 : Math.round(a.currentTime || 0)) + ' ms';
+        if (!done) return requestAnimationFrame(tick);
+        btn.textContent = 'Loaded';
+        [btn, bar].forEach(x => A(x, [{ backgroundColor:'#1f8a5b' }, { backgroundColor:'#1f8a5b' }], { duration:1, fill:'forwards' }));
+      };
+      tick();
+    },
+    't-tap': q => A(q('.area'), [{ transform:'scale(.32)', borderRadius:'50%' }, { transform:'scale(1)', borderRadius:'18px' }], { duration:250, delay:200, easing:INOUT }),
+    't-seen': q => [60, 24, 5].forEach((h, i) => A(q('.h' + i), [{ transform:'none', easing:RISE }, { transform:`translateY(${-h}px)`, easing:FALL }, { transform:'none' }], { duration:600, iterations:2 })),
+  };
+
+  Object.entries(players).forEach(([id, play]) => {
+    const tile = document.getElementById(id), stage = tile.querySelector('.demo');
+    const run = () => {
+      stage.getAnimations({ subtree:true }).forEach(a => a.cancel());      // start pose again
+      if (id === 't-fitts') stage.querySelector('.big').textContent = 'OK';
+      play(s => stage.querySelector(s), s => stage.querySelectorAll(s));
+      if (Gallery.reduce()) {                                             // no travel: jump to the end state with a short fade
+        stage.getAnimations({ subtree:true }).forEach(a => a.finish());
+        stage.animate([{ opacity:.4 }, { opacity:1 }], { duration:150 });
+      }
+    };
+    stage.addEventListener('click', run);
+    Gallery.onReplay(tile, run);
+  });
+})();
+</script>
+<script>
+(() => {
+  const root = document.querySelector('section.r3');
+  const tile = s => document.getElementById('t-r3-' + s);
+
+  // LED word: 4 letters of 4x5 dots on a 19-wide grid
+  const F = { P:['1110','1001','1110','1000','1000'], L:['1000','1000','1000','1000','1111'], A:['0110','1001','1111','1001','1001'], Y:['1001','1001','0110','0100','0100'] };
+  const led = tile('led').querySelector('.led');
+  for (let r = 0; r < 5; r++) [...'PLAY'].forEach((ch, l) => {
+    for (let c = 0; c < 4; c++) { const d = document.createElement('i'); if (F[ch][r][c] === '1') { d.className = 'l'; d.style.setProperty('--i', l * 5 + c); } led.append(d); }
+    if (l < 3) led.append(document.createElement('i'));
+  });
+
+  // Dithering: a lit sphere, smooth or reduced to 1 bit with a 4x4 Bayer matrix
+  const cx = tile('dither').querySelector('canvas').getContext('2d');
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const draw = smooth => {
+    const im = cx.createImageData(90, 56);
+    for (let y = 0; y < 56; y++) for (let x = 0; x < 90; x++) {
+      let v = Math.hypot(x - 45, y - 28) < 26 ? Math.max(.05, 1 - Math.hypot(x - 36, y - 18) / 40) : .35 + .6 * x / 90;
+      if (!smooth) v = v > (B[(y % 4) * 4 + x % 4] + .5) / 16 ? 1 : 0;
+      im.data.set([v * 244, v * 240, v * 232, 255], (y * 90 + x) * 4);
+    }
+    cx.putImageData(im, 0, 0);
+  };
+  draw(false);
+
+  // Tiles whose click flips between two states; the rest restart their animation
+  const toggles = ['glassmorph', 'optical', 'squircle', 'duotone', 'halftone', 'skeuo', 'scrim', 'negative', 'iso', 'reeded'];
+  const timers = new Map();
+  const later = (t, ms, fn) => { clearTimeout(timers.get(t)); timers.set(t, setTimeout(fn, ms)); };
+  root.querySelectorAll('.tile').forEach(t => {
+    const b = t.querySelector('.x'), slug = t.id.slice(5);
+    let smooth = false;
+    const restart = () => { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); };
+    if (slug === 'rubber') {
+      const list = b.querySelector('.list');
+      let y0 = null, moved = false;
+      const pull = () => { list.style.transform = 'translateY(34px)'; later(t, 350, () => list.style.transform = ''); };
+      b.addEventListener('pointerdown', e => { y0 = e.clientY; moved = false; b.classList.add('drag'); b.setPointerCapture(e.pointerId); });
+      b.addEventListener('pointermove', e => { if (y0 === null) return; const d = e.clientY - y0; moved ||= Math.abs(d) > 3; list.style.transform = `translateY(${d * .35}px)`; });
+      const end = () => { y0 = null; b.classList.remove('drag'); list.style.transform = ''; };
+      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+      b.addEventListener('click', () => { if (!moved) pull(); moved = false; });
+      return Gallery.onReplay(t, pull);
+    }
+    const loop = () => b.getAnimations({ subtree:true }).forEach(a => a.currentTime = 0);
+    b.addEventListener('click', () => {
+      if (slug === 'dither') return draw(smooth = !smooth);
+      if (b.classList.contains('loop')) return loop();
+      if (toggles.includes(slug) || Gallery.reduce()) return void b.classList.toggle('go');
+      restart();
+    });
+    Gallery.onReplay(t, () => {
+      if (slug === 'dither') { draw(smooth = true); return later(t, 500, () => draw(smooth = false)); }
+      if (b.classList.contains('loop')) return loop();
+      if (toggles.includes(slug)) { b.classList.remove('go'); return later(t, 250, () => b.classList.add('go')); }
+      restart();
+    });
+  });
+})();
+</script>
+</body>
+</html>

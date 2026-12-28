@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Vibe UI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shell.css">
+</head>
+<body class="vibe-body">
+  <main class="vibe-page">
+    <h1>Set up your tools</h1>
+    <p class="vibe-lead">Copy the Vibe UI skills into the AI coding tools on this computer. Folders that Vibe UI did not create are never changed or removed.</p>
+
+    <p id="status" class="vibe-sr" role="status" aria-live="polite"></p>
+
+    <div id="load" class="vibe-loading">Looking for tools on this computer</div>
+
+    <div id="content" hidden>
+      <div class="vibe-row">
+        <button type="button" id="install-all" class="vibe-primary">Install into every detected tool</button>
+        <span id="all-note" class="vibe-dim vibe-small"></span>
+      </div>
+      <p id="notice" class="vibe-card vibe-error" hidden></p>
+      <h2>Tools</h2>
+      <div id="tools" class="vibe-grid"></div>
+    </div>
+
+    <h2>Explore</h2>
+    <div class="vibe-grid">
+      <div class="vibe-card">
+        <h3><a href="/skills.html">Skills</a></h3>
+        <p class="vibe-dim">Read each skill and try its example.</p>
+      </div>
+      <div class="vibe-card">
+        <h3><a href="/gallery/index.html">Gallery</a></h3>
+        <p class="vibe-dim">Live demos of the patterns.</p>
+      </div>
+      <div class="vibe-card">
+        <h3><a href="/settings.html">Settings</a></h3>
+        <p class="vibe-dim">Add a speech-to-text key for voice search.</p>
+      </div>
+    </div>
+
+    <h2>Finished?</h2>
+    <p class="vibe-dim">Stopping the local site does not remove any installed skills.</p>
+    <button type="button" id="stop">Stop the local site</button>
+    <p id="stopped" class="vibe-note" hidden>The local site has stopped. To open it again, double-click start.cmd (Windows) or start.command (macOS), or run start.sh (Linux).</p>
+  </main>
+  <script src="/shell.js"></script>
+  <script src="/home.js"></script>
+</body>
+</html>

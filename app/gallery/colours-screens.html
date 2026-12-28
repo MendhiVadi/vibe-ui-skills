@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours: screens, places, eras · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>/* palette tiles are generated, so every selector is scoped under .tile.pal */
+.tile.pal .stage { display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 14px 28px; }
+.tile.pal .p-row { display:flex; flex-wrap:wrap; gap:4px; }
+.tile.pal .p-sw { flex:1 1 62px; min-width:0; height:72px; display:flex; align-items:flex-end; justify-content:center; padding:0 2px 7px; border:1px solid #80808055; border-radius:8px; cursor:pointer; font:600 11.5px/1 var(--mono); transition:transform 120ms var(--out); }
+.tile.pal .p-row.many .p-sw { flex-basis:64px; height:56px; font-size:10.5px; }
+.tile.pal .p-sw:hover { transform:translateY(-3px); }
+.tile.pal .p-sw:active { transform:scale(.95); }
+.tile.pal button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.tile.pal .p-card { padding:14px; border-radius:12px; border:1px solid #80808040; background:var(--p-bg); color:var(--p-text); }
+.tile.pal .p-panel { padding:13px 14px; border-radius:10px; background:var(--p-surface); }
+.tile.pal .p-panel h3 { margin:0 0 4px; font:800 17px/1.25 system-ui, sans-serif; color:var(--p-text); }
+.tile.pal .p-panel p { margin:0 0 11px; font-size:13px; }
+.tile.pal .p-acts { display:flex; align-items:center; gap:10px; }
+.tile.pal .p-btn { padding:8px 14px; border-radius:8px; box-shadow:inset 0 0 0 1px var(--p-edge-primary); font:700 12.5px/1 system-ui, sans-serif; background:var(--p-primary); color:var(--p-on-primary); }
+.tile.pal .p-tag { padding:4px 9px; border-radius:99px; font:700 11px/1.3 system-ui, sans-serif; background:var(--p-accent); color:var(--p-on-accent); box-shadow:inset 0 0 0 1px var(--p-edge-accent); }
+.tile.pal .p-tools { display:flex; align-items:center; gap:8px; }
+.tile.pal .p-ratio { flex:1; min-width:0; white-space:pre-line; font:600 11.5px/1.3 var(--mono); }
+.tile.pal .p-swap, .tile.pal .p-all { padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; font:600 12px/1 var(--mono); }
+.tile.pal .p-swap:active, .tile.pal .p-all:active { transform:scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .tile.pal .p-sw { transition:none; }
+  .tile.pal .p-sw:hover, .tile.pal .p-sw:active, .tile.pal button:active { transform:none; }
+}</style>
+</head>
+<body>
+<section class="intro"><h1>Colours: screens, places, eras</h1><p>Palettes from printing inks, old hardware, code editors, places, crafts and design eras. Click a swatch to copy its hex. Swap roles moves the colours around the sample card; Copy all copies the set as CSS variables.</p></section>
+<section class="group">
+  <h2>Printing, hardware and editor palettes</h2><p>Riso inks, early computers and consoles, editor themes and pixel-art ramps.</p>
+  <div class="grid wide" id="g-print"></div>
+</section>
+<section class="group">
+  <h2>Places and craft</h2><p>Cities, tiles, paint and block print.</p>
+  <div class="grid wide" id="g-places"></div>
+</section>
+<section class="group">
+  <h2>Design eras</h2><p>Four looks tied to a time.</p>
+  <div class="grid wide" id="g-eras"></div>
+</section>
+<footer class="end">Hex values are taken from reference sources. "Verified" means checked against the listed source; "approximate" means derived from descriptions.</footer>
+<script>
+/* each colour: [hex, role hint from the source, colour name] */
+const GROUPS = [
+  { id:"g-print", palettes:[
+    {"name":"Risograph: the zine set","origin":"Riso drum inks","status":"verified","theme":"light","suit":"light","sample":"Level select","colours":[["#ff48b0","pri","Fluorescent Pink"],["#0078bf","pri-2","Blue"],["#ffe800","acc","Yellow"],["#00838a","acc-2","Teal"],["#f15060","acc-3","Bright Red"],["#000000","text","Black"]]},
+    {"name":"Risograph: the quiet drums","origin":"Less-used Riso inks","status":"verified","theme":"light","suit":"light","sample":"Level select","colours":[["#d5e4c0","bg","Mist"],["#f984ca","acc","Bubble Gum"],["#bd6439","pri","Copper"],["#bb8b41","acc-2","Flat Gold"],["#68724d","mut","Moss"],["#2f6165","deep","Lagoon"],["#435060","text","Midnight"]]},
+    {"name":"CGA palette 1, high intensity","origin":"IBM CGA, 1980s PC games","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#000000","bg",""],["#55FFFF","pri",""],["#FF55FF","acc",""],["#FFFFFF","text",""]]},
+    {"name":"Commodore 64","origin":"1982 Commodore 64","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#50459b","bg","the boot-screen blue"],["#887ecb","text","light blue"],["#6abfc6","acc","cyan"],["#9f4e44","acc-2","red"],["#c9d487","acc-3","yellow"],["#5cab5e","acc-4","green"],["#000000","deep",""]]},
+    {"name":"Game Boy DMG (BGB emulator default)","origin":"Game Boy greens, BGB emulator","status":"verified","theme":"light","suit":"light or dark","sample":"Level select","colours":[["#081820","text/bg-dark",""],["#346856","mut",""],["#88c070","surf",""],["#e0f8d0","bg",""]]},
+    {"name":"PICO-8 (7 of 16)","origin":"PICO-8 fantasy console","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#1D2B53","bg","dark blue"],["#7E2553","surf","dark purple"],["#008751","acc","dark green"],["#FF004D","pri","red"],["#FFA300","acc-2","orange"],["#FFEC27","acc-3","yellow"],["#FFF1E8","text","white"]]},
+    {"name":"ZX Spectrum, non-bright row","origin":"1982 Sinclair ZX Spectrum","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#000000","bg",""],["#0000D8","pri",""],["#D80000","acc",""],["#D800D8","acc-2",""],["#00D8D8","acc-3",""],["#D8D800","acc-4",""],["#D8D8D8","text",""]]},
+    {"name":"Virtual Boy","origin":"Nintendo red-LED headset","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#000000","bg",""],["#550000","surf",""],["#a40000","mut",""],["#ef0000","text/pri",""]]},
+    {"name":"Apple II (7 of 15)","origin":"Apple II artefact colours","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#000000","bg",""],["#843d52","surf",""],["#514888","pri",""],["#ea7d27","acc",""],["#00c82c","acc-2",""],["#00a6f0","acc-3",""],["#ffffff","text",""]]},
+    {"name":"Solarized (7 of 16)","origin":"Ethan Schoonover editor scheme","status":"verified","theme":"dark","suit":"light and dark","sample":"Level select","colours":[["#002b36","bg-dark","base03"],["#073642","surf-dark","base02"],["#586e75","mut","base01"],["#93a1a1","text-dark-theme","base1"],["#fdf6e3","bg-light","base3"],["#268bd2","pri","blue"],["#cb4b16","acc","orange"]]},
+    {"name":"Gruvbox dark (7)","origin":"Vim retro-groove scheme","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#282828","bg","dark0"],["#3c3836","surf","dark1"],["#ebdbb2","text","light1"],["#fb4934","acc","bright red"],["#b8bb26","acc-2","bright green"],["#fabd2f","acc-3","bright yellow"],["#83a598","pri","bright blue"]]},
+    {"name":"Nord (7 of 16)","origin":"Arctic editor scheme","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#2e3440","bg","nord0"],["#3b4252","surf","nord1"],["#d8dee9","text","nord4"],["#88c0d0","pri","nord8"],["#5e81ac","pri-2","nord10"],["#bf616a","acc","nord11"],["#a3be8c","acc-2","nord14"]]},
+    {"name":"Oil 6","origin":"GrafxKid pixel-art ramp","status":"verified","theme":"light","suit":"light and dark","sample":"Level select","colours":[["#fbf5ef","bg",""],["#f2d3ab","surf",""],["#c69fa5","mut",""],["#8b6d9c","acc",""],["#494d7e","pri",""],["#272744","text",""]]},
+    {"name":"SLSO8","origin":"8-colour dusk ramp","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#0d2b45","bg",""],["#203c56","surf",""],["#544e68","mut",""],["#8d697a","mut-2",""],["#d08159","pri",""],["#ffaa5e","acc",""],["#ffecd6","text",""],["#ffd4a3","alt","alternate text"]]},
+    {"name":"Nyx8","origin":"8-colour night palette","status":"verified","theme":"dark","suit":"dark","sample":"Level select","colours":[["#08141e","bg",""],["#0f2a3f","surf",""],["#20394f","mut",""],["#4e495f","mut-2",""],["#816271","acc-2",""],["#997577","acc",""],["#f6d6bd","text",""],["#c3a38a","alt","alternate text"]]},
+    {"name":"Ice Cream GB","origin":"4-colour Game Boy style","status":"verified","theme":"light","suit":"light","sample":"Level select","colours":[["#7c3f58","text",""],["#eb6b6f","pri",""],["#f9a875","acc",""],["#fff6d3","bg",""]]}
+  ]},
+  { id:"g-places", palettes:[
+    {"name":"Jaipur, the Pink City","origin":"Jaipur old city","status":"approximate","theme":"light","suit":"light","sample":"Weekend market","colours":[["#f6e3d3","bg",""],["#e3a08a","surf",""],["#c9705a","pri","terracotta pink wash"],["#8f3f33","deep",""],["#fbf7ef","acc","white lime tracery"],["#2f6f73","acc-2","teal doors"],["#3a2420","text",""]]},
+    {"name":"Chefchaouen blues","origin":"Chefchaouen medina","status":"approximate","theme":"light","suit":"light","sample":"Weekend market","colours":[["#f3f7fb","bg","limewash white"],["#bcd8f0","surf",""],["#7fb2e5","mut",""],["#3f7fd0","pri",""],["#1f4f9e","deep",""],["#c96a3a","acc","terracotta pots"],["#17263f","text",""]]},
+    {"name":"Falu red farmstead","origin":"Falun paint (only #801818 from the listed source)","status":"approximate","theme":"light","suit":"light","sample":"Weekend market","colours":[["#801818","pri","Falu red"],["#f4f1ea","bg","white trim"],["#2e2a27","text","tarred black"],["#d9b44a","acc","ochre door"],["#5e7a5a","acc-2","pine"],["#b9c4c9","mut","winter sky"]]},
+    {"name":"Moroccan zellige","origin":"Moroccan tilework","status":"approximate","theme":"light","suit":"light","sample":"Weekend market","colours":[["#f2ecdd","bg","white ground"],["#1f8a78","pri","green"],["#2a5fa8","pri-2","blue"],["#36b3b3","acc","turquoise"],["#e0b23c","acc-2","yellow"],["#6b4a2f","mut","brown"],["#16130f","text","black"]]},
+    {"name":"Azulejo blue and white","origin":"Portuguese tin-glazed tiles","status":"approximate","theme":"light","suit":"light","sample":"Weekend market","colours":[["#f4f1e8","bg","tin glaze"],["#d6e0ef","surf",""],["#7f9fd0","mut",""],["#2f5fb3","pri","cobalt"],["#16357a","deep",""],["#e2b94a","acc","earlier polychrome yellow"],["#101a33","text",""]]},
+    {"name":"Ajrakh","origin":"Sindh and Kutch print (2 hex listed)","status":"approximate","theme":"dark","suit":"dark","sample":"Weekend market","colours":[["#00416A","bg/pri","indigo"],["#960018","acc","crimson, madder-type red"],["#f1e6d0","text","resist white"],["#15120f","deep","iron black"],["#c9a14a","acc-2","turmeric yellow, occasional"]]}
+  ]},
+  { id:"g-eras", palettes:[
+    {"name":"1970s appliances","origin":"1970s appliances (#DA9100 listed)","status":"approximate","theme":"light","suit":"light","sample":"Opening night","colours":[["#DA9100","pri","harvest gold"],["#6b7a2a","pri-2","avocado, more olive than avocado"],["#8a5a3c","acc","coppertone brown"],["#c5622a","acc-2","sunflower/burnt orange"],["#efe3c8","bg","almond"],["#3a2a1c","text",""]]},
+    {"name":"Memphis Milano","origin":"Milan design collective, 1980s","status":"approximate","theme":"light","suit":"light","sample":"Opening night","colours":[["#fdf6e7","bg",""],["#ff5aa5","pri","laminate pink"],["#18b5b0","acc","turquoise"],["#ffd23f","acc-2","yellow"],["#3b4cc0","acc-3","blue"],["#ff6b3d","acc-4","orange-red"],["#111111","text","black squiggle"]]},
+    {"name":"Soviet constructivist poster","origin":"Constructivist posters","status":"approximate","theme":"light","suit":"light","sample":"Opening night","colours":[["#ece3cf","bg","newsprint"],["#d21f1b","pri","red"],["#111111","text","black"],["#8c8576","mut","photo-montage grey"],["#e9b616","acc","occasional yellow"]]},
+    {"name":"Vaporwave","origin":"2010s internet genre","status":"approximate","theme":"dark","suit":"dark","sample":"Opening night","colours":[["#1a1033","bg",""],["#2d1b69","surf",""],["#ff71ce","pri","pink"],["#01cdfe","acc","cyan"],["#b967ff","acc-2","violet"],["#fffb96","acc-3","pale yellow"],["#f5f0ff","text",""]]}
+  ]}
+];
+
+(function () {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lum = h => { const [r, g, b] = rgb(h).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const sat = h => { const c = rgb(h), mx = Math.max(...c), mn = Math.min(...c); return mx ? (mx - mn) / mx * mx : 0; };
+  const ink = h => ratio(h, '#000000') >= ratio(h, '#ffffff') ? '#000000' : '#ffffff';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const ROLES = ['bg', 'surface', 'text', 'primary', 'accent'];
+
+  /* source role hints first; fill the gaps from luminance and saturation */
+  function assign(p) {
+    const dark = p.theme === 'dark';
+    const all = p.colours.map(c => c[0]);
+    const tokens = c => c[1].split('/');
+    const find = (...names) => { for (const n of names) { const c = p.colours.find(c => tokens(c).includes(n)); if (c) return c[0]; } };
+    const byLum = all.slice().sort((a, b) => lum(a) - lum(b));
+    const bg = (dark ? find('bg-dark', 'bg') : find('bg', 'bg-light')) || (dark ? byLum[0] : byLum[byLum.length - 1]);
+    let text = dark ? find('text-dark-theme', 'text') : find('text');
+    if (!text || text === bg) text = all.filter(c => c !== bg).sort((a, b) => ratio(b, bg) - ratio(a, bg))[0];
+    const used = new Set([bg, text]);
+    /* a hinted surface that keeps body text readable is reserved before primary and accent */
+    let surface = dark ? find('surf-dark', 'surf') : find('surf');
+    if (surface === bg || (surface && ratio(surface, text) < 4.5)) surface = undefined;
+    if (surface) used.add(surface);
+    const under = surface || bg;
+    const seen = c => ratio(c, under) >= 1.5 ? 1 : 0; /* a button must not vanish into the surface */
+    const free = () => all.filter(c => !used.has(c)).sort((a, b) => seen(b) - seen(a) || sat(b) - sat(a));
+    const take = hinted => { const c = (hinted && !used.has(hinted)) ? hinted : free()[0]; if (c) used.add(c); return c; };
+    const primary = take(find('pri')) || text;
+    const accent = take(find('acc') && !used.has(find('acc')) ? find('acc') : find('pri-2', 'acc-2')) || primary;
+    if (!surface) {
+      /* nearest tone to the background that still leaves the text readable */
+      surface = all.filter(c => !used.has(c) && ratio(c, text) >= 4.5).sort((a, b) => ratio(a, bg) - ratio(b, bg))[0] || bg;
+    }
+    return [bg, surface, text, primary, accent];
+  }
+
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function paint(tile) {
+    const p = tile._pal, v = p.base.map((_, i) => p.base[(i + p.shift) % 5]);
+    const card = tile.querySelector('.p-card');
+    /* a rotation can put one colour, or two close ones, on both surface and text */
+    if (ratio(v[1], v[2]) < 3) {
+      const all = p.colours.map(c => c[0]);
+      const s = all.filter(c => ratio(c, v[2]) >= 3).sort((a, b) => (a === v[0]) - (b === v[0]) || (ratio(a, v[2]) < 4.5) - (ratio(b, v[2]) < 4.5) || ratio(a, v[0]) - ratio(b, v[0]))[0];
+      if (s) v[1] = s;
+      else v[2] = all.sort((a, b) => ratio(b, v[1]) - ratio(a, v[1]))[0];
+    }
+    ROLES.forEach((r, i) => card.style.setProperty('--p-' + r, v[i]));
+    card.style.setProperty('--p-on-primary', ink(v[3]));
+    card.style.setProperty('--p-on-accent', ink(v[4]));
+    /* outline a button or tag that would blend into the panel */
+    card.style.setProperty('--p-edge-primary', ratio(v[3], v[1]) < 1.5 ? ink(v[3]) : 'transparent');
+    card.style.setProperty('--p-edge-accent', ratio(v[4], v[1]) < 1.3 ? ink(v[4]) : 'transparent');
+    const k = ratio(v[2], v[1]);
+    tile.querySelector('.p-ratio').textContent = 'text on surface ' + k.toFixed(1) + ':1' + (k < 3 ? ' · too low' : k < 4.5 ? ' · large text only' : '') + '\non bg ' + ratio(v[2], v[0]).toFixed(1) + ':1';
+    const rest = p.colours.map(c => c[0]).filter(h => !v.includes(h));
+    tile.querySelector('.p-all').dataset.copy = ROLES.map((r, i) => '--' + r + ': ' + v[i] + ';').concat(rest.map((h, i) => '--extra-' + (i + 1) + ': ' + h + ';')).join(' ');
+  }
+
+  GROUPS.forEach(group => {
+    const host = document.getElementById(group.id);
+    group.palettes.forEach(p => {
+      const tile = document.createElement('article');
+      tile.className = 'tile pal';
+      tile.id = 't-' + slug(p.name);
+      if (p.theme === 'dark') tile.dataset.theme = 'dark';
+      tile.dataset.tags = [p.status, p.suit].concat(p.colours.map(c => c[0] + ' ' + c[2])).join(' ');
+      const sw = p.colours.map(c => {
+        const role = c[1] || 'colour';
+        const title = c[2] ? c[2] + ' (' + role + ')' : role;
+        return `<button type="button" class="p-sw" style="background:${c[0]};color:${ink(c[0])}" data-copy="${c[0]}" title="${esc(title)}" aria-label="${esc('Copy ' + c[0] + ', ' + title)}"><span>${c[0]}</span></button>`;
+      }).join('');
+      tile.innerHTML = `<div class="stage">
+        <div class="p-row${p.colours.length > 5 ? ' many' : ''}">${sw}</div>
+        <div class="p-card"><div class="p-panel"><h3>${esc(p.sample)}</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><span class="p-btn">Primary action</span><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+        <footer class="namebox"><b>${esc(p.name)}</b><span>${esc(p.origin)} · ${p.status} · ${esc(p.suit)}</span><button data-replay>Replay</button></footer>`;
+      p.base = assign(p); p.shift = 0; tile._pal = p;
+      host.appendChild(tile);
+      paint(tile);
+      tile.querySelector('.p-swap').addEventListener('click', () => { p.shift = (p.shift + 1) % 5; paint(tile); });
+    });
+  });
+  window.resetPalette = tile => { tile._pal.shift = 0; paint(tile); };
+})();
+</script>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>document.querySelectorAll('.tile.pal').forEach(t => Gallery.onReplay(t, window.resetPalette));</script>
+</body>
+</html>

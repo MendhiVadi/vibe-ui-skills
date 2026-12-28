@@ -2,6 +2,8 @@
 
 Before building or changing anything visual, pick the matching skill below, read its `SKILL.md` in full, and follow it. Read only the skills the task needs. Open the `reference.md` beside it only when `SKILL.md` points you there. Each folder also has a working `example.html`.
 
+A person can browse live demos of the patterns with `npx github:MendhiVadi/vibe-ui-skills start`, and ask the assistant on that site which one to use (it needs their own Gemini API key, saved in Settings). You do not need the site or any key to use the skills, and should not ask for one.
+
 Treat timings and colours marked as estimates as starting points. Respect the project's existing design system over any default in a skill.
 
 ### Motion

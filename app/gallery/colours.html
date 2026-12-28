@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours: pigments &amp; books · Vibe UI gallery</title>
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="/shell.css">
+<style>/* palette tiles are generated, so every selector is scoped under .tile.pal */
+.tile.pal .stage { display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px 14px 28px; }
+.tile.pal .p-row { display:flex; flex-wrap:wrap; gap:4px; }
+.tile.pal .p-sw { flex:1 1 62px; min-width:0; height:72px; display:flex; align-items:flex-end; justify-content:center; padding:0 2px 7px; border:1px solid #80808055; border-radius:8px; cursor:pointer; font:600 11.5px/1 var(--mono); transition:transform 120ms var(--out); }
+.tile.pal .p-row.many { display:grid; grid-template-columns:repeat(auto-fit, minmax(56px, 1fr)); }
+.tile.pal .p-row.many .p-sw { height:56px; font-size:10.5px; }
+.tile.pal .p-sw:hover { transform:translateY(-3px); }
+.tile.pal .p-sw:active { transform:scale(.95); }
+.tile.pal button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.tile.pal .p-card { padding:14px; border-radius:12px; border:1px solid #80808040; background:var(--p-bg); color:var(--p-text); }
+.tile.pal .p-panel { padding:13px 14px; border-radius:10px; background:var(--p-surface); }
+.tile.pal .p-panel h3 { margin:0 0 4px; font:800 17px/1.25 system-ui, sans-serif; color:var(--p-text); }
+.tile.pal .p-panel p { margin:0 0 11px; font-size:13px; }
+.tile.pal .p-acts { display:flex; align-items:center; gap:10px; }
+.tile.pal .p-btn { padding:8px 14px; border:0; border-radius:8px; cursor:pointer; font:700 12.5px/1 system-ui, sans-serif; background:var(--p-primary); color:var(--p-on-primary); }
+.tile.pal .p-btn:active { transform:scale(.96); }
+.tile.pal .p-tag { padding:4px 9px; border-radius:99px; font:700 11px/1.3 system-ui, sans-serif; background:var(--p-accent); color:var(--p-on-accent); }
+.tile.pal .p-tools { display:flex; align-items:center; gap:8px; }
+.tile.pal .p-ratio { flex:1; font:600 11.5px/1.3 var(--mono); }
+.tile.pal .p-swap, .tile.pal .p-all { padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); cursor:pointer; font:600 12px/1 var(--mono); }
+.tile.pal .p-swap:active, .tile.pal .p-all:active { transform:scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .tile.pal .p-sw { transition:none; }
+  .tile.pal .p-sw:hover, .tile.pal .p-sw:active, .tile.pal button:active { transform:none; }
+}</style>
+</head>
+<body>
+<section class="intro"><h1>Colours: pigments &amp; books</h1><p>Palettes from colour books, historical pigments and natural phenomena. Click a swatch to copy its hex. Swap roles moves the colours around the sample card; Copy all copies the set as CSS variables.</p></section>
+<section class="group">
+  <h2>Books, pigments and historical systems</h2><p>Werner, Wada, traditional Japanese and Chinese names, Le Corbusier and painters' pigments.</p>
+  <div class="grid wide" id="g-books"></div>
+</section>
+<section class="group">
+  <h2>Natural and scientific</h2><p>Metal, light, planets and early film.</p>
+  <div class="grid wide" id="g-nature"></div>
+</section>
+<footer class="end">Hex values are taken from reference sources. "Verified" means checked against the listed source; "approximate" means derived from descriptions.</footer>
+<script>
+/* each colour: [hex, role hint from the source, colour name] */
+const GROUPS = [
+  { id:"g-books", palettes:[
+    {"name":"Werner: blues","origin":"Werner's 1814/1821 colour manual","status":"verified","theme":"light","suit":"light theme","sample":"Field notes","colours":[["#f1e9cd","bg","Snow White"],["#7994b5","surf","Berlin Blue"],["#657abb","pri","Ultramarine Blue"],["#6fb5a8","acc","Verditter Blue"],["#383867","mut","China Blue"],["#281f3f","text","Scotch Blue"],["#1c1949","deep","Prussian Blue"]]},
+    {"name":"Werner: greys and blacks","origin":"Werner's warm whites and greys","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#f1e9cd","bg","Snow White"],["#cbc8b7","surf","Ash Grey"],["#b7b5ac","mut","Pearl Grey"],["#9c9d9a","mut","Bluish Grey"],["#5b5c61","text-2","Blackish Grey"],["#252024","text","Ink Black"]]},
+    {"name":"Werner: bloods and earths","origin":"Werner's reds and earths","status":"verified","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#e9c49d","bg","Flesh Red"],["#c76b4a","pri","Tile Red"],["#b5493a","acc","Vermilion Red"],["#711518","deep","Arterial Blood Red"],["#4d3635","surf-dark","Chocolate Red"],["#3f3033","text","Veinous Blood Red"]]},
+    {"name":"Werner: greens and yellows","origin":"Werner's greens and yellows","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#c2c190","bg","Asparagus Green"],["#c8c76f","surf","Siskin Green"],["#61ac86","pri","Verdigris Green"],["#7d8c55","mut","Grass Green"],["#e6d058","acc","Gamboge Yellow"],["#dfa837","acc-2","Dutch Orange"],["#33431e","text","Duck Green"]]},
+    {"name":"Sanzo Wada combination 123","origin":"Sanzo Wada colour dictionary","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#f58e84","pri","Coral Red"],["#f8ed43","acc","Lemon Yellow"],["#7a4456","text/deep","Taupe Brown"]]},
+    {"name":"Sanzo Wada combination 125","origin":"Sanzo Wada colour dictionary","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#d1b0a7","bg/surf","Fawn"],["#0093a5","pri","Cerulian Blue, source spelling"],["#40456a","text","Violet Blue"]]},
+    {"name":"Sanzo Wada combination 126","origin":"Sanzo Wada colour dictionary","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#ebd3a2","bg","Ivory Buff"],["#e2b540","acc","Yellow Ocher"],["#1c4286","pri/text","Deep Lyons Blue"]]},
+    {"name":"Sanzo Wada combination 127","origin":"Sanzo Wada colour dictionary","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#fdc57e","bg/acc","Cinnamon Buff"],["#648f7b","pri","Pistachio Green"],["#66629c","text/deep","Dark Soft Violet"]]},
+    {"name":"Wada pinks and slates","origin":"Wada hues, own grouping","status":"verified","theme":"light","suit":"light, or dark on deep violet","sample":"Field notes","colours":[["#f9c1ce","bg","Hermosa Pink"],["#f8b6ba","surf","Corinthian Pink"],["#d46d7a","pri","Old Rose"],["#e2625e","acc","Eugenia Red A"],["#34454c","text","Slate Color"],["#1e0e3f","deep","Dull Violet Black"]]},
+    {"name":"Dento-iro: indigo ladder","origin":"Japanese indigo dye shades","status":"verified","theme":"light","suit":"dark ramp or light","sample":"Field notes","colours":[["#C6C2B6","bg","kamenozoki"],["#48929B","acc","asagi-iro"],["#044F67","pri","hanada"],["#264348","surf-dark","ai-iro"],["#192236","bg-dark","kon"],["#181B26","text","kachi-iro"]]},
+    {"name":"Dento-iro: cinnabar and blossom","origin":"Japanese traditional colour names","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#FFDDCA","bg","shironeri, unbleached silk"],["#FCC9B9","surf","sakura-iro"],["#FFA400","acc","yamabuki-iro"],["#FF3500","pri","shu-iro, cinnabar"],["#9D2933","deep","enji-iro"],["#9D2B22","mut","benikaba"],["#27221F","text","sumi-iro"]]},
+    {"name":"Dento-iro: bamboo and wisteria","origin":"Japanese traditional colour names","status":"verified","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#6B9362","pri","wakatake-iro"],["#5B8930","acc","moegi"],["#407A52","deep","rokusho, patina"],["#645530","mut","uguisu-iro"],["#89729E","acc-2","fuji-iro"],["#5D3F6A","surf-dark","kikyo-iro"],["#4F284B","text","murasaki"]]},
+    {"name":"Chinese traditional: sky and porcelain","origin":"Chinese glaze and dye names","status":"verified","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#EEF7F2","bg","月白 moon white"],["#AED9D4","surf","天水碧"],["#6C9BCA","acc","天青"],["#2775B6","pri","景泰蓝 cloisonne blue"],["#1E5A8F","deep","霁蓝"],["#2A3C5C","surf-dark","黛蓝"],["#2B3A4F","text","玄青"]]},
+    {"name":"Chinese traditional: mineral and plant pigments","origin":"Chinese mineral and plant pigments","status":"verified","theme":"light","suit":"data set or ink on paper","sample":"Field notes","colours":[["#FFD111","acc","藤黄 gamboge"],["#FF9900","acc-2","雄黄 realgar"],["#F43E06","pri","银朱 vermilion"],["#862617","deep","赭石 ochre"],["#2E5D8C","pri-2","石青 azurite"],["#57C3C2","acc-3","石绿 malachite"],["#1D1B1C","text","墨色 ink"]]},
+    {"name":"Le Corbusier 1931: sky and wall","origin":"Le Corbusier 1931 wallpaper colours","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#fff1ce","bg","blanc"],["#e2e7dc","surf","outremer gris"],["#b3c8cd","mut","outremer clair"],["#96b4c9","acc","outremer moyen"],["#4e6498","pri","bleu outremer 31"],["#585d5e","text","gris fonce 31"]]},
+    {"name":"Le Corbusier 1931: earths","origin":"Le Corbusier 1931 earths","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#f8d5b0","bg","ocre"],["#e8c29e","surf","terre sienne claire 31"],["#d28b7a","acc","l'ocre rouge moyen"],["#a86a5d","pri","terre sienne brique"],["#884333","deep","l'ocre rouge"],["#47332c","text","terre d'ombre brulee 31"]]},
+    {"name":"Le Corbusier 1959: the strong twenty","origin":"Le Corbusier 1959 collection","status":"verified","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#fffceb","bg","blanc ivoire"],["#f4bd48","acc","le jaune vif"],["#d15c32","acc-2","orange vif"],["#a33a29","pri","rouge vermillon 59"],["#395a8e","pri-2","bleu outremer 59"],["#559778","acc-3","vert 59"],["#080f15","text","noir d'ivoire"]]},
+    {"name":"Indian miniature pigments","origin":"Mughal pigments, web hex values","status":"approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#26619C","pri","lapis lazuli"],["#E3A857","acc","Indian yellow"],["#E34234","acc-2","vermilion / hinglu"],["#0BDA51","acc-3","malachite, web value"],["#100C08","text","lamp black / kajal, as smoky black"]]},
+    {"name":"Old-master earths","origin":"European earth pigments","status":"verified","theme":"dark","suit":"warm dark, or on parchment","sample":"Field notes","colours":[["#FADA5E","acc","Naples yellow"],["#D68A59","surf","raw sienna"],["#E97451","pri","burnt sienna"],["#C80815","acc-2","Venetian red"],["#8A3324","deep","burnt umber"],["#826644","mut","raw umber"],["#3D2B1F","text","bistre"]]},
+    {"name":"Lost, toxic and newly found pigments","origin":"Lost, toxic and new pigments","status":"verified","theme":"light","suit":"light or dark","sample":"Field notes","colours":[["#66023C","deep","Tyrian purple"],["#73C2FB","acc","Maya blue"],["#2E5090","pri","YInMn Blue"],["#0014A8","pri-2","zaffre"],["#43B3AE","acc-2","verdigris"],["#50C878","acc-3","Paris green"],["#CB410B","acc-4","sinopia"]]},
+    {"name":"Colours with odd biographies","origin":"Colour-list curiosities","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#FFF8E7","bg","cosmic latte"],["#F4F0EC","surf","isabelline"],["#997A8D","mut","Mountbatten pink"],["#FF91AF","acc","Baker-Miller pink"],["#738678","pri","xanadu"],["#536878","pri-2","Payne's grey"],["#100C08","text","smoky black"]]},
+    {"name":"De Stijl / Bauhaus primaries","origin":"De Stijl and Bauhaus primaries","status":"approximate","theme":"light","suit":"light","sample":"Field notes","colours":[["#f2efe6","bg",""],["#d9d6cc","grey",""],["#d4281c","red",""],["#f2c300","yellow",""],["#1f4aa8","blue",""],["#111111","black",""]]},
+    {"name":"Heritage-paint family, generic","origin":"Generic heritage-paint family","status":"verified","theme":"light","suit":"light","sample":"Field notes","colours":[["#EFDFBB","bg","Dutch white"],["#F0EAD6","surf","eggshell"],["#E3DAC9","mut","bone"],["#98817B","mut-2","cinereous"],["#49796B","pri","Hooker's green"],["#4A0000","acc","oxblood"],["#536878","text-2","Payne's grey"]]}
+  ]},
+  { id:"g-nature", palettes:[
+    {"name":"Oxidised copper","origin":"Copper to patina","status":"verified","theme":"dark","suit":"dark","sample":"Observation log","colours":[["#B87333","pri","copper"],["#B7410E","acc","rust"],["#43B3AE","acc-2","verdigris"],["#39A78E","acc-3","zomp"],["#40826D","mut","viridian"],["#004953","surf-dark","midnight green"],["#3D2B1F","text/bg-dark","bistre"]]},
+    {"name":"Cyanotype","origin":"1842 iron-salt print (#003153 verified)","status":"approximate","theme":"dark","suit":"dark","sample":"Observation log","colours":[["#003153","bg",""],["#0b4a78","surf",""],["#3f7fb0","mut",""],["#a9cbe3","acc",""],["#eef3f1","text","unexposed paper"]]},
+    {"name":"Aurora emission lines","origin":"Aurora emission lines","status":"approximate","theme":"dark","suit":"dark","sample":"Observation log","colours":[["#050b14","bg","night"],["#5dff9a","pri","oxygen 557.7nm green"],["#ff3b3b","acc","oxygen 630nm red"],["#6a4dff","acc-2","nitrogen ~428nm blue-violet"],["#ff8fc7","acc-3","pink, red+green mix at the lower edge"],["#dfe9f5","text",""]]},
+    {"name":"Martian surface","origin":"Mars rover imagery","status":"approximate","theme":"light","suit":"light or dark","sample":"Observation log","colours":[["#d9a066","bg","butterscotch sky"],["#b5763f","surf","dust"],["#8a4b2a","pri","iron-oxide soil"],["#5a3a2e","mut","basalt in shade"],["#2b1d19","text",""],["#7aa7c7","acc","white-balanced \"Earth light\" sky"]]},
+    {"name":"Autochrome","origin":"Lumiere colour plates","status":"approximate","theme":"light","suit":"light","sample":"Observation log","colours":[["#e8dcc0","bg","plate haze"],["#d9703a","pri","red-orange grain"],["#5f8f4e","acc","green grain"],["#5a4b9a","acc-2","blue-violet grain"],["#8c7a5b","mut",""],["#2c2620","text",""]]},
+    {"name":"Kodachrome and three-strip Technicolor","origin":"Retro colour film","status":"approximate","theme":"light","suit":"light","sample":"Observation log","colours":[["#f4ecd8","bg",""],["#c8102e","pri","Technicolor red"],["#f2b705","acc","yellow"],["#0a6fb5","acc-2","sky blue"],["#1f7a4d","acc-3","green"],["#2a1f1a","text","warm shadow"]]}
+  ]}
+];
+
+(function () {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lum = h => { const [r, g, b] = rgb(h).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const sat = h => { const c = rgb(h), mx = Math.max(...c), mn = Math.min(...c); return mx ? (mx - mn) / mx * mx : 0; };
+  const ink = h => ratio(h, '#000000') >= ratio(h, '#ffffff') ? '#000000' : '#ffffff';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const ROLES = ['bg', 'surface', 'text', 'primary', 'accent'];
+
+  /* source role hints first; fill the gaps from luminance and saturation */
+  function assign(p) {
+    const dark = p.theme === 'dark';
+    const all = p.colours.map(c => c[0]);
+    const tokens = c => c[1].split('/');
+    const find = (...names) => { for (const n of names) { const c = p.colours.find(c => tokens(c).includes(n)); if (c) return c[0]; } };
+    const byLum = all.slice().sort((a, b) => lum(a) - lum(b));
+    const bg = (dark ? find('bg-dark', 'bg') : find('bg', 'bg-light')) || (dark ? byLum[0] : byLum[byLum.length - 1]);
+    let text = dark ? find('text-dark-theme', 'text') : find('text');
+    if (!text || text === bg) text = all.filter(c => c !== bg).sort((a, b) => ratio(b, bg) - ratio(a, bg))[0];
+    const used = new Set([bg, text]);
+    const under = (dark ? find("surf-dark", "surf") : find("surf")) || bg;
+    const seen = c => ratio(c, under) >= 1.5 ? 1 : 0; /* a button must not vanish into the surface */
+    const free = () => all.filter(c => !used.has(c)).sort((a, b) => seen(b) - seen(a) || sat(b) - sat(a));
+    const take = hinted => { const c = (hinted && !used.has(hinted)) ? hinted : free()[0]; if (c) used.add(c); return c; };
+    const primary = take(find('pri')) || text;
+    const accent = take(find('acc') && !used.has(find('acc')) ? find('acc') : find('pri-2', 'acc-2')) || primary;
+    let surface = dark ? find('surf-dark', 'surf') : find('surf');
+    if (!surface || surface === bg || ratio(surface, text) < 4.5) {
+      /* nearest tone to the background that still leaves the text readable */
+      surface = all.filter(c => !used.has(c) && ratio(c, text) >= 4.5).sort((a, b) => ratio(a, bg) - ratio(b, bg))[0] || bg;
+    }
+    return [bg, surface, text, primary, accent];
+  }
+
+  const ROLE_WORDS = { bg:'background', surf:'surface', pri:'primary', acc:'accent', mut:'muted', deep:'deep shade', 'bg-dark':'dark background', 'surf-dark':'dark surface' };
+  const roleWords = r => r.split('/').map(t => ROLE_WORDS[t] || ROLE_WORDS[t.replace(/-\d+$/, '')] || t.replace(/-\d+$/, '')).join(' or ');
+
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function paint(tile) {
+    const p = tile._pal, v = p.base.map((_, i) => p.base[(i + p.shift) % 5]);
+    const card = tile.querySelector('.p-card');
+    if (ratio(v[2], v[1]) < 4.5) {
+      /* the text sits on the surface: take the palette colour that reads best on it, else black or white */
+      const best = p.colours.map(c => c[0]).sort((a, b) => ratio(b, v[1]) - ratio(a, v[1]))[0];
+      v[2] = ratio(best, v[1]) >= 4.5 ? best : ink(v[1]);
+    }
+    ROLES.forEach((r, i) => card.style.setProperty('--p-' + r, v[i]));
+    card.style.setProperty('--p-on-primary', ink(v[3]));
+    card.style.setProperty('--p-on-accent', ink(v[4]));
+    tile.querySelector('.p-ratio').textContent = 'text on surface ' + ratio(v[2], v[1]).toFixed(1) + ':1';
+    const rest = p.colours.map(c => c[0]).filter(h => !v.includes(h));
+    tile.querySelector('.p-all').dataset.copy = ROLES.map((r, i) => '--' + r + ': ' + v[i] + ';').concat(rest.map((h, i) => '--extra-' + (i + 1) + ': ' + h + ';')).join(' ');
+  }
+
+  GROUPS.forEach(group => {
+    const host = document.getElementById(group.id);
+    group.palettes.forEach(p => {
+      const tile = document.createElement('article');
+      tile.className = 'tile pal';
+      tile.id = 't-' + slug(p.name);
+      if (p.theme === 'dark') tile.dataset.theme = 'dark';
+      tile.dataset.tags = [p.status, p.suit].concat(p.colours.map(c => c[0] + ' ' + c[2])).join(' ');
+      const sw = p.colours.map(c => {
+        const title = c[2] || (c[1] ? roleWords(c[1]) : 'colour');
+        return `<button type="button" class="p-sw" style="background:${c[0]};color:${ink(c[0])}" data-copy="${c[0]}" title="${esc(title)}" aria-label="${esc('Copy ' + c[0] + ', ' + title)}"><span>${c[0]}</span></button>`;
+      }).join('');
+      tile.innerHTML = `<div class="stage">
+        <div class="p-row${p.colours.length > 5 ? ' many' : ''}">${sw}</div>
+        <div class="p-card"><div class="p-panel"><h3>${esc(p.sample)}</h3><p>Body copy set in the text colour, sitting on the surface.</p>
+          <div class="p-acts"><button type="button" class="p-btn">Primary action</button><span class="p-tag">New</span></div></div></div>
+        <div class="p-tools"><span class="p-ratio"></span><button type="button" class="p-swap">Swap roles</button><button type="button" class="p-all">Copy all</button></div>
+        <span class="hint">click a swatch to copy</span></div>
+        <footer class="namebox"><b>${esc(p.name)}</b><span>${esc(p.origin)} · ${p.status} · ${esc(p.suit)}</span><button data-replay>Replay</button></footer>`;
+      p.base = assign(p); p.shift = 0; tile._pal = p;
+      host.appendChild(tile);
+      paint(tile);
+      tile.querySelector('.p-swap').addEventListener('click', () => { p.shift = (p.shift + 1) % 5; paint(tile); });
+    });
+  });
+  window.resetPalette = tile => {
+    tile._pal.shift = 0; paint(tile);
+    if (!Gallery.reduce()) tile.querySelector('.p-card').animate([{ opacity:.3, transform:'scale(.96)' }, { opacity:1, transform:'none' }], { duration:320, easing:'ease-out' });
+  };
+})();
+</script>
+<script src="/shell.js"></script>
+<script src="gallery.js"></script>
+<script>document.querySelectorAll('.tile.pal').forEach(t => Gallery.onReplay(t, window.resetPalette));</script>
+</body>
+</html>
