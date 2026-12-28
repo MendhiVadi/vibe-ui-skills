@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI craft checklist: before and after</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 12px 48px; font:400 14px/1.5 system-ui, sans-serif; background:#e6ebf3; color:#182033; }
+  header, .pair, .rules { max-width:760px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  h1 { margin:0; font-size:22px; line-height:1.1; }
+  #toggle { font:600 14px system-ui; padding:8px 16px; border:2px solid #182033; border-radius:8px; background:none; color:inherit; cursor:pointer; }
+  #toggle[aria-pressed="true"] { background:#182033; color:#fff; }
+  .pair { display:flex; flex-wrap:wrap; gap:32px; justify-content:center; align-items:flex-start; }
+  figure { margin:0; width:100%; max-width:360px; }
+  figcaption { font-weight:700; margin-bottom:8px; }
+  .screen { border-radius:20px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgb(30 50 90/.1), 0 12px 32px rgb(30 50 90/.14); }
+
+  /* ---------- Before: the broken version, on purpose ---------- */
+  .before { padding:13px 9px 19px; color:#000; }
+  .before h2 { text-align:center; font-size:25px; line-height:1.6; margin:0 0 3px; }
+  .before .intro { text-align:center; font-weight:600; color:#8d8d8d; line-height:1.25; margin:0 0 19px; }
+  .before .note { background:#ffd84d; color:#000; padding:12px; margin:0 0 5px; }
+  .before .plan { display:flex; gap:6px; align-items:center; padding:8px; margin-bottom:2px; }
+  .before .plan input { position:absolute; opacity:0; }
+  .before .plan:has(:checked) { background:#f4f4f4; }
+  .before table { width:100%; margin:27px 0 5px; border-collapse:collapse; background:#f4f4f4; }
+  .before td { border-bottom:1px solid #ccc; padding:5px; text-align:left; }
+  .before .email { width:100%; font:inherit; padding:7px; border:2px solid #e00000; margin-bottom:23px; }
+  .before .buttons { display:flex; flex-direction:column; gap:4px; }
+  .before .buttons button { font:700 14px system-ui; padding:14px; border:0; color:#fff; background:#f05a00; }
+  .before .buttons button:nth-child(2) { background:#0057ff; }
+  .before .buttons button:nth-child(3) { background:#d6002f; }
+  .before :focus { outline:none; }
+
+  /* ---------- After: scale 8 / 16 / 32, one tinted grey family ---------- */
+  .after { padding:32px 16px 16px; }
+  .after h2 { font-size:24px; line-height:1.1; margin:0 0 8px; text-wrap:balance; }
+  .after .intro { margin:0; max-width:65ch; color:#3d4860; text-wrap:pretty; }
+  .after .note { margin:16px 0 0; padding:8px 16px; border-radius:8px; background:#fdf0c2; color:#92400e; }
+  .block { position:relative; margin-top:32px; }
+  .after h3 { font-size:14px; margin:0 0 8px; }
+  .after .plan { display:flex; align-items:baseline; gap:8px; padding:8px 16px; margin-bottom:8px; border:3px solid #dde3ee; border-radius:8px; cursor:pointer; }
+  .after .plan input { position:absolute; opacity:0; }
+  .after .plan:has(:checked) { border-color:#14615c; background:#eef6f5; }
+  .after .plan b::before { content:""; display:inline-block; width:18px; }
+  .after .plan:has(:checked) b::before { content:"\2713"; color:#14615c; }
+  .after .plan:has(:focus-visible) { outline:3px solid #2456f5; outline-offset:2px; }
+  .plan span { margin-left:auto; font-variant-numeric:tabular-nums; }
+  .after table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .after td { padding:0 0 8px; }
+  .after td + td { text-align:right; }
+  .after tr:last-child td { font-weight:700; font-size:16px; }
+  .after label.field { display:block; font-weight:600; margin-bottom:8px; }
+  .after .email { width:100%; font:inherit; padding:8px 16px; border:1px solid #7d89a0; border-radius:8px; }
+  .after .email[aria-invalid="true"] { border:2px solid #b42318; }
+  .msg { margin:8px 0 0; color:#b42318; }
+  .msg.ok { color:#14615c; }
+  .after .primary { width:100%; font:600 15px system-ui; padding:12px 20px; border:0; border-radius:8px; background:#14615c; color:#fff; cursor:pointer; }
+  .after .secondary { width:100%; margin-top:8px; font:600 14px system-ui; padding:10px 20px; border:2px solid #d0d8e6; border-radius:8px; background:none; color:inherit; cursor:pointer; }
+  .after .link { display:block; margin:8px auto 0; font:inherit; min-height:44px; padding:8px 16px; border:0; background:none; color:#3d4860; text-decoration:underline; cursor:pointer; }
+  .after button:hover { filter:brightness(.94); }
+  .after button:active { transform:translateY(1px); }
+  .after button:focus-visible, .after .email:focus-visible, #toggle:focus-visible { outline:3px solid #2456f5; outline-offset:2px; }
+
+  /* ---------- Markers ---------- */
+  .spot { position:relative; }
+  .m { position:absolute; top:-11px; right:-15px; z-index:2; width:22px; height:22px; border-radius:50%; background:#8a1c7c; color:#fff;
+       font:700 12px/22px system-ui; font-style:normal; text-align:center; pointer-events:none; transition:opacity .2s ease, visibility .2s; }
+  .no-marks .m { opacity:0; visibility:hidden; }
+  .rules { margin-top:32px; padding:16px 16px 16px 40px; border-radius:16px; background:#fff; }
+  .rules li { margin-bottom:8px; }
+  @media (prefers-reduced-motion:reduce) {
+    .m { transition:none; }
+    .after button:active { transform:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bike care checkout, checked</h1>
+  <button id="toggle" type="button" aria-pressed="true">Show rule markers</button>
+</header>
+
+<main class="pair">
+  <figure>
+    <figcaption>Before</figcaption>
+    <form class="screen before" novalidate onsubmit="return false">
+      <h2>Choose Your Care Plan</h2>
+      <p class="intro">We collect your bike from your door, tune the brakes and gears, and bring it back the same week.</p>
+      <p class="note">First pickup can be booked from Tuesday.</p>
+      <label class="plan"><input type="radio" name="b" checked>Monthly Tune-Up <span>$27</span></label>
+      <label class="plan"><input type="radio" name="b">Season Overhaul <span>$64</span></label>
+      <table><tr><td>Plan</td><td>$27</td></tr><tr><td>Pickup and tax added at payment</td><td></td></tr></table>
+      <input class="email" type="email" value="sam@" placeholder="Email Address" aria-label="Email address">
+      <div class="buttons"><button type="button">SUBMIT</button><button type="button">COMPARE PLANS!</button><button type="button">TALK TO US!</button></div>
+    </form>
+  </figure>
+
+  <figure>
+    <figcaption>After</figcaption>
+    <form class="screen after" id="good" novalidate>
+      <div class="spot"><i class="m">1</i><h2>Choose your care plan</h2></div>
+      <div class="spot"><i class="m">2</i><p class="intro">We collect your bike from your door, tune the brakes and gears, and bring it back the same week.</p></div>
+      <div class="spot"><i class="m">3</i><p class="note">First pickup can be booked from Tuesday.</p></div>
+
+      <fieldset class="block" style="border:0;padding:0;margin-inline:0">
+        <i class="m" style="right:auto;left:48px;top:-2px">4</i>
+        <legend><b>Plan</b></legend>
+        <div class="spot" style="margin-top:8px"><i class="m">5</i>
+          <label class="plan"><input type="radio" name="a" value="27" checked><b>Monthly tune-up</b><span>$27.00</span></label>
+          <label class="plan"><input type="radio" name="a" value="64"><b>Season overhaul</b><span>$64.00</span></label>
+        </div>
+      </fieldset>
+
+      <div class="block"><i class="m" style="right:auto;left:72px;top:-2px">6</i><h3>Due today</h3>
+        <div class="spot"><i class="m" style="right:auto;left:96px;top:30px">7</i>
+          <table>
+            <tr><td>Plan</td><td id="plan">$27.00</td></tr>
+            <tr><td>Door pickup</td><td>$4.00</td></tr>
+            <tr><td>Tax</td><td id="tax">$2.48</td></tr>
+            <tr><td>Total</td><td id="total">$33.48</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="block"><i class="m">8</i>
+        <label class="field" for="email">Email</label>
+        <input class="email" id="email" type="email" value="sam@" required autocomplete="email" aria-invalid="true" aria-describedby="msg">
+        <div class="spot"><i class="m">9</i><p class="msg" id="msg" role="status">Finish the address, like sam@example.com</p></div>
+      </div>
+
+      <div class="block"><i class="m">10</i>
+        <div class="spot"><i class="m" style="right:auto;left:-9px">11</i><button class="primary" id="pay">Start plan · $33.48</button></div>
+        <button class="secondary" type="button">Compare plans</button>
+        <div class="spot"><i class="m">12</i><button class="link" type="button">Talk to us</button></div>
+      </div>
+    </form>
+  </figure>
+</main>
+
+<ol class="rules" aria-label="What each marker fixes">
+  <li><b>Sentence case, tight headline.</b> Title Case at line height 1.6 becomes sentence case at 1.1.</li>
+  <li><b>Readable body text.</b> Centred, semibold, pale grey becomes left aligned, regular, dark, line height 1.5.</li>
+  <li><b>Tint text on colour.</b> Black on yellow becomes dark amber (#92400e).</li>
+  <li><b>One spacing scale.</b> Gaps of 3, 5, 19, 23 and 27 px become 8, 16 and 32.</li>
+  <li><b>Selection without colour alone.</b> A faint grey fill becomes a 3px border and a tick.</li>
+  <li><b>Fewer lines, clear groups.</b> A grey ruled box becomes a headed group separated by space.</li>
+  <li><b>Full price early, digits lined up.</b> "Added at payment" becomes pickup, tax and total, right aligned, tabular.</li>
+  <li><b>Label above the field.</b> A placeholder that vanishes becomes a visible label.</li>
+  <li><b>Say how to fix it.</b> A red border becomes a sentence with an example. Leave the field to re-check.</li>
+  <li><b>Keep the focus ring.</b> Removed outlines become a visible ring. Press Tab to compare.</li>
+  <li><b>Say what the button does.</b> "SUBMIT" becomes "Start plan" with the price.</li>
+  <li><b>One filled button.</b> Three loud blocks become filled, outlined and text link.</li>
+</ol>
+
+<script>
+  const toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', () => {
+    const on = toggle.getAttribute('aria-pressed') !== 'true';
+    toggle.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('no-marks', !on);
+  });
+
+  const form = document.getElementById('good');
+  const email = document.getElementById('email'), msg = document.getElementById('msg');
+  const money = n => '$' + n.toFixed(2);
+
+  form.addEventListener('change', e => {
+    if (e.target.name !== 'a') return;
+    const plan = Number(e.target.value), tax = (plan + 4) * 0.08, total = plan + 4 + tax;
+    document.getElementById('plan').textContent = money(plan);
+    document.getElementById('tax').textContent = money(tax);
+    document.getElementById('total').textContent = money(total);
+    document.getElementById('pay').textContent = 'Start plan · ' + money(total);
+  });
+
+  function check() {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    email.setAttribute('aria-invalid', String(!ok));
+    msg.classList.toggle('ok', ok);
+    msg.textContent = ok ? '\u2713 Looks good' : 'Finish the address, like sam@example.com';
+  }
+  email.addEventListener('blur', check);
+  email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true') check(); });
+  form.addEventListener('submit', e => { e.preventDefault(); check(); if (email.getAttribute('aria-invalid') === 'true') email.focus(); });
+</script>
+</body>
+</html>

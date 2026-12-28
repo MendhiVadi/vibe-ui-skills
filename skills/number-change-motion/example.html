@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number change motion</title>
+<style>
+  :root { --bg:#e7edf0; --card:#ffffff; --ink:#14262e; --dim:#5b6e77; --line:#d5dfe3;
+          --teal:#0f766e; --up:#166534; --upbg:#dcfce7; --down:#9f1239; --downbg:#ffe4e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg);
+         color:var(--ink); font:500 14px/1.3 system-ui, sans-serif; }
+  main { width:min(440px, calc(100vw - 24px)); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; font-variant-numeric:tabular-nums; }
+  .stat { position:relative; min-height:128px; padding:14px; border:1px solid var(--line);
+          border-radius:14px; background:var(--card); }
+  h2 { margin:0 0 10px; font-size:12px; font-weight:600; color:var(--dim); }
+  .big { display:flex; align-items:center; height:1.2em; font-size:30px; font-weight:750; line-height:1.2; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Digit roll: one clipped column per digit, each a 0-9 strip repeated three times */
+  .col { display:block; height:1.2em; overflow:hidden;
+         mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .strip { display:block; }
+  .strip span { display:block; height:1.2em; text-align:center; }
+
+  /* Delta badge */
+  .badge { display:inline-block; margin-top:10px; padding:3px 9px; border-radius:99px; font-size:12px;
+           font-weight:700; background:var(--upbg); color:var(--up); }
+  .badge.neg { background:var(--downbg); color:var(--down); }
+  .badge[hidden] { display:none; }
+
+  /* Push swap: old and new share one clipped cell */
+  .swap { display:grid; height:1.2em; overflow:hidden; }
+  .swap span { grid-area:1 / 1; }
+  .tri { width:0; height:0; margin-left:8px; border-inline:6px solid transparent; border-bottom:10px solid var(--down);
+         transition:transform 120ms ease-out; }
+  .tri.falling { transform:rotate(180deg); }
+
+  /* Ring */
+  .ring { position:relative; width:76px; height:76px; display:grid; place-items:center; }
+  .ring svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:8; }
+  .ring .track { stroke:var(--line); }
+  .ring .arc { stroke:var(--teal); stroke-linecap:round; stroke-dasharray:100; }
+  .ring b { font-size:18px; }
+
+  button { width:100%; margin-top:10px; padding:13px; border:0; border-radius:12px; cursor:pointer;
+           background:var(--ink); color:#fff; font:700 14px system-ui; }
+  button:active { transform:scale(.98); }
+  button:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tri { transition:none; }
+    button:active { transform:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="grid">
+    <section class="stat">
+      <h2>Bookings value</h2>
+      <span class="sr" id="moneySr">$18,240</span>
+      <div class="big" aria-hidden="true" id="money"></div>
+      <span class="badge" id="badge" hidden></span>
+    </section>
+    <section class="stat">
+      <h2>Page views</h2>
+      <span class="sr" id="viewsSr">4,218</span>
+      <div class="big" aria-hidden="true" id="views">4,218</div>
+    </section>
+    <section class="stat">
+      <h2>Waiting tickets</h2>
+      <span class="sr" id="ticketsSr">7</span>
+      <div class="big" aria-hidden="true">
+        <span class="swap" id="tickets"><span>7</span></span><i class="tri falling" id="tri"></i>
+      </div>
+    </section>
+    <section class="stat">
+      <h2>Seats filled</h2>
+      <span class="sr" id="seatsSr">38%</span>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 76 76">
+          <circle class="track" cx="38" cy="38" r="32"/>
+          <circle class="arc" id="arc" cx="38" cy="38" r="32" pathLength="100" style="stroke-dashoffset:62"/>
+        </svg>
+        <b id="seats">38%</b>
+      </div>
+    </section>
+  </div>
+  <button id="change">Add activity (+)</button>
+  <p class="sr" role="status" id="status"></p>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const OUT = 'cubic-bezier(.2,.8,.2,1)', INOUT = 'cubic-bezier(.45,0,.25,1)';
+  const fade = el => el.animate([{ opacity:0 }, { opacity:1 }], { duration:120 });
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+
+  // 1. Digit roll (money): changed columns roll, "$" and "," stay put.
+  function buildDigits(el, text) {
+    for (const ch of text) {
+      const cell = document.createElement('span');
+      if (/\d/.test(ch)) {
+        cell.className = 'col';
+        const strip = document.createElement('span');
+        strip.className = 'strip';
+        for (let i = 0; i < 30; i++) strip.appendChild(document.createElement('span')).textContent = i % 10;
+        strip.style.transform = `translateY(${-(10 + +ch) * 1.2}em)`;
+        cell.appendChild(strip);
+      } else cell.textContent = ch;
+      el.appendChild(cell);
+    }
+  }
+  function rollDigits(el, text, up) {
+    const cols = [...el.querySelectorAll('.col')], digits = text.replace(/\D/g, '');
+    cols.forEach((col, i) => {
+      const strip = col.firstChild, n = +digits[i], h = col.getBoundingClientRect().height;
+      // Read the on-screen position first, so a second click continues from where it is.
+      const now = -new DOMMatrix(getComputedStyle(strip).transform).m42 / h;
+      const from = 10 + (+(now % 10).toFixed(3)) % 10;
+      const step = up ? (n - from % 10 + 10) % 10 : -((from % 10 - n + 10) % 10);
+      strip.getAnimations().forEach(a => a.cancel());
+      strip.style.transform = `translateY(${-(10 + n) * 1.2}em)`;
+      if (media.matches) { fade(col); return; }
+      if (!step) return;
+      // Left columns settle first; the last one finishes at 650 ms.
+      strip.animate([{ transform:`translateY(${-from * 1.2}em)` }, { transform:`translateY(${-(from + step) * 1.2}em)` }],
+                    { duration:650 - (cols.length - 1 - i) * 100, easing:OUT });
+    });
+  }
+
+  // 2. Count-up tween (live counter): the value itself is interpolated.
+  const running = new Map(), shown = new Map();
+  function tween(el, from, to, duration, ease, format) {
+    cancelAnimationFrame(running.get(el));
+    const start = shown.get(el) ?? from;   // retarget from what is on screen
+    if (media.matches) { el.textContent = format(to); shown.set(el, to); fade(el); return; }
+    let t0;
+    const frame = t => {
+      t0 ??= t;
+      const p = Math.min(1, (t - t0) / duration), v = start + (to - start) * ease(p);
+      shown.set(el, v);
+      el.textContent = format(v);
+      if (p < 1) running.set(el, requestAnimationFrame(frame));
+    };
+    running.set(el, requestAnimationFrame(frame));
+  }
+  const easeOut = p => 1 - (1 - p) ** 4;
+  const easeInOut = p => p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+
+  // 3. Push swap (tickets): up = old leaves upward, new enters from below. Reversed for down.
+  function push(el, text, up) {
+    el.getAnimations({ subtree:true }).forEach(a => a.cancel());
+    while (el.children.length > 1) el.firstElementChild.remove();
+    const old = el.firstElementChild, next = document.createElement('span');
+    next.textContent = text;
+    el.appendChild(next);
+    if (media.matches) { old.remove(); fade(next); return; }
+    const dir = up ? 1 : -1, timing = { duration:250, delay:60, easing:OUT, fill:'both' };
+    old.animate([{ transform:'none' }, { transform:`translateY(${-100 * dir}%)` }], timing)
+       .finished.then(() => old.remove(), () => {});
+    next.animate([{ transform:`translateY(${100 * dir}%)` },
+                  { transform:`translateY(${-8 * dir}%)`, offset:.75 },
+                  { transform:'none' }], timing);
+  }
+
+  // 4. Delta badge: pops only after the number lands (650 ms), in 200 ms.
+  function badge(el, pct, up) {
+    el.hidden = false;
+    el.classList.toggle('neg', !up);
+    el.textContent = `${up ? '\u25B2 +' : '\u25BC \u2212'}${pct}%`;
+    el.getAnimations().forEach(a => a.cancel());
+    if (media.matches) { fade(el); return; }
+    el.animate([{ opacity:0, transform:'scale(.6)' },
+                { opacity:1, transform:'scale(1.07)', offset:.7 },
+                { opacity:1, transform:'none' }],
+               { duration:200, delay:650, easing:'ease-out', fill:'backwards' });
+  }
+
+  const states = [
+    { money:18240, views:4218, tickets:7, seats:38 },
+    { money:21975, views:5064, tickets:8, seats:72 }
+  ];
+  let at = 0;
+  buildDigits($('money'), '$' + fmt(states[0].money));
+
+  $('change').addEventListener('click', () => {
+    const a = states[at], b = states[at = 1 - at], up = at === 1;
+    const money = '$' + fmt(b.money);
+    const pct = (Math.abs(b.money - a.money) / a.money * 100).toFixed(1);
+
+    rollDigits($('money'), money, up);
+    badge($('badge'), pct, up);
+    tween($('views'), a.views, b.views, 900, easeOut, fmt);
+    push($('tickets'), String(b.tickets), up);
+    $('tri').classList.toggle('falling', !up);
+
+    // 5. Ring: arc and percentage share one duration (900 ms) and one ease-in-out curve.
+    const arc = $('arc'), from = getComputedStyle(arc).strokeDashoffset, to = 100 - b.seats;
+    arc.getAnimations().forEach(x => x.cancel());
+    arc.style.strokeDashoffset = to;
+    if (!media.matches) arc.animate([{ strokeDashoffset:from }, { strokeDashoffset:to }], { duration:900, easing:INOUT });
+    tween($('seats'), a.seats, b.seats, 900, easeInOut, v => Math.round(v) + '%');
+
+    // Screen readers get the final values once, never the in-between frames.
+    $('moneySr').textContent = money;
+    $('viewsSr').textContent = fmt(b.views);
+    $('ticketsSr').textContent = b.tickets;
+    $('seatsSr').textContent = b.seats + '%';
+    $('status').textContent = `Bookings ${money}, ${up ? 'up' : 'down'} ${pct}%. Page views ${fmt(b.views)}. ` +
+                              `Waiting tickets ${b.tickets}. Seats filled ${b.seats}%.`;
+    $('change').textContent = up ? 'Remove activity (\u2212)' : 'Add activity (+)';
+  });
+</script>
+</body>
+</html>

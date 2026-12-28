@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer reactive motion</title>
+<style>
+  :root { --paper:#f3efe7; --tile:#fffdf8; --ink:#1e2a2f; --dim:#66747a; --deep:#1f3a36; --accent:#c2553a;
+          --out:cubic-bezier(.2,.8,.3,1); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--paper);
+         color:var(--ink); font:500 14px/1.4 system-ui, sans-serif; }
+  main { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; width:min(640px, 100%); }
+  section { height:230px; display:grid; grid-template-rows:auto 1fr; justify-items:center; align-items:center;
+            padding:14px; border-radius:16px; background:var(--tile); }
+  h2 { margin:0; justify-self:start; color:var(--dim); font:600 11px/1 ui-monospace, monospace;
+       letter-spacing:.06em; text-transform:uppercase; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+
+  /* 1. Magnetic button: the zone stays still, only the button moves (max 10px). */
+  .zone { display:grid; place-items:center; width:220px; height:140px; border:1px dashed #cfc7b8; border-radius:70px; }
+  .magnet { padding:14px 24px; border:0; border-radius:99px; background:var(--deep); color:#fff;
+            transform:translate(var(--tx, 0px), var(--ty, 0px));
+            transition:transform 300ms var(--out); }               /* release */
+  .on .magnet { transition-duration:120ms; }                       /* follow lag */
+
+  /* 2 and 3. Cards with a light that tracks the pointer. */
+  .card { position:relative; display:block; width:220px; height:132px; padding:16px; overflow:hidden;
+          border:1px solid #355750; border-radius:16px; background:var(--deep); color:#eef4f1; text-align:left; }
+  .card b, .card small { position:relative; display:block; }
+  .card small { margin-top:4px; color:#a9c3bc; }
+  .glow { position:absolute; left:0; top:0; width:50%; aspect-ratio:1; border-radius:50%; pointer-events:none;
+          background:radial-gradient(closest-side, rgba(255,255,255,.22), rgba(255,255,255,0));
+          transform:translate(calc(var(--gx, 110px) - 50%), calc(var(--gy, 66px) - 50%));
+          opacity:0; transition:opacity 300ms ease-out; }
+  .on .glow { opacity:1; }
+  .card[aria-pressed="true"] { border-color:var(--accent); }
+  .card:focus-visible { border-color:#fff; }
+  .card:focus-visible .glow { opacity:1; transform:translate(calc(110px - 50%), calc(66px - 50%)); }
+
+  /* 3. Tilt: perspective on the still wrapper, rotation on the card. */
+  .stage { perspective:700px; border-radius:16px; }
+  .tilt { cursor:default; transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transition:transform 300ms var(--out), border-color 150ms; }     /* release */
+  .on .tilt { transition-duration:120ms; }                                  /* entry and follow */
+  .tilt .num { position:relative; display:block; margin-top:34px; letter-spacing:.14em;
+               font-variant-numeric:tabular-nums; }
+
+  /* 4. Avatar row: li is the still hit area, span is what moves. */
+  ul { display:flex; margin:0; padding:0; list-style:none; }
+  li { position:relative; margin-left:-10px; }
+  li:first-child { margin-left:0; }
+  li button { display:block; padding:0; border:0; border-radius:50%; background:none; }
+  li span { display:grid; place-items:center; width:52px; height:52px; border:3px solid var(--tile);
+            border-radius:50%; background:var(--c); color:#fff; font-weight:700;
+            transition:transform 150ms var(--out); }
+  li:has(:focus-visible) { z-index:2; }
+  li button:focus-visible span { transform:translateY(-7px) scale(1.08); }
+  @media (hover: hover) and (pointer: fine) {
+    li:hover { z-index:1; }
+    li:hover span { transform:translateY(-7px) scale(1.08); }
+    li:hover + li span, li:has(+ li:hover) span { transform:translateY(-3px); }
+    .card:hover { border-color:#6f968c; }
+  }
+
+  /* Reduced motion: no follow, no tilt, no lift. Hover and focus give a static highlight. */
+  @media (prefers-reduced-motion: reduce) {
+    .magnet, .tilt { transform:none; transition:none; }
+    .glow { transition:none; }
+    li span { transform:none !important; transition:none; }
+    li button:focus-visible span { border-color:var(--accent); }
+  }
+  @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+    .magnet:hover { box-shadow:0 0 0 3px var(--accent); }
+    [data-fx] .card:hover { border-color:#fff; }
+    [data-fx] .card:hover .glow, .card[data-fx]:hover .glow { opacity:1; }
+    li:hover span { border-color:var(--accent); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section aria-labelledby="h1">
+    <h2 id="h1">Magnetic button</h2>
+    <div class="zone" data-fx="magnet"><button type="button" class="magnet">Start a draft</button></div>
+  </section>
+  <section aria-labelledby="h2">
+    <h2 id="h2">Spotlight card</h2>
+    <button type="button" class="card" data-fx="spot" aria-pressed="false">
+      <span class="glow" aria-hidden="true"></span>
+      <b>Field notes</b><small>Press to pin this card</small>
+    </button>
+  </section>
+  <section aria-labelledby="h3">
+    <h2 id="h3">Tilt with glare</h2>
+    <div class="stage" data-fx="tilt">
+      <button type="button" class="card tilt" aria-label="Sample pass, ending 0042">
+        <span class="glow" aria-hidden="true"></span>
+        <b>Studio pass</b><span class="num">&bull;&bull;&bull;&bull; 0042</span>
+      </button>
+    </div>
+  </section>
+  <section aria-labelledby="h4">
+    <h2 id="h4">Neighbour wave</h2>
+    <ul aria-label="Team">
+      <li><button type="button" aria-label="Ana"><span style="--c:#8a5a44">A</span></button></li>
+      <li><button type="button" aria-label="Bo"><span style="--c:#2f6f73">B</span></button></li>
+      <li><button type="button" aria-label="Cy"><span style="--c:#7a6a2f">C</span></button></li>
+      <li><button type="button" aria-label="Dee"><span style="--c:#6b4f7d">D</span></button></li>
+      <li><button type="button" aria-label="Eli"><span style="--c:#3e5f8a">E</span></button></li>
+      <li><button type="button" aria-label="2 more people"><span style="--c:#55646a">+2</span></button></li>
+    </ul>
+  </section>
+</main>
+<script>
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX_PULL = 10;   // px, magnetic maximum offset
+  const MAX_TILT = 10;   // deg, default (not measured)
+  let active = null, last = null, queued = false;
+
+  // Release: drop the live values and the .on class. The CSS transition does the return.
+  function release() {
+    if (!active) return;
+    active.classList.remove('on');
+    for (const p of ['--tx', '--ty', '--rx', '--ry']) active.style.removeProperty(p);
+    active = null;                      // --gx and --gy stay, so the light fades out in place
+  }
+
+  function apply() {
+    queued = false;
+    if (!last) return;
+    const zone = last.target.closest('[data-fx]');
+    if (zone !== active) release();
+    if (!zone) return;
+    active = zone;
+    const r = zone.getBoundingClientRect();          // the zone never transforms, so this is stable
+    const x = last.x - r.left, y = last.y - r.top;
+    const nx = x / r.width * 2 - 1, ny = y / r.height * 2 - 1;   // -1 to 1 from the centre
+    zone.classList.add('on');
+    const set = (name, value) => zone.style.setProperty(name, value);
+    if (zone.dataset.fx === 'magnet') {
+      const k = MAX_PULL / Math.max(1, Math.hypot(nx, ny));      // never more than 10px in any direction
+      set('--tx', (nx * k).toFixed(2) + 'px');
+      set('--ty', (ny * k).toFixed(2) + 'px');
+      return;
+    }
+    set('--gx', x + 'px');
+    set('--gy', y + 'px');
+    if (zone.dataset.fx === 'tilt') {
+      set('--ry', (nx * MAX_TILT).toFixed(2) + 'deg');
+      set('--rx', (-ny * MAX_TILT).toFixed(2) + 'deg');
+    }
+  }
+
+  // One handler for every effect, at most one style write per frame.
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || !fine.matches || reduce.matches) return;
+    last = { x: e.clientX, y: e.clientY, target: e.target };
+    if (!queued) { queued = true; requestAnimationFrame(apply); }
+  });
+  const reset = () => { last = null; release(); };
+  document.documentElement.addEventListener('pointerleave', reset);
+  addEventListener('blur', reset);
+  addEventListener('scroll', reset, { passive: true, capture: true });
+  reduce.addEventListener('change', reset);
+
+  const pin = document.querySelector('[data-fx="spot"]');
+  pin.addEventListener('click', () => {
+    pin.setAttribute('aria-pressed', String(pin.getAttribute('aria-pressed') !== 'true'));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface texture switcher</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:#ecedf0; color:#1b1d22; }
+  main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:18px; margin:0 0 12px; }
+  .picker { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  button { font:inherit; border:1px solid #6d727c; background:#fff; color:#1b1d22; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button[aria-pressed="true"] { background:#1b1d22; border-color:#1b1d22; color:#fff; }
+  :focus-visible { outline:3px solid #0a64d8; outline-offset:2px; }
+  .stage { position:relative; isolation:isolate; height:440px; border-radius:18px; overflow:hidden; display:grid; place-items:center; }
+  .surface { position:absolute; inset:0; z-index:-1; overflow:hidden; isolation:isolate; }
+  .ink { position:absolute; inset:0; opacity:var(--s); pointer-events:none; }
+  .card { width:min(400px, 90%); padding:24px 26px; border-radius:16px; color:var(--text);
+          background:var(--panel); border:1px solid color-mix(in srgb, var(--text) 22%, transparent); }
+  .card h2 { font:700 26px/1.15 Georgia, serif; margin:0 0 8px; }
+  .card p { margin:0 0 16px; }
+  .card button { background:var(--text); color:var(--base); border-color:var(--text); }
+  .frost .card { -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:12px; }
+  .controls input { vertical-align:middle; width:200px; }
+  output { font-variant-numeric:tabular-nums; }
+  pre { background:#fff; padding:12px; border-radius:8px; max-height:180px; overflow:auto; font-size:12px; white-space:pre-wrap; word-break:break-all; }
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .ink { display:none; }
+    .card { background:var(--base); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+<style id="textures"></style>
+</head>
+<body>
+<main>
+  <h1>Surface texture switcher</h1>
+  <div class="picker" id="picker" role="group" aria-label="Surface texture"></div>
+  <div class="stage" id="stage">
+    <article class="card">
+      <h2>Autumn workshop</h2>
+      <p>Twelve seats, two evenings. Bring a notebook. We supply the tools, the paper and a very large pot of tea.</p>
+      <button type="button">Reserve a seat</button>
+    </article>
+  </div>
+  <div class="controls">
+    <label>Texture strength <input id="strength" type="range" min="0" max="100" value="60"></label>
+    <output id="contrast" aria-live="polite"></output>
+    <button type="button" id="copy">Copy CSS</button>
+    <span id="status" role="status"></span>
+  </div>
+  <details><summary>Current CSS</summary><pre id="code" tabindex="0"></pre></details>
+</main>
+<script>
+const uri = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`)}")`;
+// Fixed 240px tile: the browser rasterises the filter once, then repeats a bitmap.
+const noise = (freq, oct, matrix, type = 'fractalNoise') => uri(240, 240,
+  `<filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='${type}' baseFrequency='${freq}' numOctaves='${oct}' stitchTiles='stitch'/><feColorMatrix ${matrix}/></filter><rect width='100%' height='100%' filter='url(#n)'/>`);
+const grain = noise('.8', 3, "type='saturate' values='0'");
+
+function contours() {                       // nested wobbly loops around two peaks
+  let d = '';
+  for (const [cx, cy, n, seed] of [[150, 120, 11, 1], [690, 380, 12, 4]]) {
+    for (let i = 1; i <= n; i++) {
+      const pts = [];
+      for (let a = 0; a < 72; a++) {
+        const t = a / 72 * Math.PI * 2;
+        const r = i * 26 * (1 + .16 * Math.sin(3 * t + seed + i * .22) + .08 * Math.sin(5 * t - seed));
+        pts.push(`${(cx + r * Math.cos(t)).toFixed(1)} ${(cy + r * Math.sin(t)).toFixed(1)}`);
+      }
+      d += `M${pts.join('L')}Z`;
+    }
+  }
+  return uri(860, 440, `<path d='${d}' fill='none' stroke='#dff6f0' stroke-opacity='.45'/>`);
+}
+const stitches = uri(64, 64, `<g fill='none' stroke='#f1ead8' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='6 5'>${
+  [[0, 0], [64, 0], [0, 64], [64, 64], [32, 32]].map(([x, y]) => `<circle cx='${x}' cy='${y}' r='32'/>`).join('')}</g>`);
+const fibres = noise('.012 .35', 2, "values='0 0 0 0 .45  0 0 0 0 .34  0 0 0 0 .2  3 0 0 0 -1.3'", 'turbulence');
+
+// base = flat colour, text = body colour, worst = [ink colour, blend, peak alpha] used for the contrast estimate
+const T = [
+  { id:'grain', name:'Fine grain', base:'#e9e4da', text:'#23211d', worst:['#4a4a4a', 'multiply', .8],
+    css:`.ink { background:${grain}; mix-blend-mode:multiply; }` },
+  { id:'halftone', name:'Halftone', base:'#f1ebdf', text:'#211f2b', worst:['#4a3f8f', 'normal', 1],
+    css:`.ink { inset:-50%; transform:rotate(20deg);
+  background:radial-gradient(circle, #4a3f8f 34%, transparent 38%) 0 0 / 9px 9px;
+  -webkit-mask-image:linear-gradient(135deg, #000 25%, transparent 70%); mask-image:linear-gradient(135deg, #000 25%, transparent 70%); }` },
+  { id:'blueprint', name:'Blueprint grid', base:'#183a7e', text:'#f2f6ff', worst:['#ffffff', 'normal', .55],
+    css:`.ink { background:
+  linear-gradient(rgb(255 255 255/.3) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(90deg, rgb(255 255 255/.3) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(rgb(255 255 255/.14) 1px, transparent 1px) 0 0 / 12px 12px,
+  linear-gradient(90deg, rgb(255 255 255/.14) 1px, transparent 1px) 0 0 / 12px 12px; }` },
+  { id:'frost', name:'Frosted glass', base:'#eef0f6', text:'#14161f', panel:.55, worst:['#5b4bd6', 'normal', 1],
+    css:`.ink { background:
+  radial-gradient(circle at 30% 30%, #ff7a59 0 16%, transparent 30%),
+  radial-gradient(circle at 68% 66%, #5b4bd6 0 18%, transparent 34%),
+  radial-gradient(circle at 74% 20%, #13b5a0 0 10%, transparent 24%); }
+/* glass panel on top: background: rgb(238 240 246 / .55); backdrop-filter: blur(18px) saturate(1.4); */` },
+  { id:'mesh', name:'Grainy gradient', base:'#f8e6c8', text:'#241a24', worst:['#6a90c0', 'multiply', 1],
+    css:`.ink { background:
+  radial-gradient(60% 70% at 15% 20%, #f5c27d, transparent 70%),
+  radial-gradient(55% 65% at 80% 25%, #dc908d, transparent 70%),
+  radial-gradient(70% 70% at 70% 90%, #6a90c0, transparent 70%),
+  radial-gradient(60% 60% at 20% 85%, #f4a58c, transparent 70%); }
+.ink::after { content:""; position:absolute; inset:0; background:${grain}; mix-blend-mode:overlay; opacity:.45; }` },
+  { id:'riso', name:'Riso misprint', base:'#f4efe1', text:'#1d1b22', panel:.9, worst:['#173163', 'normal', 1],
+    css:`.ink::before, .ink::after { content:""; position:absolute; inset:0; mix-blend-mode:multiply;
+  -webkit-mask:${noise('.9', 2, "values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.4'")}; mask:${noise('.9', 2, "values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.4'")}; }
+.ink::before { background:radial-gradient(circle at 26% 34%, #ff4f86 0 130px, transparent 131px), radial-gradient(circle at 76% 72%, #ff4f86 0 110px, transparent 111px); }
+.ink::after { background:radial-gradient(circle at 26% 34%, #1763c9 0 130px, transparent 131px), radial-gradient(circle at 76% 72%, #1763c9 0 110px, transparent 111px); transform:translate(9px, -5px); }` },
+  { id:'foil', name:'Foil', base:'#17162a', text:'#ffffff', panel:.88, worst:['#ffe66b', 'screen', 1],
+    css:`.ink { background:repeating-linear-gradient(115deg, #ff5fa2 0, #ffe66b 40px, #6bffb0 80px, #6bc7ff 120px, #b98bff 160px, #ff5fa2 200px); mix-blend-mode:screen; }
+.ink::after { content:""; position:absolute; inset:0; background:radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 11px 11px, linear-gradient(160deg, transparent 30%, rgb(0 0 0/.6)); mix-blend-mode:overlay; }` },
+  { id:'contour', name:'Contour lines', base:'#0f3b44', text:'#f0fbf8', worst:['#dff6f0', 'normal', .45],
+    css:`.ink { background:${contours()} center / cover; }` },
+  { id:'sashiko', name:'Sashiko stitch', base:'#1d2e50', text:'#f6f2e6', worst:['#f1ead8', 'normal', 1],
+    css:`.ink { background:${stitches}, repeating-linear-gradient(45deg, rgb(255 255 255/.06) 0 1px, transparent 1px 4px); }` },
+  { id:'paper', name:'Paper fibre', base:'#f2ecdf', text:'#2a251c', worst:['#73572f', 'multiply', .95],
+    css:`.ink { background:${fibres}, ${noise('.9', 3, "values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  .8 0 0 0 -.28'")}; mix-blend-mode:multiply; }` }
+];
+
+// The same rule text is applied to the page and copied by the button, so they cannot drift.
+document.getElementById('textures').textContent = T.map(t =>
+  `.t-${t.id} { background:${t.base}; }\n` + t.css.replace(/\.ink/g, `.t-${t.id} .ink`)).join('\n');
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), range = $('strength'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let current, layer;
+
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = c => c.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+  .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + .05) / (lo + .05); };
+const mix = (under, over, a) => under.map((v, i) => v * (1 - a) + over[i] * a);
+const blend = { normal:(b, i) => i, multiply:(b, i) => b * i / 255, screen:(b, i) => 255 - (255 - b) * (255 - i) / 255 };
+
+function update() {
+  const s = range.value / 100, t = current, panel = t.panel ?? .82;
+  stage.style.setProperty('--s', s);
+  const base = rgb(t.base), text = rgb(t.text), [ink, mode, alpha] = t.worst;
+  const inked = base.map((b, i) => blend[mode](b, rgb(ink)[i]));
+  const behind = mix(mix(base, inked, alpha * s), base, panel);   // ink, then the card scrim over it
+  const flat = ratio(text, base), busy = ratio(text, behind);
+  $('contrast').textContent = `Body text on base ${flat.toFixed(1)}:1, over densest ink (estimate) ${busy.toFixed(1)}:1 ${Math.min(flat, busy) >= 4.5 ? 'passes AA' : 'fails AA'}`;
+  $('code').textContent = `.surface { position:relative; isolation:isolate; overflow:hidden; background:${t.base}; color:${t.text}; }\n`
+    + `.surface > .ink { position:absolute; inset:0; opacity:${s}; pointer-events:none; }  /* put content after .ink with position:relative */\n`
+    + t.css.replace(/\.ink/g, '.surface > .ink')
+    + `\n@media (prefers-contrast: more), (forced-colors: active) { .surface > .ink { display:none; } }`;
+}
+
+function show(t) {
+  if (current === t) return;
+  current = t;
+  const old = layer;
+  layer = document.createElement('div');
+  layer.className = `surface t-${t.id}`;
+  layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = '<div class="ink"></div>';
+  stage.insertBefore(layer, stage.querySelector('.card'));
+  stage.classList.toggle('frost', t.id === 'frost');
+  stage.style.setProperty('--base', t.base);
+  stage.style.setProperty('--text', t.text);
+  stage.style.setProperty('--panel', `color-mix(in srgb, ${t.base} ${(t.panel ?? .82) * 100}%, transparent)`);
+  if (old && !reduce.matches) {
+    layer.animate([{ opacity:0 }, { opacity:1 }], { duration:150, easing:'ease-out' }).finished.then(() => old.remove(), () => old.remove());
+  } else old?.remove();
+  for (const b of $('picker').children) b.setAttribute('aria-pressed', b.dataset.id === t.id);
+  $('status').textContent = '';
+  update();
+}
+
+for (const t of T) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = t.name; b.dataset.id = t.id;
+  b.onclick = () => show(t);
+  $('picker').append(b);
+}
+range.oninput = update;
+$('copy').onclick = async () => {
+  const text = $('code').textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {                                    // file:// or blocked clipboard
+    const area = Object.assign(document.createElement('textarea'), { value:text });
+    document.body.append(area); area.select();
+    ok = document.execCommand('copy'); area.remove(); $('copy').focus();
+  }
+  $('status').textContent = ok ? `Copied ${current.name} CSS` : 'Copy blocked. Open "Current CSS" and copy by hand.';
+};
+show(T[0]);
+</script>
+</body>
+</html>

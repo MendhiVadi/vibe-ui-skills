@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State swap transitions</title>
+<style>
+  :root { --ink:#1d2433; --paper:#f3efe6; --card:#fffdf8; --line:#d9d2c3; --plum:#6b3f8f; --bad:#a8361c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; font:500 14px/1.4 system-ui, sans-serif; background:var(--paper); color:var(--ink); }
+  h1 { font-size:18px; margin:0 0 16px; }
+  main { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); }
+  section { position:relative; min-height:250px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+  h2 { font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 18px; color:#6a6f7c; }
+  button, input { font:inherit; color:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); border-radius:999px; background:var(--card); padding:10px 16px; transition:scale 100ms ease-out; }
+  button:active { scale:.97; }
+  button.solid { border-color:var(--ink); background:var(--ink); color:#fff; }
+  :focus-visible { outline:3px solid var(--plum); outline-offset:2px; }
+  [hidden] { display:none !important; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  /* swap: both states share one grid cell, so the button never changes width */
+  .swap { display:inline-grid; place-items:center; vertical-align:middle; }
+  .swap > * { grid-area:1 / 1; opacity:0; }
+  .swap > .on { opacity:1; }
+  #save { display:inline-flex; gap:8px; align-items:center; }
+  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .anchor { position:relative; display:flex; justify-content:flex-end; }
+  #menu { position:absolute; top:calc(100% + 6px); right:0; z-index:2; width:170px; padding:6px; border:1px solid var(--line);
+          border-radius:14px; background:var(--card); box-shadow:0 12px 30px #1d243326; transform-origin:top right; }
+  #menu button { display:block; width:100%; height:34px; padding:0 10px; text-align:left; border:0; border-radius:8px; }
+  #menu button:hover, #menu button:focus-visible { background:#eee8f4; }
+  .region { position:absolute; left:16px; right:16px; bottom:16px; display:flex; justify-content:center; }
+  #toast { display:flex; gap:12px; align-items:center; padding:8px 8px 8px 16px; border-radius:999px; background:var(--ink); color:#fff; }
+  #toast button { background:transparent; border-color:#ffffff55; color:#fff; padding:6px 12px; }
+  label { display:block; margin-bottom:6px; }
+  .field { display:flex; gap:8px; }
+  input { flex:1; min-width:0; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  input[aria-invalid="true"] { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad); }
+  #err { margin:8px 0 0; color:var(--bad); }
+  .reveal { text-align:center; min-height:96px; }
+  .reveal strong { display:block; font-size:22px; margin-bottom:6px; }
+  .reveal span { display:block; color:#6a6f7c; }
+  .center { text-align:center; }
+  @media (prefers-reduced-motion: reduce) { button { transition:none; } button:active { scale:1; } }
+</style>
+</head>
+<body>
+<h1>State swaps, surfaces and results</h1>
+<main>
+  <section>
+    <h2>Blur crossfade swap</h2>
+    <button id="save" class="solid" type="button">
+      <span class="swap" id="icon" aria-hidden="true">
+        <svg class="on" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg>
+      </span>
+      <span class="swap" id="label"><span class="on">Keep recipe</span><span aria-hidden="true">Kept</span></span>
+    </button>
+    <p class="sr" id="saveSay" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Menu from its button</h2>
+    <div class="anchor">
+      <button id="trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Plan options</button>
+      <div id="menu" role="menu" aria-labelledby="trigger" hidden>
+        <button type="button" role="menuitem" tabindex="-1">Rename plan</button>
+        <button type="button" role="menuitem" tabindex="-1">Make a copy</button>
+        <button type="button" role="menuitem" tabindex="-1">Send to kitchen</button>
+        <button type="button" role="menuitem" tabindex="-1">Archive</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Asymmetric toast</h2>
+    <button id="send" type="button">Send shopping list</button>
+    <div class="region" role="status">
+      <div id="toast" hidden><span>List sent</span><button id="dismiss" type="button">Dismiss</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Error shake</h2>
+    <form id="form" novalidate>
+      <label for="mail">Email for the weekly menu</label>
+      <div class="field" id="field">
+        <input id="mail" type="email" autocomplete="off" placeholder="you@example.com">
+        <button class="solid">Join</button>
+      </div>
+      <p id="err" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Staggered text reveal</h2>
+    <div class="reveal"><strong id="line1">Dinner is planned</strong><span id="line2">Five meals, one shop, no waste.</span></div>
+    <div class="center"><button id="replay" type="button">Replay reveal</button></div>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const OUT = 'cubic-bezier(.2,.8,.3,1)', LONG = 'cubic-bezier(.16,1,.3,1)';
+  const REST = { opacity:1, transform:'none', filter:'blur(0px)' };
+  const away = (y, blur, scale = 1) => ({ opacity:0, transform:`translateY(${y}px) scale(${scale})`, filter:`blur(${blur}px)` });
+  const stop = el => el.getAnimations().forEach(a => a.cancel());
+
+  // every animation goes through here: reduced motion keeps only a 120 ms opacity fade
+  function play(el, from, to, opts) {
+    if (!reduce.matches) return el.animate([from, to], opts);
+    return el.animate([{ opacity:from.opacity }, { opacity:to.opacity }], { duration:120, fill:opts.fill });
+  }
+
+  /* 1. blur crossfade swap */
+  function swap(box, index, exit, enter, outOpts, inOpts) {
+    const old = box.querySelector('.on'), next = box.children[index];
+    if (old === next) return;
+    [...box.children].forEach(stop);
+    old.classList.remove('on'); next.classList.add('on');
+    if (box.id === 'label') { old.setAttribute('aria-hidden', 'true'); next.removeAttribute('aria-hidden'); }
+    play(old, REST, exit, { easing:'ease-in', fill:'backwards', ...outOpts });
+    play(next, enter, REST, { easing:OUT, fill:'backwards', ...inOpts });   // backwards: no flash during delay
+  }
+  let kept = false, revert;
+  function setKept(on) {
+    kept = on;
+    swap($('icon'), on ? 1 : 0, away(0, 6, .6), away(0, 6, .6), { duration:200 }, { duration:200 });
+    swap($('label'), on ? 1 : 0, away(-6, 4), away(6, 4), { duration:120 }, { duration:170, delay:80 });
+    $('saveSay').textContent = on ? 'Recipe kept' : '';
+  }
+  $('save').onclick = () => {
+    revert?.cancel();
+    setKept(!kept);
+    if (!kept) return;
+    revert = $('save').animate(null, { duration:2000 });          // timer on the animation clock
+    revert.finished.then(() => setKept(false), () => {});
+  };
+
+  /* 2. menu that grows from its trigger */
+  const trigger = $('trigger'), menu = $('menu'), items = [...menu.children];
+  const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
+  function openMenu() {
+    stop(menu); items.forEach(stop);
+    menu.hidden = false; menu.inert = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    play(menu, away(0, 0, .5), REST, { duration:500, easing:LONG });
+    items.forEach((item, i) => play(item, away(0, 4), REST, { duration:180, delay:100 + i * 35, easing:OUT, fill:'backwards' }));
+    items[0].focus({ preventScroll:true });
+  }
+  function closeMenu(refocus) {
+    if (!isOpen()) return;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (refocus) trigger.focus();
+    menu.inert = true;
+    stop(menu);
+    play(menu, REST, away(0, 0, .5), { duration:160, easing:'ease-in', fill:'forwards' })
+      .finished.then(() => { menu.hidden = true; stop(menu); }, () => {});
+  }
+  trigger.onclick = () => isOpen() ? closeMenu(true) : openMenu();
+  items.forEach(item => item.onclick = () => closeMenu(true));
+  menu.onkeydown = e => {
+    const i = items.indexOf(document.activeElement);
+    const to = { ArrowDown:i + 1, ArrowUp:i - 1, Home:0, End:items.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+    if (e.key === 'Tab') closeMenu(true);                          // then Tab moves on from the trigger
+  };
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
+  addEventListener('click', e => {
+    if (!isOpen() || menu.contains(e.target) || trigger.contains(e.target)) return;
+    const a = document.activeElement;                              // do not steal focus from another control
+    closeMenu(a === document.body || menu.contains(a));
+  });
+
+  /* 3. toast: slower in with travel, faster out */
+  const toast = $('toast');
+  let life;
+  function showToast() {
+    stop(toast); life?.cancel();
+    toast.hidden = false; toast.inert = false;
+    play(toast, away(10, 6), REST, { duration:200, easing:OUT });
+    life = toast.animate(null, { duration:3000 });
+    life.finished.then(hideToast, () => {});
+  }
+  function hideToast() {
+    life?.cancel();
+    if (toast.contains(document.activeElement)) $('send').focus();
+    toast.inert = true;
+    play(toast, REST, away(6, 6), { duration:140, easing:'ease-in', fill:'forwards' })
+      .finished.then(() => { toast.hidden = true; stop(toast); }, () => {});
+  }
+  $('send').onclick = showToast;
+  $('dismiss').onclick = hideToast;
+  toast.onpointerenter = toast.onfocusin = () => life?.pause();
+  toast.onpointerleave = toast.onfocusout = () => { if (life?.playState === 'paused') life.play(); };
+
+  /* 4. error shake */
+  const mail = $('mail'), err = $('err'), field = $('field');
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const bad = !mail.value.trim() || !mail.validity.valid;
+    mail.setAttribute('aria-invalid', bad);
+    err.hidden = !bad;
+    if (!bad) { mail.removeAttribute('aria-describedby'); mail.value = ''; mail.placeholder = 'Joined. Add another?'; return; }
+    err.textContent = 'Enter an email like name@example.com.';
+    mail.setAttribute('aria-describedby', 'err');
+    mail.focus();
+    stop(err); stop(field);
+    play(err, { opacity:0 }, { opacity:1 }, { duration:250, easing:OUT });
+    if (!reduce.matches)
+      field.animate(['0', '9px', '-9px', '6px', '0'].map(x => ({ transform:`translateX(${x})` })), { duration:250, easing:'ease-in-out' });
+  };
+  mail.oninput = () => { mail.removeAttribute('aria-invalid'); mail.removeAttribute('aria-describedby'); err.hidden = true; };
+
+  /* 5. staggered text reveal */
+  $('replay').onclick = () => [$('line1'), $('line2')].forEach((line, i) => {
+    stop(line);
+    play(line, away(12, 6), REST, { duration:300, delay:i * 120, easing:OUT, fill:'backwards' });
+  });
+</script>
+</body>
+</html>

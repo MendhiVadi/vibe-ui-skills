@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile nav motion</title>
+<style>
+  :root { --bg:#e9ebef; --screen:#f7f5f0; --ink:#1b1d22; --dim:#8b909a; --bar:#1f3d34; --on:#f2f4ef; --hot:#e9684f;
+          --out:cubic-bezier(.2,.8,.3,1); --tab:64px; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); font:500 14px/1.35 system-ui, sans-serif; color:var(--ink); }
+  .phone { position:relative; width:300px; height:560px; border-radius:36px; background:var(--screen); overflow:hidden;
+           box-shadow:0 0 0 8px #111, 0 24px 60px rgba(0,0,0,.25); }
+  .scroll { height:100%; overflow-y:auto; padding:28px 20px 120px; scrollbar-width:none; transition:filter 300ms var(--out), opacity 300ms var(--out); }
+  .scroll h1 { font:600 26px/1.1 Georgia, serif; margin:0 0 16px; }
+  .scroll p  { height:92px; margin:0 0 12px; border-radius:16px; background:#e6e2d8; }
+  .phone.menu .scroll { filter:blur(6px); opacity:.55; }
+
+  /* The bar is a fixed-size panel; clip-path shows a slim pill, a round button, or the whole menu. */
+  .bar { position:absolute; left:16px; right:16px; bottom:16px; height:268px; border-radius:28px; background:var(--bar); color:var(--on);
+         --w:268px;
+         clip-path:inset(calc(100% - 56px) 0 0 0 round 28px);
+         transition:clip-path 300ms var(--out); }
+  .phone.small .bar { clip-path:inset(calc(100% - 56px) calc(100% - 56px) 0 0 round 28px); transition-duration:250ms; }
+  .phone.menu  .bar { clip-path:inset(0 0 0 0 round 28px); }
+
+  .tabs { position:absolute; left:0; bottom:0; height:56px; display:flex; padding:0 4px; transition:transform 250ms var(--out), opacity 150ms linear; }
+  .tabs button, .plus { all:unset; cursor:pointer; width:var(--tab); height:56px; display:grid; place-items:center; position:relative; z-index:1; }
+  .tabs button:focus-visible, .plus:focus-visible, .rows button:focus-visible { outline:2px solid var(--on); outline-offset:-6px; border-radius:20px; }
+  .tabs svg, .plus svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.6; transition:opacity 150ms linear; }
+  .tabs [aria-selected="true"] svg { opacity:1; }
+  /* Floating highlight: one element that glides, never one highlight per tab fading in and out. */
+  .glide { position:absolute; left:8px; top:8px; width:calc(var(--tab) - 8px); height:40px; border-radius:20px; background:rgba(255,255,255,.16);
+           transform:translateX(calc(var(--i) * var(--tab))); transition:transform 200ms var(--out); }
+  .phone.small .tabs { transform:translateX(calc(var(--i) * var(--tab) * -1)); }
+  .phone.small .tabs button:not([aria-selected="true"]) svg { opacity:0; }
+  .phone.menu .tabs { opacity:0; pointer-events:none; }
+
+  .plus { position:absolute; right:4px; bottom:0; width:56px; transition:opacity 150ms linear; }
+  .plus span { width:40px; height:40px; border-radius:50%; background:var(--hot); display:grid; place-items:center; }
+  .plus svg { opacity:1; transition:transform 300ms var(--out); }
+  .phone.menu .plus svg { transform:rotate(45deg); }
+  .phone.small .plus { opacity:0; pointer-events:none; }
+
+  .rows { position:absolute; left:0; right:0; top:0; padding:18px 14px; display:grid; gap:4px; }
+  .rows b { padding:0 10px 8px; font:600 12px/1 ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; color:rgba(242,244,239,.6); }
+  .rows button { all:unset; cursor:pointer; padding:11px 10px; border-radius:14px; }
+  .rows button small { display:block; opacity:.6; }
+  .bar .rows > * { opacity:0; transform:translateY(8px); transition:opacity 120ms linear, transform 120ms linear; }
+  .phone.menu .bar .rows > * { opacity:1; transform:none; transition:opacity 260ms var(--out), transform 260ms var(--out);
+                          transition-delay:calc(100ms + var(--n) * 80ms); }
+  .phone:not(.menu) .rows { pointer-events:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .tabs, .glide, .plus svg, .scroll { transition-duration:1ms !important; }
+    .bar .rows > *, .phone.menu .bar .rows > * { transform:none; transition:opacity 120ms linear; transition-delay:0ms; }
+  }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="scroll" id="scroll">
+    <h1>Slow <i>mornings</i></h1>
+    <p></p><p></p><p></p><p></p><p></p><p></p><p></p>
+  </div>
+  <nav class="bar" aria-label="Main">
+    <div class="rows" id="rows">
+      <b style="--n:0">Create</b>
+      <button style="--n:1">New note<small>Start from a blank page</small></button>
+      <button style="--n:2">New list<small>Tick things off</small></button>
+      <button style="--n:3">Scan a page<small>Use the camera</small></button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" style="--i:0">
+      <span class="glide"></span>
+      <button role="tab" aria-selected="true"  aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8H4Z"/></svg></button>
+      <button role="tab" aria-selected="false" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg></button>
+      <button role="tab" aria-selected="false" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+    </div>
+    <button class="plus" id="plus" aria-label="Create" aria-expanded="false"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  </nav>
+</div>
+<script>
+  const phone = document.getElementById('phone'), tabs = document.getElementById('tabs');
+  const scroll = document.getElementById('scroll'), plus = document.getElementById('plus');
+
+  // Floating pill: move one highlight by changing an index.
+  tabs.addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    if (phone.classList.contains('small')) { phone.classList.remove('small'); return; }   // tap the small button to bring the bar back
+    [...tabs.querySelectorAll('button')].forEach((b, i) => {
+      b.setAttribute('aria-selected', b === btn);
+      if (b === btn) tabs.style.setProperty('--i', i);
+    });
+  });
+
+  // Shrinks on scroll: collapse when scrolling down, restore when scrolling up.
+  let last = 0;
+  scroll.addEventListener('scroll', () => {
+    const y = scroll.scrollTop;
+    if (Math.abs(y - last) < 6) return;
+    if (!phone.classList.contains('menu')) phone.classList.toggle('small', y > last && y > 24);
+    last = y;
+  }, { passive:true });
+
+  // Grows into a menu: the same bar opens upward, the page behind blurs and dims.
+  function setMenu(open) {
+    phone.classList.toggle('menu', open);
+    plus.setAttribute('aria-expanded', open);
+    plus.setAttribute('aria-label', open ? 'Close' : 'Create');
+  }
+  plus.addEventListener('click', () => setMenu(!phone.classList.contains('menu')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  scroll.addEventListener('click', () => setMenu(false));
+</script>
+</body>
+</html>

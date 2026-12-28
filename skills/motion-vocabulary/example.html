@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion dictionary</title>
+<style>
+  :root {
+    --paper:#f3efe8;
+    --ink:#23312c;
+    --teal:#0f766e;
+    --rust:#c4622d;
+    --rule:#b9b1a3;
+    --ok:#4d7c0f;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    padding:28px;
+    background:var(--paper);
+    color:var(--ink);
+    font:500 14px/1.4 system-ui, sans-serif;
+  }
+  header {
+    max-width:1040px;
+    margin:0 auto 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  h1 { margin:0; font:700 26px Georgia, serif; }
+  main {
+    max-width:1040px;
+    margin:0 auto;
+    display:grid;
+    gap:16px;
+    grid-template-columns:repeat(auto-fill, minmax(332px, 1fr));
+  }
+  article {
+    background:#fffdf9;
+    border:1px solid #e2dccf;
+    border-radius:14px;
+    padding:12px;
+    display:grid;
+    justify-items:center;
+    gap:6px;
+  }
+  h2 { margin:0; font:700 17px Georgia, serif; }
+  p { margin:0; color:#5d6a64; }
+  button {
+    border:0;
+    border-radius:8px;
+    padding:7px 18px;
+    background:var(--ink);
+    color:#fff;
+    font:inherit;
+    cursor:pointer;
+  }
+  button:focus-visible {
+    outline:3px solid var(--rust);
+    outline-offset:2px;
+  }
+  .stage {
+    position:relative;
+    width:300px;
+    height:180px;
+    overflow:hidden;
+  }
+  .stage * { position:absolute; }
+  .floor {
+    left:0;
+    right:0;
+    top:170px;
+    height:2px;
+    background:var(--rule);
+  }
+  .sq {
+    width:44px;
+    height:44px;
+    border-radius:7px;
+    background:var(--teal);
+    top:126px;
+    transform-origin:bottom;
+  }
+  .dot {
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--teal);
+  }
+  .ghost {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--rule);
+  }
+  .card {
+    width:66px;
+    height:90px;
+    top:45px;
+    border-radius:10px;
+    background:#fff;
+    border:1px solid var(--rule);
+    box-shadow:0 2px 4px #0001;
+  }
+  .lbl { font:600 12px ui-monospace, monospace; }
+  .btn {
+    left:95px;
+    top:66px;
+    width:110px;
+    height:44px;
+    line-height:44px;
+    text-align:center;
+    border-radius:10px;
+    background:var(--ink);
+    color:#fff;
+  }
+  .bit {
+    left:146px;
+    top:84px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    opacity:0;
+  }
+  .still { display:none; gap:10px; }
+  .still figure {
+    margin:0;
+    text-align:center;
+    font-size:12px;
+    color:#5d6a64;
+  }
+  .still svg {
+    width:145px;
+    height:100px;
+    border:1px dashed var(--rule);
+    border-radius:8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage, button { display:none; }
+    .still { display:flex; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Motion dictionary</h1><button id="all">Play all</button></header>
+<main id="grid"></main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const OUT = 'cubic-bezier(.2,.8,.3,1)', LAUNCH = 'cubic-bezier(.16,1,.3,1)', INOUT = 'cubic-bezier(.65,0,.35,1)';
+const FALL = 'cubic-bezier(.55,0,1,.45)', RISE = 'cubic-bezier(0,.55,.45,1)';
+const A = (el, frames, opts) => el.animate(frames, typeof opts === 'number' ? { duration:opts, fill:'both' } : { fill:'both', ...opts });
+const el = (cls, css = '', text = '') => `<div class="${cls}" style="${css}">${text}</div>`;
+const R = (x, y, w, h, fill = '#0f766e', extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" ${extra}/>`;
+const C = (x, y, r, fill = '#0f766e') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const smooth = t => t * t * (3 - 2 * t);                       // ease-in-out used to sample the arc
+const arc = p => `translate(${270 * p}px, ${-4 * 130 * p * (1 - p)}px)`;  // 270 wide, 130 high
+
+// Each tile: word, meaning, stage markup, play(query), still [start, end] as SVG shapes (145 x 100).
+const tiles = [
+ ['Anticipation', 'Pull back a little before you go.', el('floor') + el('sq', 'left:50px'),
+  q => A(q('.sq'), [{ offset:0, transform:'translateX(0) skewX(0)', easing:OUT },
+    { offset:.333, transform:'translateX(-50px) skewX(14deg)' }, { offset:.5, transform:'translateX(-50px) skewX(14deg)', easing:LAUNCH },
+    { offset:.8, transform:'translateX(185px) skewX(-10deg)', easing:OUT }, { offset:1, transform:'translateX(195px) skewX(0)' }], 600),
+  [R(30, 55, 26, 26), R(100, 55, 26, 26)]],
+ ['Squash and stretch', 'The shape gives, as if it were soft.', el('floor') + el('sq', 'left:130px;width:40px;height:40px;top:130px;border-radius:50%'),
+  q => A(q('.sq'), [{ offset:0, transform:'translateY(-125px) scale(.89,1.13)', easing:FALL },
+    { offset:.507, transform:'translateY(0) scale(1.28,.78)' }, { offset:.56, transform:'translateY(0) scale(1.28,.78)', easing:RISE },
+    { offset:1, transform:'translateY(-125px) scale(.89,1.13)' }], 750),
+  [`<ellipse cx="72" cy="25" rx="13" ry="17" fill="#0f766e"/>`, `<ellipse cx="72" cy="80" rx="20" ry="12" fill="#0f766e"/>`]],
+ ['Staging', 'Only one thing asks to be looked at.', [40, 117, 194].map((x, i) => `<div class="card c${i}" style="left:${x}px">` +
+  el('', `left:12px;top:24px;width:40px;height:40px;border-radius:6px;background:var(--${i === 1 ? 'teal' : 'rule'})`) + '</div>').join(''),
+  q => [0, 1, 2].forEach(i => A(q('.c' + i), i === 1 ? [{ transform:'none' }, { transform:'scale(1.2)', boxShadow:'0 12px 24px #0003' }]
+    : [{ opacity:1, filter:'blur(0)' }, { opacity:.35, filter:'blur(3px)' }], { duration:250, delay:200, easing:OUT })),
+  [[12, 57, 102].map(x => R(x, 28, 30, 44, '#b9b1a3')).join(''), R(12, 28, 30, 44, '#b9b1a3', 'opacity=".3"') + R(54, 23, 37, 54) + R(102, 28, 30, 44, '#b9b1a3', 'opacity=".3"')]],
+ ['Moving in arcs', 'It travels on a curve, like a toss.',
+  Array.from({ length:9 }, (_, i) => { const p = smooth((i + 1) / 10); return el('ghost', `left:${10 + 270 * p}px;top:${150 - 520 * p * (1 - p)}px;opacity:0`); }).join('') + el('dot', 'left:0;top:140px'),
+  q => { A(q('.dot'), Array.from({ length:31 }, (_, i) => ({ transform:arc(smooth(i / 30)) })), 600);
+         q('.ghost', true).forEach((g, i) => A(g, [{ opacity:0 }, { opacity:1 }], { duration:1, delay:(i + 1) * 60 })); },
+  [C(18, 80, 10), [1, 2, 3, 4, 5].map(i => C(18 + i * 18, 80 - 2.2 * i * (6 - i) * 3, 3, '#b9b1a3')).join('') + C(126, 80, 10)]],
+ ['Follow through', 'Loose parts arrive after the body does.', `<div class="body" style="left:25px;top:30px;width:70px;height:56px">` +
+  el('', 'width:70px;height:56px;border-radius:16px;background:var(--teal)') + el('tail', 'left:32px;top:54px;width:6px;height:90px;border-radius:3px;background:var(--rust);transform-origin:top') + '</div>',
+  // head 250 ms; tail trails, then a damped swing until 800 ms (distance and angles are defaults)
+  q => { A(q('.body'), [{ transform:'none' }, { transform:'translateX(180px)' }], { duration:250, easing:OUT });
+         A(q('.tail'), [0, 30, 0, -18, 10, -5, 0].map((d, i) => ({ offset:[0, .12, .36, .52, .68, .84, 1][i], transform:`rotate(${d}deg)`, easing:'ease-in-out' })), 800); },
+  [R(15, 15, 34, 28) + R(30, 43, 4, 45, '#c4622d'), R(95, 15, 34, 28) + R(110, 43, 4, 45, '#c4622d')]],
+ ['Slow in, slow out', 'Gentle start, fast middle, gentle stop.',
+  Array.from({ length:11 }, (_, i) => el('ghost', `left:${10 + 270 * smooth(i / 10)}px;top:85px`)).join('') + el('dot', 'left:0;top:75px'),
+  q => A(q('.dot'), [{ transform:'none' }, { transform:'translateX(270px)' }], { duration:800, easing:INOUT }),
+  [C(20, 50, 11), C(125, 50, 11)]],
+ ['Timing', 'The same move feels different by duration.',
+  el('lbl', 'left:0;top:28px', '150 ms') + el('lbl', 'left:0;top:108px', '700 ms') + el('dot a', 'left:0;top:50px') + el('dot b', 'left:0;top:130px;background:var(--rust)'),
+  q => [['.a', 150], ['.b', 700]].forEach(([s, d]) => A(q(s), [{ transform:'none' }, { transform:'translateX(270px)' }], { duration:d, easing:OUT })),
+  [C(20, 30, 9) + C(20, 72, 9, '#c4622d'), C(125, 30, 9) + C(125, 72, 9, '#c4622d')]],
+ ['Secondary action', 'A small extra that backs up the main one.',
+  Array.from({ length:10 }, (_, i) => el('bit', `background:${['#0f766e', '#c4622d', '#4d7c0f', '#d9a520', '#23312c'][i % 5]}`)).join('') + el('btn', '', 'Keep'),
+  // pop 70 ms up, 150 ms back; ring radius 55 to 80 (the reel's 80 to 120, scaled to this tile)
+  q => { A(q('.btn'), [{ transform:'none' }, { offset:.32, transform:'scale(1.1)' }, { transform:'none' }], { duration:220, easing:OUT });
+         q('.bit', true).forEach((b, i) => { const a = i * Math.PI / 5, at = r => `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)`;
+           A(b, [{ opacity:1, transform:at(55) }, { offset:.6, opacity:1, transform:at(76) }, { opacity:0, transform:at(80) + ' scale(.3)' }], { duration:560, delay:70, easing:OUT, fill:'forwards' }); }); },
+  [R(42, 36, 60, 28, '#23312c'), R(39, 34, 66, 32, '#23312c') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => C(72 + 55 * Math.cos(i * .785), 50 + 36 * Math.sin(i * .785), 3, '#c4622d')).join('')]],
+ ['Exaggeration', 'Push it past real life, then settle.', el('', 'left:60px;top:60px;width:60px;height:60px;border-radius:10px;background:var(--rule)') +
+  el('sq', 'left:180px;top:60px;width:60px;height:60px;background:var(--rust);transform-origin:center;transform:scale(.55)'),
+  q => A(q('.sq'), [{ offset:0, transform:'scale(.55) rotate(0)' }, { offset:.15, transform:'scale(.55) rotate(0)', easing:OUT },
+    { offset:.42, transform:'scale(1.65) rotate(7deg)', easing:'ease-in-out' }, { offset:.77, transform:'scale(1.2) rotate(-4deg)', easing:'ease-in-out' },
+    { offset:1, transform:'scale(1.35) rotate(0)' }], 650),
+  [R(25, 32, 36, 36, '#b9b1a3') + R(92, 40, 20, 20, '#c4622d'), R(25, 32, 36, 36, '#b9b1a3') + R(78, 26, 49, 49, '#c4622d')]],
+ ['Seen often, move less', 'The hundredth time should be quiet.', el('floor', 'top:140px') +
+  ['1st', '10th', '100th'].map((t, i) => el(`sq h${i}`, `left:${30 + i * 100}px;top:96px`) + el('lbl', `left:${30 + i * 100}px;top:150px;width:44px;text-align:center`, t)).join(''),
+  q => [60, 24, 5].forEach((h, i) => A(q('.h' + i), [{ transform:'none', easing:RISE }, { transform:`translateY(${-h}px)`, easing:FALL }, { transform:'none' }], 600)),
+  [[14, 60, 106].map(x => R(x, 62, 24, 24)).join(''), R(14, 26, 24, 24) + R(60, 48, 24, 24) + R(106, 59, 24, 24)]],
+ ['Bigger tap areas', 'The finger should not have to be exact.',
+  el('area', 'left:88px;top:28px;width:125px;height:125px;border:2px dashed var(--teal);background:#0f766e1a;border-radius:50%;transform:scale(.32)') +
+  el('', 'left:139px;top:77px;font-size:22px', '&#x2715;') + el('', 'left:174px;top:100px;width:26px;height:26px;border-radius:50%;background:#0004'),
+  q => A(q('.area'), [{ transform:'scale(.32)', borderRadius:'50%' }, { transform:'scale(1)', borderRadius:'18px' }], { duration:250, delay:200, easing:INOUT }),
+  [C(72, 50, 14, '#b9b1a3') + C(95, 68, 9, '#0006'), R(37, 15, 70, 70, '#0f766e33') + C(72, 50, 14, '#b9b1a3') + C(95, 68, 9, '#0006')]],
+ ['Doherty threshold', 'Reply in under 400 ms and it feels direct.',
+  el('btn', 'top:45px', 'Loading') + el('', 'left:15px;top:115px;width:270px;height:8px;border-radius:4px;background:#e2dccf') +
+  el('fill', 'left:15px;top:115px;width:270px;height:8px;border-radius:4px;background:var(--teal);transform-origin:left;transform:scaleX(0)') + el('lbl', 'left:15px;top:132px', '0 ms'),
+  q => { const btn = q('.btn'), label = q('.lbl'), a = A(q('.fill'), [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], 400);
+         btn.textContent = 'Loading';
+         const tick = () => { if (a.playState === 'idle') return;     // replaced by a newer run
+           label.textContent = Math.round(Math.min(a.currentTime || 0, 400)) + ' ms';
+           if (a.playState !== 'finished') return requestAnimationFrame(tick);
+           btn.textContent = 'Loaded';
+           [btn, q('.fill')].forEach(x => A(x, [{ backgroundColor:'#4d7c0f' }, { backgroundColor:'#4d7c0f' }], { duration:1, fill:'forwards' })); };
+         tick(); },
+  [R(42, 25, 60, 28, '#23312c') + R(15, 70, 115, 6, '#e2dccf'), R(42, 25, 60, 28, '#4d7c0f') + R(15, 70, 115, 6, '#4d7c0f')]],
+];
+
+const grid = document.getElementById('grid');
+const players = tiles.map(([word, meaning, markup, play, still]) => {
+  const tile = document.createElement('article');
+  tile.innerHTML = `<h2>${word}</h2><p>${meaning}</p><div class="stage" aria-hidden="true">${markup}</div>
+    <div class="still">${still.map((s, i) => `<figure><svg viewBox="0 0 145 100" role="img" aria-label="${word}, ${i ? 'end' : 'start'} state">${s}</svg><figcaption>${i ? 'End' : 'Start'}</figcaption></figure>`).join('')}</div>
+    <button type="button" aria-label="Play ${word}">Play</button>`;
+  grid.append(tile);
+  const stage = tile.querySelector('.stage');
+  const run = () => {
+    if (reduce.matches) return;
+    stage.getAnimations({ subtree:true }).forEach(a => a.cancel());   // replay from the start pose
+    play((sel, every) => every ? stage.querySelectorAll(sel) : stage.querySelector(sel));
+  };
+  tile.querySelector('button').addEventListener('click', run);
+  return run;
+});
+document.getElementById('all').addEventListener('click', () => players.forEach(run => run()));
+</script>
+</body>
+</html>

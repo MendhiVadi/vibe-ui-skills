@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web scroll effects</title>
+<style>
+  :root { --paper:#f3efe6; --ink:#1d2140; --accent:#ff7a3d; --bar:55px; --out:cubic-bezier(.2,.8,.3,1); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:500 16px/1.4 system-ui, sans-serif; }
+  h1, h2, .links a { font-family:Georgia, "Times New Roman", serif; font-weight:400; line-height:1.05; }
+  h1, h2 { margin:0; }
+  a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+  .hero, .links { min-height:100vh; display:grid; align-content:center; gap:20px; padding:0 8vw; }
+  h1 { font-size:clamp(40px, 8vw, 96px); }
+  /* Masked rising lines: the parent clips, the child moves. */
+  .line { display:block; overflow:hidden; padding-bottom:.12em; }
+  .line > span { display:block; }
+  .line:nth-child(2) { font-style:italic; }
+  .js .line > span { transform:translateY(115%); }
+  .js .in .line > span { animation:rise 250ms var(--out) calc(var(--i) * 390ms) both; }
+  @keyframes rise { from { transform:translateY(115%); } to { transform:none; } }
+  /* Zoom-through: tall track, sticky stage, --e (eased scroll progress) drives everything. */
+  .zoom { height:240vh; --e:0; }
+  .stage { position:sticky; top:0; height:100vh; overflow:hidden; }
+  .scene, .tint, .photo { position:absolute; inset:0; }
+  .scene { clip-path:circle(calc(11vmin * (1 + var(--e) * 12)) at 50% 50%);
+           background:radial-gradient(circle at 50% 38%, #ffd58a 0 7%, transparent 8%), linear-gradient(#5aa7c7 0 55%, #1f5f74 55% 72%, #e9c58f 72%); }
+  .tint { background:#c9487a; mix-blend-mode:multiply; opacity:calc(.6 - var(--e) * .6); }
+  .ring { position:absolute; left:calc(50% - 11vmin); top:calc(50% - 11vmin); width:22vmin; height:22vmin;
+          border-radius:50%; box-shadow:0 0 0 1.6vmin var(--ink); transform:scale(calc(1 + var(--e) * 12)); }
+  .stage h2 { position:absolute; left:0; right:0; text-align:center; font-size:clamp(32px, 6vw, 72px); }
+  .outer { top:12vh; transform:translateY(calc(var(--e) * -30vh)) scale(calc(1 + var(--e) * 1.5)); opacity:calc(1 - var(--e) * 2); }
+  .inner { bottom:10vh; color:#fff; font-style:italic; opacity:0; transition:opacity 150ms linear; }
+  .zoom.done .inner { opacity:1; }
+  /* Circle reveal: the white copy of the heading lives inside the clipped layer. */
+  .reveal { position:relative; height:100vh; }
+  .reveal h2 { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:0 8vw; font-size:clamp(34px, 6vw, 76px); }
+  .photo { clip-path:circle(12.5vw at 50% 50%); color:#fff;
+           background:radial-gradient(ellipse at 30% 20%, #3fc2c9, transparent 55%), linear-gradient(160deg, #126a86, #0b1638 80%); }
+  @keyframes open { from { clip-path:circle(12.5vw at 50% 50%); } to { clip-path:circle(75% at 50% 50%); } }
+  .reveal.in .photo { animation:open 1000ms cubic-bezier(.65,0,.35,1) both; }
+  @supports (animation-timeline: view()) {
+    .photo, .reveal.in .photo { animation:open cubic-bezier(.65,0,.35,1) both; animation-timeline:view(); animation-range:entry 25% entry 100%; }
+  }
+  /* Hover preview */
+  .links ul { list-style:none; margin:0; padding:0; }
+  .links a { display:inline-block; padding:4px 0; font-size:clamp(34px, 7vw, 80px); color:var(--ink); text-decoration:none; }
+  .links ul.active a { color:#1d214055; }
+  .links ul.active a.on { color:var(--ink); }
+  .card { position:fixed; left:0; top:0; width:150px; height:190px; border-radius:10px; overflow:hidden; pointer-events:none; z-index:5;
+          opacity:0; transform:translate(var(--x, 0), var(--y, 0)) rotate(var(--tilt, 0deg));
+          transition:transform 180ms var(--out), opacity 120ms linear; }
+  .card.show { opacity:1; }
+  .card i { position:absolute; inset:0; }
+  /* Sticky stacking headers: the headers must be siblings in one container. */
+  .stack { padding:0 4vw; }
+  .stack h2 { position:sticky; top:calc(var(--n) * var(--bar)); z-index:2; height:var(--bar); display:flex; align-items:center;
+              padding:0 20px; border-radius:12px; color:#fff; background:var(--c); font-size:24px; }
+  .stack div { height:55vh; margin:8px 0; border-radius:12px; background:repeating-linear-gradient(120deg, var(--c) 0 28px, #ffffff66 28px 56px); }
+  footer { min-height:70vh; display:grid; place-items:center; }
+  footer svg { width:100%; overflow:hidden; font:800 46px system-ui, sans-serif; letter-spacing:.04em; fill:var(--ink); }
+  /* Film grain */
+  .grain { position:fixed; inset:-50%; z-index:10; pointer-events:none; opacity:.16;
+           background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+           animation:jitter 800ms steps(1) infinite; }
+  @keyframes jitter { 0% { transform:none; } 25% { transform:translate(-3%, 2%); } 50% { transform:translate(2%, -4%); } 75% { transform:translate(4%, 3%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .js .line > span, .js .in .line > span { transform:none; animation:none; }
+    .zoom { height:auto; }
+    .stage { position:relative; }
+    .scene { clip-path:none; }
+    .tint, .ring { display:none; }
+    .outer { color:var(--ink); transform:none; opacity:1; }
+    .inner { opacity:1; transition:none; }
+    .photo, .reveal.in .photo { animation:none; clip-path:none; }
+    .card { transition:opacity 120ms linear; }
+    .grain { animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="hero" data-reveal>
+  <h1><span class="line" style="--i:0"><span>Walk the marsh</span></span>
+      <span class="line" style="--i:1"><span>at low water,</span></span>
+      <span class="line" style="--i:2"><span>then draw it.</span></span></h1>
+  <p>Saltgrass Field School. Scroll to step through the porthole.</p>
+</header>
+
+<section class="zoom" id="zoom">
+  <div class="stage">
+    <div class="scene"><div class="tint"></div></div>
+    <div class="ring" aria-hidden="true"></div>
+    <h2 class="outer">Look closer.</h2>
+    <h2 class="inner">Now you are in it.</h2>
+  </div>
+</section>
+
+<section class="reveal" data-reveal>
+  <h2>Under the surface,<br>another shore</h2>
+  <div class="photo" aria-hidden="true"><h2>Under the surface,<br>another shore</h2></div>
+</section>
+
+<nav class="links" aria-label="Field trips">
+  <ul id="trips">
+    <li><a href="#" data-bg="linear-gradient(#f6a65b, #7b3f61 60%, #2b2350)">Dune ridge</a></li>
+    <li><a href="#" data-bg="linear-gradient(#bfe3d0, #3d8c72 55%, #17423d)">Eelgrass bay</a></li>
+    <li><a href="#" data-bg="linear-gradient(#cdd9f5, #6c7fc4 55%, #2a3470)">Heron point</a></li>
+  </ul>
+</nav>
+<div class="card" id="card" aria-hidden="true"><i></i><i></i></div>
+
+<section class="stack">
+  <h2 style="--n:0; --c:#a8324a">Tides</h2><div style="--c:#a8324a"></div>
+  <h2 style="--n:1; --c:#5b3a78">Birds</h2><div style="--c:#5b3a78"></div>
+  <h2 style="--n:2; --c:#2f6b52">Grasses</h2><div style="--c:#2f6b52"></div>
+</section>
+
+<footer>
+  <svg viewBox="0 0 1000 240" role="img" aria-label="Follow the creek to the sea">
+    <path id="creek" d="M-100 170 C 150 20, 330 30, 500 120 S 850 230, 1100 70" fill="none" stroke="#ff7a3d" stroke-width="3"/>
+    <text dy="-12" aria-hidden="true"><textPath id="flow" href="#creek">FOLLOW THE CREEK TO THE SEA &#183; FOLLOW THE CREEK TO THE SEA &#183; FOLLOW THE CREEK</textPath></text>
+  </svg>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // In-view reveals, once each. Observe the unmoved parent, not the clipped child.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.4 });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  // Scroll-linked: no duration. The value is a pure function of scroll position, so it reverses too.
+  const zoom = document.getElementById('zoom'), flow = document.getElementById('flow');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  function onScroll() {
+    const r = zoom.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    const z = clamp(p / 0.8);                                  // zoom uses the first 80% of the track
+    zoom.style.setProperty('--e', z * z * (3 - 2 * z));        // slow, fast, slow
+    zoom.classList.toggle('done', p >= 0.82);                  // end headline fades in after the zoom
+    flow.setAttribute('startOffset', -scrollY / (document.documentElement.scrollHeight - innerHeight) * 500);
+  }
+  if (!reduce) {
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+  // Pointer-linked preview: highlight changes at once, image slides up in 200 ms, card follows softly.
+  const trips = document.getElementById('trips'), card = document.getElementById('card');
+  const [under, over] = card.children;
+  let current = null, lastX = 0;
+  function place(x, y, tilt = 0) {
+    card.style.setProperty('--x', Math.min(x + 18, innerWidth - 160) + 'px');
+    card.style.setProperty('--y', Math.min(y - 95, innerHeight - 200) + 'px');
+    card.style.setProperty('--tilt', (reduce ? 0 : tilt) + 'deg');
+  }
+  function pick(link, x, y) {
+    if (!card.classList.contains('show')) {                    // first show: appear at the pointer, no fly-in
+      card.style.transition = 'none'; place(x, y); card.offsetWidth; card.style.transition = '';
+    }
+    card.classList.add('show'); trips.classList.add('active');
+    if (link === current) return;
+    current?.classList.remove('on'); link.classList.add('on');
+    under.style.background = current ? current.dataset.bg : link.dataset.bg;
+    over.style.background = link.dataset.bg;
+    over.getAnimations().forEach(a => a.cancel());
+    if (current && !reduce) over.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    current = link;
+  }
+  function hide() {
+    card.classList.remove('show'); trips.classList.remove('active');
+    current?.classList.remove('on'); current = null;
+  }
+  trips.addEventListener('pointermove', e => {
+    const link = e.target.closest('a');
+    if (e.pointerType === 'touch') return;
+    if (link) pick(link, e.clientX, e.clientY);
+    if (current) place(e.clientX, e.clientY, Math.max(-6, Math.min(6, (e.clientX - lastX) * 0.6)));
+    lastX = e.clientX;
+  });
+  trips.addEventListener('pointerleave', hide);
+  trips.addEventListener('focusin', e => {                     // keyboard: card sits beside the focused name
+    if (!e.target.matches(':focus-visible')) return;
+    const r = e.target.getBoundingClientRect();
+    pick(e.target, r.right, r.top + r.height / 2); place(r.right, r.top + r.height / 2);
+  });
+  trips.addEventListener('focusout', hide);
+  addEventListener('scroll', () => {                           // never leave the card stranded after a scroll
+    if (!trips.matches(':hover') && !trips.contains(document.activeElement)) hide();
+  }, { passive: true });
+  trips.addEventListener('click', e => e.preventDefault());
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+</script>
+</body>
+</html>
