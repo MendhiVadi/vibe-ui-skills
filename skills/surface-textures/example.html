@@ -118,6 +118,16 @@ const T = [
     css:`.ink { background:${contours()} center / cover; }` },
   { id:'sashiko', name:'Sashiko stitch', base:'#1d2e50', text:'#f6f2e6', worst:['#f1ead8', 'normal', 1],
     css:`.ink { background:${stitches}, repeating-linear-gradient(45deg, rgb(255 255 255/.06) 0 1px, transparent 1px 4px); }` },
+  { id:'fluted', name:'Fluted glass', base:'#004f63', text:'#ffffff', panel:.9, worst:['#ffffff', 'normal', .6],
+    css:`.ink { background:radial-gradient(circle at 62% 48%, #e74d3f 0 24%, #f6b7a0 25% 28%, transparent 29%), radial-gradient(120% 90% at 70% 30%, #006a7e, #004f63); }
+.ink::after { content:""; position:absolute; inset:0; mix-blend-mode:overlay;
+  background:repeating-linear-gradient(90deg, #0006 0 3px, #fff9 6px, #0000 16px, #0005 24px);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }` },
+  { id:'chrome', name:'Iridescent chrome', base:'#e9d5ff', text:'#1e1b4b', panel:.88, worst:['#475066', 'normal', 1],
+    css:`.ink { background:radial-gradient(circle at 22% 25%, #fff 0 3%, transparent 20%),
+  linear-gradient(105deg, #f8fafc 0%, #9aa4b2 18%, #fff 27%, #475066 41%, #dfe6ef 55%, #fff 63%, #8b93a5 78%, #eef2f7); }
+.ink::after { content:""; position:absolute; inset:0; mix-blend-mode:multiply; opacity:.8;
+  background:conic-gradient(from 200deg, #cfe3ff, #e9d5ff, #fad2e1, #ffe6cc, #cfe3ff); }` },
   { id:'paper', name:'Paper fibre', base:'#f2ecdf', text:'#2a251c', worst:['#73572f', 'multiply', .95],
     css:`.ink { background:${fibres}, ${noise('.9', 3, "values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  .8 0 0 0 -.28'")}; mix-blend-mode:multiply; }` }
 ];

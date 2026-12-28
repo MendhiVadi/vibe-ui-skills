@@ -1,159 +1,135 @@
 ---
 name: number-change-motion
-description: "Use when a number on screen changes and the change should be noticed or followed - counters, prices, totals, stats, KPI cards, percentages, scores, notification badges, countdowns, timers and progress values. Use it when the user says \"animate the number\", \"count up\", \"odometer\", \"rolling digits\", \"flip clock\", \"slot machine\", \"ticker\", \"price change animation\", \"progress ring\", \"gauge\" or \"the number just jumps\". For waiting states use loader-motion; for rows that move when values change order use layout-continuity-motion."
+description: "Use when a number on screen changes and should be noticed or followed - counters, prices, totals, KPI cards, percentages, scores, badges, countdowns, timers and gauges. Triggers include \"animate the number\", \"count up\", \"odometer\", \"rolling digits\", \"flip clock\", \"split-flap\", \"slot machine\", \"progress ring\", \"the number just jumps\". For waiting states use loader-motion."
 license: MIT
 ---
 
 # number-change-motion
 
-A number that swaps instantly is easy to miss. A good change shows that it happened, which way it
-went and, sometimes, how far. Pick the mechanism by the job: interpolate the value, roll the
-digits, swap old for new, pop it, or move a shape that follows it. The number stays readable and
-ends exactly on the true value.
-
-Source: frame study of screen-recorded reels (reel10,
-plus the number counter in reel02 and the loader percentages in reel06). All values are
-estimates measured from frames. The working file is `example.html` in this folder.
+An instant swap is easy to miss. A good change shows that it happened, which way it went and
+sometimes how far. The number stays readable and ends exactly on the true value.
+Working file: `example.html`.
+Read reference.md when adding a delta badge after a count: it has the code.
 
 ## When to use
-- **Money and totals:** count-up tween, or digit roll when "$" and commas should stay still.
-- **Live counters** (views, users, signups): odometer or a short push swap.
-- **Scores** and single small integers: push swap or flip card, so the direction reads.
-- **Notification badges** and likes: pop.
-- **Countdowns and limits:** draining ring for one short span, flip cards for clock digits.
-- **Progress and percentages:** bar, ring or gauge with the number locked to the shape.
-- A one-off reveal (result, prize, code): slot machine or scramble.
+| Job | Pattern |
+|---|---|
+| Money, totals, revenue | Count-up, or digit roll when "$" and commas should stay still |
+| Live counters | Odometer or short push swap |
+| Scores, small integers | Push swap or flip card, so direction reads |
+| Badges, likes | Pop |
+| Countdowns, limits | Draining ring for one short span; flip cards for clock digits |
+| Progress, percentages | Bar, ring, gauge or segments locked to the number |
+| One-off reveal (result, code, headline word) | Slot, scramble, retype or split-flap |
 
 ## When to avoid
-- Values that update more than about once a second. The motion never finishes; swap instantly.
-- Dense tables and spreadsheets. Many rolling cells are noise. Tint the changed cell instead.
+- Values updating more than about once a second: swap instantly.
+- Dense tables: tint the changed cell instead.
 - Numbers the user is typing or comparing right now.
-- Slot, scramble and retype on money or anything that must be trusted at a glance. They show
-  wrong values on the way.
-
-## Patterns and measured values (estimates)
-
-| Pattern | What moves | Timing and easing | Best for |
-|---|---|---|---|
-| Count-up tween | The value itself is interpolated; both directions. An underline may change length with it. | ~900 to 1000 ms, ease-out (strong: big steps first, tiny steps at the end). | Totals, revenue, stats. |
-| Digit roll / odometer | Each changed digit rolls vertically in its own clipped column, with blur and fade at the edges. Symbols stay. | Digit roll ~650 ms ease-out, columns settle left to right. Odometer ~800 ms, right digit rolls most. Loader percent: a step every ~130 ms, each roll ~70 ms. | Prices, live counters. |
-| Swap (push, flip, stagger) | Old value leaves and the new one enters. Push slides, flip folds a top flap over the seam, stagger drops digits one by one with a slight tilt. | Push ~250 ms, few px overshoot, direction triangle flips first. Flip ~350 ms, accelerates into the seam. Stagger ~450 ms, 50 to 70 ms per digit. | Scores, rank, clock digits. |
-| Pop and delta badge | Number shrinks to almost nothing, swaps, grows back with a thin ring. Or a percent pill scales and fades in under a counted figure. | Pop ~250 ms (~100 down, ~100 up), 5 to 8% overshoot. Badge ~200 ms, after the count lands (~750 ms). | Badges, likes, "+12%". |
-| Shape follows value | Bar fill, ring arc or gauge needle moves with the number. A bar label rides the fill end. | Bar ~1000 ms ease-in-out. Ring ~900 ms ease-in-out. Countdown ~linear, refill ~450 ms ease-out. Gauge ~650 ms spring, ~9% overshoot. | Progress, quota, countdown. |
-| Spin reveal (slot, scramble, retype) | Reels spin with blur, digits cycle at random, or characters are deleted and retyped. | Slot ~1100 ms, stops ~300 ms apart. Scramble ~1000 ms, locks left to right. Retype ~750 ms, ~100 ms per character, stepped. | Rare reveals only. |
+- Slot, scramble, retype or split-flap on money or anything trusted at a glance; they show wrong
+  values on the way.
+- Rows that re-order as values change belong to layout-continuity-motion.
 
 ## Steps
-1. Keep the true value in state. Animation only changes how it is drawn.
-2. Set `font-variant-numeric: tabular-nums` so the width does not jitter.
-3. Split the accessible value from the visual one: real number in visually hidden text, animated
-   digits `aria-hidden="true"`. Announce only the final value (one `role="status"` line).
-4. Pick one pattern per number from the table. Make increase and decrease travel opposite ways:
-   up enters from below, down enters from above (the downward direction is a chosen default).
-5. Animate digits and shapes with `transform` or `stroke-dashoffset`. Use
-   `requestAnimationFrame` only when the text itself must count.
-6. On a new value mid-flight, start from what is on screen, not from the old target.
-7. Order two-part changes: the number lands, then the badge arrives.
-8. Add the reduced-motion path, then test: fast repeat clicks, going down, more digits than
-   before (rebuild the columns when the length changes), negative numbers.
+1. Keep the true value in state; animation only changes how it is drawn.
+2. Set `font-variant-numeric: tabular-nums` so width does not jitter.
+3. Real number in visually hidden text, animated digits `aria-hidden="true"`; announce only the
+   final value (one `role="status"` line).
+4. One pattern per number. Up enters from below, down from above (a chosen default).
+5. Animate with `transform` or `stroke-dashoffset`; use `requestAnimationFrame` only when the text
+   itself must count.
+6. A new value mid-flight starts from what is on screen, not the old target.
+7. Two-part changes: the number lands, then the badge arrives.
+8. Test fast repeat clicks, going down, more digits than before (rebuild columns), negatives.
 
 ## Timing and easing values
-Curves are not visible in the recordings; these are sensible matches for the measured spacing.
-- Count-up: 900 ms, `1 - (1 - t)^4`.
-- Digit roll: 650 ms, `cubic-bezier(.2,.8,.2,1)`; each column to the left ends ~100 ms sooner.
-- Push swap: 250 ms, same ease-out, 8% overshoot; start 60 ms after the triangle turns.
-- Badge: 200 ms, delayed until the number lands, scale .6 to 1.07 to 1.
-- Ring and bar: 900 to 1000 ms, `cubic-bezier(.45,0,.25,1)`, number on the same curve.
-- Other measured spans: odometer 800 ms; loader percent step every 130 ms with a 70 ms roll;
-  flip 350 ms; stagger 450 ms (60 ms per digit); pop 250 ms; gauge 650 ms; countdown drain
-  ~linear, refill 450 ms; slot 1100 ms (stops 300 ms apart); scramble 1000 ms; retype 750 ms.
-- A real countdown ticks once per second (the reel's faster tick is compressed for the loop).
+Estimates; curves are chosen to match measured spacing.
+
+| Pattern | What moves | Timing and easing |
+|---|---|---|
+| Count-up | Value interpolated, both directions; an underline may track its length. | 900 to 1000 ms, `1 - (1 - t)^4`. |
+| Digit roll | Changed digits roll in clipped columns with blur and fade at edges; symbols stay. | 650 ms `cubic-bezier(.2,.8,.2,1)`; each column to the left ends ~100 ms sooner. Small stepper: ~150 ms. |
+| Odometer | Right digit rolls most. | ~800 ms. |
+| Loader percent | Stepped rolls. | A step every ~130 ms, roll ~70 ms. |
+| Push swap | Old slides out, new in; direction triangle flips first. | ~250 ms, 8% overshoot, starts 60 ms after the triangle. |
+| Flip card | Top flap folds over the seam. | ~350 ms, accelerating into the seam. |
+| Stagger | Digits drop one by one with slight tilt. | ~450 ms, 50 to 70 ms per digit. |
+| Pop | Shrinks to almost nothing, swaps, grows back with a thin ring. | ~250 ms (~100 down, ~100 up), 5 to 8% overshoot. |
+| Delta badge | "+12%" pill scales and fades in under the figure. | ~200 ms, after the count lands (~750 ms); scale .6, 1.07, 1. |
+| Bar / ring | Fill or arc moves with the number; label rides the fill end. | Bar ~1000, ring ~900 ms, `cubic-bezier(.45,0,.25,1)`, number on the same curve. |
+| Countdown | Ring drains. | ~linear; refill ~450 ms ease-out. Real countdowns tick once a second. |
+| Gauge | Needle springs. | ~650 ms, ~9% overshoot. |
+| Slot | Reels spin with blur. | ~1100 ms, stops ~300 ms apart. |
+| Scramble | Digits cycle, lock left to right. | ~1000 ms. |
+| Retype | Characters deleted and retyped, stepped. | ~750 ms, ~100 ms per character. |
+| Split-flap | Each character on its own tile flips through glyphs, settling left to right. | ~1.1 s per change, ~100 ms per letter, word holds ~1 s. |
 
 ## Small working example
-
-Digit roll, count-up and a late badge. Save as `.html`.
+Digit roll and count-up. Save as `.html`.
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
 <style>
-  body { font:700 32px/1.2 system-ui; font-variant-numeric:tabular-nums; display:grid; place-items:center; gap:16px; padding-top:60px; }
-  .row { display:flex; height:1.2em; }
-  .col { height:1.2em; overflow:hidden; mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); }
-  .col b { display:block; }
-  .col i { display:block; height:1.2em; font-style:normal; }
-  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  #badge { font-size:14px; padding:3px 9px; border-radius:99px; background:#e2e8f0; }
-  button { font:600 14px system-ui; padding:10px 16px; }
-  button:focus-visible { outline:3px solid #0f766e; outline-offset:3px; }
+  body { font:700 32px/1.2 system-ui; font-variant-numeric:tabular-nums; display:grid; place-items:center; gap:16px; padding-top:60px }
+  .row { display:flex; height:1.2em }
+  .col { height:1.2em; overflow:hidden; mask-image:linear-gradient(#0000,#000 14% 86%,#0000) }
+  .col b, .col i { display:block; font-style:normal }
+  .col i { height:1.2em }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  button { font:600 14px system-ui; padding:10px 16px }
 </style>
-<span class="sr" id="sr" role="status">$2,480, 940 orders</span>
-<div class="row" id="price" aria-hidden="true"></div>
+<span class="sr" id="sr" role="status">$2480, 940 orders</span>
+<div class="row" id="price" aria-hidden="true">$</div>
 <div id="orders" aria-hidden="true">940</div>
-<span id="badge" aria-hidden="true">0%</span>
 <button id="go">Change values</button>
 <script>
-  const price = document.getElementById('price'), orders = document.getElementById('orders');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const at = d => `translateY(${-d * 1.2}em)`;
-  for (const ch of '$2,480') {
-    const cell = price.appendChild(document.createElement('span'));
-    if (!/\d/.test(ch)) { cell.textContent = ch; continue; }
-    cell.className = 'col';
-    const strip = cell.appendChild(document.createElement('b'));
-    for (let i = 0; i < 10; i++) strip.appendChild(document.createElement('i')).textContent = i;
-    strip.style.transform = at(+ch);
-  }
-  function roll(text) {
-    const strips = [...price.querySelectorAll('b')], digits = text.replace(/\D/g, '');
-    strips.forEach((s, i) => {
-      const from = getComputedStyle(s).transform;            // on-screen position, even mid-flight
-      s.getAnimations().forEach(a => a.cancel());
-      s.style.transform = at(+digits[i]);
-      if (!reduce.matches) s.animate([{ transform:from }, { transform:at(+digits[i]) }],
-        { duration:650 - (strips.length - 1 - i) * 100, easing:'cubic-bezier(.2,.8,.2,1)' });
-    });
-  }
+  const strips = [...'2480'].map(d => {
+    const b = price.appendChild(Object.assign(document.createElement('span'), { className:'col' })).appendChild(document.createElement('b'));
+    b.innerHTML = [...'0123456789'].map(n => `<i>${n}</i>`).join('');
+    b.style.transform = at(d);
+    return b;
+  });
   let shown = 940, frame = 0, high = false;
-  function count(to) {
+  go.onclick = () => {
+    high = !high;
+    const money = high ? '3150' : '2480', n = high ? 1185 : 940;
+    strips.forEach((s, i) => {
+      const from = getComputedStyle(s).transform;          // on-screen position, even mid-flight
+      s.getAnimations().forEach(a => a.cancel());
+      s.style.transform = at(money[i]);
+      if (!calm.matches) s.animate({ transform:[from, at(money[i])] }, { duration:350 + i * 100, easing:'cubic-bezier(.2,.8,.2,1)' });
+    });
     cancelAnimationFrame(frame);
-    if (reduce.matches) { orders.textContent = shown = to; return; }
-    const from = shown; let t0;
+    sr.textContent = `$${money}, ${n} orders`;
+    if (calm.matches) return void (orders.textContent = shown = n);
+    const from = shown, t0 = performance.now();
     frame = requestAnimationFrame(function step(t) {
-      t0 ??= t;
-      const p = Math.min(1, (t - t0) / 900);
-      shown = Math.round(from + (to - from) * (1 - (1 - p) ** 4));
-      orders.textContent = shown;
+      const p = Math.min(1, Math.max(0, (t - t0) / 900));
+      orders.textContent = shown = Math.round(from + (n - from) * (1 - (1 - p) ** 4));
       if (p < 1) frame = requestAnimationFrame(step);
     });
-  }
-  document.getElementById('go').onclick = () => {
-    high = !high;
-    const money = high ? '$3,150' : '$2,480', n = high ? 1185 : 940;
-    roll(money); count(n);
-    const badge = document.getElementById('badge');
-    badge.textContent = high ? '\u25B2 +27%' : '\u25BC \u221221%';
-    badge.getAnimations().forEach(a => a.cancel());
-    if (!reduce.matches) badge.animate([{ opacity:0, transform:'scale(.6)' }, { opacity:1, transform:'scale(1.07)', offset:.7 }, { transform:'none' }],
-      { duration:200, delay:650, fill:'backwards' });
-    document.getElementById('sr').textContent = `${money}, ${n} orders`;
   };
 </script>
 ```
 
-This short version rolls the shortest way along one 0 to 9 strip. `example.html` repeats the
-strip so digits always roll in the direction of the change.
+This rolls the shortest way along one 0 to 9 strip; `example.html` repeats the strip so digits
+always roll in the direction of the change.
 
 ## Reduced motion
-Under `prefers-reduced-motion: reduce` show the new value at once: no roll, count, spin, flip,
-overshoot or ring sweep. Bars and arcs jump to their end value. A 100 to 150 ms opacity fade is
-enough to mark the change. Check with `matchMedia`, since JS-driven counts ignore CSS rules.
+Show the new value at once: no roll, count, spin, flip, overshoot or ring sweep; bars and arcs jump
+to their end. A 100 to 150 ms opacity fade marks the change. Check `matchMedia` for JS counts.
 
 ## Common mistakes
-- Proportional digits. The figure and everything beside it jitters. Use `tabular-nums`.
-- Letting screen readers read ten digits per column, or every frame of a count.
-- Ending on a rounded in-between value. Set the exact final number at the last frame.
-- Same direction for up and down, or colour as the only sign of direction. Add an arrow or sign.
-- Counting up from zero on every re-render. Count from the last shown value.
-- Restarting from the old target on a second change, which makes the number jump back.
+- Proportional digits; the figure and its neighbours jitter.
+- Screen readers reading every column digit or every frame of a count.
+- Ending on a rounded in-between value.
+- Same direction for up and down, or colour as the only sign; add an arrow or sign.
+- Counting from zero on every re-render instead of from the last value.
+- Restarting from the old target on a second change, so the number jumps back.
 - Badge popping while the figure is still counting.
-- Overshoot on money. A gauge needle may spring; a balance should not pass its value.
+- Overshoot on money. A gauge needle may spring; a balance must not pass its value.
+
+Sources: frame studies of reels 2, 6, 10, 82, 93.

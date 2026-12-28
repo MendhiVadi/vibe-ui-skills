@@ -2,7 +2,7 @@
 
 15 UI and motion skills for AI coding agents. Ask your agent to "make this button feel alive" or "stop this looking like every AI site" and it has concrete patterns, timings and code to work from.
 
-Each skill is a folder in the [Agent Skills](https://agentskills.io/specification) format: a `SKILL.md` your agent reads when the task matches, and a self-contained `example.html` you can open in a browser. No build step and no runtime dependencies to add to your project.
+Each skill is a folder in the [Agent Skills](https://agentskills.io/specification) format: a short `SKILL.md` your agent reads when the task matches, a `reference.md` with extra variants and code it opens only when needed, and a self-contained `example.html` you can open in a browser. No build step and no runtime dependencies to add to your project.
 
 ## Install
 

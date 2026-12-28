@@ -64,11 +64,20 @@
     .card:hover { border-color:#6f968c; }
   }
 
+  /* 5. Reveal window: a second layer shows through a circle; click opens it fully. */
+  .reveal { position:relative; display:grid; width:220px; height:132px; padding:0; overflow:hidden;
+            border:1px solid #cfc7b8; border-radius:16px; background:var(--paper); color:var(--ink); }
+  .reveal > span { grid-area:1 / 1; display:grid; place-items:center; width:100%; height:100%; }
+  .reveal .under { background:var(--deep); color:#fff; clip-path:circle(22px at var(--sx, 50%) var(--sy, 50%)); }
+  .reveal[aria-pressed="true"] .under { clip-path:circle(150% at var(--sx, 50%) var(--sy, 50%));
+                                        transition:clip-path 450ms ease-in; }
+
   /* Reduced motion: no follow, no tilt, no lift. Hover and focus give a static highlight. */
   @media (prefers-reduced-motion: reduce) {
     .magnet, .tilt { transform:none; transition:none; }
     .glow { transition:none; }
     li span { transform:none !important; transition:none; }
+    .reveal[aria-pressed="true"] .under { transition:none; }
     li button:focus-visible span { border-color:var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
@@ -111,6 +120,12 @@
       <li><button type="button" aria-label="Eli"><span style="--c:#3e5f8a">E</span></button></li>
       <li><button type="button" aria-label="2 more people"><span style="--c:#55646a">+2</span></button></li>
     </ul>
+  </section>
+  <section aria-labelledby="h5">
+    <h2 id="h5">Reveal window</h2>
+    <button type="button" class="reveal" aria-pressed="false" aria-label="Show the plan view">
+      <span>Finished</span><span class="under" aria-hidden="true">Plan view</span>
+    </button>
   </section>
 </main>
 <script>
@@ -165,6 +180,17 @@
   addEventListener('blur', reset);
   addEventListener('scroll', reset, { passive: true, capture: true });
   reduce.addEventListener('change', reset);
+
+  const win = document.querySelector('.reveal');
+  win.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || !fine.matches || reduce.matches) return;
+    const r = win.getBoundingClientRect();
+    win.style.setProperty('--sx', e.clientX - r.left + 'px');
+    win.style.setProperty('--sy', e.clientY - r.top + 'px');
+  });
+  win.addEventListener('click', () => {
+    win.setAttribute('aria-pressed', String(win.getAttribute('aria-pressed') !== 'true'));
+  });
 
   const pin = document.querySelector('[data-fx="spot"]');
   pin.addEventListener('click', () => {

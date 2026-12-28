@@ -1,6 +1,6 @@
 # UI and motion skills
 
-Before building or changing anything visual, pick the matching skill below, read its `SKILL.md` in full, and follow it. Read only the skills the task needs. Each folder also has a working `example.html`.
+Before building or changing anything visual, pick the matching skill below, read its `SKILL.md` in full, and follow it. Read only the skills the task needs. Open the `reference.md` beside it only when `SKILL.md` points you there. Each folder also has a working `example.html`.
 
 Treat timings and colours marked as estimates as starting points. Respect the project's existing design system over any default in a skill.
 
