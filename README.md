@@ -73,7 +73,7 @@ It needs your own [Google Gemini API key](https://aistudio.google.com/apikey): o
 
 ## The local site
 
-The site runs on `127.0.0.1`, normally at `http://127.0.0.1:4747`, and only your computer can reach it.
+The site runs on `127.0.0.1`, normally on port 4747, and only your computer can reach it. It opens through a private link that Vibe UI makes each time it starts, so typing `http://127.0.0.1:4747` yourself shows a page telling you to open it from the start script instead. To open it again, run the start script or `vibe-ui start`: if the site is already running, that just opens it.
 
 | Page | What it is for |
 |---|---|

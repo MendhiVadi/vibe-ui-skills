@@ -33,6 +33,8 @@ lib/tools.js            registry of AI tools and detection
 lib/install.js          install / uninstall / status of skills per tool
 lib/config.js           settings file, API key storage
 lib/voice.js            speech-to-text providers
+lib/assistant.js        the Gemini assistant (catalogue, request, limiter)
+lib/browser.js          opens the default browser (system helper by full path)
 lib/search.js           search over gallery tiles and skills
 lib/server.js           local HTTP server and JSON API
 app/                    static site (no build): index.html, skills.html, settings.html,
@@ -177,7 +179,7 @@ search(q, limit=24)  // -> [{ type:'tile'|'skill', name, text, url, score, group
 ## lib/server.js
 
 `start({ port=4747, open=true })` -> `{ url, port, close() }`. Binds `127.0.0.1` only. If the port is
-taken, tries the next 20. Writes `<configDir>/server.json` `{ pid, port, url, startedAt }` and removes
+taken, tries the next 20. Writes `<configDir>/server.json` `{ pid, port, url, secret, startedAt }` and removes
 it on close. `open` opens the default browser at the url (Windows `cmd /c start "" url`, macOS `open`,
 Linux `xdg-open`; failure to open is not an error: print the url).
 
@@ -185,6 +187,12 @@ Linux `xdg-open`; failure to open is not an error: print the url).
 - `Host` header must be `127.0.0.1:<port>` or `localhost:<port>`. Otherwise 403. (Stops DNS rebinding.)
 - If an `Origin` header is present it must equal the server's own origin. Otherwise 403.
 - If `Sec-Fetch-Site` is present and is `cross-site`, 403.
+- Signing in: at start the server makes a launch secret and a session value (each `crypto.randomBytes(24)`).
+  `GET /open/<secret>` sets the cookie `vibe_sid_<port>=<session>; Path=/; HttpOnly; SameSite=Strict` and
+  sends the browser to `/`. Every other route, static or API, needs that cookie, or the header
+  `X-Vibe-Secret: <secret>` (used by the command line tool, which reads the secret from `server.json`).
+  Without either: 401 (a short HTML page for pages, `{ error }` for the API). `start()` also returns
+  `openUrl` and `secret`; the browser is opened at `openUrl`.
 - Every non-GET request must carry the header `X-Vibe-Token: <token>`. The token is random
   (`crypto.randomBytes(24)`), made at server start, and is given out only by `GET /api/session`.
 - JSON bodies: `Content-Type: application/json`, limit 100 KB. Audio bodies: limit 10 MB.

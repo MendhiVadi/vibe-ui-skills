@@ -29,7 +29,12 @@ after(async () => {
 });
 
 // Raw request, so the path, Host and Origin are sent exactly as written.
-function raw(method, urlPath, headers = {}, body, port = site.port) {
+// Every request carries the launch secret (as the command line tool does) unless a test passes
+// 'X-Vibe-Secret': null to act as a stranger.
+const secrets = new Map();
+function raw(method, urlPath, given = {}, body, port = site.port) {
+  const headers = { 'X-Vibe-Secret': port === site.port ? site.secret : secrets.get(port) || '', ...given };
+  for (const name of Object.keys(headers)) if (headers[name] === null) delete headers[name];
   return new Promise((resolve, reject) => {
     const req = http.request({ host: '127.0.0.1', port, method, path: urlPath, headers, agent: false }, (res) => {
       const chunks = [];
@@ -215,12 +220,83 @@ test('GET /api/search', async () => {
 
 test('POST /api/shutdown closes the server', async () => {
   const other = await server.start({ port: 4865, open: false });
+  secrets.set(other.port, other.secret);
   try {
     const session = await raw('GET', '/api/session', {}, undefined, other.port);
     const res = await raw('POST', '/api/shutdown', { 'X-Vibe-Token': session.json.token }, undefined, other.port);
     assert.deepEqual(res.json, { ok: true });
     await new Promise((resolve) => setTimeout(resolve, 200));
     await assert.rejects(raw('GET', '/api/session', {}, undefined, other.port));
+  } finally {
+    await other.close();
+  }
+});
+
+// ---------------------------------------------------------------- signing in
+
+const STRANGER = { 'X-Vibe-Secret': null };
+
+test('a stranger gets no page, no token and no API', async () => {
+  for (const p of ['/', '/skills.html', '/shell.js', '/gallery/index.html', '/skills/loader-motion/example.html']) {
+    const res = await raw('GET', p, STRANGER);
+    assert.equal(res.status, 401, p);
+    assert.ok(!res.text.includes(token) && !res.text.includes(site.secret), p);
+  }
+  for (const p of ['/api/session', '/api/state', '/api/settings', '/api/search?q=button', '/api/assistant/health']) {
+    const res = await raw('GET', p, STRANGER);
+    assert.equal(res.status, 401, p);
+    assert.equal(typeof res.json.error, 'string');
+    assert.ok(!res.text.includes(token), p);
+  }
+  const post = await raw('POST', '/api/shutdown', { ...STRANGER, 'X-Vibe-Token': token });
+  assert.equal(post.status, 401);
+  assert.equal((await raw('GET', '/api/session')).status, 200, 'the site is still up');
+});
+
+test('a wrong launch link or secret is refused', async () => {
+  for (const p of ['/open/', '/open/' + 'a'.repeat(48), '/open/' + site.secret + 'x', '/open/' + token]) {
+    const res = await raw('GET', p, STRANGER);
+    assert.equal(res.status, 401, p);
+    assert.equal(res.headers['set-cookie'], undefined, p);
+  }
+  assert.equal((await raw('GET', '/api/session', { 'X-Vibe-Secret': 'a'.repeat(48) })).status, 401);
+  assert.equal((await raw('GET', '/api/session', { ...STRANGER, Cookie: 'vibe_sid_' + site.port + '=' + 'a'.repeat(48) })).status, 401);
+});
+
+test('the launch link gives a session cookie that opens the site', async () => {
+  assert.equal(site.openUrl, site.url + '/open/' + site.secret);
+  const opened = await raw('GET', '/open/' + site.secret, STRANGER);
+  assert.equal(opened.status, 200);
+  const cookie = String(opened.headers['set-cookie'][0]);
+  assert.match(cookie, new RegExp('^vibe_sid_' + site.port + '=[0-9a-f]{48}; Path=/; HttpOnly; SameSite=Strict$'));
+  assert.ok(!cookie.includes(site.secret) && !cookie.includes(token), 'the cookie is its own value');
+  const jar = { ...STRANGER, Cookie: cookie.split(';')[0] };
+  assert.equal((await raw('GET', '/', jar)).status, 200);
+  const session = await raw('GET', '/api/session', jar);
+  assert.equal(session.json.token, token);
+  // The cookie alone does not allow changes: the token header is still needed.
+  assert.equal((await raw('POST', '/api/install', { ...jar, 'Content-Type': 'application/json' }, '{"tools":["claude"]}')).status, 403);
+  // A cookie for another port's name is not accepted.
+  const wrongName = { ...STRANGER, Cookie: cookie.split(';')[0].replace('vibe_sid_' + site.port, 'vibe_sid_1') };
+  assert.equal((await raw('GET', '/api/session', wrongName)).status, 401);
+});
+
+test('a launch link opened from another site is refused', async () => {
+  const res = await raw('GET', '/open/' + site.secret, { ...STRANGER, 'Sec-Fetch-Site': 'cross-site' });
+  assert.equal(res.status, 403);
+  assert.equal(res.headers['set-cookie'], undefined);
+});
+
+test('server.json holds the launch secret and not the token', async () => {
+  const other = await server.start({ port: 4866, open: false });
+  try {
+    const info = JSON.parse(fs.readFileSync(SERVER_FILE, 'utf8'));
+    assert.equal(info.secret, other.secret);
+    assert.match(info.secret, /^[0-9a-f]{48}$/);
+    const session = await raw('GET', '/api/session', { 'X-Vibe-Secret': other.secret }, undefined, other.port);
+    assert.ok(!JSON.stringify(info).includes(session.json.token));
+    // One site's secret does not open another.
+    assert.equal((await raw('GET', '/api/session', { 'X-Vibe-Secret': site.secret }, undefined, other.port)).status, 401);
   } finally {
     await other.close();
   }

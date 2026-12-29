@@ -7,7 +7,9 @@
 - It listens on `127.0.0.1` only, so other computers cannot reach it.
 - It refuses a request whose `Host` is not `127.0.0.1` or `localhost` on its own port, which stops DNS rebinding.
 - It refuses requests whose `Origin` is another site, or that the browser marks as cross-site. The API accepts only the site itself or an address you typed.
-- Every request that changes something needs a random token, made new each time the server starts.
+- Nothing is served without signing in. When the site starts it makes a random launch secret and opens your browser at a one-off looking link, `http://127.0.0.1:<port>/open/<secret>`. That link gives the browser a session cookie (`HttpOnly`, `SameSite=Strict`), and every page and every API route needs it. Another user or program on the computer that only knows the port gets a page saying to open Vibe UI from the setup tool, and nothing else.
+- The launch secret is kept in `~/.vibe-ui/server.json`, a file only your account can read, so that `vibe-ui start` can open the running site again and `vibe-ui stop` can stop it. It is new each time the site starts.
+- On top of the cookie, every request that changes something needs a random token, also new each time the site starts. This stops other web pages from acting through your browser.
 - No CORS headers are sent. Responses carry a Content Security Policy that limits the pages to the local site, plus `nosniff`, no-referrer, no-store, same-origin framing and same-origin resource headers. Inline scripts and styles are allowed because the demo pages use them.
 - It serves only the files in `app/`, `app/gallery/` and the `.html` and `.md` files of the skills. Paths that try to leave those folders are refused.
 - Request sizes are limited (100 KB for JSON, 20 KB for an assistant question, 10 MB for audio), slow requests time out, and only two recordings are transcribed at once.
@@ -15,7 +17,7 @@
 
 ### What this does not protect against
 
-The token is there to stop web pages, not programs. Any program or user that can connect to `127.0.0.1` on your computer can fetch the token and use the site's API while it is running: install or remove the skills, change settings, ask the assistant questions with your Gemini key, or have recordings transcribed with your speech-to-text key. The API never returns a key. Stop the site when you are not using it, especially on a shared computer.
+A program running under your own account can read `~/.vibe-ui/server.json`, take the launch secret and use the site as you would: install or remove the skills, change settings, ask the assistant questions with your Gemini key, or have recordings transcribed with your speech-to-text key. Nothing on one computer can stop that, because such a program can already read your files. The API never returns a key. The launch link also stays in your browser's history until the site is stopped; after that it opens nothing. Stop the site when you are not using it.
 
 ## Your API keys
 
@@ -34,7 +36,7 @@ There are two, both optional and separate: the Google Gemini key for the [assist
 | A tool's skills folder, or the folder you give | The skill folders, each with a `.vibe-ui.json` file holding its name, version, checksum and install time |
 | `~/.vibe-ui/config.json` | Voice and assistant settings and the saved keys |
 | `~/.vibe-ui/assistant-usage.json` | The date and the number of assistant requests made that day, so the daily limit survives a restart. No questions or answers |
-| `~/.vibe-ui/server.json` | Process number, port, address and start time of the running site, removed when it stops |
+| `~/.vibe-ui/server.json` | Process number, port, address, launch secret and start time of the running site, removed when it stops |
 
 No tool settings are edited. Uninstall removes only folders that carry the marker file, and a folder without it is replaced only if you pass `--force`. The `--force` option of `install.ps1` and `install.sh` replaces any folder with a skill's name.
 

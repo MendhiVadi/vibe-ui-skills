@@ -110,7 +110,14 @@ test('start serves the site until stop', { timeout: 30000 }, async () => {
     });
     exited.then(() => reject(new Error('start exited early: ' + text)));
   });
-  assert.equal((await fetch(url + '/api/session', { headers: { Connection: 'close' } })).status, 200);
+  // Without the launch secret the site answers 401; with it (from server.json) it answers.
+  assert.equal((await fetch(url + '/api/session', { headers: { Connection: 'close' } })).status, 401);
+  const secret = JSON.parse(fs.readFileSync(path.join(HOME, '.vibe-ui', 'server.json'), 'utf8')).secret;
+  assert.equal((await fetch(url + '/api/session', { headers: { Connection: 'close', 'X-Vibe-Secret': secret } })).status, 200);
+  // A second start finds the running site and prints its launch link.
+  const again = cli('start', '--no-open');
+  assert.equal(again.status, 0, again.stdout + again.stderr);
+  assert.ok(again.stdout.includes(url + '/open/' + secret), again.stdout);
   const res = cli('stop');
   assert.equal(res.status, 0, res.stdout + res.stderr);
   assert.equal(await exited, 0);

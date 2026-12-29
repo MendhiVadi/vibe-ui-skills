@@ -119,6 +119,14 @@ bash setup.command
 
 If macOS says you do not have permission to run it, the command above works too. The same applies to `start.command`.
 
+## The page says "Open Vibe UI from the setup tool"
+
+The site only opens through the private link Vibe UI makes when it starts. You see this page when you typed the address yourself, used an old bookmark, or the site was restarted while a tab was open.
+
+Double-click `start.cmd` (Windows) or `start.command` (macOS), or run `sh start.sh` (Linux). If the site is already running, this opens it again in your browser. With `--no-open`, the link to use is printed in the terminal.
+
+The assistant or a button may show "This tab is not connected to the local site any more" for the same reason: open the site again the same way.
+
 ## The window closes or the site stops
 
 The site runs only while its window is open. Double-click the start script again, or run `vibe-ui start`. Unzip the whole download first; a script run from inside a ZIP cannot find the other files.

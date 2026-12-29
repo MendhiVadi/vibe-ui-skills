@@ -113,8 +113,8 @@ test('provider errors are passed on with the key redacted', async () => {
 });
 
 async function post(route, body, type) {
-  const session = await (await fetch(site.url + '/api/session')).json();
-  const headers = { 'X-Vibe-Token': session.token };
+  const session = await (await fetch(site.url + '/api/session', { headers: { 'X-Vibe-Secret': site.secret } })).json();
+  const headers = { 'X-Vibe-Token': session.token, 'X-Vibe-Secret': site.secret };
   if (type) headers['Content-Type'] = type;
   const res = await fetch(site.url + route, { method: 'POST', headers, body });
   return { status: res.status, text: await res.text() };

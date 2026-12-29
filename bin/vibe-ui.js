@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const readline = require('node:readline');
-const { spawn } = require('node:child_process');
+const browser = require('../lib/browser.js');
 const paths = require('../lib/paths.js');
 const tools = require('../lib/tools.js');
 const installer = require('../lib/install.js');
@@ -400,7 +400,8 @@ async function runStart(options) {
   if (already) {
     out('Vibe UI is already running at ' + already.url);
     out('To stop it, run: ' + cmd('stop'));
-    if (options.open) openBrowser(already.url);
+    if (options.open) openBrowser(already.openUrl);
+    else out('Open it with this link: ' + already.openUrl);
     return 0;
   }
   let running;
@@ -411,6 +412,7 @@ async function runStart(options) {
     return 1;
   }
   out('Vibe UI is running at ' + running.url);
+  if (!options.open) out('Open it with this link: ' + running.openUrl);
   out('It is only reachable from this computer. Press Ctrl+C to stop it.');
   let closing = false;
   const stop = async () => {
@@ -455,7 +457,8 @@ function request(port, method, urlPath, headers) {
   });
 }
 
-// -> { port, url } when the site named in server.json answers as a Vibe UI site, otherwise null.
+// -> { port, url, openUrl, secret } when the site named in server.json answers as a Vibe UI site,
+// otherwise null.
 // The address is built from the checked port number, never taken as text from the file.
 async function findRunning() {
   let info;
@@ -466,36 +469,28 @@ async function findRunning() {
   }
   const port = Number(info && info.port);
   if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+  const secret = launchSecret(info);
+  if (!secret) return null;
   try {
-    const session = await request(port, 'GET', '/api/session');
+    const session = await request(port, 'GET', '/api/session', { 'X-Vibe-Secret': secret });
     const token = session.body && typeof session.body.token === 'string' ? session.body.token : '';
     if (session.status !== 200 || !token) return null;
   } catch (err) {
     return null;
   }
-  return { port, url: 'http://127.0.0.1:' + port };
+  const url = 'http://127.0.0.1:' + port;
+  return { port, url, openUrl: url + '/open/' + secret, secret };
+}
+
+// The launch secret from server.json, or '' if it is missing or not in the expected form.
+function launchSecret(info) {
+  const value = info && typeof info.secret === 'string' ? info.secret : '';
+  return /^[0-9a-f]{48}$/.test(value) ? value : '';
 }
 
 // Opens the default browser. Failing to open is not an error: the address is printed.
 function openBrowser(url) {
-  const say = () => out('Open this address in your browser: ' + url);
-  try {
-    let child;
-    if (process.platform === 'win32') {
-      child = spawn('cmd', ['/c', 'start', '""', url], {
-        stdio: 'ignore',
-        detached: true,
-        windowsHide: true,
-        windowsVerbatimArguments: true
-      });
-    } else {
-      child = spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], { stdio: 'ignore', detached: true });
-    }
-    child.once('error', say);
-    child.unref();
-  } catch (err) {
-    say();
-  }
+  browser.openBrowser(url, () => out('Open this address in your browser: ' + url));
 }
 
 async function runStop() {
@@ -513,13 +508,15 @@ async function runStop() {
     return 1;
   }
   try {
-    const session = await request(port, 'GET', '/api/session');
+    const secret = launchSecret(info);
+    const session = await request(port, 'GET', '/api/session', { 'X-Vibe-Secret': secret });
     const token = session.body && typeof session.body.token === 'string' ? session.body.token : '';
     if (session.status !== 200 || !token) throw new Error('not a Vibe UI site');
     const stopped = await request(port, 'POST', '/api/shutdown', {
       'Content-Type': 'application/json',
       'Content-Length': '2',
-      'X-Vibe-Token': token
+      'X-Vibe-Token': token,
+      'X-Vibe-Secret': secret
     });
     if (stopped.status !== 200) throw new Error('refused');
     out('The local site on port ' + port + ' has stopped.');

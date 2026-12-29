@@ -336,7 +336,8 @@ describe('routes', () => {
   let token;
   const bodies = [];
 
-  function raw(method, urlPath, headers = {}, body) {
+  function raw(method, urlPath, given = {}, body) {
+    const headers = { 'X-Vibe-Secret': site.secret, ...given };
     return new Promise((resolve, reject) => {
       const req = http.request({ host: '127.0.0.1', port: site.port, method, path: urlPath, headers, agent: false }, (res) => {
         const chunks = [];
