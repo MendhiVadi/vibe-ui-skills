@@ -36,7 +36,8 @@ There are two, both optional and separate: the Google Gemini key for the [assist
 | A tool's skills folder, or the folder you give | The skill folders, each with a `.vibe-ui.json` file holding its name, version, checksum and install time |
 | `~/.vibe-ui/config.json` | Voice and assistant settings and the saved keys |
 | `~/.vibe-ui/assistant-usage.json` | The date and the number of assistant requests made that day, so the daily limit survives a restart. No questions or answers |
-| `~/.vibe-ui/server.json` | Process number, port, address, launch secret and start time of the running site, removed when it stops |
+| `~/.vibe-ui/app/` | A copy of this app, so `/inspo` works offline. Saved when the `inspo` skill is installed, removed with the last user-level copy of it. Replaced or removed only if it carries our marker file |
+| `~/.vibe-ui/server.json` | Process number, version, port, address, launch secret and start time of the running site, removed when it stops |
 
 No tool settings are edited. Uninstall removes only folders that carry the marker file, and a folder without it is replaced only if you pass `--force`. The `--force` option of `install.ps1` and `install.sh` replaces any folder with a skill's name.
 
@@ -47,6 +48,8 @@ If the `VIBE_UI_HOME` environment variable is set, it is used in place of your h
 - An assistant question, sent to Google when you ask: your question, the recent conversation (at most 12 messages) and the list of gallery tiles (number, page, section, name, description and tags), with the model name, fixed instructions and your Gemini key. The request asks Google not to store it.
 - A recording, sent to your chosen speech provider after you use the top bar microphone, or the assistant's microphone in a browser without speech recognition.
 - A request with your key to that provider, or a few fixed words with your Gemini key to Google, when you press **Test**.
+
+The `/inspo` pages load nothing from the web. Copying puts text or a picture on your clipboard and sends nothing. A copied prompt names the app's folder in the short form `~/...` when it is inside your home folder, and otherwise by its full path. If the `inspo` skill cannot find its saved copy of the app, it runs `npx`, which downloads this repo from GitHub.
 
 That is all the app itself sends. Your browser's own features are separate: its speech recognition, and some of its reading voices, may use the browser maker's servers.
 

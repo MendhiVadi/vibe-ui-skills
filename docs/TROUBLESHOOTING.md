@@ -131,13 +131,21 @@ The assistant or a button may show "This tab is not connected to the local site 
 
 The site runs only while its window is open. Double-click the start script again, or run `vibe-ui start`. Unzip the whole download first; a script run from inside a ZIP cannot find the other files.
 
+## /inspo does not open anything
+
+- Check that Node.js is installed: `node --version` should print 18 or higher.
+- Your AI tool may run commands in a sandbox that blocks local sites and browsers. Allow the command when it asks, or run `npx github:MendhiVadi/vibe-ui-skills inspo` in a normal terminal.
+- If no browser opens, add `--no-open` to get the links, and open them yourself.
+- If the command is not listed in your tool, install again and restart the tool.
+
 ## How to stop the site
 
 Any one of these:
 
 - Press Ctrl+C in the window it runs in, or close that window.
 - Press **Stop the local site** on the Home page.
-- Run `vibe-ui stop`.
+- Run `vibe-ui stop`, or `/inspo stop` in your AI tool.
+- A site opened by `/inspo` also stops by itself after two hours unused.
 
 ## Still stuck
 

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes: trending and published - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+[id^="c-"] .sw{height:104px}
+[id^="c-"] .sw button{min-width:0;font-size:9.5px}
+[id^="c-"] .ui{background:var(--bg);color:var(--text);padding:14px 16px 12px;min-height:142px;display:grid;gap:7px;align-content:start}
+[id^="c-"] .ui strong{font:400 clamp(20px,7cqw,30px)/1.05 var(--display);letter-spacing:-.01em}
+[id^="c-"] .ui p{margin:0;font-size:12.5px}
+[id^="c-"] .ui .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+[id^="c-"] .ui .btn{background:var(--primary);color:var(--on-primary);font:600 12px/1 var(--body);padding:9px 14px;border-radius:999px}
+[id^="c-"] .ui .chip{background:var(--accent);color:var(--on-accent);font:600 10.5px/1 var(--mono);padding:6px 8px;border-radius:5px}
+[id^="c-"] .ui .dot{width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--text)}
+[id^="c-"] .ui .ratio{margin-left:auto;font:500 10.5px var(--mono)}
+[id^="c-"] .stage .hint{top:auto;bottom:8px}
+</style>
+</head>
+<body>
+<section class="intro"><span class="kicker">PALETTES · 43 ideas</span><h1>Palettes: trending and published</h1>
+<p>Colour sets whose hex values are printed on palette pages, design-system packages and 2026/2027 trend write-ups; many of the trend hexes are third-party screen values, not official Pantone or Coloro standards. Which colour plays background, surface, text, primary and accent in each sample is our own assignment.</p></section>
+<main id="board"></main>
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script>
+(function () {
+  var S = {
+    conv: ['https://colors-converter.com/color-of-the-year/2027', 'colors-converter'],
+    hn: ['https://news.ycombinator.com/item?id=46191826', 'Hacker News thread'],
+    watc: ['https://weandthecolor.com/color-palettes-for-2027-are-all-about-proportion-here-are-100-you-can-test-by-dragging/213796', 'We and the Color'],
+    figma: ['https://www.figma.com/resource-library/color-combinations/', 'Figma library'],
+    brand: ['https://brandlic.studio/color-palettes-for-branding-2027/', 'Brandlic'],
+    deco: ['https://paletadecolores.org/en/color-of-the-year-2027.html', 'paletadecolores'],
+    sift: ['https://colorsift.com/articles/stunning-color-palettes-2026', 'ColorSift'],
+    hh4: ['https://www.happyhues.co/palettes/4', 'Happy Hues 4'],
+    hh6: ['https://www.happyhues.co/palettes/6', 'Happy Hues 6'],
+    hh9: ['https://www.happyhues.co/palettes/9', 'Happy Hues 9'],
+    hh12: ['https://www.happyhues.co/palettes/12', 'Happy Hues 12'],
+    hh13: ['https://www.happyhues.co/palettes/13', 'Happy Hues 13'],
+    hh14: ['https://www.happyhues.co/palettes/14', 'Happy Hues 14'],
+    hh17: ['https://www.happyhues.co/palettes/17', 'Happy Hues 17'],
+    oc: ['https://unpkg.com/open-color@1.9.1/open-color.json', 'Open Color 1.9.1'],
+    rplum: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/plum-dark.css', 'Radix plum dark'],
+    riris: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/iris-dark.css', 'Radix iris dark'],
+    rruby: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/ruby-dark.css', 'Radix ruby dark'],
+    rbronze: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/bronze-dark.css', 'Radix bronze dark'],
+    rmint: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/mint.css', 'Radix mint'],
+    rtom: ['https://cdn.jsdelivr.net/npm/@radix-ui/colors@3.0.0/tomato.css', 'Radix tomato']
+  };
+  var G = [
+    ['Colour of the year sets', 'Pantone 2027 (Aqua Splash) families as screen values from a converter site, plus the WGSN/Coloro season colours.'],
+    ['Platform favourites that are not boring', 'Picks from Happy Hues, Figma and We and the Color with an odd pairing in them.'],
+    ['Dark themes', 'Near-black or ink grounds with one or two hot signals.'],
+    ['Loud and saturated', 'For posters, launch pages and anything that should shout.'],
+    ['Soft and dusty', 'Chalky, sun-faded and clay tones.'],
+    ['Ramps from design systems', 'Six stops picked from named ramps, so hover, border and text states already exist.']
+  ];
+  /* [id, name, group, colours, roles as indexes: bg surface text primary accent, origin, mode, source, published?, tags, what, steal] */
+  var P = [
+    ['space','A Place in Space',0,'2A4B7C 76849B AAAAC4 944E87 C6174E 85CED1','01354','Pantone 2027 set, converter values','dark','conv',1,'pantone 2027 aqua navy magenta','Galaxy navy with orchid and a hard raspberry, lifted by aqua.','Navy page, aqua for headline and links, #C6174E only on the one thing to tap.'],
+    ['pool','Pool Party',0,'EEE137 FF7420 BD162C 7EC845 85CED1 773376','04523','Pantone 2027 set, converter values','light','conv',1,'pantone 2027 yellow orange purple summer','Six full-strength swim-club colours with no neutral at all.','Flood a whole section in #EEE137, set type in grape #773376, button in #BD162C.'],
+    ['medley','Treasured Medley',0,'9BB53E D5D717 9F86AA FAA181 D39C43 825E2F','13503','Pantone 2027 set, converter values','light surfaces','conv',1,'pantone 2027 chartreuse lilac mustard 70s','Sulphur, moss, dusty violet and coral: a seventies kitchen that works.','Use sulphur as the ground and reserve lilac for small round details.'],
+    ['dest','Destinations',0,'782A39 B95B3F AC6B29 AFAF5E 296C97 C9C3C1','50013','Pantone 2027 set, converter values','light','conv',1,'pantone 2027 earth oxblood travel','Spice-market reds and browns cut by one cold sea blue.','Stone-grey paper, oxblood type, and blue #296C97 for data or links only.'],
+    ['birds','Birds of a Feather',0,'0048AB 00789D 009364 BC9312 B8AD9E 9A8B4F','40003','Pantone 2027 set, converter values','light or cobalt-led','conv',1,'pantone 2027 cobalt teal gold','Cobalt, peacock teal and emerald with tarnished gold.','Run cobalt to teal to emerald as three stacked full-width bands.'],
+    ['wgsn','Season key quintet',0,'2440B0 E07032 EFA3C4 8FAA6E B98A72','03201','WGSN/Coloro 2027 colours, unofficial hex','dark blue or pink','watc',0,'wgsn coloro luminous blue energy orange pop pink','Luminous blue with orange, pink, meadow green and clay. Screen readings, not Coloro standards.','Blue ground, pink body type, orange button. Keep green and clay for illustration.'],
+
+    ['violet-red','Violet on lavender grey',1,'FFFFFE D1D1E9 2B2C34 6246EA E45858','01234','Happy Hues 6','light','hh6',1,'happy hues violet coral ui','A tinted grey-lavender surface makes a plain UI look chosen.','Cards in #D1D1E9 on white, #6246EA buttons, #E45858 as the second signal.'],
+    ['mint-yellow','Highlighter and aqua',1,'FFFFFE E3F6F5 272343 FFD803 BAE8E8','01234','Happy Hues 14','light','hh14',1,'happy hues yellow navy aqua','Pure highlighter yellow held in place by a purple-navy text colour.','Never use black: #272343 for text, #FFD803 for buttons, aqua for card fills.'],
+    ['tangerine','Tangerine and pink on fog',1,'EFF0F3 FFFFFE 0D0D0D FF8E3C D9376E 2A2A2A','01234','Happy Hues 9','light','hh9',1,'happy hues orange pink','Cool fog grey lets warm orange and pink read brighter than on white.','Fog page, white cards, black text on orange buttons.'],
+    ['lotus','Lotus garden',1,'ADEBB3 FF857A EBAEE6 6B403C','02312','Figma colour combinations','light','figma',1,'figma mint coral pink brown','Mint, coral and orchid anchored by a chocolate brown.','Replace black with #6B403C and pastels suddenly feel expensive.'],
+    ['country','Country garden',1,'FFFFE3 DBD4FF 808034 723480','01332','Figma colour combinations','light','figma',1,'figma olive plum cream lavender','Cream and periwinkle with olive and plum, a rarely paired four.','Plum for the primary button, olive for the tag, lavender for side panels.'],
+    ['bloom','Blooming romance',1,'660033 E673AC 469110 00520A','30102','Figma colour combinations','dark','figma',1,'figma wine pink green','Wine, bubblegum and two leaf greens: clashing on purpose.','Deep green ground, pink headline type, wine blocks behind photos.'],
+    ['pinkolive','Pink and olive',1,'F6EEDD 5E6136 6A1F2B EFA3C4','03213','We and the Color','light','watc',1,'2027 olive oxblood pink editorial','Oxblood type on cream with olive blocks and a soft pink.','Editorial pages: cream paper, #6A1F2B serif headlines, pink pull quotes.'],
+    ['oxaqua','Aqua and oxblood',1,'EDE6DA 85CED1 7A7A4E 5E1F24','01312','We and the Color','light','watc',1,'2027 aqua oxblood olive','The 2027 aqua made grown-up by oxblood and drab olive.','Oxblood text, aqua buttons, olive only for rules and tags.'],
+
+    ['ink-violet','Ink, violet and jade',2,'16161A 242629 FFFFFE 7F5AF0 2CB67D 94A1B2','01234','Happy Hues 4','dark','hh4',1,'happy hues dark saas violet green','A two-step charcoal with electric violet and a jade second voice.','Page #16161A, cards #242629, paragraph #94A1B2, buttons #7F5AF0.'],
+    ['ember','Midnight ember',2,'0F0E17 2E2F3E FFFFFE FF8906 E53170 F25F4C','01234','Happy Hues 13','dark','hh13',1,'happy hues orange pink dark','Violet-black with a warm orange to raspberry run.','Grade a hero glow from #FF8906 through #F25F4C to #E53170 on #0F0E17.'],
+    ['dusk','Powder navy',2,'232946 121629 FFFFFE EEBBC3 D4939D B8C1EC','01234','Happy Hues 12','dark','hh12',1,'happy hues navy pink periwinkle','A calm dark theme that uses blush instead of neon.','Dark text on a #EEBBC3 button stays soft and readable on navy.'],
+    ['hud','Game HUD',2,'0A0B12 3A3F4B 2DE2E6 B8F83A FF2E88','01234','We and the Color','dark','watc',1,'neon cyber gaming cyan lime','Cyan as body colour instead of white, with lime and hot pink.','1px #3A3F4B rules, mono labels in cyan, lime for the live state.'],
+    ['gig','Concert poster',2,'141414 5A5A60 C9C7CF 7A3CF0 FF5A4E','01234','We and the Color','dark','watc',1,'poster violet coral grey','Flat greys with one violet and one tomato-coral.','Giant condensed type in #C9C7CF, violet slab, coral date stamp.'],
+    ['chroma','Hyper chroma',2,'0E0E12 7B2FFF C0C7D1 C6FF3D','01213','Brandlic 2027','dark','brand',1,'acid lime violet chrome','Violet and acid lime with a metallic silver-grey.','Make a chrome effect from #C0C7D1 gradients; lime is for the CTA only.'],
+    ['heritage','Heritage red, lights off',2,'1A1414 8E1B1F F6EBDD D7262E','01233','Brandlic 2027','dark','brand',1,'red black cream luxury','Warm black, two reds and parchment.','Red on red: #D7262E button sitting on a #8E1B1F panel.'],
+    ['hour','Violet hour',2,'1C1F3B 5B4B8A E2A3B5 F2A65A','01232','We and the Color','dark','watc',1,'sunset indigo apricot rose','An evening sky in four steps with no white.','Use rose #E2A3B5 as the text colour and apricot for actions.'],
+
+    ['electropop','Electropop',3,'CCFF00 FF6B00 F900FF 5200FF','01323','Figma colour combinations','light acid','figma',1,'neon acid ultraviolet magenta','Four maximum-volume inks; type needs the ultraviolet.','Acid ground, #5200FF type, and let magenta only fill big shapes.'],
+    ['alchemy','Alchemical reaction',3,'9D00FF DE811D 6BFF00 5B8040','20023','Figma colour combinations','light acid','figma',1,'purple toxic green amber','Lab purple, slime green, amber and a muddy moss.','Purple type on slime green, a combination almost nobody ships.'],
+    ['hyperpop','Hyper pop',3,'FF4D6D F9C80E 00CFC1 2D00F7','12302','ColorSift 2026','light acid','sift',1,'candy ultramarine jonquil teal','Ultramarine against jonquil, teal and pink-red.','Sticker layout: each tile a different flat colour, all type #2D00F7.'],
+    ['risopink','Riso pink and blue',3,'F5F0E6 3255A4 6A3E8E FF48B0','03123','We and the Color','light','watc',1,'riso print zine overprint','Print-shop inks: the purple is where blue and pink overlap.','Set two layers with mix-blend-mode:multiply so #FF48B0 over #3255A4 makes the third.'],
+    ['risosun','Riso sunshine',3,'F5F0E6 00838A 4F8F3A FFE800','01132','We and the Color','light','watc',1,'riso yellow teal green zine','Teal, leaf green and pure yellow on paper stock.','Yellow as a marker swipe behind teal headlines.'],
+    ['hotsauce','Hot sauce',3,'F6EAD3 6E2E1F A3C24A E0521F','02132','We and the Color','light','watc',1,'food packaging chilli lime brown','Chilli orange, lime leaf and roasted brown on parchment.','Packaging look: brown type, orange badge, lime sticker.'],
+
+    ['powder','Powdered pastels',4,'F0EEE9 EADADB F3E1D8 DDE6DF DCD7E9','01','Cloud Dancer set, a commenter\u2019s values','light','hn',1,'pantone 2026 cloud dancer pastel','Cloud Dancer with four barely-there tints. Unofficial hex by a commenter.','Give each feature card its own tint and keep one ink text colour.'],
+    ['surf','Surf and turf',4,'E6DAC4 B4C8C2 5487A4 B4C79C C1A68D EBD1BB','51','Pantone 2027 set, converter values','light','conv',1,'pantone 2027 coastal sand sage','Sea glass, sage and sand, with Niagara blue for weight.','Alternate sand and sea-glass bands; blue carries the buttons.'],
+    ['peach','Peach paper and navy',4,'FEF6E4 F3D2C1 001858 F582AE 8BD3DD 172C66','01234','Happy Hues 17','light','hh17',1,'happy hues cream navy pink','Cream, peach and pink with a saturated navy instead of grey.','Text #001858 on #FEF6E4; pink buttons with navy labels.'],
+    ['roseclay','Rose clay',4,'F1E3D8 D4A08A 3B2A26 A8664F','01233','Brandlic 2027','light','brand',1,'terracotta clay beauty','One clay hue at four depths.','Tonal layout: no second hue, contrast comes from depth alone.'],
+    ['quiet','Quiet peace',4,'EEE7DA B9BE8A 232D3D 3E4E68 C9A273','01234','paletadecolores 2027','light','deco',1,'slate celery tan','Slate navy with celery and tan on oat.','Celery as a sidebar fill is calmer than any blue-grey.'],
+    ['retrocalm','Retro calm',4,'81D8D0 D99E82 D7D982 AE82D9','20','Figma colour combinations','light surfaces','figma',1,'faded retro aqua lilac clay','Equal-lightness aqua, clay, pear and lilac.','Because they share a lightness, one near-black label works on all four.'],
+    ['wine','Natural wine',4,'F4EEE2 E7B3AE 6B4A3A D98943','01231','We and the Color','light','watc',1,'label blush cork amber','Blush, cork brown and amber on label stock.','Brown text on cream, blush circle graphics, amber for one highlight.'],
+
+    ['grape','Grape',5,'F8F0FC EEBEFA DA77F2 AE3EC9 862E9C','01434','Open Color steps 0, 2, 4, 7, 9','light','oc',1,'ramp purple grape','A magenta-leaning purple that avoids the usual indigo.','Step 0 page, step 2 chips, step 9 text, step 7 buttons.'],
+    ['lime','Lime',5,'F4FCE3 D8F5A2 94D82D 66A80F 5C940D','01423','Open Color steps 0, 2, 5, 8, 9','light','oc',1,'ramp lime green','A yellow-green ramp; its darkest step is still mid-toned.','Pair with a near-black of your own for body copy, the ramp is for fills.'],
+    ['plum','Plum dark',5,'181118 351A35 734079 AB4ABA E796F3 F4D4F4','01534','Radix steps 1, 3, 7, 9, 11, 12','dark','rplum',1,'ramp radix plum','A dark theme tinted all the way down, not grey with a purple button.','1 page, 3 card, 7 border, 9 solid, 11 accent text, 12 body.'],
+    ['iris','Iris dark',5,'13131E 202248 4A4A95 5B5BD6 B1A9FF E0DFFE','01534','Radix steps 1, 3, 7, 9, 11, 12','dark','riris',1,'ramp radix iris indigo','Blue-violet night with a lavender text step.','Glow the hero with step 7 behind a step 9 button.'],
+    ['ruby','Ruby dark',5,'191113 3A141E 883447 E54666 FF949D FED2E1','01534','Radix steps 1, 3, 7, 9, 11, 12','dark','rruby',1,'ramp radix ruby red','Red dark mode that stays comfortable to read.','Body in #FED2E1, never pure white, so the red ground does not vibrate.'],
+    ['bronze','Bronze dark',5,'141110 262220 5A4C47 A18072 D4B3A5 EDE0D9','01534','Radix steps 1, 3, 7, 9, 11, 12','dark','rbronze',1,'ramp radix bronze brown metal','A brown-metal neutral for studios, coffee and leather.','Solid buttons in #A18072 with dark labels read like brushed bronze.'],
+    ['mint','Mint with a bright solid',5,'F9FEFD DDF9F2 86EAD4 4CBBA5 027864 16433C','01524','Radix steps 1, 3, 9, 8, 11, 12','light','rmint',1,'ramp radix mint','The solid step is light, so the button takes dark text.','Use #86EAD4 buttons with #16433C labels instead of white-on-green.'],
+    ['tomato','Tomato',5,'FFFCFC FEEBE7 EC8E7B E54D2E D13415 5C271F','01534','Radix steps 1, 3, 8, 9, 11, 12','light','rtom',1,'ramp radix tomato red','A warm red ramp with a brick-brown text step.','Text #5C271F on #FFFCFC keeps a whole page red-family yet legible.']
+  ];
+
+  function lum(h) {
+    return [0, 2, 4].map(function (i) {
+      var c = parseInt(h.substr(i, 2), 16) / 255;
+      return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+    }).reduce(function (s, v, i) { return s + v * [.2126, .7152, .0722][i]; }, 0);
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function on(h) { return ratio(h, '111111') > ratio(h, 'FFFFFF') ? '111111' : 'FFFFFF'; }
+  /* roles: digits where given; otherwise text/primary/accent are chosen from the palette by contrast */
+  function roles(cols, r) {
+    var out = r.split('').map(function (d) { return cols[+d]; });
+    var bg = out[0];
+    var rank = cols.slice().sort(function (a, b) { return ratio(b, bg) - ratio(a, bg); });
+    if (out.length < 5) {
+      var surface = out[1] || cols[1];
+      var text = ratio(rank[0], bg) >= 4.5 ? rank[0] : on(bg);
+      out = [bg, surface, text, rank[1], rank[2]];
+    }
+    /* text must stay readable: fall back to the strongest palette colour, then black or white */
+    if (ratio(out[2], bg) < 4.5) out[2] = ratio(rank[0], bg) >= 4.5 ? rank[0] : on(bg);
+    return out;
+  }
+
+  var board = document.getElementById('board');
+  G.forEach(function (g, gi) {
+    var list = P.filter(function (p) { return p[2] === gi; });
+    var sec = document.createElement('section');
+    sec.className = 'group';
+    sec.innerHTML = '<h2>' + g[0] + ' <small>' + list.length + '</small></h2><p>' + g[1] + '</p><div class="grid">' + list.map(function (p) {
+      var cols = p[3].split(' '), c = roles(cols, p[4]), s = S[p[7]];
+      var vars = ['bg', 'surface', 'text', 'primary', 'accent'].map(function (n, i) { return '--' + n + ':#' + c[i]; }).join(';');
+      return '<article class="card" id="c-' + p[0] + '" data-tags="' + p[9] + ' ' + p[6] + ' ' + g[0].toLowerCase() + '">' +
+        '<div class="stage auto"><div class="sw">' + cols.map(function (h) { return '<button type="button" data-copy="#' + h + '"></button>'; }).join('') + '</div>' +
+        '<div class="ui" style="' + vars + ';--on-primary:#' + on(c[3]) + ';--on-accent:#' + on(c[4]) + '"><strong>' + p[1] + '</strong><p>A sample line set in the text colour.</p>' +
+        '<div class="line"><span class="btn">Get started</span><span class="chip">new</span><span class="dot" title="surface"></span><span class="ratio">text/bg ' + ratio(c[2], c[0]).toFixed(1) + ':1</span></div></div>' +
+        '<span class="hint">click a swatch</span></div>' +
+        '<div class="meta"><b>' + p[1] + '</b><span>' + p[5] + ' · ' + p[6] + '. ' + p[10] + '</span><span class="steal">' + p[11] + '</span>' +
+        '<div class="row"><a class="src" href="' + s[0] + '" target="_blank" rel="noopener noreferrer">' + s[1] + '</a>' +
+        '<span class="tag ' + (p[8] ? 'ok">published' : 'warn">approximate') + '</span>' +
+        '<button type="button" class="copyall" data-copy="' + vars + ';">Copy all</button></div></div></article>';
+    }).join('') + '</div>';
+    board.appendChild(sec);
+  });
+})();
+</script>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+</body>
+</html>

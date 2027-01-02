@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts from the design platforms - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+/* ---------- shared base, scoped to card ids ---------- */
+[id^="c-"] .p{position:absolute;inset:0;overflow:hidden;font:2.5cqw/1.4 var(--body)}
+[id^="c-"] .p *{box-sizing:border-box;margin:0;padding:0}
+[id^="c-"] .p button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[id^="c-"] .p .nv{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:2.6cqw 3.6cqw;font-size:2.1cqw;font-weight:600}
+[id^="c-"] .p .cta{display:inline-block;padding:1.5cqw 3cqw;border-radius:99px;font-weight:700;font-size:2.3cqw}
+
+/* ---------- Stitch: tokens file ---------- */
+#c-tokens .p{--bg:#eef1e4;--ink:#1e2a1c;--ac:#2f6b3a;--on:#fff;--rad:3cqw;--fam:var(--display);background:var(--bg);color:var(--ink)}
+#c-tokens .p[data-t="1"]{--bg:#181426;--ink:#f3edff;--ac:#ffb347;--on:#22160a;--rad:0cqw;--fam:var(--mono)}
+#c-tokens .p[data-t="2"]{--bg:#ffe9e2;--ink:#3a1022;--ac:#d3254f;--on:#fff;--rad:8cqw;--fam:"Arial Black",var(--body)}
+#c-tokens .h{position:absolute;left:4cqw;top:14cqw;width:52cqw;font:400 7.4cqw/1.02 var(--fam);letter-spacing:-.02em}
+#c-tokens .s{position:absolute;left:4cqw;top:38cqw;width:46cqw}
+#c-tokens .cta{position:absolute;left:4cqw;top:50cqw;background:var(--ac);color:var(--on);border-radius:var(--rad)}
+#c-tokens .art{position:absolute;right:4cqw;top:9cqw;width:34cqw;height:24cqw;background:var(--ac);border-radius:var(--rad)}
+#c-tokens .art::after{content:"";position:absolute;left:9cqw;top:5cqw;width:16cqw;height:14cqw;border-radius:50% 0;background:var(--bg)}
+#c-tokens .md{position:absolute;right:4cqw;bottom:3.5cqw;width:34cqw;padding:2cqw;background:#101312;color:#cfe8d0;border-radius:1.6cqw;font:1.9cqw/1.6 var(--mono);white-space:pre}
+#c-tokens .p .md button{display:block;width:100%;margin-top:1.2cqw;padding:1cqw;border-radius:1cqw;background:#cfe8d0;color:#101312;font-weight:700}
+
+/* ---------- Stitch: variant canvas ---------- */
+#c-variants .p{background:#111216 radial-gradient(#3a3d47 1px,transparent 1.4px);background-size:4cqw 4cqw;color:#f4f4f6}
+#c-variants .cv{position:absolute;inset:12cqw 4cqw 3cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;transform:translate(var(--px,0),var(--py,0));transition:transform .25s ease-out}
+#c-variants .p .v{position:relative;border-radius:2cqw;overflow:hidden;text-align:left;padding:2.4cqw;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#c-variants .v b{display:block;font-size:4.2cqw;line-height:1}
+#c-variants .v small{display:block;font-size:1.7cqw;margin-top:.8cqw;opacity:.75}
+#c-variants .v i{position:absolute;right:2cqw;bottom:2cqw;width:9cqw;height:9cqw}
+#c-variants .v1{background:#f1ead8;color:#24170f;font-family:var(--display)}
+#c-variants .v1 i{border-radius:50%;background:#c4532d}
+#c-variants .v2{background:#2b35d8;color:#fff}
+#c-variants .v2 i{background:#c9ff3d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#c-variants .v3{background:#e8ff57;color:#111;font-family:"Arial Black",var(--body)}
+#c-variants .v3 i{background:#111;border:1.4cqw solid #fff}
+#c-variants .v4{background:#241a22;color:#ffc9de;font-family:var(--mono)}
+#c-variants .v4 i{background:repeating-linear-gradient(45deg,#ffc9de 0 1cqw,transparent 1cqw 2cqw)}
+#c-variants .p .v[aria-pressed="true"]{transform:scale(1.14);z-index:2;box-shadow:0 2cqw 5cqw #000a}
+
+/* ---------- Stitch: interview ---------- */
+#c-interview .p{--a:#ff5a36;background:#faf7f0;color:#191714}
+#c-interview .q{position:absolute;left:4cqw;top:6cqw;width:44cqw}
+#c-interview .q h4{font:400 5cqw/1.05 var(--display);margin-bottom:2.4cqw}
+#c-interview .p .q button{display:block;width:100%;text-align:left;margin-top:1.4cqw;padding:1.5cqw 2cqw;border:1px solid #cdc4b1;border-radius:99px;transition:transform .2s}
+#c-interview .p .q button:hover{transform:translateX(1.2cqw)}
+#c-interview .dots{display:flex;gap:1cqw;margin-bottom:2cqw}
+#c-interview .dots i{width:7cqw;height:.9cqw;border-radius:9px;background:#ded6c5}
+#c-interview .dots i.on{background:var(--a)}
+#c-interview .pv{position:absolute;right:4cqw;top:6cqw;bottom:4cqw;width:44cqw;border-radius:2cqw;background:#fff;box-shadow:0 1.6cqw 4cqw #0002;padding:3cqw;overflow:hidden}
+#c-interview .pv b{display:block;font:700 4.6cqw/1.05 var(--body);min-height:10cqw}
+#c-interview .pv u{display:block;text-decoration:none;height:14cqw;margin:2.4cqw 0;border-radius:1.6cqw;background:var(--a)}
+#c-interview .pv u.round{border-radius:50% 50% 1.6cqw 1.6cqw}
+#c-interview .pv u.stripe{background:repeating-linear-gradient(90deg,var(--a) 0 4cqw,transparent 4cqw 6cqw)}
+#c-interview .pv .cta{background:#191714;color:#fff}
+
+/* ---------- Dribbble: 3D vessel ---------- */
+#c-ship .p{background:linear-gradient(#cfe4ee 0 46%,#0f3b4f 46%);color:#0b2a39}
+#c-ship .h{position:absolute;left:4cqw;top:10cqw;font:800 6cqw/1 var(--body);letter-spacing:-.03em;width:48cqw}
+#c-ship .cta{position:absolute;right:4cqw;top:11cqw;background:#ff7a2f;color:#1d0d02}
+#c-ship .w{position:absolute;left:50cqw;top:44cqw;width:0;height:0;perspective:220cqw}
+#c-ship .m{position:absolute;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(var(--ry,-32deg));transition:transform .2s ease-out}
+#c-ship .bx{position:absolute;transform-style:preserve-3d;transform:translate3d(var(--x,0),var(--y,0),var(--z,0))}
+#c-ship .bx i{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) / -2);width:var(--w);height:var(--h);background:var(--c)}
+#c-ship .bx i:nth-child(1){transform:translateZ(calc(var(--d) / 2))}
+#c-ship .bx i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--d) / 2));filter:brightness(.8)}
+#c-ship .bx i:nth-child(3){width:var(--d);left:calc(var(--d) / -2);transform:rotateY(90deg) translateZ(calc(var(--w) / 2));filter:brightness(.65)}
+#c-ship .bx i:nth-child(4){width:var(--d);left:calc(var(--d) / -2);transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));filter:brightness(.65)}
+#c-ship .bx i:nth-child(5){height:var(--d);top:calc(var(--d) / -2);transform:rotateX(90deg) translateZ(calc(var(--h) / 2));filter:brightness(1.18)}
+#c-ship .lb{position:absolute;bottom:3cqw;left:4cqw;right:4cqw;display:flex;gap:2cqw;color:#d8f1fb;font:1.9cqw var(--mono)}
+#c-ship .lb span{flex:1;border-top:1px solid #6fb3cc;padding-top:1cqw}
+
+/* ---------- Dribbble: portal type ---------- */
+#c-portal .p{background:#07060f;color:#fff}
+#c-portal .rg{position:absolute;left:50%;top:54%;width:52cqw;height:52cqw;margin:-26cqw 0 0 -26cqw;border-radius:50%;border:.5cqw solid transparent;background:conic-gradient(from 0deg,#ff2d92,#7a3cff,#19d3ff,#07060f 70%,#ff2d92) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#c-portal .rg:nth-child(2){transform:scale(.72)}
+#c-portal .rg:nth-child(3){transform:scale(1.34)}
+#c-portal.inview .rg{animation:c-portal-spin 9s linear infinite}
+#c-portal.inview .rg:nth-child(2){animation:c-portal-spin2 6s linear infinite reverse}
+#c-portal.inview .rg:nth-child(3){animation:c-portal-spin3 14s linear infinite}
+#c-portal .h{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:900 13cqw/.86 Impact,"Arial Black",var(--body);text-transform:uppercase;letter-spacing:-.01em}
+#c-portal .h span{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#c-portal .h span:nth-child(2){color:transparent;-webkit-text-stroke:.35cqw #fff}
+#c-portal .stage:hover .h span:nth-child(1){transform:translateX(-9cqw)}
+#c-portal .stage:hover .h span:nth-child(3){transform:translateX(9cqw)}
+#c-portal .cta{position:absolute;left:50%;bottom:3cqw;transform:translateX(-50%);background:#fff;color:#07060f;white-space:nowrap}
+@keyframes c-portal-spin{to{transform:rotate(360deg)}}
+@keyframes c-portal-spin2{from{transform:scale(.72) rotate(0)}to{transform:scale(.72) rotate(360deg)}}
+@keyframes c-portal-spin3{from{transform:scale(1.34) rotate(0)}to{transform:scale(1.34) rotate(360deg)}}
+
+/* ---------- Dribbble: smear type ---------- */
+#c-smear .p{background:#ff4b1f;color:#1b0b05}
+#c-smear .wm{position:absolute;left:0;right:0;top:17cqw;height:24cqw;cursor:ew-resize}
+#c-smear .sl{position:absolute;inset:0;text-align:center;font:900 20cqw/24cqw "Arial Black",var(--body);letter-spacing:-.06em;transform:translateX(var(--dx,0)) skewX(var(--sk,0deg));transition:transform .5s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
+#c-smear .s2{position:absolute;left:4cqw;bottom:4cqw;width:52cqw;font-weight:600}
+#c-smear .cta{position:absolute;right:4cqw;bottom:4cqw;background:#1b0b05;color:#ffd9c9}
+
+/* ---------- Dribbble: daily spin ---------- */
+#c-wheel .p{background:#2a0f52;color:#fff}
+#c-wheel .h{position:absolute;left:4cqw;top:12cqw;font:900 7.6cqw/.98 "Arial Black",var(--body);width:46cqw}
+#c-wheel .res{position:absolute;left:4cqw;top:38cqw;width:42cqw;color:#e9d6ff;min-height:8cqw}
+#c-wheel .p .cta{position:absolute;left:4cqw;bottom:5cqw;background:#ffd23f;color:#2a0f52;box-shadow:0 .8cqw 0 #b98a00}
+#c-wheel .p .cta:active{transform:translateY(.6cqw)}
+#c-wheel .wl{position:absolute;right:4cqw;top:8cqw;width:46cqw;height:46cqw;border-radius:50%;border:1.4cqw solid #fff;background:conic-gradient(#ff5d8f 0 45deg,#ffd23f 0 90deg,#3ddc97 0 135deg,#4cc9f0 0 180deg,#ff5d8f 0 225deg,#ffd23f 0 270deg,#3ddc97 0 315deg,#4cc9f0 0);transform:rotate(var(--r,0deg));transition:transform 2.6s cubic-bezier(.12,.7,.1,1)}
+#c-wheel .wl i{position:absolute;left:50%;top:50%;font:800 3.4cqw var(--body);font-style:normal;color:#1c0838;transform:rotate(var(--a)) translate(-50%,-18cqw);transform-origin:0 0;white-space:nowrap}
+#c-wheel .pin{position:absolute;right:24.5cqw;top:5.6cqw;width:5cqw;height:6cqw;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+#c-wheel .hub{position:absolute;right:23cqw;top:27cqw;width:8cqw;height:8cqw;border-radius:50%;background:#fff}
+
+/* ---------- Behance: scroll builds house ---------- */
+#c-house .p{background:#e9e2d4;color:#2b2620}
+#c-house svg{position:absolute;left:4cqw;top:7cqw;width:92cqw;height:46cqw}
+#c-house .ln{fill:none;stroke:#2b2620;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+#c-house .fl{opacity:var(--f,0)}
+#c-house .h{position:absolute;left:4cqw;top:3cqw;font:400 4.6cqw var(--display)}
+#c-house .stp{position:absolute;right:4cqw;top:4cqw;font:2cqw var(--mono)}
+#c-house input{position:absolute;left:4cqw;right:4cqw;bottom:3cqw;width:92cqw;accent-color:#8a4b24}
+
+/* ---------- Framer: desktop windows ---------- */
+#c-desk .p{background:linear-gradient(150deg,#7fb6b0,#2e5d6a);color:#14181a}
+#c-desk .h{position:absolute;left:4cqw;top:5cqw;color:#f4fbfa;font:600 5.4cqw/1.05 var(--body);width:40cqw}
+#c-desk .wn{position:absolute;left:var(--x);top:var(--y);width:36cqw;background:#f4f1ea;border:1px solid #14181a;border-radius:1.4cqw;box-shadow:.8cqw 1cqw 0 #0004;translate:var(--tx,0) var(--ty,0);touch-action:none}
+#c-desk .wn[hidden]{display:none}
+#c-desk .tt{display:flex;justify-content:space-between;padding:1cqw 1.6cqw;border-bottom:1px solid #14181a;background:#ffcf5c;border-radius:1.3cqw 1.3cqw 0 0;font:700 1.9cqw var(--mono);cursor:grab;user-select:none}
+#c-desk .bd{padding:2cqw;font-size:2cqw}
+#c-desk .bd i{display:inline-block;width:9cqw;height:7cqw;margin-right:1cqw;background:#e5684a;border-radius:.8cqw}
+#c-desk .bd i:nth-child(2){background:#3a6ea5}
+#c-desk .bd i:nth-child(3){background:#7a9e4b}
+#c-desk .dk{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);display:flex;gap:1.4cqw;padding:1.2cqw;background:#ffffff55;border-radius:2cqw;white-space:nowrap}
+#c-desk .p .dk button{padding:1cqw 2cqw;border-radius:1.2cqw;background:#14181a;color:#fff;font:600 1.9cqw var(--mono)}
+
+/* ---------- Framer: receipt ---------- */
+#c-receipt .p{background:#1f4d3a;color:#eaf5ee}
+#c-receipt .h{position:absolute;left:4cqw;top:12cqw;font:400 7cqw/1 var(--display);width:42cqw}
+#c-receipt label{display:flex;gap:1.4cqw;align-items:center;position:absolute;left:4cqw;top:36cqw}
+#c-receipt label input{width:2.8cqw;height:2.8cqw;accent-color:#ffb000}
+#c-receipt .p .cta{position:absolute;left:4cqw;bottom:6cqw;background:#ffb000;color:#22190a}
+#c-receipt .slot{position:absolute;right:6cqw;top:6cqw;width:40cqw;height:3cqw;border-radius:2cqw;background:#0b1f17;z-index:2}
+#c-receipt .clip{position:absolute;right:8cqw;top:7.5cqw;width:36cqw;bottom:2cqw;overflow:hidden}
+#c-receipt .pp{background:#fbf8ef;color:#222;font:2.1cqw/1.9 var(--mono);padding:2cqw 2.4cqw 4cqw;transform:translateY(-101%);clip-path:polygon(0 0,100% 0,100% 100%,94% 96%,88% 100%,82% 96%,76% 100%,70% 96%,64% 100%,58% 96%,52% 100%,46% 96%,40% 100%,34% 96%,28% 100%,22% 96%,16% 100%,10% 96%,4% 100%,0 97%)}
+#c-receipt .pp.go{transform:translateY(0);transition:transform 1.6s steps(12)}
+#c-receipt .pp p{display:flex;justify-content:space-between}
+#c-receipt .pp .tot{border-top:1px dashed #222;font-weight:800;font-size:2.8cqw}
+#c-receipt .pp u{display:block;text-decoration:none;height:5cqw;margin-top:1.4cqw;background:repeating-linear-gradient(90deg,#222 0 .4cqw,transparent .4cqw .9cqw,#222 .9cqw 1.9cqw,transparent 1.9cqw 2.4cqw)}
+
+/* ---------- Framer: filmstrip ---------- */
+#c-strip .p{background:#0d0c0b;color:#f2ede3}
+#c-strip .tr{position:absolute;left:0;top:11cqw;display:flex;gap:2cqw;padding:3.6cqw 0;transform:translateX(calc(25cqw - var(--i,0) * 52cqw));transition:transform .6s cubic-bezier(.6,0,.2,1);background:repeating-linear-gradient(90deg,#f2ede3 0 2cqw,transparent 2cqw 4cqw) top/100% 1.6cqw no-repeat,repeating-linear-gradient(90deg,#f2ede3 0 2cqw,transparent 2cqw 4cqw) bottom/100% 1.6cqw no-repeat}
+#c-strip .fr{width:50cqw;height:31cqw;flex:none;position:relative;overflow:hidden}
+#c-strip .fr::after{content:"";position:absolute;width:22cqw;height:22cqw;border-radius:50%;left:var(--l);top:var(--t);background:var(--c)}
+#c-strip .ct{position:absolute;left:4cqw;bottom:3cqw;font:400 8cqw/1 var(--display)}
+#c-strip .ct small{font:2cqw var(--mono);opacity:.6}
+#c-strip .nx{position:absolute;right:4cqw;bottom:3.4cqw;display:flex;gap:1.4cqw}
+#c-strip .p .nx button{width:7cqw;height:7cqw;border:1px solid #f2ede3;border-radius:50%}
+
+/* ---------- Framer: binder tabs ---------- */
+#c-binder .p{background:#d9c7f2;color:#24163d}
+#c-binder .h{position:absolute;left:4cqw;top:3.4cqw;font:italic 700 6cqw var(--display)}
+#c-binder .tabs{position:absolute;left:5cqw;top:13cqw;display:flex;gap:.8cqw}
+#c-binder .p .tabs button{padding:1.4cqw 3cqw;border-radius:2cqw 2cqw 0 0;background:var(--c);font-weight:700;transition:transform .2s;transform:translateY(.8cqw)}
+#c-binder .p .tabs button[aria-selected="true"]{transform:translateY(0)}
+#c-binder .sheet{position:absolute;left:4cqw;right:4cqw;top:19cqw;bottom:3cqw;border-radius:2cqw;background:var(--sh,#ff9ec4);padding:3cqw}
+#c-binder .sheet div{position:absolute}
+#c-binder .sheet div[hidden]{display:none}
+#c-binder .phone{left:8cqw;top:3cqw;width:18cqw;height:34cqw;border:1cqw solid #24163d;border-radius:4cqw;background:#fff6a8;transform:rotate(-7deg)}
+#c-binder .note{left:36cqw;top:7cqw;width:28cqw;padding:3cqw;background:#fffdf3;transform:rotate(4deg);box-shadow:0 1cqw 2cqw #0003;font:600 3cqw/1.3 var(--display)}
+#c-binder .disc{right:4cqw;bottom:4cqw;width:22cqw;height:22cqw;border-radius:50%;background:radial-gradient(circle,#24163d 0 12%,#fff 13% 18%,transparent 19%),conic-gradient(#aef,#fbe,#ffd,#aef)}
+#c-binder.inview .disc{animation:c-binder-spin 7s linear infinite}
+@keyframes c-binder-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Webflow: pop canvas ---------- */
+#c-pop .p{background:#111}
+#c-pop .wrap{position:absolute;left:-6cqw;top:-4cqw;width:112cqw;height:72cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.8cqw;transform:translate(var(--px,0),var(--py,0)) rotate(-3deg);transition:transform .3s ease-out}
+#c-pop .t{background:var(--a);position:relative;overflow:hidden;transition:filter .25s}
+#c-pop .t::before{content:"";position:absolute;left:28%;top:22%;width:44%;height:64%;background:var(--b);border-radius:45% 45% 12% 12%/28% 28% 8% 8%}
+#c-pop .t::after{content:"";position:absolute;left:39%;top:10%;width:22%;height:14%;background:var(--c);border-radius:1cqw}
+#c-pop .t:hover{filter:hue-rotate(110deg) saturate(1.4)}
+#c-pop .h{position:absolute;left:4cqw;bottom:4cqw;padding:1cqw 2.4cqw;background:#fff;color:#111;font:900 7cqw/1 "Arial Black",var(--body);pointer-events:none}
+#c-pop .cta{position:absolute;right:4cqw;bottom:4cqw;background:#111;color:#fff}
+
+/* ---------- Webflow: wall of love ---------- */
+#c-wall .p{background:#f7efe0;color:#c4210f}
+#c-wall .h{position:absolute;left:4cqw;top:9cqw;font:900 12cqw/.82 Impact,"Arial Black",var(--body);text-transform:uppercase}
+#c-wall .h em{display:block;font:italic 400 9cqw/1 var(--display);text-transform:none;color:#14532d;margin-left:9cqw}
+#c-wall .ph{position:absolute;width:19cqw;height:23cqw;background:var(--c);border:1.2cqw solid #fff;box-shadow:0 1cqw 2cqw #0003;transform:rotate(var(--r));left:var(--l);top:var(--t);transition:transform .3s}
+#c-wall .ph::after{content:"";position:absolute;left:3cqw;top:5cqw;width:10cqw;height:10cqw;border-radius:50%;background:radial-gradient(circle,#b3200e 0 14%,transparent 15%) 0 0/3cqw 3cqw,#f4c46a}
+#c-wall .ph:hover{transform:rotate(0) scale(1.12);z-index:3}
+#c-wall .mq{position:absolute;left:0;right:0;bottom:0;background:#c4210f;color:#f7efe0;overflow:hidden;padding:1.4cqw 0;white-space:nowrap;font:900 4cqw Impact,"Arial Black",var(--body);text-transform:uppercase}
+#c-wall .mq span{display:inline-block}
+#c-wall.inview .mq span{animation:c-wall-mq 14s linear infinite}
+@keyframes c-wall-mq{to{transform:translateX(-50%)}}
+
+/* ---------- Framer gallery: one-of-one object ---------- */
+#c-grain .p{background:#ece6da;color:#2c2117}
+#c-grain .wm{position:absolute;left:3cqw;right:3cqw;top:7cqw;font:400 12cqw/1 var(--display);letter-spacing:-.05em;text-align:center}
+#c-grain svg{position:absolute;left:8cqw;top:21cqw;width:42cqw;height:36cqw;transition:transform .5s}
+#c-grain .p .stone{position:absolute;left:8cqw;top:21cqw;width:42cqw;height:36cqw}
+#c-grain .p .stone:hover svg{transform:rotate(5deg) scale(1.04)}
+#c-grain .p .stone svg{left:0;top:0}
+#c-grain .inf{position:absolute;right:5cqw;top:28cqw;width:36cqw}
+#c-grain .inf b{display:block;font:400 4.8cqw var(--display)}
+#c-grain .inf .cta{margin-top:3cqw;background:#2c2117;color:#f2ead8}
+
+/* ---------- Aceternity: rain glass ---------- */
+#c-rain .p{background:radial-gradient(circle at 22% 70%,#e8a14c 0 6%,transparent 22%),radial-gradient(circle at 80% 28%,#4fb3c8 0 8%,transparent 30%),#101c26;color:#eaf4f8;cursor:crosshair}
+#c-rain .h{position:absolute;left:4cqw;top:17cqw;font:300 8.4cqw/1.04 var(--body);letter-spacing:-.03em;text-shadow:0 0 1.2cqw #eaf4f866}
+#c-rain .cta{position:absolute;left:4cqw;bottom:6cqw;border:1px solid #eaf4f8}
+#c-rain .d{position:absolute;left:var(--l);top:var(--t);width:var(--s);height:calc(var(--s) * 1.25);border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 35% 72%,#ffffffcc 0 9%,#ffffff22 30%,#0008 85%);box-shadow:0 .4cqw .6cqw #0009,inset 0 0 .4cqw #fff6;pointer-events:none}
+#c-rain.inview .d.run{animation:c-rain-run var(--du) cubic-bezier(.6,0,.9,.4) var(--de) infinite}
+@keyframes c-rain-run{0%,30%{transform:translateY(0)}100%{transform:translateY(70cqw)}}
+
+/* ---------- Aceternity: burn reveal ---------- */
+#c-burn .p{color:#fff}
+#c-burn .p .sc{position:absolute;inset:0;width:100%;display:block;text-align:left}
+#c-burn .ash{position:absolute;inset:0;pointer-events:none;background:#1a0b05;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+#c-burn .top{position:absolute;inset:0;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+#c-burn .p.go .ash{clip-path:circle(150% at var(--x) var(--y));transition:clip-path .9s cubic-bezier(.5,.1,.4,1)}
+#c-burn .p.go .top{clip-path:circle(150% at var(--x) var(--y));transition:clip-path 1s cubic-bezier(.5,.1,.4,1) .12s}
+#c-burn .ash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ff7a18,#6b1d04 45%,#1a0b05)}
+
+/* ---------- Aceternity: gooey waitlist ---------- */
+#c-goo .p{background:#c7f0dc;color:#0d2b1e}
+#c-goo .h{position:absolute;left:0;right:0;top:11cqw;text-align:center;font:800 7cqw/1.05 var(--body);letter-spacing:-.03em}
+#c-goo .zone{position:absolute;left:0;right:0;top:35cqw;height:10cqw}
+#c-goo .fld{position:absolute;left:16cqw;width:46cqw;height:10cqw;border-radius:99px;background:#0d2b1e;transform:scaleX(.1);transform-origin:100% 50%;opacity:0;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .15s .3s}
+#c-goo .fld input{width:100%;height:100%;border:0;background:none;color:#eafff4;padding:0 4cqw;font:2.6cqw var(--body)}
+#c-goo .nk{position:absolute;left:58cqw;top:2cqw;width:9cqw;height:6cqw;background:#0d2b1e;transform:scale(0,1)}
+#c-goo .p .go{position:absolute;left:36cqw;width:28cqw;height:10cqw;border-radius:99px;background:#0d2b1e;color:#eafff4;font-weight:800;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+#c-goo .on .fld{transform:scaleX(1);opacity:1;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+#c-goo .p .on .go{transform:translateX(28cqw)}
+#c-goo .on .nk{animation:c-goo-neck .55s ease-in forwards}
+#c-goo .msg{position:absolute;left:0;right:0;bottom:6cqw;text-align:center;font:2.2cqw var(--mono)}
+@keyframes c-goo-neck{0%{transform:scale(1,1)}45%{transform:scale(1.2,.45)}100%{transform:scale(1.4,0)}}
+
+/* ---------- Aceternity: flicker bulbs ---------- */
+#c-bulbs .p{background:#0c0a08;color:#f8efdc}
+#c-bulbs .floor{position:absolute;left:-18cqw;right:-18cqw;top:-2cqw;height:66cqw;display:grid;grid-template-columns:repeat(12,1fr);place-items:center;transform:perspective(120cqw) rotateX(46deg) rotateZ(-8deg);background:linear-gradient(#3a3227 1px,transparent 1px) 0 0/100% 11cqw,linear-gradient(90deg,#3a3227 1px,transparent 1px) 0 0/8.333% 100%}
+#c-bulbs .floor i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:#4a3f2f;position:relative}
+#c-bulbs .floor i::after{content:"";position:absolute;inset:-1.6cqw;border-radius:50%;background:radial-gradient(circle,#fff6d8 0 24%,#ffb43f88 34%,transparent 70%);opacity:0}
+#c-bulbs.inview .floor i::after{animation:c-bulbs-on 5s steps(1,end) var(--de) infinite}
+#c-bulbs .h{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 9cqw/1 var(--display);text-shadow:0 0 3cqw #000,0 0 3cqw #000}
+#c-bulbs .h .cta{justify-self:center;margin-top:4cqw;background:#ffb43f;color:#1d1204;font-family:var(--body);text-shadow:none}
+@keyframes c-bulbs-on{0%{opacity:0}8%{opacity:1}11%{opacity:0}15%,82%{opacity:1}86%{opacity:.2}89%{opacity:1}96%{opacity:0}}
+
+/* ---------- Spline: exploded device ---------- */
+#c-explode .p{background:#dfe0db;color:#161613}
+#c-explode .h{position:absolute;left:4cqw;top:7cqw;font:700 6cqw/1.02 var(--body);letter-spacing:-.03em;width:34cqw}
+#c-explode .st{position:absolute;left:58cqw;top:30cqw;width:0;height:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
+#c-explode .ly{position:absolute;left:-15cqw;top:-11cqw;width:30cqw;height:22cqw;border-radius:3cqw;transform:translateZ(calc(var(--n) * (1.2cqw + var(--e,0) * 7cqw)));transition:transform .15s;background:var(--c);box-shadow:-.6cqw .6cqw 0 var(--s)}
+#c-explode .per{position:absolute;inset:0;perspective:200cqw}
+#c-explode .ly1::after{content:"";position:absolute;left:4cqw;top:4cqw;width:22cqw;height:14cqw;background:repeating-linear-gradient(90deg,#d6a93a 0 .5cqw,transparent .5cqw 2cqw)}
+#c-explode .ly3::after{content:"";position:absolute;left:10cqw;top:6cqw;width:10cqw;height:10cqw;border-radius:50%;background:radial-gradient(circle,#0d1620 0 35%,#3b5a7a 36% 55%,#111 56%)}
+#c-explode label{position:absolute;left:4cqw;bottom:4cqw;font:2cqw var(--mono)}
+#c-explode input{display:block;width:34cqw;accent-color:#161613}
+
+/* ---------- Spline: force field ---------- */
+#c-field .p{background:#141a2e;color:#fff;touch-action:none}
+#c-field .vx{position:absolute;width:4.4cqw;height:4.4cqw;background:var(--c);box-shadow:-.8cqw .8cqw 0 var(--s);transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rt,0deg));transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+#c-field .h{position:absolute;left:4cqw;top:10cqw;font:800 7cqw/1.02 var(--body);width:40cqw}
+#c-field .s2{position:absolute;left:4cqw;top:36cqw;width:32cqw;color:#b8c2ee}
+
+/* ---------- Rive: words that act ---------- */
+#c-words .p{background:#fff3d6;color:#2a1c10}
+#c-words .h{position:absolute;left:5cqw;right:5cqw;top:7cqw;font:400 7cqw/1.3 var(--display)}
+#c-words .p .h button{font:inherit;text-decoration:underline .5cqw #e8552d;text-underline-offset:1cqw}
+#c-words .obj{position:absolute;left:44cqw;bottom:6cqw;width:13cqw;height:13cqw;border-radius:50%;background:#e8552d}
+#c-words .obj::before,#c-words .obj::after{content:"";position:absolute;top:4cqw;width:2cqw;height:2.6cqw;border-radius:50%;background:#2a1c10}
+#c-words .obj::before{left:3.4cqw}
+#c-words .obj::after{right:3.4cqw}
+#c-words .flo{position:absolute;left:32cqw;right:32cqw;bottom:5cqw;height:.5cqw;background:#2a1c10}
+#c-words .p[data-a="jump"] .obj{animation:c-words-jump .9s cubic-bezier(.3,0,.5,1) infinite}
+#c-words .p[data-a="roll"] .obj{animation:c-words-roll 1.6s ease-in-out infinite alternate}
+#c-words .p[data-a="squash"] .obj{animation:c-words-squash .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes c-words-jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-14cqw) scale(.92,1.1)}}
+@keyframes c-words-roll{from{transform:translateX(-28cqw) rotate(-260deg)}to{transform:translateX(28cqw) rotate(260deg)}}
+@keyframes c-words-squash{from{transform:scale(1.5,.5)}to{transform:scale(.8,1.25)}}
+
+/* ---------- Bento: uneven grid ---------- */
+#c-bento .p{background:#f0f0ec;color:#17171a;padding:2.4cqw}
+#c-bento .bg{display:grid;height:100%;gap:1.6cqw;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);grid-auto-flow:dense}
+#c-bento .p .bg button{position:relative;text-align:left;padding:1.8cqw;border-radius:2.4cqw;background:#fff;overflow:hidden;font:700 2.2cqw var(--body)}
+#c-bento .p .bg button[aria-pressed="true"]{grid-column:span 2;grid-row:span 2;background:#17171a;color:#fff;font-size:4.6cqw}
+#c-bento .bg button i{position:absolute;right:-2cqw;bottom:-2cqw;width:55%;height:55%;border-radius:50%;background:var(--c)}
+#c-bento .p .bg button.pop{animation:c-bento-pop .35s ease-out}
+@keyframes c-bento-pop{from{transform:scale(.9)}to{transform:scale(1)}}
+
+/* ---------- prompt cards ---------- */
+#c-brief .p,#c-bans .p,#c-style .p{color:#17171a}
+#c-brief .p .flip,#c-bans .p .flip{position:absolute;right:3cqw;bottom:3cqw;z-index:4;padding:1.2cqw 2.4cqw;border-radius:99px;background:#fff;color:#111;border:1px solid #111;font:700 2cqw var(--mono)}
+#c-brief .lay,#c-bans .lay{position:absolute;inset:0;transition:clip-path .6s cubic-bezier(.6,0,.2,1)}
+#c-brief .aft,#c-bans .aft{clip-path:inset(0 100% 0 0)}
+#c-brief .on .aft,#c-bans .on .aft{clip-path:inset(0 0 0 0)}
+#c-brief .bef,#c-bans .bef{background:#fff;text-align:center}
+#c-brief .bef h4,#c-bans .bef h4{margin-top:14cqw;font:800 6cqw var(--body);background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+#c-brief .bef .tri,#c-bans .bef .tri{display:flex;justify-content:center;gap:2cqw;margin-top:4cqw}
+#c-brief .bef .tri i,#c-bans .bef .tri i{width:20cqw;height:14cqw;border-radius:2cqw;border:1px solid #e5e7eb;box-shadow:0 1cqw 2cqw #0001}
+#c-brief .aft{background:#17140f;color:#f4ead6}
+#c-brief .aft .nv{border-bottom:1px solid #f4ead633}
+#c-brief .aft h4{position:absolute;left:4cqw;top:14cqw;width:42cqw;font:400 8cqw/1 var(--display)}
+#c-brief .aft .cta{position:absolute;left:4cqw;bottom:8cqw;background:#ff9f1c;color:#1b1204;border-radius:.6cqw}
+#c-brief .aft .shot{position:absolute;right:4cqw;top:12cqw;width:42cqw;height:34cqw;border:1px solid #f4ead655;background:repeating-linear-gradient(#f4ead611 0 3cqw,transparent 3cqw 6cqw)}
+#c-brief .aft .shot::after{content:"";position:absolute;left:3cqw;bottom:3cqw;width:14cqw;height:14cqw;background:#ff9f1c}
+#c-bans .aft{background:#f4f2ee;color:#18181b}
+#c-bans .aft h4{position:absolute;left:5cqw;top:11cqw;right:8cqw;font:600 8cqw/1.18 var(--body);letter-spacing:-.04em}
+#c-bans .aft h4 i{display:inline-block;width:14cqw;height:6.4cqw;border-radius:9cqw;vertical-align:-.5cqw;background:radial-gradient(circle at 30% 60%,#f2c14e 0 22%,transparent 23%),#3f6b5b}
+#c-bans .aft h4 i.two{background:linear-gradient(120deg,#c9653f 0 50%,#e9c9a8 50%)}
+#c-bans .aft .cta{position:absolute;left:5cqw;bottom:5cqw;background:#18181b;color:#fff}
+#c-style .p{--bg:#f6f1e7;background:var(--bg)}
+#c-style .sw3{position:absolute;left:3cqw;bottom:3cqw;display:flex;gap:1cqw;z-index:4}
+#c-style .p .sw3 button{padding:1cqw 2cqw;border-radius:99px;border:1px solid currentColor;background:var(--bg);font:700 2cqw var(--mono)}
+#c-style .p .sw3 button[aria-pressed="true"]{background:#17171a;color:#fff}
+#c-style .h{position:absolute;left:4cqw;top:9cqw;width:60cqw;font:400 9cqw/1 var(--display)}
+#c-style .ph{position:absolute;right:6cqw;top:8cqw;width:26cqw;height:38cqw;background:#9a7b64}
+#c-style .s2{position:absolute;left:4cqw;top:33cqw;width:38cqw}
+#c-style .p[data-s="1"]{--bg:#fff}
+#c-style .p[data-s="1"] .h{font:900 7.4cqw/.95 "Arial Black",var(--body);text-transform:uppercase;border-bottom:1.4cqw solid #111}
+#c-style .p[data-s="1"] .ph{background:#ff3b00;border:.8cqw solid #111;box-shadow:2cqw 2cqw 0 #111}
+#c-style .p[data-s="1"] .s2{font-family:var(--mono);top:38cqw}
+#c-style .p[data-s="2"]{--bg:#e9efe6}
+#c-style .p[data-s="2"] .h{font:300 7.6cqw/1.15 var(--body);left:8cqw;top:13cqw;width:48cqw}
+#c-style .p[data-s="2"] .ph{width:28cqw;height:28cqw;border-radius:50%;top:13cqw;background:#a9bda3}
+#c-style .p[data-s="2"] .s2{left:8cqw;top:36cqw;color:#4d5b4a}
+
+@media (prefers-reduced-motion:reduce){
+  [id^="c-"] .stage *,[id^="c-"] .stage *::before,[id^="c-"] .stage *::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<section class="intro"><span class="kicker">Landing pages · 26 ideas</span><h1>Concepts from the design platforms</h1>
+<p>Ideas gathered from Google Stitch, Dribbble, Behance, Framer, Webflow, Spline, Rive and component galleries, each rebuilt as an original miniature. Where a card says a source was only seen in a search summary, treat the description as second-hand.</p></section>
+
+<!-- ================= STITCH ================= -->
+<section class="group">
+  <h2>Google Stitch <small>3</small></h2><p>I found no readable public Stitch gallery, so these turn its announced canvas features into things a landing page could do.</p>
+  <div class="grid wide">
+    <article class="card" id="c-tokens" data-tags="stitch design.md tokens theme switch">
+      <div class="stage"><div class="p" data-t="0">
+        <div class="nv"><span>Fernway Seeds</span><span>Boxes · Guides</span></div>
+        <h4 class="h">A garden, posted every season</h4>
+        <p class="s">Twelve packets matched to your light and your soil.</p>
+        <span class="cta">Start a box</span>
+        <div class="art"></div>
+        <div class="md"><span class="f"></span><button type="button">swap design file</button></div>
+      </div><span class="hint">click swap</span></div>
+      <div class="meta">
+        <b>The design file shown on the page</b>
+        <span>Stitch announced DESIGN.md, a plain-text file of design rules that moves between tools. Here the hero prints that file beside itself and swapping it re-skins the whole page.</span>
+        <span class="steal">Drive colour, radius and display font from four CSS variables, and let visitors flip between three sets. Great for a theming or white-label product.</span>
+        <div class="row"><a class="src" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/" target="_blank" rel="noopener noreferrer">Google blog: Stitch</a><span class="tag">design system</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-variants" data-tags="stitch canvas variants gallery pan infinite">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Parallel</span><span>4 directions, pick one</span></div>
+        <div class="cv">
+          <button type="button" class="v v1" aria-pressed="false"><b>Slow bread.</b><small>Baked at four.</small><i></i></button>
+          <button type="button" class="v v2" aria-pressed="false"><b>Bread, on a schedule</b><small>Order by noon.</small><i></i></button>
+          <button type="button" class="v v3" aria-pressed="false"><b>LOUD LOAF</b><small>Crust first.</small><i></i></button>
+          <button type="button" class="v v4" aria-pressed="false"><b>loaf_v4</b><small>72h ferment</small><i></i></button>
+        </div>
+      </div><span class="hint">move, click</span></div>
+      <div class="meta">
+        <b>The canvas of alternatives as the hero</b>
+        <span>Stitch's infinite canvas lets an agent try several directions side by side. As a landing page, show the variants themselves on a pannable board instead of one polished screenshot. This translation is mine.</span>
+        <span class="steal">A 2×2 board that shifts up to 2% against the pointer; the clicked tile scales to 1.14 with a deep shadow.</span>
+        <div class="row"><a class="src" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/" target="_blank" rel="noopener noreferrer">Google blog: Stitch</a><span class="tag">canvas</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-interview" data-tags="stitch interview onboarding conversational builder">
+      <div class="stage"><div class="p">
+        <div class="q"><div class="dots"><i class="on"></i><i></i><i></i></div><h4>What do you sell?</h4><div class="opts"></div></div>
+        <div class="pv"><b>Your headline lands here</b><u></u><span class="cta">Your button</span></div>
+      </div><span class="hint">answer</span></div>
+      <div class="meta">
+        <b>A page that interviews you first</b>
+        <span>Stitch's voice mode can build a landing page by interviewing you. The same move works as a hero: three questions, and a preview that assembles with every answer.</span>
+        <span class="steal">Three steps, three pill answers each. Answer one sets the headline, two sets the shape, three sets the accent. No form field, no signup before value.</span>
+        <div class="row"><a class="src" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/" target="_blank" rel="noopener noreferrer">Google blog: Stitch</a><span class="tag">conversational</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= DRIBBBLE / BEHANCE ================= -->
+<section class="group">
+  <h2>Dribbble &amp; Behance <small>5</small></h2><p>Shot images did not load for the fetch tool, so these follow the written descriptions on Dribbble's year-end list and a Behance project title.</p>
+  <div class="grid wide">
+    <article class="card" id="c-ship" data-tags="dribbble 3d model ship product hero rotate">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Halyard Freight</span><span>Fleet · Routes</span></div>
+        <h4 class="h">Cargo that rides the wind</h4><span class="cta">Plan a route</span>
+        <div class="w"><div class="m"></div></div>
+        <div class="lb"><span>01 sail mast</span><span>02 stacked holds</span><span>03 flat hull</span></div>
+      </div><span class="hint">move across</span></div>
+      <div class="meta">
+        <b>The product as a turnable 3D model</b>
+        <span>Dribbble's year-end list describes a cargo homepage (CargoKite, by Bearplus) built around interactive 3D ship models with subtle animation.</span>
+        <span class="steal">Build the object from boxes with preserve-3d and map pointer x to rotateY from -80° to 40°. Number the parts in a rule line below.</span>
+        <div class="row"><a class="src" href="https://dribbble.com/resources/agencies/ultimate-dribbble-select-best-shots" target="_blank" rel="noopener noreferrer">Dribbble best shots</a><span class="tag">3d</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-portal" data-tags="dribbble sci-fi bold typography rings motion ai">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Orbit/9</span><span>Sign in</span></div>
+        <i class="rg"></i><i class="rg"></i><i class="rg"></i>
+        <h4 class="h"><span>Signal</span><span>through</span><span>noise</span></h4>
+        <span class="cta">Open the portal</span>
+      </div><span class="hint">hover</span></div>
+      <div class="meta">
+        <b>Portal rings behind shoving type</b>
+        <span>A sci-fi hero in the direction of Illiyin Studio's Starvy shot, described as bold, energetic type with motion-driven visuals. Rings and the split are my own.</span>
+        <span class="steal">Three masked conic-gradient rings at scale .72, 1, 1.34 spinning 6s, 9s, 14s. On hover, lines one and three slide 9cqw apart around an outlined middle line.</span>
+        <div class="row"><a class="src" href="https://dribbble.com/shots/25483036-Starvy-AI-Marketing-Website-Hero-Section" target="_blank" rel="noopener noreferrer">Dribbble shot</a><span class="tag">kinetic type</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-smear" data-tags="dribbble distortion liquid wordmark slices type">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Studio Melt</span><span>Work · Talk</span></div>
+        <div class="wm" aria-label="MELT"></div>
+        <p class="s2">We design identities that refuse to sit still.</p><span class="cta">See the reel</span>
+      </div><span class="hint">drag across</span></div>
+      <div class="meta">
+        <b>A wordmark that smears and snaps back</b>
+        <span>Another AI Thing, a logo animation by Lepisov Branding, is listed for distortion, fluid motion and hard colour contrast. Turned into a hero, the name becomes the toy.</span>
+        <span class="steal">Stack 12 copies, each clipped to a horizontal band. Offset each by pointer x times its closeness to pointer y, then spring back with cubic-bezier(.2,1.6,.4,1).</span>
+        <div class="row"><a class="src" href="https://dribbble.com/shots/26110852-Another-AI-Thing-Logo-Animation" target="_blank" rel="noopener noreferrer">Dribbble shot</a><span class="tag">distortion</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-wheel" data-tags="dribbble gamified spin wheel offer game">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Pocketful</span><span>Streak: 3 days</span></div>
+        <h4 class="h">Spin before you sign up</h4>
+        <p class="res" aria-live="polite">One free spin a day. No account needed.</p>
+        <button type="button" class="cta">Spin</button>
+        <div class="wl"></div><div class="pin"></div><div class="hub"></div>
+      </div><span class="hint">click spin</span></div>
+      <div class="meta">
+        <b>The daily spin as the whole hero</b>
+        <span>A gamified crypto app shot (Digcy) centres its screen on a daily spin. On a landing page the wheel replaces the product picture and gives a reward before asking for anything.</span>
+        <span class="steal">conic-gradient wheel, 2.6s with cubic-bezier(.12,.7,.1,1), at least four full turns. State the odds if real value is at stake.</span>
+        <div class="row"><a class="src" href="https://dribbble.com/shots/27091911-Gamified-Crypto-App-Daily-Spin" target="_blank" rel="noopener noreferrer">Dribbble shot</a><span class="tag">playful</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-house" data-tags="behance scroll driven architecture line drawing build">
+      <div class="stage"><div class="p">
+        <div class="h">A house, one line at a time</div><div class="stp">stage 1 / survey</div>
+        <svg viewBox="0 0 460 230" aria-hidden="true">
+          <g class="fl"><path fill="#c9774a" d="M90 110h190v100H90z"/><path fill="#5c3b2a" d="M75 110l110-70 110 70z"/><path fill="#8fa9b0" d="M280 140h100v70H280z"/><circle cx="405" cy="55" r="24" fill="#f0b64a"/></g>
+          <path class="ln" pathLength="1" d="M20 210h420"/><path class="ln" pathLength="1" d="M90 210V110h190v100"/><path class="ln" pathLength="1" d="M75 110l110-70 110 70z"/><path class="ln" pathLength="1" d="M280 210v-70h100v70M110 135h45v35h-45zM215 135h45v35h-45zM170 210v-45h32v45M295 155h70v40h-70z"/>
+        </svg>
+        <input type="range" min="0" max="100" value="35" aria-label="Scroll position">
+      </div><span class="hint">drag</span></div>
+      <div class="meta">
+        <b>Scroll draws the building, then paints it</b>
+        <span>Behance search shows a project titled Stone House Scroll-Driven Page for a Private Residence. Only the title was visible to me; this drawing-then-fill sequence is my own take.</span>
+        <span class="steal">pathLength="1" on every stroke, dashoffset from scroll progress, fills fade in over the last 30%. The slider here stands in for scroll.</span>
+        <div class="row"><a class="src" href="https://www.behance.net/search/projects/scroll%20animations%20landing%20page?locale=en_US" target="_blank" rel="noopener noreferrer">Behance search</a><span class="tag">scroll</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= FRAMER / WEBFLOW ================= -->
+<section class="group">
+  <h2>Framer &amp; Webflow <small>7</small></h2><p>Framer Marketplace items, sites from the Framer Awards list and the Webflow Awards.</p>
+  <div class="grid wide">
+    <article class="card" id="c-desk" data-tags="framer desktop os windows draggable portfolio">
+      <div class="stage"><div class="p">
+        <h4 class="h">Ines makes odd software</h4>
+        <div class="wn" data-w="work" style="--x:46cqw;--y:6cqw"><div class="tt"><span>work.app</span><span>drag me</span></div><div class="bd"><i></i><i></i><i></i><p>Three projects this year.</p></div></div>
+        <div class="wn" data-w="hello" style="--x:14cqw;--y:24cqw"><div class="tt"><span>hello.txt</span><span>drag me</span></div><div class="bd">Open for two commissions from March.</div></div>
+        <div class="dk"><button type="button" data-o="work" aria-pressed="true">work</button><button type="button" data-o="hello" aria-pressed="true">hello</button></div>
+      </div><span class="hint">drag windows</span></div>
+      <div class="meta">
+        <b>The portfolio that is a desktop</b>
+        <span>Deskfolio (Framer template, July 2026) puts projects and contact in draggable windows with a boot preloader, wallpapers, a webcam app and a Pong game.</span>
+        <span class="steal">No scroll: a headline on the wallpaper, two windows already open so the trick is obvious, and a dock to toggle them.</span>
+        <div class="row"><a class="src" href="https://www.framer.com/marketplace/templates/deskfolio/" target="_blank" rel="noopener noreferrer">Framer: Deskfolio</a><span class="tag">os ui</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-receipt" data-tags="framer receipt printer pricing offer thermal">
+      <div class="stage"><div class="p">
+        <h4 class="h">Your quote, printed</h4>
+        <label><input type="checkbox"> Add rush delivery</label>
+        <button type="button" class="cta">Print again</button>
+        <div class="slot"></div>
+        <div class="clip"><div class="pp"><p><b>KIOSK NINE</b><span>No. 041</span></p><p><span>Logo system</span><span>$900</span></p><p><span>One-page site</span><span>$1,400</span></p><p class="rush" hidden><span>Rush</span><span>$350</span></p><p class="tot"><span>TOTAL</span><span class="sum">$2,300</span></p><u></u></div></div>
+      </div><span class="hint">tick, print</span></div>
+      <div class="meta">
+        <b>Pricing that prints like a till receipt</b>
+        <span>A Framer component (October 2026) prints items, total, button and barcode line by line as it scrolls into view, and reprints when visitors tick extras.</span>
+        <span class="steal">Slide the paper out of a slot with transition steps(12) over 1.6s, torn edge by clip-path, monospace with right-aligned prices.</span>
+        <div class="row"><a class="src" href="https://www.framer.com/marketplace/components/receipt/" target="_blank" rel="noopener noreferrer">Framer: Receipt</a><span class="tag">skeuomorph</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-strip" data-tags="framer filmstrip gallery portfolio counter">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>R. Okafor, moving image</span><span>Index</span></div>
+        <div class="tr">
+          <div class="fr" style="background:#d65f36;--c:#f6d6a3;--l:6cqw;--t:8cqw"></div>
+          <div class="fr" style="background:#2f5d73;--c:#e9efe8;--l:24cqw;--t:-6cqw"></div>
+          <div class="fr" style="background:#c9b23f;--c:#20201c;--l:14cqw;--t:14cqw"></div>
+          <div class="fr" style="background:#73405f;--c:#f2a7b8;--l:-6cqw;--t:2cqw"></div>
+        </div>
+        <div class="ct"><span class="n">01</span> <small>/ 04</small></div>
+        <div class="nx"><button type="button" data-d="-1" aria-label="Previous frame">&#8592;</button><button type="button" data-d="1" aria-label="Next frame">&#8594;</button></div>
+      </div><span class="hint">click arrows</span></div>
+      <div class="meta">
+        <b>One film strip, one big counter</b>
+        <span>Filmstrip, a free Framer template (October 2026), is described as a single-page gallery mixing video and stills with a slide counter. The page rate-limited me, so this comes from its search summary.</span>
+        <span class="steal">Centre frame at 50% width, neighbours peeking, perforations drawn with repeating-linear-gradient, the counter as the largest type on screen.</span>
+        <div class="row"><a class="src" href="https://www.framer.com/marketplace/templates/filmstrip/" target="_blank" rel="noopener noreferrer">Framer: Filmstrip</a><span class="tag">gallery</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-binder" data-tags="framer scrapbook folder tabs y2k binder stickers">
+      <div class="stage"><div class="p">
+        <div class="h">the maybe binder</div>
+        <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" style="--c:#ff9ec4" data-i="0">looks</button><button type="button" role="tab" aria-selected="false" style="--c:#aee6ff" data-i="1">notes</button><button type="button" role="tab" aria-selected="false" style="--c:#d8ff8f" data-i="2">tracks</button></div>
+        <div class="sheet"><div class="phone"></div><div class="note">each section is a different object</div><div class="disc"></div></div>
+      </div><span class="hint">click tabs</span></div>
+      <div class="meta">
+        <b>Every section is a different desk object</b>
+        <span>Slayfolio mixes Y2K nostalgia, scrapbook texture, phone mockups, folder tabs, CD cases and clipboards. The template page rate-limited me, so this comes from its search summary.</span>
+        <span class="steal">Folder tabs as the navigation; the sheet takes the tab's colour; scatter objects at -7° to 4° so nothing sits square.</span>
+        <div class="row"><a class="src" href="https://www.framer.com/marketplace/templates/slayfolio/" target="_blank" rel="noopener noreferrer">Framer: Slayfolio</a><span class="tag">y2k</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-pop" data-tags="webflow awards pop art neon moving canvas scroll">
+      <div class="stage"><div class="p">
+        <div class="wrap">
+          <div class="t" style="--a:#ff2e88;--b:#ffe600;--c:#1b1b9b"></div><div class="t" style="--a:#00c2ff;--b:#ff2e88;--c:#fff"></div><div class="t" style="--a:#ffe600;--b:#00a86b;--c:#ff2e88"></div>
+          <div class="t" style="--a:#7b2cff;--b:#39ff88;--c:#ffe600"></div><div class="t" style="--a:#ff6a00;--b:#1b1b9b;--c:#00c2ff"></div><div class="t" style="--a:#39ff88;--b:#ff6a00;--c:#111"></div>
+        </div>
+        <div class="h">SERIAL SODA</div><span class="cta">Shop six</span>
+      </div><span class="hint">move, hover</span></div>
+      <div class="meta">
+        <b>A moving print canvas in neon repeats</b>
+        <span>Warhol Arts, shown under Best Animated Experience at the 2025 Webflow Awards, is described as a moving canvas with scroll animation, neon palettes and layered interactions.</span>
+        <span class="steal">One silhouette in six colourways, the sheet oversized and tilted -3°, drifting with the pointer; hover runs hue-rotate(110deg).</span>
+        <div class="row"><a class="src" href="https://webflow.com/webflowconf/2025/webflow-awards-recipient/warhol-arts" target="_blank" rel="noopener noreferrer">Webflow Awards</a><span class="tag">pop art</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-wall" data-tags="webflow restaurant wall of love marquee photos stacked headline">
+      <div class="stage"><div class="p">
+        <h4 class="h">Table<em>of</em>regulars</h4>
+        <div class="ph" style="--c:#14532d;--r:-6deg;--l:55cqw;--t:5cqw"></div>
+        <div class="ph" style="--c:#c4210f;--r:5deg;--l:76cqw;--t:14cqw"></div>
+        <div class="ph" style="--c:#2a5ea8;--r:-2deg;--l:58cqw;--t:27cqw"></div>
+        <div class="mq"><span>Lyon ✦ Porto ✦ Leeds ✦ Gent ✦ Turin ✦ Lyon ✦ Porto ✦ Leeds ✦ Gent ✦ Turin ✦ </span></div>
+      </div><span class="hint">hover photos</span></div>
+      <div class="meta">
+        <b>A broken-up headline and a wall of regulars</b>
+        <span>Tripletta Pizza, a Webflow Awards nominee, breaks a "Wall of love" heading over short lines and runs repeated city imagery above a customer photo gallery.</span>
+        <span class="steal">One word per line at 12cqw with the small word in italic serif, a city picker that loops, and photos that straighten on hover.</span>
+        <div class="row"><a class="src" href="https://www.triplettapizza.com/" target="_blank" rel="noopener noreferrer">triplettapizza.com</a><span class="tag">food</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-grain" data-tags="framer awards craft wood editorial generative one of one">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Journal · Shop</span><span>Cart (0)</span></div>
+        <div class="wm">kernholz</div>
+        <button type="button" class="stone" aria-label="Show another piece"><svg viewBox="0 0 210 180" aria-hidden="true"></svg></button>
+        <div class="inf"><b>Bowl no. <span class="no">18</span></b><p>No two share a grain. This one will not be made again.</p><span class="cta">Reserve it</span></div>
+      </div><span class="hint">click the wood</span></div>
+      <div class="meta">
+        <b>Every piece is numbered and unrepeatable</b>
+        <span>Maalström Studio, a handmade wood shop in the Framer Awards list, leads with a huge wordmark and the idea that no two trees are alike. Generating a fresh grain per click is my extension.</span>
+        <span class="steal">Full-width lowercase serif wordmark, one object, rings drawn as wobbled SVG paths from a random seed.</span>
+        <div class="row"><a class="src" href="https://www.maalstrom.studio/" target="_blank" rel="noopener noreferrer">maalstrom.studio</a><span class="tag">editorial</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= OTHER SHOWCASES ================= -->
+<section class="group">
+  <h2>Component galleries, Spline, Rive &amp; bento <small>8</small></h2><p>Hero effects from Aceternity's changelog, scene ideas from Spline and Rive, and the bento pattern.</p>
+  <div class="grid wide">
+    <article class="card" id="c-rain" data-tags="aceternity raindrop shader glass weather background">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Low Cloud</span><span>Forecasts</span></div>
+        <h4 class="h">Stay in.<br>We watch the sky.</h4><span class="cta">Get the 6am note</span>
+      </div><span class="hint">click to add drops</span></div>
+      <div class="meta">
+        <b>Rain on the window in front of your headline</b>
+        <span>Aceternity added a Raindrop Shader (December 2026): drops slide down a glass surface behind your text. This is a CSS fake with the drops in front.</span>
+        <span class="steal">Drops are 1-4cqw ovals with a bright low highlight and dark rim; about a quarter of them hesitate, then run.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/changelog" target="_blank" rel="noopener noreferrer">Aceternity changelog</a><span class="tag">shader look</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-burn" data-tags="aceternity burn transition carousel paper reveal">
+      <div class="stage"><div class="p">
+        <button type="button" class="sc" aria-label="Burn to the next chapter"></button>
+        <div class="ash"></div><div class="top"></div>
+      </div><span class="hint">click anywhere</span></div>
+      <div class="meta">
+        <b>Burn through to the next screen</b>
+        <span>The Burn Carousel (November 2026) spreads a charred hole from your click and shows the next photo through the ash.</span>
+        <span class="steal">Two clip-path circles from the click point: an orange-to-black char layer at .9s, the new scene 120ms behind it.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/changelog" target="_blank" rel="noopener noreferrer">Aceternity changelog</a><span class="tag">transition</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-goo" data-tags="aceternity gooey waitlist button splits email field">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Tidepool</span><span>Private beta</span></div>
+        <h4 class="h">Quiet software<br>is coming</h4>
+        <div class="zone">
+          <div class="fld"><input type="email" placeholder="you@example.com" aria-label="Email" tabindex="-1"></div>
+          <div class="nk"></div>
+          <button type="button" class="go">Join</button>
+        </div>
+        <p class="msg" aria-live="polite">nothing is sent from this demo</p>
+      </div><span class="hint">click join</span></div>
+      <div class="meta">
+        <b>One button that divides into a form</b>
+        <span>Gooey Waitlist splits the button like liquid into an email field and a submit button, so the hero stays clean until someone wants in.</span>
+        <span class="steal">Grow the field from the button's edge with cubic-bezier(.3,1.5,.5,1) while a short neck thins to nothing over .55s. No blur filter needed.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/changelog" target="_blank" rel="noopener noreferrer">Aceternity changelog</a><span class="tag">micro-interaction</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-bulbs" data-tags="aceternity flickering bulbs marquee lights tilted grid">
+      <div class="stage"><div class="p">
+        <div class="floor"></div>
+        <h4 class="h">Opening night<span class="cta">Hold a seat</span></h4>
+      </div><span class="hint">loop</span></div>
+      <div class="meta">
+        <b>Bulbs on a tilted grid, switching on</b>
+        <span>Hero Section with Flickering Lights (February 2026): bulbs on a tilted steel grid come on in a staggered sequence with occasional sparks.</span>
+        <span class="steal">perspective plus rotateX(46deg) on the grid, one halo per bulb, a steps() flicker with column-based delay so light sweeps across.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/changelog" target="_blank" rel="noopener noreferrer">Aceternity changelog</a><span class="tag">lights</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-explode" data-tags="spline 3d exploded view product layers">
+      <div class="stage"><div class="p">
+        <h4 class="h">Nothing hidden inside</h4>
+        <div class="per"><div class="st">
+          <i class="ly ly0" style="--n:0;--c:#2a2a27;--s:#111"></i>
+          <i class="ly ly1" style="--n:1;--c:#1f6b4a;--s:#0f3a28"></i>
+          <i class="ly ly2" style="--n:2;--c:#9aa0a4;--s:#656a6e"></i>
+          <i class="ly ly3" style="--n:3;--c:#e8642c;--s:#9d3f17"></i>
+        </div></div>
+        <label>open the camera<input type="range" min="0" max="100" value="25"></label>
+      </div><span class="hint">drag</span></div>
+      <div class="meta">
+        <b>Open the product up in the hero</b>
+        <span>Spline's examples include a 1968 lunar camera you can lift and open into its parts, and a double bass with an exploded view.</span>
+        <span class="steal">Stack rounded plates under rotateX(58deg) rotateZ(-38deg) and multiply each translateZ by one slider or scroll value.</span>
+        <div class="row"><a class="src" href="https://spline.design/examples" target="_blank" rel="noopener noreferrer">Spline examples</a><span class="tag">3d</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-field" data-tags="spline voxel force field cursor repel particles">
+      <div class="stage"><div class="p">
+        <div class="nv"><span>Bastion</span><span>Docs</span></div>
+        <h4 class="h">Try to break our wall</h4><p class="s2">It rebuilds itself. So does your service.</p>
+        <div class="blocks"></div>
+      </div><span class="hint">move over the castle</span></div>
+      <div class="meta">
+        <b>A voxel castle that bursts around the cursor</b>
+        <span>Spline's Force Field example is a voxel castle that bursts apart wherever the cursor moves. Paired with a resilience message, the toy makes the argument.</span>
+        <span class="steal">Push each block away from the pointer inside a 16cqw radius, with a slight rotation and a .45s overshoot on the way home.</span>
+        <div class="row"><a class="src" href="https://spline.design/examples" target="_blank" rel="noopener noreferrer">Spline examples</a><span class="tag">voxel</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-words" data-tags="rive underlined words trigger animation character mascot">
+      <div class="stage"><div class="p">
+        <h4 class="h">We help teams <button type="button" data-a="jump">ship</button>, <button type="button" data-a="roll">move</button> and <button type="button" data-a="squash">land</button> softly.</h4>
+        <div class="obj"></div><div class="flo"></div>
+      </div><span class="hint">hover a word</span></div>
+      <div class="meta">
+        <b>Underlined words that direct the mascot</b>
+        <span>A Rive marketplace hero by xwangmotion plays a different animation for each underlined word you hover, so reading the headline is the demo.</span>
+        <span class="steal">Three verbs as buttons, one character, one keyframe set per verb switched by a data attribute. Works on focus and tap too.</span>
+        <div class="row"><a class="src" href="https://rive.app/marketplace/27120-51101-website-hero-section/" target="_blank" rel="noopener noreferrer">Rive marketplace</a><span class="tag">character</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-bento" data-tags="bento grid uneven features promote tile">
+      <div class="stage"><div class="p"><div class="bg">
+        <button type="button" aria-pressed="true" style="--c:#ff6b4a">Inbox that sorts itself<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#ffd23f">Snooze<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#4cc9f0">Shared drafts<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#8ddf7a">Rules<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#c89bff">Search<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#ff9ec4">Offline<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#b7b7ae">Export<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#e8ff57">Keys<i></i></button>
+        <button type="button" aria-pressed="false" style="--c:#7aa2ff">API<i></i></button>
+      </div></div><span class="hint">click a tile</span></div>
+      <div class="meta">
+        <b>A bento where the visitor picks the big tile</b>
+        <span>SaaSFrame's 2026 guide (read as a search summary) says bento suits four to eight features of unequal weight. Letting the visitor choose the large one bends the rule playfully.</span>
+        <span class="steal">4×3 grid with grid-auto-flow:dense; the pressed tile spans 2×2 and turns dark, others close the gap.</span>
+        <div class="row"><a class="src" href="https://www.saasframe.io/blog/designing-bento-grids-that-actually-work-a-2026-practical-guide" target="_blank" rel="noopener noreferrer">SaaSFrame guide</a><span class="tag">bento</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROMPTS ================= -->
+<section class="group">
+  <h2>Prompts that get a non-generic result <small>3</small></h2><p>For Stitch, v0, Lovable and similar tools. The Steal line is the prompt pattern, reworded.</p>
+  <div class="grid wide">
+    <article class="card" id="c-brief" data-tags="prompt v0 lovable brief identity structure never">
+      <div class="stage"><div class="p">
+        <div class="lay bef"><h4>Supercharge your workflow</h4><div class="tri"><i></i><i></i><i></i></div></div>
+        <div class="lay aft"><div class="nv"><span>Ledgerline</span><span>Pricing</span></div><h4>Close the books by Friday</h4><span class="cta">Import a month</span><div class="shot"></div></div>
+        <button type="button" class="flip" aria-pressed="false">apply the brief</button>
+      </div><span class="hint">click apply</span></div>
+      <div class="meta">
+        <b>Five blocks, with the bans last</b>
+        <span>A DEV walkthrough writes the prompt as a design brief so the builder has fewer defaults to fall back on, and puts restrictions at the end where they tend to stick.</span>
+        <span class="steal">Identity: one dark ground, one warm accent, two weights, set radius. Structure: split hero with real screenshot. Content: headline under six words, no invented quotes. Motion: one fade, honour reduced motion. Never: centred hero, carousel, second accent. Then change one decision per follow-up.</span>
+        <div class="row"><a class="src" href="https://dev.to/riona_he_211b12cf8ae69e74/how-to-prompt-any-ai-builder-for-a-landing-page-that-doesnt-look-ai-generated-full-walkthrough-16dj" target="_blank" rel="noopener noreferrer">DEV walkthrough</a><span class="tag">prompt</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-bans" data-tags="prompt stitch taste design ban list inline image headline">
+      <div class="stage"><div class="p">
+        <div class="lay bef"><h4>Elevate your mornings</h4><div class="tri"><i></i><i></i><i></i></div></div>
+        <div class="lay aft"><h4>Coffee <i></i> roasted on Tuesday, <i class="two"></i> at your door by Friday.</h4><span class="cta">Choose a bag</span></div>
+        <button type="button" class="flip" aria-pressed="false">apply the bans</button>
+      </div><span class="hint">click apply</span></div>
+      <div class="meta">
+        <b>A ban list plus pictures inside the headline</b>
+        <span>The taste-design skill for Stitch forbids Inter, pure black, neon glows, three equal cards and filler verbs, and asks for small rounded images between headline words.</span>
+        <span class="steal">"Off-black #18181B, one accent under 80% saturation, no three-card row, no invented numbers, one CTA. Put type-height rounded photos inside the headline and never overlap them."</span>
+        <div class="row"><a class="src" href="https://tessl.io/registry/skills/github/google-labs-code/stitch-skills/taste-design" target="_blank" rel="noopener noreferrer">taste-design skill</a><span class="tag">prompt</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-style" data-tags="prompt stitch style words editorial brutalist theme">
+      <div class="stage"><div class="p" data-s="0">
+        <h4 class="h">Walking holidays, unhurried</h4>
+        <p class="s2">Nine routes with beds booked and bags moved.</p>
+        <div class="ph"></div>
+        <div class="sw3"><button type="button" data-s="0" aria-pressed="true">editorial</button><button type="button" data-s="1" aria-pressed="false">brutalist</button><button type="button" data-s="2" aria-pressed="false">calm</button></div>
+      </div><span class="hint">switch words</span></div>
+      <div class="meta">
+        <b>Same content, different theme sentence</b>
+        <span>Stitch guides split a prompt into Idea, Theme, Content and an optional image. "Editorial" reads as large serif and room; "brutalist" as system type, hard edges, high contrast. Seen in search summaries only.</span>
+        <span class="steal">Keep Idea and Content fixed and swap only Theme. Spell the style out: "brutalist: system font, black rules, no radius, one flat signal colour" beats "modern and clean".</span>
+        <div class="row"><a class="src" href="https://stitchprompt.com/blog/google-stitch-prompt-guide-2025/" target="_blank" rel="noopener noreferrer">Stitch prompt guide</a><span class="tag">prompt</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script>
+(function () {
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function at(el, e) {
+    var r = el.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, w: r.width, h: r.height };
+  }
+  function press(list, on) { list.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); }); }
+
+  /* tokens file */
+  var tk = $('#c-tokens .p'), t = 0;
+  var files = ['# DESIGN.md\nground  #EEF1E4\naccent  #2F6B3A\nradius  soft\ndisplay serif',
+               '# DESIGN.md\nground  #181426\naccent  #FFB347\nradius  none\ndisplay mono',
+               '# DESIGN.md\nground  #FFE9E2\naccent  #D3254F\nradius  pill\ndisplay heavy'];
+  $('.f', tk).textContent = files[0];
+  $('button', tk).addEventListener('click', function () {
+    t = (t + 1) % 3; tk.dataset.t = t; $('.f', tk).textContent = files[t];
+  });
+
+  /* variant canvas */
+  var vp = $('#c-variants .p');
+  vp.addEventListener('pointermove', function (e) {
+    var p = at(vp, e), cv = $('.cv', vp);
+    cv.style.setProperty('--px', ((.5 - p.x) * 4) + 'cqw');
+    cv.style.setProperty('--py', ((.5 - p.y) * 3) + 'cqw');
+  });
+  $$('.v', vp).forEach(function (b) {
+    b.addEventListener('click', function () {
+      press($$('.v', vp), b.getAttribute('aria-pressed') === 'true' ? null : b);
+    });
+  });
+
+  /* interview */
+  var iv = $('#c-interview .p'), step = 0;
+  var steps = [
+    { q: 'What do you sell?', a: [['Honey', 'Honey from one hillside'], ['Bike repair', 'Your bike, fixed by tonight'], ['Night classes', 'Learn pottery after work']] },
+    { q: 'Pick a shape', a: [['Blocky', ''], ['Arched', 'round'], ['Striped', 'stripe']] },
+    { q: 'And a colour', a: [['Persimmon', '#ff5a36'], ['Cobalt', '#2750d9'], ['Moss', '#4d7c3a']] },
+    { q: 'Done. That is your hero.', a: [['Start over', '']] }
+  ];
+  function ask() {
+    var s = steps[step], box = $('.opts', iv);
+    $('h4', iv).textContent = s.q;
+    $$('.dots i', iv).forEach(function (d, i) { d.classList.toggle('on', i <= step); });
+    box.textContent = '';
+    s.a.forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = a[0];
+      b.addEventListener('click', function () {
+        if (step === 0) $('.pv b', iv).textContent = a[1];
+        if (step === 1) $('.pv u', iv).className = a[1];
+        if (step === 2) iv.style.setProperty('--a', a[1]);
+        if (step === 3) {
+          step = 0; $('.pv b', iv).textContent = 'Your headline lands here';
+          $('.pv u', iv).className = ''; iv.style.removeProperty('--a');
+        } else step++;
+        ask();
+        $('.opts button', iv).focus({ preventScroll: true });
+      });
+      box.appendChild(b);
+    });
+  }
+  ask();
+
+  /* 3D vessel */
+  var sm = $('#c-ship .m');
+  function box(w, h, d, x, y, z, c) {
+    var el = document.createElement('div');
+    el.className = 'bx';
+    el.style.cssText = '--w:' + w + 'cqw;--h:' + h + 'cqw;--d:' + d + 'cqw;--x:' + x + 'cqw;--y:' + y + 'cqw;--z:' + z + 'cqw;--c:' + c;
+    el.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+    sm.appendChild(el);
+  }
+  box(46, 6, 14, 0, 4, 0, '#c8432b');
+  box(40, 2, 12, 0, 0, 0, '#e9e2d0');
+  box(9, 5, 10, -12, -3.5, 0, '#e0a526');
+  box(9, 5, 10, -2, -3.5, 0, '#2f8f83');
+  box(9, 8, 10, 8, -5, 0, '#40566b');
+  box(1, 20, 1, -18, -11, 0, '#1d2a33');
+  box(9, 13, .4, -13, -14, 0, '#f7f4ea');
+  var sp = $('#c-ship .p');
+  sp.addEventListener('pointermove', function (e) {
+    sm.style.setProperty('--ry', (-80 + at(sp, e).x * 120) + 'deg');
+  });
+
+  /* smear type */
+  var wm = $('#c-smear .wm'), N = 12, slices = [];
+  for (var i = 0; i < N; i++) {
+    var s = document.createElement('div');
+    s.className = 'sl'; s.textContent = 'MELT'; s.setAttribute('aria-hidden', 'true');
+    s.style.clipPath = 'inset(' + (i * 100 / N) + '% 0 ' + (100 - (i + 1) * 100 / N - .3) + '% 0)';
+    wm.appendChild(s); slices.push(s);
+  }
+  wm.addEventListener('pointermove', function (e) {
+    var p = at(wm, e);
+    slices.forEach(function (s, i) {
+      var near = Math.max(0, 1 - Math.abs((i + .5) / N - p.y) * 2.2);
+      s.style.setProperty('--dx', ((p.x - .5) * 34 * near) + 'cqw');
+      s.style.setProperty('--sk', ((p.x - .5) * -24 * near) + 'deg');
+    });
+  });
+  wm.addEventListener('pointerleave', function () {
+    slices.forEach(function (s) { s.style.removeProperty('--dx'); s.style.removeProperty('--sk'); });
+  });
+
+  /* daily spin */
+  var wl = $('#c-wheel .wl'), prizes = ['5%', 'tea', '10%', 'tote', '5%', 'tea', '20%', 'tote'], turn = 0, busy;
+  var prizeText = { '5%': '5% off your first month', '10%': '10% off your first month', '20%': '20% off, lucky you', tea: 'a tea sampler', tote: 'a canvas tote' };
+  prizes.forEach(function (p, i) {
+    var l = document.createElement('i');
+    l.textContent = p; l.style.setProperty('--a', (i * 45 + 22.5) + 'deg');
+    wl.appendChild(l);
+  });
+  $('#c-wheel .cta').addEventListener('click', function () {
+    if (busy) return;
+    busy = true;
+    var pick = Math.floor(Math.random() * 8), res = $('#c-wheel .res');
+    turn = Math.ceil(turn / 360) * 360 + 1440 + (360 - (pick * 45 + 22.5));
+    wl.style.setProperty('--r', turn + 'deg');
+    res.textContent = 'Spinning...';
+    setTimeout(function () { res.textContent = 'You got ' + prizeText[prizes[pick]] + '.'; busy = false; }, 2700);
+  });
+
+  /* house build */
+  var hp = $('#c-house .p'), hr = $('input', hp), lines = $$('.ln', hp);
+  var stages = ['survey', 'walls', 'roof', 'openings', 'lived in'];
+  function build() {
+    var v = hr.value / 100;
+    lines.forEach(function (l, i) {
+      l.style.setProperty('--d', Math.max(0, Math.min(1, v / .7 * lines.length - i)));
+    });
+    hp.style.setProperty('--f', Math.max(0, (v - .7) / .3));
+    var k = Math.min(4, Math.floor(v * 5));
+    $('.stp', hp).textContent = 'stage ' + (k + 1) + ' / ' + stages[k];
+  }
+  hr.addEventListener('input', build); build();
+
+  /* desktop windows */
+  var desk = $('#c-desk .p'), z = 2;
+  $$('.wn', desk).forEach(function (w) {
+    var tt = $('.tt', w), ox = 0, oy = 0, start = null;
+    tt.addEventListener('pointerdown', function (e) {
+      start = { x: e.clientX - ox, y: e.clientY - oy };
+      tt.setPointerCapture(e.pointerId); w.style.zIndex = ++z;
+    });
+    tt.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      var W = desk.clientWidth, H = desk.clientHeight;
+      var nx = e.clientX - start.x, ny = e.clientY - start.y;
+      ox = Math.max(-w.offsetLeft, Math.min(W - w.offsetLeft - w.offsetWidth, nx));
+      oy = Math.max(-w.offsetTop, Math.min(H - w.offsetTop - tt.offsetHeight, ny));
+      w.style.setProperty('--tx', ox + 'px'); w.style.setProperty('--ty', oy + 'px');
+    });
+    tt.addEventListener('pointerup', function () { start = null; });
+    tt.addEventListener('pointercancel', function () { start = null; });
+  });
+  $$('.dk button', desk).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var w = $('[data-w="' + b.dataset.o + '"]', desk);
+      w.hidden = !w.hidden; w.style.zIndex = ++z;
+      b.setAttribute('aria-pressed', String(!w.hidden));
+    });
+  });
+
+  /* receipt */
+  var rc = $('#c-receipt'), pp = $('.pp', rc), ck = $('input', rc);
+  function print() {
+    pp.classList.remove('go');
+    $('.rush', pp).hidden = !ck.checked;
+    $('.rush', pp).style.display = ck.checked ? '' : 'none';
+    $('.sum', pp).textContent = ck.checked ? '$2,650' : '$2,300';
+    void pp.offsetWidth;
+    pp.classList.add('go');
+  }
+  $('.rush', pp).style.display = 'none';
+  ck.addEventListener('change', print);
+  $('.cta', rc).addEventListener('click', print);
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { print(); ro.disconnect(); }
+    }, { threshold: .5 });
+    ro.observe(rc);
+  } else print();
+
+  /* filmstrip */
+  var strip = $('#c-strip .p'), fi = 0;
+  $$('.nx button', strip).forEach(function (b) {
+    b.addEventListener('click', function () {
+      fi = (fi + Number(b.dataset.d) + 4) % 4;
+      $('.tr', strip).style.setProperty('--i', fi);
+      $('.n', strip).textContent = '0' + (fi + 1);
+    });
+  });
+
+  /* binder */
+  var bd = $('#c-binder .p'), tabs = $$('.tabs button', bd);
+  var looks = [
+    ['#ff9ec4', 'each section is a different object', '#fff6a8', -7],
+    ['#aee6ff', 'clipboard: rates, dates, one rule', '#ffd0e2', 5],
+    ['#d8ff8f', 'side A: work. side B: contact.', '#c9d6ff', -3]
+  ];
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = looks[b.dataset.i];
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $('.sheet', bd).style.setProperty('--sh', l[0]);
+      $('.note', bd).textContent = l[1];
+      $('.phone', bd).style.background = l[2];
+      $('.phone', bd).style.transform = 'rotate(' + l[3] + 'deg)';
+    });
+  });
+
+  /* pop canvas */
+  var pop = $('#c-pop .p');
+  pop.addEventListener('pointermove', function (e) {
+    var p = at(pop, e), w = $('.wrap', pop);
+    w.style.setProperty('--px', ((.5 - p.x) * 7) + 'cqw');
+    w.style.setProperty('--py', ((.5 - p.y) * 5) + 'cqw');
+  });
+
+  /* wood grain */
+  var gs = $('#c-grain svg'), no = 17;
+  function ring(cx, cy, r, ph, amp) {
+    var d = '';
+    for (var i = 0; i <= 60; i++) {
+      var a = i / 60 * Math.PI * 2;
+      var rr = r * (1 + amp * Math.sin(3 * a + ph) + amp * .6 * Math.sin(5 * a - ph * 2));
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr * 1.2).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function wood() {
+    var ph = Math.random() * 6, amp = .03 + Math.random() * .05;
+    var cx = 92 + Math.random() * 26, cy = 80 + Math.random() * 20;
+    var tone = ['#b5793f', '#8a5231', '#c99a62'][Math.floor(Math.random() * 3)];
+    var html = '<path fill="' + tone + '" d="' + ring(105, 90, 74, ph, amp) + '"/>';
+    for (var r = 62; r > 5; r -= 6 + Math.random() * 5) {
+      var k = r / 74;
+      html += '<path fill="none" stroke="#3d2412" stroke-opacity=".6" stroke-width="' + (.6 + Math.random() * 1.8).toFixed(1) +
+        '" d="' + ring(cx + (105 - cx) * k, cy + (90 - cy) * k, r, ph, amp) + '"/>';
+    }
+    html += '<path stroke="#2c180a" stroke-width="1.4" d="M' + cx + ' ' + cy + 'l' + (40 + Math.random() * 30) + ' ' + (Math.random() * 50 - 25) + '"/>';
+    gs.innerHTML = html;
+    $('#c-grain .no').textContent = ++no;
+  }
+  wood();
+  $('#c-grain .stone').addEventListener('click', wood);
+
+  /* rain */
+  var rain = $('#c-rain .p');
+  function drop(x, y, s, run) {
+    var d = document.createElement('i');
+    d.className = 'd' + (run ? ' run' : '');
+    d.style.cssText = '--l:' + x + '%;--t:' + y + '%;--s:' + s + 'cqw;--du:' + (3 + Math.random() * 4).toFixed(1) + 's;--de:-' + (Math.random() * 6).toFixed(1) + 's';
+    rain.appendChild(d);
+  }
+  for (var k = 0; k < 55; k++) drop(Math.random() * 98, Math.random() * 95, (.7 + Math.random() * Math.random() * 3).toFixed(1), k % 4 === 0);
+  var added = [];
+  rain.addEventListener('click', function (e) {
+    var p = at(rain, e);
+    drop(p.x * 100 - 2, p.y * 100 - 3, (2.4 + Math.random() * 1.6).toFixed(1), false);
+    added.push(rain.lastChild);
+    if (added.length > 20) added.shift().remove();
+  });
+
+  /* burn */
+  var burn = $('#c-burn .p'), sc = $('.sc', burn), top_ = $('.top', burn), bi = 0, burning;
+  var scenes = [
+    ['#7a2e1d', 'Chapter one:<br>the kiln', '50%', '#e7a15a'],
+    ['#1d4a57', 'Chapter two:<br>the glaze', '0', '#9fd8cf'],
+    ['#4a3a68', 'Chapter three:<br>the table', '50% 50% 0 0', '#f2c6de']
+  ];
+  function scene(i) {
+    var s = scenes[i];
+    return '<span style="position:absolute;inset:0;display:block;background:' + s[0] + ';--br:' + s[2] + ';--sh:' + s[3] + '"><i></i><b>' + s[1] + '</b><small>TAP TO BURN THROUGH</small></span>';
+  }
+  function paint(el, i) {
+    el.innerHTML = scene(i);
+    var i_ = el.querySelector('i');
+    i_.style.cssText = 'position:absolute;right:10cqw;top:9cqw;width:30cqw;height:30cqw;border-radius:' + scenes[i][2] + ';background:' + scenes[i][3];
+    var b = el.querySelector('b');
+    b.style.cssText = 'position:absolute;left:4cqw;bottom:13cqw;font:400 9cqw/.98 var(--display)';
+    el.querySelector('small').style.cssText = 'position:absolute;left:4cqw;bottom:5cqw;font:700 2.3cqw var(--mono)';
+  }
+  paint(sc, 0);
+  sc.addEventListener('click', function (e) {
+    if (burning) return;
+    burning = true;
+    var p = e.detail ? at(burn, e) : { x: .5, y: .5 };
+    var next = (bi + 1) % 3;
+    burn.style.setProperty('--x', (p.x * 100) + '%');
+    burn.style.setProperty('--y', (p.y * 100) + '%');
+    paint(top_, next);
+    void burn.offsetWidth;
+    burn.classList.add('go');
+    setTimeout(function () {
+      bi = next; paint(sc, bi);
+      burn.classList.remove('go'); burning = false;
+    }, 1200);
+  });
+
+  /* gooey waitlist */
+  var goo = $('#c-goo .zone'), gin = $('input', goo), gbtn = $('.go', goo), gmsg = $('#c-goo .msg');
+  gbtn.addEventListener('click', function () {
+    if (!goo.classList.contains('on')) {
+      goo.classList.add('on'); gin.tabIndex = 0; gbtn.textContent = 'Send';
+      gin.focus({ preventScroll: true });
+    } else {
+      goo.classList.remove('on'); gin.tabIndex = -1; gin.value = ''; gbtn.textContent = 'Join';
+      gmsg.textContent = 'demo only: nothing was sent';
+    }
+  });
+
+  /* bulbs */
+  var floor = $('#c-bulbs .floor');
+  for (var b = 0; b < 72; b++) {
+    var u = document.createElement('i');
+    u.style.setProperty('--de', ((b % 12) * .14 + Math.random() * .5).toFixed(2) + 's');
+    floor.appendChild(u);
+  }
+
+  /* exploded view */
+  var ex = $('#c-explode .p'), er = $('input', ex);
+  function open() { ex.style.setProperty('--e', er.value / 100); }
+  er.addEventListener('input', open); open();
+
+  /* force field: a small castle of blocks, coordinates in cqw */
+  var fp = $('#c-field .p'), wall = $('.blocks', fp), blocks = [];
+  var plan = ['#.#.......#.#', '###.......###', '###.#.#.#.###', '#############', '######.######', '#####...#####'];
+  plan.forEach(function (row, r) {
+    row.split('').forEach(function (ch, c) {
+      if (ch !== '#') return;
+      var el = document.createElement('i'), x = 40 + c * 4.4, y = 27 + r * 4.6;
+      var tower = c < 3 || c > 9;
+      el.className = 'vx';
+      el.style.cssText = 'left:' + x + 'cqw;top:' + y + 'cqw;--c:' + (tower ? '#ffb057' : '#7f8cff') + ';--s:' + (tower ? '#a75f1c' : '#414bb0');
+      wall.appendChild(el);
+      blocks.push({ el: el, x: x + 2.2, y: y + 2.2 });
+    });
+  });
+  function burst(e) {
+    var p = at(fp, e), mx = p.x * 100, my = p.y * p.h / p.w * 100;
+    blocks.forEach(function (bk) {
+      var dx = bk.x - mx, dy = bk.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1, f = Math.max(0, 1 - d / 16);
+      bk.el.style.setProperty('--dx', (dx / d * f * 14) + 'cqw');
+      bk.el.style.setProperty('--dy', (dy / d * f * 14) + 'cqw');
+      bk.el.style.setProperty('--rt', (f * (dx > 0 ? 80 : -80)) + 'deg');
+    });
+  }
+  fp.addEventListener('pointermove', burst);
+  fp.addEventListener('pointerdown', burst);
+  fp.addEventListener('pointerleave', function () {
+    blocks.forEach(function (bk) { ['--dx', '--dy', '--rt'].forEach(function (v) { bk.el.style.removeProperty(v); }); });
+  });
+
+  /* words that act */
+  var wp = $('#c-words .p');
+  $$('button', wp).forEach(function (b) {
+    ['pointerenter', 'focus', 'click'].forEach(function (ev) {
+      b.addEventListener(ev, function () { wp.dataset.a = b.dataset.a; });
+    });
+  });
+
+  /* bento */
+  var tiles = $$('#c-bento .bg button');
+  tiles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      press(tiles, b);
+      tiles.forEach(function (x) { x.classList.remove('pop'); });
+      void b.offsetWidth; b.classList.add('pop');
+    });
+  });
+
+  /* before / after */
+  ['#c-brief', '#c-bans'].forEach(function (id) {
+    var p = $(id + ' .p'), f = $('.flip', p), label = f.textContent;
+    f.addEventListener('click', function () {
+      var on = p.classList.toggle('on');
+      f.setAttribute('aria-pressed', String(on));
+      f.textContent = on ? 'show generic' : label;
+    });
+  });
+
+  /* style words */
+  var st = $('#c-style .p'), sbs = $$('.sw3 button', st);
+  sbs.forEach(function (b) {
+    b.addEventListener('click', function () { st.dataset.s = b.dataset.s; press(sbs, b); });
+  });
+})();
+</script>
+</body>
+</html>

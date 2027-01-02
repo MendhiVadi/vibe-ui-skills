@@ -1,6 +1,6 @@
 # Supported tools
 
-Vibe UI copies its 15 skills into the skills folder of each AI coding tool you choose. This page lists
+Vibe UI copies its 15 skills and the `inspo` skill into the skills folder of each AI coding tool you choose. This page lists
 every tool the setup tool knows, where the skills go, and what to do afterwards.
 
 This page and `lib/tools.js` say the same thing. If you change one, change the other.
@@ -147,7 +147,9 @@ vibe-ui install cursor
   left alone unless you pass `--force`.
 - `vibe-ui uninstall` removes only folders that have the `.vibe-ui.json` file. It never removes the
   skills folder itself or anything else in it.
-- Nothing outside the skills folder is changed. No tool settings are edited.
+- Installing `inspo` also saves a copy of the app in `~/.vibe-ui/app`. It is removed with the last
+  user-level copy of that skill.
+- Nothing else outside the skills folder is changed. No tool settings are edited.
 
 ## Useful commands
 

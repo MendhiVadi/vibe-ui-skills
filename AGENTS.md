@@ -6,6 +6,12 @@ A person can browse live demos of the patterns with `npx github:MendhiVadi/vibe-
 
 Treat timings and colours marked as estimates as starting points. Respect the project's existing design system over any default in a skill.
 
+### Browse
+
+| Skill | Reach for it when |
+|---|---|
+| [`inspo`](skills/inspo/SKILL.md) | The user types `/inspo`, wants to look at designs and pick one, or pastes a prompt that starts with "Build this with the /inspo reference" |
+
 ### Motion
 
 | Skill | Reach for it when |

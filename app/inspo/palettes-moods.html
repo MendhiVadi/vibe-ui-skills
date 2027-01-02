@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes: moods, materials and places - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+[id^="c-pm-"] .stage{min-height:230px;display:flex;flex-direction:column}
+[id^="c-pm-"] .sw{height:104px;flex:none}
+[id^="c-pm-"] .sw button{min-width:0;font-size:10px;overflow:hidden}
+[id^="c-pm-"] .demo{flex:1;background:var(--bg);color:var(--text);padding:14px}
+[id^="c-pm-"] .panel{background:var(--surface);color:var(--on-surface);border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12.5px}
+[id^="c-pm-"] h3{margin:0 0 3px;font:600 20px/1.15 var(--display)}
+[id^="c-pm-"] p{margin:0;font-size:13px}
+[id^="c-pm-"] .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+[id^="c-pm-"] .btn{border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font:600 12.5px/1 var(--body);padding:9px 14px;cursor:pointer}
+[id^="c-pm-"] .chip{border-radius:6px;background:var(--accent);color:var(--on-accent);font:600 11px/1 var(--mono);padding:6px 8px}
+[id^="c-pm-"] .cr{margin-left:auto;font:600 11px/1 var(--mono)}
+</style>
+</head>
+<body>
+<section class="intro"><span class="kicker">PALETTES · 45 ideas</span><h1>Palettes: moods, materials and places</h1>
+<p>Colour sets from a 1930s Japanese dictionary, traditional dyes, riso ink charts, films, paintings, naturalists, architects, pixel artists and code editors, with hex values as the linked pages print them. The assignment of background, surface, text, primary and accent roles is ours, and black or white is used on a button or tag where no palette colour reads well enough.</p></section>
+<div id="pm-root"></div>
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script>
+(function () {
+  var GROUPS = [
+    ['wada', 'Wada combinations', 'Four-colour plates from A Dictionary of Color Combinations. Web transcriptions differ from one another, so these follow one site throughout.'],
+    ['trad', 'Traditional colour sets', 'Japanese, Chinese and Indian names. Screen values are modern readings and vary between references.'],
+    ['riso', 'Riso inks', 'Spot inks as screen hex. Real ink is translucent, so expect drift on paper.'],
+    ['film', 'Film, paintings and printed matter', 'Film stills, canvases, a naturalist\'s colour guide, an architect\'s paint keyboard and a matchbook.'],
+    ['pixel', 'Pixel-art palettes', 'Tiny sets built so that every pair has a job.'],
+    ['code', 'Editor themes as UI palettes', 'Themes people stare at all day, cut down to a UI palette.']
+  ];
+  var S = {
+    wada: ['Dictionary of Color Combinations', 'https://www.dictionaryofcolorcombinations.com/'],
+    jp: ['Wikipedia: colours of Japan', 'https://en.wikipedia.org/wiki/Traditional_colors_of_Japan'],
+    cn: ['Chinese Color Atlas', 'https://chinese-color-atlas.pages.dev/guides/chinese-traditional-colors'],
+    dw: ['Digisperse swatchbook', 'https://digisperse.com/blogs/swatchbook/diwali-color-palettes-hex-codes'],
+    riso: ['Riso Lab inks', 'https://riso-lab.com/inks'],
+    wes: ['wesanderson R package', 'https://cdn.jsdelivr.net/gh/karthik/wesanderson@master/R/colors.R'],
+    art: ['Abacktools art palettes', 'https://abacktools.com/tools/design/color-tools/famous-art-color-palettes'],
+    wer: ['Werner colour module', 'https://cdn.jsdelivr.net/gh/robrwo/Graphics-ColorNames-Werner@master/lib/Graphics/ColorNames/Werner.pm'],
+    corb: ['Le Corbusier colour gist', 'https://gist.github.com/oelna/743be12076895e2c2d662c631f34ec97'],
+    match: ['ColorsWall matchbook set', 'https://colorswall.com/palette/186991'],
+    gruv: ['DeepWiki: Gruvbox', 'https://deepwiki.com/morhetz/gruvbox/3.1-color-palette'],
+    rose: ['Rosé Pine palette file', 'https://cdn.jsdelivr.net/gh/rose-pine/neovim@main/lua/rose-pine/palette.lua'],
+    cat: ['Catppuccin palette', 'https://catppuccin.com/palette/'],
+    ever: ['Everforest theme file', 'https://cdn.jsdelivr.net/gh/sainnhe/everforest@master/autoload/everforest.vim'],
+    kana: ['Kanagawa colour file', 'https://cdn.jsdelivr.net/gh/rebelot/kanagawa.nvim@master/lua/kanagawa/colors.lua'],
+    tokyo: ['Tokyo Night theme file', 'https://cdn.jsdelivr.net/gh/folke/tokyonight.nvim@main/extras/lua/tokyonight_night.lua'],
+    nord: ['Nord source file', 'https://cdn.jsdelivr.net/gh/nordtheme/nord@develop/src/nord.scss'],
+    sol: ['Solarized readme', 'https://cdn.jsdelivr.net/gh/altercation/solarized@master/README.md']
+  };
+  function lo(slug) { return ['Lospec', 'https://lospec.com/palette-list/' + slug + '.json']; }
+
+  /* [group, id, name, source, hex list, roles = indexes of bg,surface,text,primary,accent, origin and use, sample heading, sample line] */
+  var P = [
+    ['wada','w253','Plate 253: lemon and plum',S.wada,'f8ed43 f68c50 501345 34454c','01231','Lemon yellow, apricot orange, cotinga purple and slate. Light; poster-loud.','Late bloom market','Saturdays from seven until sold out.'],
+    ['wada','w296','Plate 296: clay and slate',S.wada,'f5ecc2 d8a37b 34454c 71502f','01232','Sulpher yellow, salmon, raw umber and slate. Light; bakery and ceramics.','Kiln Hours','Small batches, fired on Thursdays.'],
+    ['wada','w271','Plate 271: pomegranate deep',S.wada,'112f2c 099197 96d1aa b71f57','01232','Deep slate green, green blue, cobalt green, pomegranate. Dark.','Tidewell','A field journal for night swimmers.'],
+    ['wada','w321','Plate 321: mauve meadow',S.wada,'f5ecc2 97acc8 253122 b59392','01231','Drab mauve, butter, deep olive, salvia blue. Light; soft editorial.','Slow Post','Letters that take the scenic route.'],
+    ['wada','w314','Plate 314: eosine and ink',S.wada,'4e1d4c 1c4286 f37f94 793327','01232','Eosine pink, russet, lyons blue, madder violet. Dark; evening events.','Velvet Hall','Doors open at half past eight.'],
+    ['wada','w243','Plate 243: ochre atlas',S.wada,'ebd3a2 6b7140 34454c bb7125','01232','Ivory buff, olive green, slate and raw sienna. Light; maps and outdoor goods.','Ridge Supply','Canvas packs, waxed by hand.'],
+    ['wada','w313','Plate 313: flag kit',S.wada,'fff200 cc1236 111314 1a7444','01231','Carmine, yellow, diamine green, black. Light; sport and streetwear.','Kickoff FC','Sunday league, loud socks.'],
+
+    ['trad','jp1','Indigo house',S.jp,'FFDDCA 48929B 192236 044F67 C91F37','01234','Shironeri, asagi, kon, hanada and karakurenai. Light; calm with one red.','Aizome Works','Hand-dipped cloth, twelve shades of blue.'],
+    ['trad','jp2','Lacquer and persimmon',S.jp,'27221F 5E2824 FFDDCA FF3500 FFA400','01234','Sumi, ebicha, shironeri, shu and yamabuki. Dark; food and drink.','Ember Counter','Eight seats, one grill.'],
+    ['trad','jp3','Spring bough',S.jp,'FCC9B9 89729E 1B294B 645530 5B8930','01234','Sakura, fuji, rurikon, uguisu and mo\'egi. Light; garden and wellness.','First Petal','A walking guide to quiet parks.'],
+    ['trad','cn1','Moon white and rouge',S.cn,'D6ECF0 EACD76 45465E 9D2933 5AA4AE','01234','Moon white, gold, indigo kohl, rouge and water jade. Light; tea and print.','Pale Moon Tea','Picked before the rains.'],
+    ['trad','cn2','Vermilion festival',S.cn,'45465E 9D2933 EACD76 FF4C00 00E09E','01234','Indigo kohl, rouge, gold, vermilion and blue-green. Dark; launches and holidays.','Lantern Night','Forty stalls along the river.'],
+    ['trad','in1','Diya lamp',S.dw,'FFF6E4 F5C24E 20202E 1B5F63 CE7A44 85401F','01234','Ghee cream, flame gold, midnight, peacock teal, terracotta. Light.','Deep and Gold','Hand-poured lamps in brass.'],
+    ['trad','in2','Rangoli powder',S.dw,'FFF6E3 FBCB1B BE1220 1E8E52 E44C97 3FB4DC','01234','Rice flour, turmeric, kumkum, emerald, magenta. Light; playful.','Colour Yard','Weekend workshops for all ages.'],
+    ['trad','in3','Rajasthan spice',S.dw,'D8BB80 E05878 1030A0 804018 E87820 20785A','01234','Sand fort, Jaipur pink, spice brown, royal blue, saffron. Light; travel.','Desert Line','Three forts, six days, one slow train.'],
+
+    ['riso','r1','Sunshine press',S.riso,'ffe800 ff6c2f 1a1a1a 3255a4 ff48b0','01234','Yellow, orange, black, medium blue, fluorescent pink. Light.','Zine Weekend','Bring staples. We bring paper.'],
+    ['riso','r2','Pool party',S.riso,'82d8d5 5ec8e5 1a1a1a f15060 ffe800','01234','Mint, aqua, black, bright red, yellow. Light.','Lido Club','Lane four is for floating.'],
+    ['riso','r3','Lime and violet',S.riso,'e3ed55 62a8e5 1a1a1a 765ba7 00a95c','01234','Light lime, cornflower, black, purple, green. Light; acid.','Sprout Lab','Seeds for windowsill scientists.'],
+    ['riso','r4','Night run',S.riso,'1a1a1a 3d5588 82d8d5 ff48b0 ffb511','01234','Black, federal blue, mint, fluorescent pink, sunflower. Dark.','Late Shift','A running crew for after midnight.'],
+    ['riso','r5','Old gold',S.riso,'bb8b41 ff8e91 1a1a1a 914e72 407060','01234','Flat gold, coral, black, burgundy, hunter green. Mid-tone; keep type large.','Brass Room','Records played start to finish.'],
+    ['riso','r6','Coral reef',S.riso,'ff8e91 ff7477 1a1a1a 0078bf 00838a','01234','Coral, fluorescent orange, black, blue, teal. Light; warm.','Reef Fair','Makers by the harbour wall.'],
+
+    ['film','we1','Grand Budapest',S.wes,'F1BB7B FD6467 5B1A18 D67236','01231','The GrandBudapest1 set. Light; pastry-shop warmth.','Hotel Marigold','Ring the small bell twice.'],
+    ['film','we2','Moonrise, second set',S.wes,'CCC591 798E87 29211F C27D38','01231','The Moonrise2 set. Light; scout-manual outdoors.','Camp Ledger','Knots, maps and dry socks.'],
+    ['film','we3','Darjeeling, second set',S.wes,'ECCBAE ABDDDE 000000 046C9A D69C4E','01234','The Darjeeling2 set. Light; luggage-label travel.','Blue Carriage','Sleeper berths through the hills.'],
+    ['film','we4','Isle of Dogs, second set',S.wes,'EAD3BF AA9486 1C1718 39312F B6854D','01234','The IsleofDogs2 set. Light; quiet neutrals.','Stray Studio','Portraits of patient animals.'],
+    ['film','p1','The Great Wave',S.art,'E0E0E0 D8C8A8 1A3A6A 2A5A8A 6090B8 6A4A20','01234','From Hokusai, as sampled by the source page. Light.','Swell Report','Tide times, drawn by hand.'],
+    ['film','p2','The Night Watch',S.art,'1A1A18 2A2018 E0D0B8 C8A850 8A4028 6A7050','01234','From Rembrandt, as sampled by the source page. Dark; heritage.','The Patrol','A members\' library open late.'],
+    ['film','we5','Werner: specimen drawer',S.wer,'e6e1c9 e6d058 252024 711518 61ac86 1c1949','01234','Skimmed milk white, gamboge, ink black, arterial blood red, verdigris. Light.','Cabinet No. 9','Beetles, shells and careful labels.'],
+    ['film','we6','Werner: Prussian night',S.wer,'1c1949 281f3f f1e9cd 6fb5a8 ebbc71 c76b4a','01234','Prussian and Scotch blue, snow white, verditter, buff orange. Dark.','North Survey','Notes from a winter crossing.'],
+    ['film','lc1','Le Corbusier keyboard',S.corb,'fff1ce f4bd48 5d3833 4e6498 de6433 9ab9a6','01234','Blanc, jaune vif, burnt sienna, ultramarine, orange, pale green. Light; architecture.','Unit Plan','Furniture for small concrete rooms.'],
+    ['film','mb1','Bird matchbook',S.match,'e5daba b4a595 34342c 8e545b d7834d 6c3918','01234','A user palette titled for vintage bird matchbooks. Light; packaging.','Wren Supply','Forty strikes to a box.'],
+
+    ['pixel','slso8','SLSO8',lo('slso8'),'0d2b45 203c56 ffecd6 ffaa5e d08159 8d697a','01234','By Luis Miguel Maldonado; six of its eight shown. Dark; sunset ramp.','Dusk Quest','Your lantern has two hours left.'],
+    ['pixel','oil6','Oil 6',lo('oil-6'),'fbf5ef f2d3ab 272744 494d7e c69fa5 8b6d9c','01234','Six-step ramp from cream to navy. Light or dark.','Canvas Town','Paint the pier before noon.'],
+    ['pixel','twi','Twilight 5',lo('twilight-5'),'292831 333f58 fbbbad ee8695 4a7a96','01234','By Star. Dark; pink on dusk blue.','Night Garden','Water the moonflowers.'],
+    ['pixel','nyx','Nyx8',lo('nyx8'),'08141e 20394f f6d6bd c3a38a 997577 4e495f','01234','Six of eight shown. Dark; sepia on sea black.','Deep Station','Signal received from level 40.'],
+    ['pixel','ammo','Ammo-8',lo('ammo-8'),'040c06 1e3a29 eeffcc bedc7f 89a257 4d8061','01234','One-hue green ramp, six of eight shown. Dark; terminal or handheld.','Field Unit','Battery nominal. Proceed.'],
+    ['pixel','mist','Mist GB',lo('mist-gb'),'c4f0c2 5ab9a8 2d1b00 1e606e','01231','By Kerrie Lake. Light; four tones are the whole system.','Pocket Pond','Catch three frogs to continue.'],
+
+    ['code','gruv','Gruvbox dark',S.gruv,'282828 3c3836 ebdbb2 fe8019 b8bb26 83a598','01234','Retro groove warmth. Dark.','Build passed','All 214 checks finished in 41s.'],
+    ['code','rose','Rosé Pine Dawn',S.rose,'faf4ed fffaf3 464261 286983 ea9d34 b4637a','01234','The light variant. Light; soft product UI.','Morning notes','Three things before lunch.'],
+    ['code','mocha','Catppuccin Mocha',S.cat,'1e1e2e 313244 cdd6f4 cba6f7 a6e3a1 fab387','01234','Pastel on dim violet. Dark; friendly dashboards.','Your week','Focus time is up 6 hours.'],
+    ['code','ever','Everforest light',S.ever,'fdf6e3 f4f0d9 5c6a72 8da101 f57d26 3a94c5','01234','Medium-contrast light variant. Light; reading apps.','Trail log','Twelve kilometres, one heron.'],
+    ['code','kana','Kanagawa wave',S.kana,'1F1F28 2A2A37 DCD7BA 7E9CD8 D27E99 98BB6C','01234','Ink, fuji white, crystal blue, sakura pink. Dark.','Quiet deploy','Shipped while you were asleep.'],
+    ['code','tokyo','Tokyo Night',S.tokyo,'1a1b26 292e42 c0caf5 7aa2f7 bb9af7 9ece6a','01234','Night variant. Dark; developer tools.','Latency map','Every region under 80 ms.'],
+    ['code','nord','Nord',S.nord,'2e3440 3b4252 eceff4 88c0d0 ebcb8b bf616a','01234','Arctic blue-greys. Dark; data-heavy panels.','Cold storage','9.4 TB archived this month.'],
+    ['code','sol','Solarized light',S.sol,'fdf6e3 eee8d5 073642 268bd2 b58900 d33682','01234','Base3 paper with base02 text. Light; long-form docs.','Chapter two','Drafts save as you type.']
+  ];
+
+  function lum(h) {
+    var c = [0, 2, 4].map(function (i) {
+      var v = parseInt(h.substr(i, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  /* best palette colour on a fill; black or white when none reaches 4.5 */
+  function on(fill, list) {
+    var best = list.reduce(function (m, h) { return ratio(h, fill) > ratio(m, fill) ? h : m; }, list[0]);
+    if (ratio(best, fill) < 4.5) best = ratio('000000', fill) > ratio('ffffff', fill) ? '000000' : 'ffffff';
+    return best;
+  }
+  function card(p) {
+    var hex = p[4].split(' '), r = p[5].split('').map(function (i) { return hex[+i]; });
+    var vars = ['--bg', '--surface', '--text', '--primary', '--accent'];
+    var copy = vars.map(function (v, i) { return v + ':#' + r[i].toUpperCase(); }).join(';');
+    var css = vars.map(function (v, i) { return v + ':#' + r[i]; }).join(';') +
+      ';--on-surface:#' + (ratio(r[2], r[1]) >= 4.5 ? r[2] : on(r[1], hex)) +
+      ';--on-primary:#' + on(r[3], hex) + ';--on-accent:#' + on(r[4], hex);
+    var cr = ratio(r[2], r[0]);
+    return '<article class="card" id="c-pm-' + p[1] + '" data-tags="' + p[0] + ' ' + (lum(r[0]) < 0.18 ? 'dark' : 'light') + ' palette">' +
+      '<div class="stage auto"><div class="sw">' + hex.map(function (h) { return '<button type="button" data-copy="#' + h.toUpperCase() + '"></button>'; }).join('') + '</div>' +
+      '<div class="demo" style="' + css + '"><h3>' + p[7] + '</h3><p>' + p[8] + '</p>' +
+      '<div class="act"><button type="button" class="btn">Get started</button><span class="chip">new</span>' +
+      '<span class="cr" title="WCAG contrast, text on background">' + cr.toFixed(1) + ':1' + (cr >= 4.5 ? ' AA' : cr >= 3 ? ' large only' : ' low') + '</span></div>' +
+      '<div class="panel">Surface panel</div></div></div>' +
+      '<div class="meta"><b>' + p[2] + '</b><span>' + p[6] + '</span>' +
+      '<div class="row"><a class="src" href="' + p[3][1] + '" target="_blank" rel="noopener noreferrer">' + p[3][0] + '</a><span class="tag ok">published</span>' +
+      '<button type="button" class="copyall" data-copy="' + copy + '">Copy all</button></div></div></article>';
+  }
+  document.getElementById('pm-root').innerHTML = GROUPS.map(function (g) {
+    var list = P.filter(function (p) { return p[0] === g[0]; });
+    return '<section class="group"><h2>' + g[1] + ' <small>' + list.length + '</small></h2><p>' + g[2] + '</p><div class="grid">' + list.map(card).join('') + '</div></section>';
+  }).join('');
+})();
+</script>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+</body>
+</html>

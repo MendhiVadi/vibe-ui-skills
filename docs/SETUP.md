@@ -91,6 +91,7 @@ vibe-ui install claude
 
 - Skills go to `~/.claude/skills`.
 - Claude Code picks them up without a restart. Restart it if they do not appear.
+- Type `/inspo` to browse designs.
 - In one project only: `vibe-ui install claude --project`, which uses `.claude/skills`.
 
 ## Codex
@@ -101,6 +102,7 @@ vibe-ui install codex
 
 - Skills go to `~/.agents/skills`, a folder several tools share.
 - Restart Codex.
+- Type `$inspo` to browse designs. Codex may ask for permission, because the command starts a local site and opens your browser.
 - In one project only: `vibe-ui install codex --project`, which uses `.agents/skills`.
 - This folder is not yet confirmed against Codex's own documentation. If the skills do not appear, see [supported tools](TOOLS.md).
 
@@ -190,5 +192,6 @@ vibe-ui uninstall --all
 - `--all` covers the tools found on this computer.
 - Removing from `~/.agents/skills` removes the skills for every tool that reads it.
 - Skills copied by `install.ps1`, `install.sh` or `npx skills` are not removed this way. Delete their folders yourself, or use the tool that installed them.
+- Removing `inspo` from the last tool also removes `~/.vibe-ui/app`, unless you ran the command from that folder. In that case delete the folder yourself.
 - Your settings and saved keys stay. Delete the `.vibe-ui` folder in your home folder to remove them.
 - You can then delete the downloaded folder.

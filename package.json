@@ -1,7 +1,7 @@
 {
   "name": "vibe-ui-skills",
-  "version": "1.0.0",
-  "description": "15 UI and motion skills for AI coding agents, with a setup tool that installs them into Claude Code, Codex, Antigravity and other tools, and a local website to browse them.",
+  "version": "1.1.0",
+  "description": "The /inspo command and 15 UI and motion skills for AI coding agents, with a setup tool that installs them into Claude Code, Codex, Antigravity and other tools, and a local website to browse them.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -15,6 +15,8 @@
     "ui",
     "motion",
     "animation",
+    "landing-page",
+    "inspiration",
     "claude-code",
     "codex",
     "antigravity"

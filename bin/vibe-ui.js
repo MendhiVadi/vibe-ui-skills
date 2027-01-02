@@ -7,7 +7,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const os = require('node:os');
 const readline = require('node:readline');
+const { spawn } = require('node:child_process');
 const browser = require('../lib/browser.js');
 const paths = require('../lib/paths.js');
 const tools = require('../lib/tools.js');
@@ -53,7 +55,7 @@ function helpText() {
 }
 
 const HELP = `Vibe UI ${paths.version()}
-15 UI and motion skills for AI coding tools, with a local website to browse them.
+15 UI and motion skills and the /inspo command for AI coding tools, with a local website.
 
 Usage
   vibe-ui                      Same as "vibe-ui setup"
@@ -70,6 +72,10 @@ Usage
   vibe-ui status               Show each tool, its folder and what is installed
   vibe-ui start                Open the local site and keep it running until Ctrl+C
                                  --port <n>  --no-open
+                                 --idle <minutes>  stop by itself after that long unused
+  vibe-ui inspo [page...]      Open the three inspiration pages in your browser and return
+                                 pages: landing, elements, colours (default: all three)
+                                 --no-open  print the links instead
   vibe-ui stop                 Stop a site started earlier
   vibe-ui tools                List the supported tools and their folders
   vibe-ui help                 Show this page (also --help, -h)
@@ -101,7 +107,8 @@ const FLAGS = {
   install: { '--all': false, '--project': false, '--dir': true, '--skills': true, '--force': false },
   uninstall: { '--all': false, '--project': false, '--dir': true, '--skills': true },
   status: {},
-  start: { '--port': true, '--no-open': false },
+  start: { '--port': true, '--no-open': false, '--idle': true },
+  inspo: { '--no-open': false },
   stop: {},
   tools: {},
   help: {},
@@ -406,7 +413,12 @@ async function runStart(options) {
   }
   let running;
   try {
-    running = await server.start({ port: options.port, open: options.open });
+    running = await server.start({
+      port: options.port,
+      open: options.open,
+      idleMinutes: options.idle || 0,
+      onIdle: () => process.exit(0)
+    });
   } catch (err) {
     out('The local site could not start: ' + String(err && err.message ? err.message : err).split('\n')[0]);
     return 1;
@@ -479,7 +491,7 @@ async function findRunning() {
     return null;
   }
   const url = 'http://127.0.0.1:' + port;
-  return { port, url, openUrl: url + '/open/' + secret, secret };
+  return { version: info.version, port, url, openUrl: url + '/open/' + secret, secret };
 }
 
 // The launch secret from server.json, or '' if it is missing or not in the expected form.
@@ -491,6 +503,64 @@ function launchSecret(info) {
 // Opens the default browser. Failing to open is not an error: the address is printed.
 function openBrowser(url) {
   browser.openBrowser(url, () => out('Open this address in your browser: ' + url));
+}
+
+const INSPO_PAGES = ['landing', 'elements', 'colours'];
+const INSPO_IDLE_MINUTES = 120;
+
+// Opens the three inspiration pages and returns, so an AI agent that runs it is not kept waiting.
+// The site runs in the background and stops by itself when it has not been used for two hours.
+async function runInspo(parsed) {
+  const alias = { colors: 'colours', color: 'colours', colour: 'colours', ui: 'elements', pages: 'landing' };
+  const pages = [];
+  for (const word of parsed.rest) {
+    const name = alias[word.toLowerCase()] || word.toLowerCase();
+    if (!INSPO_PAGES.includes(name)) throw new UsageError('"' + word + '" is not one of the pages: ' + INSPO_PAGES.join(', ') + '.');
+    if (!pages.includes(name)) pages.push(name);
+  }
+  if (pages.length === 0) pages.push(...INSPO_PAGES);
+
+  let site = await findRunning();
+  if (site && site.version !== paths.version()) {
+    out('An older version of the site was running. Restarting it.');
+    if ((await runStop()) !== 0) return 1;
+    site = null;
+  }
+  if (!site) {
+    const child = spawn(process.execPath, [__filename, 'start', '--no-open', '--idle', String(INSPO_IDLE_MINUTES)], {
+      cwd: os.tmpdir(), // not the app folder, which an update must be able to replace
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true
+    });
+    let failed = false;
+    child.once('error', () => { failed = true; });
+    child.once('exit', () => { failed = true; });
+    child.unref();
+    for (let attempt = 0; attempt < 75 && !site && !failed; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      site = await findRunning();
+    }
+    if (!site) {
+      out('The pages could not be started. Run "' + cmd('start') + '" to see why.');
+      return 1;
+    }
+  }
+
+  const titles = { landing: 'Landing pages', elements: 'UI elements', colours: 'Colours and designs' };
+  out(parsed.flags['--no-open'] ? 'Open these links in your browser:' : 'Opening in your browser:');
+  for (const page of pages) {
+    const link = site.openUrl + '/' + page;
+    if (parsed.flags['--no-open']) out('  ' + titles[page] + ': ' + link);
+    else {
+      out('  ' + titles[page] + ': ' + site.url + '/inspo/' + page + '.html');
+      openBrowser(link);
+      await new Promise((resolve) => setTimeout(resolve, 350)); // keeps the tabs in this order
+    }
+  }
+  out('Press "Copy prompt" or "Use this" on anything you like, then paste it into your AI tool.');
+  out('The site stops by itself after two hours unused. To stop it now: ' + cmd('stop'));
+  return 0;
 }
 
 async function runStop() {
@@ -602,7 +672,7 @@ async function runSetup(parsed) {
     (Boolean(process.stdin.isTTY && process.stdout.isTTY) || process.env.VIBE_UI_ASK === '1');
 
   out('Vibe UI setup ' + paths.version());
-  out('This copies 15 UI and motion skills into the skills folder of your AI coding tools.');
+  out('This copies 15 UI and motion skills and the /inspo command into the skills folder of your AI coding tools.');
   out('');
 
   if (!interactive) {
@@ -708,6 +778,8 @@ async function main(argv) {
         if (parsed.command === 'status') return runStatus();
         if (parsed.command === 'tools') return runTools();
         return await runStop();
+      case 'inspo':
+        return await runInspo(parsed);
       case 'start': {
         if (parsed.rest.length > 0) throw new UsageError('"start" takes no extra words.');
         let port = 4747;
@@ -717,7 +789,12 @@ async function main(argv) {
             throw new UsageError('--port needs a number from 1 to 65535.');
           }
         }
-        return await runStart({ port, open: !parsed.flags['--no-open'] });
+        let idle = 0;
+        if (parsed.flags['--idle'] !== undefined) {
+          idle = Number(parsed.flags['--idle']);
+          if (!/^\d{1,5}$/.test(parsed.flags['--idle']) || idle < 1) throw new UsageError('--idle needs a number of minutes.');
+        }
+        return await runStart({ port, idle, open: !parsed.flags['--no-open'] });
       }
       default:
         throw new UsageError('"' + parsed.command + '" is not a command.');

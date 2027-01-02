@@ -154,14 +154,14 @@ test('GET /api/session and /api/state', async () => {
   const state = (await get('/api/state')).json;
   assert.equal(state.home, '~');
   assert.equal(state.platform, process.platform);
-  assert.equal(state.skills.length, 15);
+  assert.equal(state.skills.length, 16);
   assert.equal(state.voice.configured, false);
   const claude = state.tools.find((t) => t.id === 'claude');
   assert.deepEqual(Object.keys(claude).sort(), ['after', 'confirmed', 'current', 'detected', 'dir', 'docs', 'foreign',
     'id', 'label', 'missing', 'mode', 'outdated', 'total']);
   assert.equal(claude.dir, '~/.claude/skills');
-  assert.equal(claude.total, 15);
-  assert.equal(claude.missing, 15);
+  assert.equal(claude.total, 16);
+  assert.equal(claude.missing, 16);
   assert.ok(!(await get('/api/state')).text.includes(JSON.stringify(HOME).slice(1, -1)), 'no full home path');
 });
 

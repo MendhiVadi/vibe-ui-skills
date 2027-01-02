@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oro One, repairable headphones</title>
+<style>
+:root{--bg:#E6E8E6;--g:#1E2224;--o:#FF5B1F;--a:#AEB4B3;--sans:"Avenir Next","Segoe UI Variable Display","Segoe UI","Helvetica Neue",sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--g);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+h1,h2,h3{line-height:1.03;letter-spacing:-.035em;font-weight:600}
+h2{font-size:clamp(34px,4.6vw,60px)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:18px 28px;border-bottom:1px solid var(--a)}
+.mark{font-size:22px;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+.mark b{color:var(--g);border-bottom:4px solid var(--o)}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+nav a{text-decoration:none;padding:6px 0;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;min-height:78vh;padding-top:32px;padding-bottom:40px}
+h1{font-size:clamp(44px,6.4vw,92px)}
+.hero p{max-width:40ch;margin-top:24px;font-size:20px}
+.hero svg{width:100%;max-height:600px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:32px}
+.btn{font:600 16px var(--sans);background:var(--g);color:#fff;border:1px solid var(--g);padding:14px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#000;box-shadow:inset 0 -4px var(--o)}
+.sec{padding-top:100px;padding-bottom:100px}
+.sec>.wrap>p{max-width:52ch;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:44px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--a);vertical-align:middle;font-weight:400}
+thead th{font-size:14px;border-bottom:2px solid var(--g);font-weight:600}
+.parts svg{width:52px;height:62px;display:block}
+.parts td:nth-child(4){text-align:right;font-size:20px}
+.parts td:last-child{text-align:right;padding-right:0}
+.add{font:600 14px var(--sans);background:none;border:1px solid var(--g);padding:8px 14px;cursor:pointer;color:var(--g)}
+.add:hover{background:var(--g);color:#fff}
+.basket{font-family:var(--mono);margin-top:20px;font-size:16px;min-height:1.6em}
+.sound{background:var(--g);color:var(--bg)}
+.sound .wrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:56px;align-items:start}
+.sound dl{display:grid;grid-template-columns:1fr auto;margin-top:32px;font-size:15px}
+.sound dt,.sound dd{padding:10px 0;border-bottom:1px solid #aeb4b355}
+.sound dd{font-family:var(--mono);text-align:right}
+.sound figure svg{width:100%;height:auto}
+figcaption{font-size:14px;margin-top:8px;color:var(--a)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:40px 20px;margin-top:52px}
+.steps li{border-top:3px solid var(--g);padding-top:16px;grid-column:span 3}
+.steps li:nth-child(odd){margin-bottom:48px}
+.steps li:nth-child(even){margin-top:48px}
+.steps b{font:400 54px/1 var(--mono);display:block;margin-bottom:14px}
+.steps h3{font-size:22px;margin-bottom:8px}
+.compare th:first-child{width:34%}
+.compare td{font-family:var(--mono);font-size:15px}
+.compare .price{font-size:30px;font-family:var(--mono)}
+.buy{background:#fff}
+.buy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.buy svg{width:100%;max-height:460px}
+fieldset{border:0;margin-top:24px}
+legend{font-weight:600;margin-bottom:10px}
+fieldset label{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--a);cursor:pointer}
+fieldset span{margin-left:auto;font-family:var(--mono)}
+input[type=radio]{accent-color:var(--o);width:20px;height:20px}
+.close{padding:120px 28px;border-top:1px solid var(--a)}
+.close h2{max-width:16ch;font-size:clamp(40px,7vw,96px)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:32px 28px;border-top:1px solid var(--a);font-size:14px}
+@media (max-width:880px){
+.hero,.sound .wrap,.buy .wrap{grid-template-columns:1fr}
+.hero{min-height:0}
+.steps li{grid-column:span 12;margin:0!important}
+.sec{padding-top:68px;padding-bottom:68px}
+th,td{padding-right:8px;font-size:15px}
+.parts th:nth-child(3),.parts td:nth-child(3){display:none}
+.parts svg{width:34px;height:42px}
+.compare td{font-size:13px}
+.sound figure text{font-size:28px}
+.sound figure text.wide{display:none}
+}
+</style>
+<style data-signature>
+/* tall section with a pinned stage; the SVG fills it */
+#signature{height:440vh;position:relative}
+.stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.callout{opacity:var(--o,0)}
+.callout path{fill:none;stroke:#1E2224;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:var(--dash,1)}
+.callout circle{fill:#FF5B1F}
+.callout text{fill:#1E2224;font:600 19px "Avenir Next","Segoe UI",sans-serif}
+.callout .note{font:400 15px ui-monospace,Consolas,monospace;fill:#3d4447}
+.status{position:absolute;left:28px;bottom:20px;font:15px ui-monospace,Consolas,monospace}
+.status output{display:block;font-size:30px;line-height:1.1}
+.stage h2{position:absolute;left:28px;top:24px;font-size:clamp(22px,2.4vw,34px);max-width:24ch}
+@media (max-width:720px){
+.callout text{font-size:14px}
+.callout .note{font-size:13px}
+.stage h2{left:16px;top:10px;font-size:19px}
+.status{left:16px;bottom:8px;font-size:13px}
+.status output{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+#signature{height:auto}
+.stage{position:relative;top:0;height:100vh;min-height:620px}
+}
+</style>
+</head>
+<body>
+<header><a class="mark" href="#top"><b>Oro</b> One</a><nav aria-label="Main"><a href="#signature">Inside</a><a href="#parts">Parts</a><a href="#sound">Sound</a><a href="#repair">Repair</a><a href="#compare">Compare</a><a href="#buy">Buy</a></nav></header>
+<main id="top">
+<div class="wrap hero"><div><h1>Headphones you can take apart on the kitchen table.</h1><p>Oro One is held together by nine screws and three plugs. No glue, no solder. When something wears out, you buy that part and nothing else.</p><div class="row"><a class="btn" href="#buy">Buy Oro One, £189</a><a href="#parts">See the part prices</a></div></div><svg class="hero-art" viewBox="-370 -370 490 560" role="img" aria-label="Oro One over-ear headphones, assembled"><ellipse cx="-110" cy="168" rx="190" ry="14" fill="#1e2224" opacity=".14"/><path d="M-250-148C-262-350 6-362 4-160" stroke="#101213" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M-250-148C-262-350 6-362 4-160" stroke="url(#graph)" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-208-268C-170-308-80-312-34-276" stroke="#0b0d0e" stroke-width="54" fill="none" stroke-linecap="round"/><path d="M-204-274C-168-306-84-310-40-282" stroke="#4a5053" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/><g transform="translate(-280)"><use href="#L6"/></g><g transform="translate(-250)"><use href="#L3"/></g><g transform="translate(-218)"><use href="#L0"/></g><path d="M-250 -182V-138" stroke="url(#alu)" stroke-width="18" stroke-linecap="round"/><circle cx="-250" cy="-144" r="6" fill="#FF5B1F"/><g transform="translate(-39)"><use href="#L0"/></g><g transform="translate(-26)"><use href="#L1"/></g><g transform="translate(-13)"><use href="#L2"/></g><g transform="translate(0)"><use href="#L3"/></g><g transform="translate(13)"><use href="#L4"/></g><g transform="translate(26)"><use href="#L5"/></g><g transform="translate(39)"><use href="#L6"/></g><path d="M4 -194V-150" stroke="url(#alu)" stroke-width="18" stroke-linecap="round"/><circle cx="4" cy="-156" r="6" fill="#FF5B1F"/></svg></div>
+<section id="signature" data-capture="scroll" data-frames="8" data-at="0,14,22,30,60,84,88,100" aria-label="Exploded view of one ear cup">
+<div class="stage"><h2>Everything inside one ear</h2>
+<svg viewBox="0 0 1200 680" role="img" aria-label="One ear cup separating into cushion, baffle, driver, sound chamber, board, battery and shell"><defs>
+<linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5053"/><stop offset=".35" stop-color="#25292b"/><stop offset="1" stop-color="#0c0e0f"/></linearGradient>
+<radialGradient id="pad" cx=".4" cy=".32" r=".75"><stop offset=".5" stop-color="#1b1e20"/><stop offset=".72" stop-color="#42484a"/><stop offset="1" stop-color="#1a1d1f"/></radialGradient>
+<linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f5"/><stop offset=".3" stop-color="#aeb4b3"/><stop offset=".62" stop-color="#d5d9d8"/><stop offset="1" stop-color="#596061"/></linearGradient>
+<linearGradient id="aluf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceeed"/><stop offset=".4" stop-color="#aeb4b3"/><stop offset=".6" stop-color="#cfd3d2"/><stop offset="1" stop-color="#7d8485"/></linearGradient>
+<linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#697073"/><stop offset=".4" stop-color="#2c3133"/><stop offset="1" stop-color="#101213"/></linearGradient>
+<pattern id="perf" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4.2" fill="#08090a"/></pattern>
+<pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M8 0L0 8" stroke="#4d5356" stroke-width="1"/></pattern>
+<pattern id="foam" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="3" fill="#353b3d"/><circle cx="16" cy="15" r="4" fill="#24282a"/></pattern>
+</defs>
+<g id="product"><g id="band"><path d="M-250-148C-262-350 6-362 4-160" stroke="#101213" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M-250-148C-262-350 6-362 4-160" stroke="url(#graph)" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-208-268C-170-308-80-312-34-276" stroke="#0b0d0e" stroke-width="54" fill="none" stroke-linecap="round"/><path d="M-204-274C-168-306-84-310-40-282" stroke="#4a5053" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/><g transform="translate(-280)"><use href="#L6"/></g><g transform="translate(-250)"><use href="#L3"/></g><g transform="translate(-218)"><use href="#L0"/></g><path d="M-250 -182V-138" stroke="url(#alu)" stroke-width="18" stroke-linecap="round"/><circle cx="-250" cy="-144" r="6" fill="#FF5B1F"/></g><g class="layer" data-name="Ear cushion" data-note="leather, snaps off"><g id="L0"><ellipse cx="-24" rx="67" ry="160" fill="url(#leather)"/><rect x="-24" y="-160" width="48" height="320" fill="url(#leather)"/><g transform="translate(24) scale(0.42 1)"><circle r="160" fill="url(#pad)"/><circle cx="0" cy="0" r="124" fill="none" stroke="#0b0d0e" stroke-width="5" /><circle cx="0" cy="0" r="146" fill="none" stroke="#6d7274" stroke-width="2" stroke-dasharray="7 7"/><circle cx="0" cy="0" r="82" fill="#121516" /><circle cx="0" cy="0" r="72" fill="url(#mesh)" /><circle cx="0" cy="0" r="82" fill="none" stroke="#000" stroke-width="6" opacity=".6"/><path d="M-118-60A134 134 0 0 1-30-131" stroke="#fff" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linecap="round"/></g></g></g><g class="layer" data-name="Baffle plate" data-note="4 screws, T5"><g id="L1"><ellipse cx="-7" rx="60" ry="142" fill="url(#alu)"/><rect x="-7" y="-142" width="14" height="284" fill="url(#alu)"/><g transform="translate(7) scale(0.42 1)"><circle r="142" fill="#2d3234"/><circle cx="0" cy="0" r="104" fill="url(#perf)" /><circle cx="0" cy="0" r="104" fill="none" stroke="#AEB4B3" stroke-width="3" /><circle cx="0" cy="0" r="132" fill="none" stroke="#454b4d" stroke-width="6" /><circle cx="85" cy="88" r="9" fill="#AEB4B3" /><path d="M80 88h10M85 83v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-88" cy="85" r="9" fill="#AEB4B3" /><path d="M-93 85h10M-88 80v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-85" cy="-88" r="9" fill="#AEB4B3" /><path d="M-90 -88h10M-85 -93v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="88" cy="-85" r="9" fill="#AEB4B3" /><path d="M83 -85h10M88 -90v10" stroke="#1E2224" stroke-width="2.5"/></g></g></g><g class="layer" data-name="40 mm driver" data-note="two-pin plug, no solder"><g id="L2"><ellipse cx="-12" rx="47" ry="112" fill="url(#alu)"/><rect x="-12" y="-112" width="24" height="224" fill="url(#alu)"/><g transform="translate(12) scale(0.42 1)"><circle r="112" fill="url(#aluf)"/><circle cx="0" cy="0" r="104" fill="#8d9495" /><circle cx="0" cy="0" r="96" fill="#b9bfbe" /><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(0)"/><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(60)"/><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(120)"/><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(180)"/><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(240)"/><path d="M30-16L80-34A88 88 0 0 1 80 34L30 16Z" fill="#3b4143" transform="rotate(300)"/><circle cx="0" cy="0" r="64" fill="none" stroke="#FF5B1F" stroke-width="12" /><circle cx="0" cy="0" r="64" fill="none" stroke="#b23d12" stroke-width="12" stroke-dasharray="2 5"/><circle cx="0" cy="0" r="48" fill="url(#alu)" /><circle cx="0" cy="0" r="48" fill="none" stroke="#1E2224" stroke-width="3" /><circle cx="0" cy="0" r="20" fill="#1E2224" /><circle cx="0" cy="0" r="8" fill="#AEB4B3" /><rect x="-14" y="86" width="9" height="20" fill="#d8dcdb"/><rect x="6" y="86" width="9" height="20" fill="#d8dcdb"/></g></g></g><g class="layer" data-name="Sound chamber" data-note="tuned port, wool foam"><g id="L3"><ellipse cx="-19" rx="59" ry="140" fill="url(#graph)"/><rect x="-19" y="-140" width="38" height="280" fill="url(#graph)"/><g transform="translate(19) scale(0.42 1)"><circle r="140" fill="#2a2f31"/><circle cx="0" cy="0" r="126" fill="none" stroke="#14171a" stroke-width="14" /><circle cx="0" cy="0" r="108" fill="#0f1213" /><circle cx="0" cy="0" r="108" fill="url(#foam)" /><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(22)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(67)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(112)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(157)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(202)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(247)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(292)"/><rect x="-6" y="-108" width="12" height="42" fill="#3a4043" transform="rotate(337)"/><circle cx="0" cy="0" r="40" fill="#2b3032" /><circle cx="0" cy="0" r="40" fill="none" stroke="#555c5e" stroke-width="4" /><circle cx="128" cy="0" r="9" fill="#AEB4B3" /><path d="M123 0h10M128 -5v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-64" cy="111" r="9" fill="#AEB4B3" /><path d="M-69 111h10M-64 106v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-64" cy="-111" r="9" fill="#AEB4B3" /><path d="M-69 -111h10M-64 -116v10" stroke="#1E2224" stroke-width="2.5"/></g></g></g><g class="layer" data-name="Main board" data-note="USB-C, Bluetooth 5.4"><g id="L4"><ellipse cx="-5" rx="51" ry="122" fill="url(#graph)"/><rect x="-5" y="-122" width="10" height="244" fill="url(#graph)"/><g transform="translate(5) scale(0.42 1)"><circle r="122" fill="#1f3033"/><circle cx="0" cy="0" r="118" fill="none" stroke="#3b4446" stroke-width="3" /><path d="M-70 -90h38l14 -10h30M-76 -72h52l14 10h42M-82 -54h66l14 -10h54M-88 -36h38l14 10h66M-94 -18h52l14 -10h30M-100 0h66l14 10h42M-94 18h38l14 -10h54M-88 36h52l14 10h66M-82 54h66l14 -10h30M-76 72h38l14 10h42M-70 90h52l14 -10h54" stroke="#8b9495" stroke-width="2.5" fill="none" opacity=".8"/><rect x="-42" y="-52" width="58" height="58" rx="3" fill="#0d0f10"/><path d="M-42 -56h58M-42 10h58" stroke="#AEB4B3" stroke-width="6" stroke-dasharray="3 5"/><rect x="30" y="-20" width="46" height="30" rx="3" fill="#0d0f10"/><path d="M30 -24h46M30 14h46" stroke="#AEB4B3" stroke-width="6" stroke-dasharray="3 5"/><rect x="-74" y="22" width="30" height="44" rx="3" fill="#0d0f10"/><path d="M-74 18h30M-74 70h30" stroke="#AEB4B3" stroke-width="6" stroke-dasharray="3 5"/><rect x="-8" y="44" width="52" height="24" rx="3" fill="#0d0f10"/><path d="M-8 40h52M-8 72h52" stroke="#AEB4B3" stroke-width="6" stroke-dasharray="3 5"/><rect x="12" y="-82" width="30" height="18" rx="3" fill="#0d0f10"/><path d="M12 -86h30M12 -60h30" stroke="#AEB4B3" stroke-width="6" stroke-dasharray="3 5"/><rect x="70" y="40" width="12" height="7" fill="#AEB4B3"/><rect x="64" y="62" width="12" height="7" fill="#AEB4B3"/><rect x="48" y="78" width="12" height="7" fill="#AEB4B3"/><rect x="-80" y="-30" width="12" height="7" fill="#AEB4B3"/><rect x="-66" y="-62" width="12" height="7" fill="#AEB4B3"/><rect x="76" y="-50" width="12" height="7" fill="#AEB4B3"/><rect x="-30" y="84" width="12" height="7" fill="#AEB4B3"/><rect x="-52" y="74" width="12" height="7" fill="#AEB4B3"/><rect x="-22" y="88" width="46" height="18" fill="#FF5B1F"/><circle cx="91" cy="-50" r="9" fill="#AEB4B3" /><path d="M86 -50h10M91 -55v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-2" cy="104" r="9" fill="#AEB4B3" /><path d="M-7 104h10M-2 99v10" stroke="#1E2224" stroke-width="2.5"/><circle cx="-89" cy="-54" r="9" fill="#AEB4B3" /><path d="M-94 -54h10M-89 -59v10" stroke="#1E2224" stroke-width="2.5"/></g></g></g><g class="layer" data-name="Battery" data-note="620 mAh, pull tab"><g id="L5"><ellipse cx="-14" rx="40" ry="96" fill="url(#alu)"/><rect x="-14" y="-96" width="28" height="192" fill="url(#alu)"/><g transform="translate(14) scale(0.42 1)"><circle r="96" fill="#9ea5a5"/><circle cx="0" cy="0" r="82" fill="url(#aluf)" /><circle cx="0" cy="0" r="82" fill="none" stroke="#7b8284" stroke-width="4" /><rect x="-66" y="-44" width="132" height="88" rx="8" fill="#1E2224"/><g fill="#E6E8E6" font-family="ui-monospace,Consolas,monospace" font-size="22" text-anchor="middle"><text y="-12">OB-62</text><text y="14">620 mAh</text><text y="38">3.85 V</text></g><path d="M-10 88q-6 24 14 34" stroke="#FF5B1F" stroke-width="6" fill="none"/><path d="M12 86q10 20 30 22" stroke="#1E2224" stroke-width="6" fill="none"/></g></g></g><g class="layer" data-name="Outer shell" data-note="machined aluminium"><g id="L6"><ellipse cx="-22" rx="66" ry="158" fill="url(#alu)"/><rect x="-22" y="-158" width="44" height="316" fill="url(#alu)"/><g transform="translate(22) scale(0.42 1)"><circle r="158" fill="url(#aluf)"/><circle cx="0" cy="0" r="150" fill="url(#aluf)" /><circle cx="0" cy="0" r="20" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="29" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="38" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="47" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="56" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="65" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="74" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="83" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="92" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="101" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="110" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="119" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="128" fill="none" stroke="#777f80" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="137" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><circle cx="0" cy="0" r="150" fill="none" stroke="#eef0ef" stroke-width="4" /><circle cx="0" cy="0" r="46" fill="#1E2224" /><circle cx="0" cy="0" r="46" fill="none" stroke="#AEB4B3" stroke-width="3" /><circle cx="0" cy="0" r="26" fill="none" stroke="#FF5B1F" stroke-width="8" /></g></g></g></g>
+<g id="callouts"></g></svg>
+<p class="status" aria-live="off"><output>Assembled</output>9 screws, 3 plugs</p></div>
+</section>
+<section class="sec" id="parts"><div class="wrap"><h2>Every part, sold separately</h2><p>Order one cushion or a whole driver. Parts stay on sale for seven years after we stop making the headphones.</p>
+<table class="parts"><thead><tr><th scope="col">Part</th><th scope="col">Name and code</th><th scope="col">Notes</th><th scope="col">Price</th><th scope="col"><span aria-hidden="true"></span></th></tr></thead><tbody><tr><td><svg viewBox="-95 -174 190 348" aria-hidden="true"><use href="#L0"/></svg></td><th scope="row">Ear cushions, pair<br><span class="mono">OO-C1</span></th><td>Replace about every 18 months</td><td class="mono">£24</td><td><button type="button" class="add" data-price="24" aria-label="Add Ear cushions, pair">Add</button></td></tr><tr><td><svg viewBox="-86 -156 172 312" aria-hidden="true"><use href="#L1"/></svg></td><th scope="row">Baffle plate<br><span class="mono">OO-B1</span></th><td>With gasket fitted</td><td class="mono">£11</td><td><button type="button" class="add" data-price="11" aria-label="Add Baffle plate">Add</button></td></tr><tr><td><svg viewBox="-72 -128 144 256" aria-hidden="true"><use href="#L2"/></svg></td><th scope="row">40 mm driver<br><span class="mono">OO-D40</span></th><td>Matched to 0.5 dB</td><td class="mono">£29</td><td><button type="button" class="add" data-price="29" aria-label="Add 40 mm driver">Add</button></td></tr><tr><td><svg viewBox="-86 -156 172 312" aria-hidden="true"><use href="#L3"/></svg></td><th scope="row">Sound chamber<br><span class="mono">OO-S1</span></th><td>Foam included</td><td class="mono">£16</td><td><button type="button" class="add" data-price="16" aria-label="Add Sound chamber">Add</button></td></tr><tr><td><svg viewBox="-75 -134 150 268" aria-hidden="true"><use href="#L4"/></svg></td><th scope="row">Main board<br><span class="mono">OO-M2</span></th><td>Firmware already loaded</td><td class="mono">£48</td><td><button type="button" class="add" data-price="48" aria-label="Add Main board">Add</button></td></tr><tr><td><svg viewBox="-64 -112 128 224" aria-hidden="true"><use href="#L5"/></svg></td><th scope="row">Battery, 620 mAh<br><span class="mono">OO-P62</span></th><td>Five minute swap</td><td class="mono">£22</td><td><button type="button" class="add" data-price="22" aria-label="Add Battery, 620 mAh">Add</button></td></tr><tr><td><svg viewBox="-94 -172 188 344" aria-hidden="true"><use href="#L6"/></svg></td><th scope="row">Outer shell<br><span class="mono">OO-A1</span></th><td>Graphite or raw aluminium</td><td class="mono">£26</td><td><button type="button" class="add" data-price="26" aria-label="Add Outer shell">Add</button></td></tr></tbody></table>
+<p class="basket" aria-live="polite">Your parts list is empty.</p></div></section>
+<section class="sec sound" id="sound"><div class="wrap"><div><h2>How it sounds</h2><p style="margin-top:16px">A little warmth under 100 Hz, an honest middle, and enough presence at 3 kHz to follow a voice on a train.</p>
+<dl><dt>Driver</dt><dd>40 mm dynamic</dd><dt>Impedance</dt><dd>32 Ω</dd><dt>Sensitivity</dt><dd>102 dB/mW</dd><dt>Distortion at 1 kHz</dt><dd>0.2 %</dd><dt>Battery</dt><dd>41 hours</dd><dt>Codecs</dt><dd>SBC, AAC, LC3</dd><dt>Weight</dt><dd>312 g</dd></dl></div>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="Frequency response from 20 hertz to 20 kilohertz: a small bass lift, flat midrange, a rise near 3 kilohertz and a gentle fall at the top"><g stroke="#aeb4b3" stroke-opacity=".28" fill="none"><path d="M60 40H660"/><path d="M60 95H660"/><path d="M60 150H660"/><path d="M60 205H660"/><path d="M60 260H660"/><path d="M60 40V260"/><path d="M140 40V260"/><path d="M200 40V260"/><path d="M260 40V260"/><path d="M340 40V260"/><path d="M400 40V260"/><path d="M460 40V260"/><path d="M540 40V260"/><path d="M600 40V260"/><path d="M660 40V260"/></g><g fill="#E6E8E6" font-family="ui-monospace,Consolas,monospace" font-size="15" text-anchor="middle"><text x="60" y="284">20</text><text x="200" y="284">100</text><text x="400" y="284">1k</text><text x="600" y="284">10k</text><text x="660" y="284" class="wide">20k</text><text x="30" y="45">+10</text><text x="30" y="155">0</text><text x="30" y="265">-10</text><text x="360" y="308">Hz</text><text x="30" y="24">dB</text></g><path d="M60 139C90 139 90 115 120 115C150 115 150 110 180 110C208 110 208 130 235 130C265 130 265 150 295 150C325 150 325 154 355 154C378 154 378 150 400 150C430 150 430 124 460 124C478 124 478 99 495 99C513 99 513 137 530 137C543 137 543 172 555 172C568 172 568 139 580 139C594 139 594 165 608 165C622 165 622 183 635 183C648 183 648 216 660 216" fill="none" stroke="#FF5B1F" stroke-width="3"/></svg><figcaption>Measured on our own bench, cable connected, tone controls flat. Your ears and head will shift it a few decibels.</figcaption></figure></div></section>
+<section class="sec" id="repair"><div class="wrap"><h2>A battery swap, start to finish</h2><p>About five minutes with the screwdriver in the box.</p>
+<ol class="steps"><li><b>01</b><h3>Twist off the cushion</h3><p>A quarter turn anticlockwise. It comes away in your hand.</p></li><li><b>02</b><h3>Undo four screws</h3><p>Lift the baffle and unplug the driver. The plug only fits one way.</p></li><li><b>03</b><h3>Pull the orange tab</h3><p>The old cell slides out. Take it to any battery bin.</p></li><li><b>04</b><h3>Fit and close</h3><p>Press the new cell until it clicks, then reverse the first two steps.</p></li></ol></div></section>
+<section class="sec" id="compare" style="padding-top:20px"><div class="wrap"><h2>Two versions</h2>
+<table class="compare"><thead><tr><th scope="col">What differs</th><th scope="col">Oro One</th><th scope="col">Oro One Wired</th></tr></thead><tbody>
+<tr><th scope="row">Connection</th><td>Bluetooth 5.4 and cable</td><td>Cable only</td></tr><tr><th scope="row">Battery</th><td>620 mAh, 41 h</td><td>None to replace</td></tr><tr><th scope="row">Noise cancelling</th><td>Yes, 4 mics</td><td>No</td></tr><tr><th scope="row">Weight</th><td>312 g</td><td>268 g</td></tr><tr><th scope="row">Screws</th><td>9</td><td>7</td></tr><tr><th scope="row">Price</th><td class="price">£189</td><td class="price">£129</td></tr></tbody></table></div></section>
+<section class="sec buy" id="buy"><div class="wrap"><svg class="buy-art" viewBox="-370 -370 490 560" role="img" aria-label="Oro One over-ear headphones, assembled"><ellipse cx="-110" cy="168" rx="190" ry="14" fill="#1e2224" opacity=".14"/><path d="M-250-148C-262-350 6-362 4-160" stroke="#101213" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M-250-148C-262-350 6-362 4-160" stroke="url(#graph)" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-208-268C-170-308-80-312-34-276" stroke="#0b0d0e" stroke-width="54" fill="none" stroke-linecap="round"/><path d="M-204-274C-168-306-84-310-40-282" stroke="#4a5053" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/><g transform="translate(-280)"><use href="#L6"/></g><g transform="translate(-250)"><use href="#L3"/></g><g transform="translate(-218)"><use href="#L0"/></g><path d="M-250 -182V-138" stroke="url(#alu)" stroke-width="18" stroke-linecap="round"/><circle cx="-250" cy="-144" r="6" fill="#FF5B1F"/><g transform="translate(-39)"><use href="#L0"/></g><g transform="translate(-26)"><use href="#L1"/></g><g transform="translate(-13)"><use href="#L2"/></g><g transform="translate(0)"><use href="#L3"/></g><g transform="translate(13)"><use href="#L4"/></g><g transform="translate(26)"><use href="#L5"/></g><g transform="translate(39)"><use href="#L6"/></g><path d="M4 -194V-150" stroke="url(#alu)" stroke-width="18" stroke-linecap="round"/><circle cx="4" cy="-156" r="6" fill="#FF5B1F"/></svg><div><h2>Take one home</h2><p style="margin-top:16px">Ships in three working days with a screwdriver, a 1.5 m cable and a printed parts map.</p>
+<form id="order"><fieldset><legend>Version</legend><label><input type="radio" name="v" value="Oro One|189" checked> Oro One <span>£189</span></label><label><input type="radio" name="v" value="Oro One Wired|129"> Oro One Wired <span>£129</span></label></fieldset><div class="row"><button class="btn" type="submit">Add to basket</button></div><p class="basket" aria-live="polite"></p></form></div></div></section>
+<section class="close"><h2>Keep the headphones. Replace the part.</h2><div class="row"><a class="btn" href="#buy">Buy Oro One</a><a href="#repair">Read the repair steps</a></div></section>
+</main>
+<footer><span>Oro. A made-up company, for a made-up pair of headphones.</span><a href="#top">Back to the top</a></footer>
+<script type="application/json" id="brief">{"name":"Scroll-scrubbed exploded view",
+"summary":"Headphones stay pinned while scrolling pulls one ear cup apart into seven layers along a single axis, labels draw themselves, and then it all snaps back together.",
+"how":["A 440vh section holds a sticky stage with one SVG; scroll gives progress p from 0 to 1.",
+"From p 0.08 to 0.20 the headband and far cup lift away and fade.",
+"Seven layers, drawn back to front, slide from a tight 13 unit stack to 158 unit spacing, outermost pairs starting first.",
+"Once a layer is 60% of the way out, its leader line draws with stroke-dashoffset and its label fades in, alternating above and below.",
+"From p 0.80 to 0.94 the same values run backwards, and the headband returns by p 1."],
+"values":["Section 440vh; viewBox 1200 x 680 (phones 390 x 700)",
+"Layer offset = (i - 3) * (13 + (158 - 13) * e)",
+"e rises over p 0.16 to 0.44, each layer delayed by (3 - |i - 3|) * 0.05; it falls over p 0.80 to 0.92",
+"Headband lifts 90 units and fades over p 0.08 to 0.20, returns over p 0.90 to 1",
+"Easing e*e*(3-2e); ellipse faces use scale(0.42, 1)",
+"Phones: the axis turns -90 degrees, cup scale 0.56, spacing 90"],
+"frames":["Finished headphones, headband on.", "Headband and far cup lifting away and fading.", "Headband gone; the outer layers have started to part, the middle ones still touch.", "Outer layers out with their labels, middle layers still opening.", "Fully exploded with all seven labels drawn.", "The middle layers start to close first and a label fades.", "Labels gone, all layers sliding back together.", "Assembled again with the headband."],
+"mobile":"The axis turns vertical, the layers stack top to bottom and the labels sit in a column on the right.",
+"pitfalls":["Paint order must be back to front or inner parts show through the shell.",
+"Labels inside the moving groups inherit their rotation. Keep labels in a separate group and place them from the same numbers.",
+"Animating width or left causes jank. Change only transform, opacity and dash offset."]}</script>
+<script data-signature>
+// Exploded view: every position is computed from scroll progress.
+(() => {
+  const section = document.getElementById('signature');
+  const stage = section.querySelector('.stage'), svg = stage.querySelector('svg');
+  const layers = [...svg.querySelectorAll('.layer')];
+  const band = svg.querySelector('#band'), product = svg.querySelector('#product');
+  const notes = svg.querySelector('#callouts'), out = stage.querySelector('output');
+  const NS = 'http://www.w3.org/2000/svg';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return parent.appendChild(n);
+  };
+  const calls = layers.map(layer => {           // one leader, dot and label per layer
+    const g = el('g', { class: 'callout' }, notes);
+    const line = el('path', { pathLength: 1 }, g), dot = el('circle', { r: 4 }, g);
+    const name = el('text', {}, g), note = el('text', { class: 'note' }, g);
+    name.textContent = layer.dataset.name; note.textContent = layer.dataset.note;
+    return { g, line, dot, name, note };
+  });
+  let phone = false, queued = false;
+
+  function paint() {
+    queued = false;
+    const top = parseFloat(getComputedStyle(stage).top) || 0, box = section.getBoundingClientRect();
+    const p = still ? 0.6 : clamp((top - box.top) / (box.height - stage.offsetHeight));
+    phone = stage.clientWidth <= 720;
+    svg.setAttribute('viewBox', phone ? '0 0 390 700' : '0 0 1200 680');
+    const lift = ease((p - 0.08) / 0.12) - ease((p - 0.90) / 0.10);   // headband leaves, returns
+    const turn = phone ? ease((p - 0.08) / 0.14) - ease((p - 0.86) / 0.12) : 0;
+    const cx = phone ? 195 - 92 * turn : 600, cy = phone ? 360 : 370;
+    const scale = phone ? 0.56 : 1, gap = phone ? 90 : 158, shut = 13 * scale;
+    const a = -Math.PI / 2 * turn;
+    const centre = (1 - lift) * (phone ? 68 : 120);   // keeps the whole pair centred
+    product.setAttribute('transform', `translate(${cx + centre} ${cy})`);
+    band.setAttribute('transform', `translate(0 ${-90 * lift}) scale(${scale})`);
+    band.style.opacity = 1 - lift;
+    let shown = 0;
+    layers.forEach((layer, i) => {
+      const delay = (3 - Math.abs(i - 3)) * 0.05;     // outer layers move first
+      const e = ease((p - 0.16 - delay) / 0.13) - ease((p - 0.80 - (0.15 - delay) * 0.2) / 0.11);
+      const off = (i - 3) * (shut + (gap - shut) * e);
+      const x = off * Math.cos(a), y = off * Math.sin(a);
+      layer.setAttribute('transform', `translate(${x} ${y}) rotate(${-90 * turn}) scale(${scale})`);
+      const d = clamp((e - 0.6) / 0.4), c = calls[i];
+      if (e > 0.6) shown++;
+      c.g.style.setProperty('--o', clamp(d * 2));
+      c.g.style.setProperty('--dash', 1 - d);
+      const up = i % 2 === 0 ? -1 : 1, X = cx + x, Y = cy + y;
+      let sx, sy, ex, ey, tx, ty;
+      if (phone) { sx = X + 94; sy = Y; ex = 199; ey = Y; tx = 204; ty = Y - 2; }
+      else { sx = X; sy = Y + up * 166; ex = X; ey = cy + up * (up < 0 ? 214 : 192);
+             tx = X; ty = cy + up * (up < 0 ? 246 : 216); }
+      c.line.setAttribute('d', `M${sx} ${sy}L${ex} ${ey}`);
+      c.dot.setAttribute('cx', sx); c.dot.setAttribute('cy', sy);
+      [c.name, c.note].forEach((t, k) => {
+        t.setAttribute('x', tx); t.setAttribute('y', ty + k * (phone ? 17 : 21));
+        t.setAttribute('text-anchor', phone ? 'start' : 'middle');
+      });
+    });
+    out.textContent = shown ? shown + ' of 7 parts out' : 'Assembled';
+  }
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  paint();
+})();
+</script>
+<script>
+(() => {
+  let count = 0, total = 0;
+  const line = document.querySelector('#parts .basket');
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    count++; total += +b.dataset.price; b.textContent = 'Added';
+    line.textContent = count + (count > 1 ? ' parts' : ' part') + ' on your list, £' + total;
+  }));
+  document.getElementById('order').addEventListener('submit', e => {
+    e.preventDefault();
+    const [name, price] = new FormData(e.target).get('v').split('|');
+    e.target.querySelector('.basket').textContent = name + ' is in your basket, £' + price + '.';
+  });
+})();
+</script>
+<script src="page-bar.js"></script>
+</body>
+</html>

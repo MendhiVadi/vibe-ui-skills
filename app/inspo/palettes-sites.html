@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes: from real sites and brands - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+/* every selector is scoped to the generated palette cards (ids c-p-...) */
+.card[id^="c-p-"] .stage{display:flex;flex-direction:column;min-height:244px}
+.card[id^="c-p-"] .sw{height:100px;flex:none}
+.card[id^="c-p-"] .ui{flex:1;display:grid;align-content:center;gap:7px;padding:14px 16px;background:var(--bg);color:var(--text)}
+.card[id^="c-p-"] .ui .box{display:grid;gap:8px;padding:11px 13px;border-radius:10px;background:var(--surface)}
+.card[id^="c-p-"] .ui .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 11px/1 var(--mono)}
+.card[id^="c-p-"] .ui .tg{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:4px 8px}
+.card[id^="c-p-"] .ui h3{margin:0;font:400 clamp(19px,6.4cqw,28px)/1.05 var(--display);letter-spacing:-.01em}
+.card[id^="c-p-"] .ui p{margin:0;font-size:12.5px;line-height:1.4}
+.card[id^="c-p-"] .ui .bt{justify-self:start;border:0;border-radius:7px;padding:8px 13px;font:600 12px/1 var(--body);background:var(--primary);color:var(--on-primary);cursor:pointer}
+.card[id^="c-p-"] .ui .cr{font:500 10.5px/1 var(--mono)}
+.card[id^="c-p-"] .ui .bt:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+</style>
+</head>
+<body>
+<section class="intro"><span class="kicker">Palettes · <span id="pal-count">38</span> ideas</span><h1>Palettes: from real sites and brands</h1>
+<p>Colour schemes from live sites, award winners, design systems and open colour projects, with a source link on every card. Hex values come from the linked page or its search-result text; which colour plays background, text or accent in each sample strip is our own choice, and product names are invented. Where a source pair has no readable text colour, the sample adds white or near-black.</p></section>
+
+<section class="group"><h2>Award-site duos <small>6</small></h2><p>Two-colour schemes from recent Awwwards Sites of the Day. The two source colours are exact; the two in-between steps are computed mixes, so each card is tagged approximate.</p><div class="grid" data-g="award"></div></section>
+<section class="group"><h2>Warm darks and soft inks <small>6</small></h2><p>Dark schemes that lean brown, plum or ink-blue instead of flat grey.</p><div class="grid" data-g="dark"></div></section>
+<section class="group"><h2>One loud accent <small>6</small></h2><p>Quiet neutrals and a single colour that does the shouting.</p><div class="grid" data-g="accent"></div></section>
+<section class="group"><h2>Tinted neutral systems <small>6</small></h2><p>Greys that are secretly green, sand, olive or blue.</p><div class="grid" data-g="tint"></div></section>
+<section class="group"><h2>Playful multi-colour brands <small>7</small></h2><div class="grid" data-g="play"></div></section>
+<section class="group"><h2>Editorial paper and print <small>7</small></h2><p>Coloured paper, serious ink.</p><div class="grid" data-g="ed"></div></section>
+
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+
+<script>
+(function () {
+  /* r = [bg, surface, text, primary, accent] as indexes into c. ok = every hex printed by the source. */
+  var AW = 'https://www.awwwards.com/sites/';
+  var RF = 'https://styles.refero.design/style/';
+  var P = [
+  {id:'rust-black',g:'award',n:'Rust on black',c:['#000000','#190A05','#642616','#A74024'],r:[0,1,3,3,2],text:'#FFFFFF',ok:0,
+   m:'From a freelance developer portfolio, Site of the Day 28 Oct 2026. Black ground, rust as the only voice. Dark.',s:'Let one burnt #A74024 carry links and rules on pure black; set long text in white (added for the sample).',u:AW+'g-colombel-portfolio-2026',sn:'Awwwards',t:'dark rust portfolio',b:'Kiln Index'},
+  {id:'pale-lime',g:'award',n:'Pale lime and soot',c:['#0B0B0B','#282C21','#808D64','#CEE49F'],r:[0,1,3,3,2],ok:0,
+   m:'From a developer portfolio, Site of the Day 11 Dec 2026. Near-black field, washed lime for type and marks. Dark.',s:'Use a chalky #CEE49F instead of neon lime: it can set whole headlines without glare.',u:AW+'yehor-herasymenko-26',sn:'Awwwards',t:'dark lime portfolio',b:'Three Percent'},
+  {id:'studio-orange',g:'award',n:'Studio orange on shell',c:['#F8EEE8','#F9D7C5','#FC925D','#FF5400'],r:[0,1,3,3,2],text:'#1A100B',ok:0,
+   m:'From a Bucharest branding studio, Site of the Day 24 Nov 2026. Shell-pink paper with hot orange. Light.',s:'Swap white for #F8EEE8 and orange #FF5400 stops looking like a warning.',u:AW+'two26-studio',sn:'Awwwards',t:'light orange studio',b:'Parlor Nine'},
+  {id:'navy-tang',g:'award',n:'Navy and tangerine',c:['#06285A','#2B3655','#9A6044','#FD8636'],r:[0,1,3,3,2],text:'#FFF6EE',ok:0,
+   m:'From a Site of the Day of 16 Dec 2026. Deep navy ground, tangerine for the action. Dark.',s:'Complement pair with a big value gap: navy fills the page, #FD8636 only the things to press.',u:AW+'no-mercy-michel',sn:'Awwwards',t:'navy orange bold',b:'Ringside'},
+  {id:'museum-ink',g:'award',n:'Centenary cream and ink',c:['#FBF4E6','#DAD5CD','#757782','#1C2440'],r:[0,1,3,3,2],ok:0,
+   m:'From a painter-centenary feature, Site of the Day 6 Dec 2026. Gallery cream with blue-black ink. Light.',s:'Replace black text with #1C2440 on #FBF4E6 for an exhibition-catalogue feel at high contrast.',u:AW+'monet-100',sn:'Awwwards',t:'light cream museum editorial',b:'Hall Ten'},
+  {id:'olive-night',g:'award',n:'Olive night and butter',c:['#0E1201','#32331F','#9F977A','#FFF0CA'],r:[0,1,3,3,2],ok:0,
+   m:'From a Site of the Day of 2 Dec 2026. A near-black that is really green, with butter-yellow type. Dark.',s:'Tint the black itself (#0E1201) toward olive and the cream type glows.',u:AW+'casa-momo',sn:'Awwwards',t:'dark olive hospitality',b:'Casa Nera'},
+
+  {id:'ink-flex',g:'dark',n:'Ink and paper, night side',c:['#100F0F','#1C1B1A','#CECDC3','#DA702C','#3AA99F','#D0A215'],r:[0,1,2,3,4],ok:1,
+   m:'Flexoki, an inky colour scheme for prose and code. Black, warm grey text, 400-weight accents. Dark.',s:'On dark grounds use the 400 accents (orange #DA702C, cyan #3AA99F), not the 600 set.',u:'https://github.com/kepano/flexoki',sn:'Flexoki',t:'warm dark ink',b:'Marginalia'},
+  {id:'wave-ink',g:'dark',n:'Sumi ink and old paper',c:['#1F1F28','#2A2A37','#DCD7BA','#7E9CD8','#FF9E3B','#98BB6C'],r:[0,1,2,3,4],ok:1,
+   m:'Kanagawa (wave), an editor theme drawn from a woodblock-print mood. Ink ground, yellowed text. Dark.',s:'Yellowed text #DCD7BA on a blue-black reads like old paper under lamp light.',u:'https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua',sn:'Kanagawa',t:'dark japanese ink',b:'Tide Ledger'},
+  {id:'dragon',g:'dark',n:'Charcoal and clay',c:['#181616','#282727','#c5c9c5','#b6927b','#8a9a7b','#c4746e'],r:[0,1,2,3,4],ok:1,
+   m:'Kanagawa (dragon), the muted, earthier variant. Every accent is turned down to clay and moss. Dark.',s:'Keep all accents at similar low saturation so none competes: clay #b6927b, moss #8a9a7b.',u:'https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua',sn:'Kanagawa',t:'warm dark muted earthy',b:'Ashwork'},
+  {id:'rose-main',g:'dark',n:'Plum dusk',c:['#191724','#1f1d2e','#e0def4','#ebbcba','#c4a7e7','#f6c177'],r:[0,1,2,3,4],ok:1,
+   m:'Rose Pine (main). Violet-tinted base with blush, iris and gold. Dark.',s:'Make the primary button blush #ebbcba with dark text; it is softer than any violet CTA.',u:'https://github.com/rose-pine/neovim/blob/main/lua/rose-pine/palette.lua',sn:'Rose Pine',t:'dark plum pastel',b:'Lantern Hour'},
+  {id:'rose-moon',g:'dark',n:'Moonlit mauve',c:['#232136','#2a273f','#e0def4','#ea9a97','#9ccfd8','#3e8fb0'],r:[0,1,2,3,4],ok:1,
+   m:'Rose Pine (moon). A lifted, softer dark with coral-pink and foam teal. Dark.',s:'Raise the base to #232136 so shadows still have somewhere darker to go.',u:'https://github.com/rose-pine/neovim/blob/main/lua/rose-pine/palette.lua',sn:'Rose Pine',t:'dark mauve soft',b:'Soft Orbit'},
+  {id:'mocha',g:'dark',n:'Blue cocoa pastels',c:['#1e1e2e','#313244','#cdd6f4','#cba6f7','#fab387','#a6e3a1'],r:[0,1,2,3,4],ok:1,
+   m:'Catppuccin Mocha. Pastel accents on a blue-black base with lavender-white text. Dark.',s:'Pastels work as dark-mode accents when every button label is the dark base colour.',u:'https://github.com/catppuccin/catppuccin',sn:'Catppuccin',t:'dark pastel cosy',b:'Purrch'},
+
+  {id:'indigo-ledger',g:'accent',n:'Graphite and periwinkle',c:['#08090a','#0f1011','#f7f8f8','#5e6ad2','#828fff'],r:[0,1,2,3,4],ok:1,
+   m:'As recorded for the Linear site by an unofficial third-party comparison page. Near-black, one indigo, a lighter indigo for links. Dark.',s:'Two steps of one hue: #5e6ad2 for fills, #828fff for text links that must stay legible.',u:'https://www.webdesignhot.com/design.md/linear/diff/raycast/',sn:'webdesignhot (unofficial)',t:'dark indigo saas',b:'Cadence'},
+  {id:'signal-green',g:'accent',n:'Signal green on charcoal',c:['#121212','#181818','#1f1f1f','#1ED760','#1DB954'],r:[0,1,3,3,4],ok:1,
+   m:'Spotify values as listed by third-party design write-ups. Three close charcoals for depth, green for play. Dark.',s:'Build elevation with #121212, #181818, #1f1f1f, with no borders or shadows.',u:'https://www.webdesignhot.com/design.md/spotify/',sn:'webdesignhot (unofficial)',t:'dark green music',b:'Loopbarn'},
+  {id:'olive-branch',g:'accent',n:'Parchment with one olive',c:['#f7f3ec','#ffffff','#121212','#6c853b','#bebebe'],r:[0,1,2,3,4],ok:1,
+   m:'From untillabs.com as recorded on Refero: olive is the only chromatic colour, for headings and accent borders. Light.',s:'Colour the headline #6c853b and leave every control black and white.',u:RF+'ded6d7c4-2801-45f4-8b8a-089f1b37842d',sn:'Refero',t:'light olive cream minimal',b:'Fieldnote'},
+  {id:'highlighter',g:'accent',n:'Highlighter on sage',c:['#f6f6f4','#ffffff','#000000','#2c2c26','#fff347','#979886'],r:[0,1,2,3,4],ok:1,
+   m:'From designstripe.com as recorded on Refero: olive-grey chrome and one marker-pen yellow for stripes and washes. Light.',s:'Ration #fff347 to thin bars and washes a few times a page, never a whole section.',u:RF+'d2c0ed7b-c649-4d77-91de-1bd69dd10a9e',sn:'Refero',t:'light yellow sage serif',b:'Draftwell'},
+  {id:'hedge',g:'accent',n:'Lichen paper, hot red',c:['#EEEFE9','#151515','#F54E00','#1D4AFF'],r:[0,0,1,2,3],ok:1,
+   m:'PostHog handbook colours: a green-grey paper that doubles as dark-mode text, red accent, electric blue. Light or flipped dark.',s:'Use #EEEFE9 and #151515 as a pair and swap them for dark mode.',u:'https://posthog.com/handbook/company/brand-assets',sn:'PostHog handbook',t:'light flip red blue dev',b:'Burrow Metrics'},
+  {id:'violet-oat',g:'accent',n:'Electric iris and oat',c:['#fffadd','#fffcec','#000000','#3139fb','#2702c2','#595853'],r:[0,1,2,3,4],ok:1,
+   m:'From arc.net as recorded on Refero: an oat-cream canvas against full-bleed violet-blue bands. Light.',s:'Alternate whole sections between #fffadd and #3139fb instead of sprinkling the blue.',u:RF+'ca93daf1-daf3-41b7-8248-8f63082761e8',sn:'Refero',t:'light violet cream bands',b:'Sidecar'},
+
+  {id:'clay-oat',g:'tint',n:'Clay, oat and slate',c:['#f0eee6','#faf9f5','#141413','#d97757','#e3dacc','#87867f'],r:[0,1,2,3,4],ok:1,
+   m:'From the Anthropic site as recorded on Refero: warm ivory canvas, lighter cards, clay for the main action. Light.',s:'Raise cards by tone (#f0eee6 to #faf9f5) with a hairline, not a shadow.',u:RF+'d469cba4-c448-4a43-a033-883f8bfcdc42',sn:'Refero',t:'light warm editorial ai',b:'Claywright'},
+  {id:'mint-grey',g:'tint',n:'Green-cast greys',c:['#F2F5F3','#E4EBE6','#101411','#08872B','#8CF2A6','#909692'],r:[0,1,2,3,4],ok:1,
+   m:'GitHub brand toolkit: every grey carries a little green, so the greens sit naturally. Light.',s:'Mix your brand hue into the whole grey ramp; #101411 replaces black.',u:'https://brand.github.com/foundations/color',sn:'GitHub brand',t:'light green tinted system',b:'Branchline'},
+  {id:'paper-flex',g:'tint',n:'Cream stock and printer ink',c:['#FFFCF0','#F2F0E5','#100F0F','#205EA6','#AF3029','#6F6E69'],r:[0,1,2,3,4],ok:1,
+   m:'Flexoki light: paper, a warm base ramp and 600-weight inks. Light.',s:'Body on #FFFCF0, panels on base-50 #F2F0E5, links in #205EA6.',u:'https://github.com/kepano/flexoki',sn:'Flexoki',t:'light paper warm reading',b:'Quire'},
+  {id:'sand-tomato',g:'tint',n:'Sand and tomato',c:['#FDFDFC','#F1F0EF','#21201C','#E54D2E','#D13415','#63635E'],r:[0,1,2,4,3],ok:1,
+   m:'Radix Colors: sand steps 1, 3, 11, 12 with tomato 9 and 11. Light.',s:'Radix step logic: 1 page, 3 component, 9 solid, 11 and 12 text.',u:'https://composables.com/colors/radix.md',sn:'Radix via Composables',t:'light sand red system',b:'Pantry OS'},
+  {id:'olive-grass',g:'tint',n:'Olive and grass',c:['#F8FAF8','#EFF1EF','#1D211C','#2A7E3B','#E9F6E9','#60655F'],r:[0,1,2,3,4],ok:1,
+   m:'Radix Colors: the olive grey scale paired with grass. Light.',s:'Pick the grey scale that shares your accent hue: olive for any green.',u:'https://composables.com/colors/radix.md',sn:'Radix via Composables',t:'light olive green system',b:'Plotkeeper'},
+  {id:'polar',g:'tint',n:'Polar slate and frost',c:['#2e3440','#3b4252','#eceff4','#88c0d0','#ebcb8b','#bf616a'],r:[0,1,2,3,4],ok:1,
+   m:'Nord: four slate steps, three snow whites, frost blues and muted aurora accents. Dark.',s:'A mid-dark #2e3440 is easier on long sessions than near-black.',u:'https://github.com/nordtheme/nord/blob/develop/src/nord.css',sn:'Nord',t:'dark cool slate system',b:'Fjordbase'},
+
+  {id:'colour-walls',g:'play',n:'Lime on cobalt walls',c:['#2665d6','#061492','#f3f3f1','#d2e823','#e9c0e9','#780016'],r:[0,1,2,3,4],ok:1,
+   m:'From linktr.ee as recorded on Refero: whole sections painted cobalt, maroon or forest, with lime actions. Mixed.',s:'Give each page section its own flat wall colour and keep the #d2e823 button constant.',u:RF+'b04c379c-7c33-4d69-8882-8d85d7768654',sn:'Refero',t:'playful colour block lime',b:'Handful'},
+  {id:'deep-walls',g:'play',n:'Maroon, forest, saffron',c:['#780016','#254f1a','#f3f3f1','#d6a337','#e9c0e9','#1e2330'],r:[0,1,2,3,4],ok:1,
+   m:'The deeper half of the same linktr.ee set on Refero: bordeaux and forest blocks with saffron and lilac. Mixed.',s:'Put lilac #e9c0e9 linework on bordeaux #780016 for an instant sweet-shop mood.',u:RF+'b04c379c-7c33-4d69-8882-8d85d7768654',sn:'Refero',t:'playful maroon rich',b:'Jamjar Club'},
+  {id:'candy-wallet',g:'play',n:'Candy accents, ink type',c:['#ffffff','#f1f3f6','#0f101a','#ff54bb','#ff8a00','#99eeff'],r:[0,1,2,3,4],ok:1,
+   m:'From rainbow.me as recorded on Refero: white canvas, blue-black text, pink, tangerine and sky as decoration. Light.',s:'Keep candy colours decorative; the source reserves them for low-frequency emphasis.',u:RF+'1680693c-aed8-47e8-917a-04eb89497b09',sn:'Refero',t:'playful pink orange app',b:'Sherbet'},
+  {id:'calendar-pop',g:'play',n:'Sticker-book productivity',c:['#ffffff','#fafafa','#000000','#11a8ff','#fbefaf','#f6a6a6'],r:[0,1,2,3,4],ok:1,
+   m:'From amie.so as recorded on Refero: one blue for actions, soft amber behind a headline phrase, pink for decoration. Light.',s:'Highlight one headline phrase with #fbefaf and leave the button blue.',u:RF+'29567671-da1e-4f85-ae52-8b611fecc384',sn:'Refero',t:'playful light calendar',b:'Daymint'},
+  {id:'owl-night',g:'play',n:'Primary-school brights',c:['#4B4B4B','#58CC02','#1CB0F6','#FFC800','#FF4B4B'],r:[0,0,3,1,2],ok:1,
+   m:'Duolingo colours as listed in third-party extractions of the brand. Flipped here onto the dark grey. Mixed.',s:'Name colours after characters and give each one job: go, info, reward, error.',u:'https://brand-atoms.pages.dev/dist/brands/duolingo/1.0.0/markdown/brand-guide.md',sn:'brand-atoms (unofficial)',t:'playful green game learning',b:'Peckish'},
+  {id:'latte',g:'play',n:'Milky brights',c:['#eff1f5','#e6e9ef','#4c4f69','#8839ef','#fe640b','#179299'],r:[0,1,2,3,4],ok:1,
+   m:'Catppuccin Latte: saturated mauve, peach and teal on a cool milk base. Light.',s:'Use a slate-violet #4c4f69 for text so bright accents feel part of the family.',u:'https://github.com/catppuccin/catppuccin',sn:'Catppuccin',t:'playful light pastel',b:'Whisker Notes'},
+  {id:'spectrum',g:'play',n:'Night spectrum',c:['#101411','#232925','#F2F5F3','#8534F3','#FF80D2','#3094FF'],r:[0,1,2,3,4],ok:1,
+   m:'GitHub brand wider spectrum: purple, pink and blue over the green-black neutrals. Dark.',s:'Keep the neutrals fixed and let campaigns borrow from a wider accent shelf.',u:'https://brand.github.com/foundations/color',sn:'GitHub brand',t:'playful dark purple launch',b:'Nightshift'},
+
+  {id:'salmon-sheet',g:'ed',n:'Salmon sheet and claret',c:['#FFF1E5','#FCD0B1','#990F3D','#0F5499'],r:[0,1,2,3,2],ok:1,
+   m:'Financial Times Origami colours: pink paper, a deeper pink, claret and oxford blue. Light.',s:'Tint the page itself #FFF1E5; the paper colour is the brand, not the logo.',u:'https://madegooddesigns.com/?p=57360',sn:'Made Good (cites o-colors)',t:'editorial newspaper pink',b:'The Morning Tally'},
+  {id:'pillar-press',g:'ed',n:'Section-coded broadsheet',c:['#052962','#FFE500','#C70000','#E05E00','#0077B6','#BB3B80'],r:[0,0,1,1,2],text:'#FFFFFF',ok:1,
+   m:'Guardian blue, yellow and section pillars as printed in secondary write-ups, not checked against the official palette. Mixed.',s:'Give each section its own hue on a shared navy masthead.',u:'https://madegooddesigns.com/the-guardian-brand-guidelines/',sn:'Made Good (unofficial)',t:'editorial newspaper navy yellow',b:'The Harbour Post'},
+  {id:'dawn',g:'ed',n:'Dawn proofsheet',c:['#faf4ed','#fffaf3','#464261','#286983','#d7827e','#ea9d34'],r:[0,1,2,3,4],ok:1,
+   m:'Rose Pine dawn: blush paper, plum-grey text, pine and rose. Light.',s:'A plum-grey #464261 reads gentler than black on #faf4ed.',u:'https://github.com/rose-pine/neovim/blob/main/lua/rose-pine/palette.lua',sn:'Rose Pine',t:'editorial light blush',b:'Early Edition'},
+  {id:'lotus',g:'ed',n:'Aged woodblock',c:['#f2ecbc','#e5ddb0','#545464','#4d699b','#c84053','#6f894e'],r:[0,1,2,3,4],ok:1,
+   m:'Kanagawa lotus: a properly yellowed paper with indigo, crimson and leaf inks. Light.',s:'Go further than cream: #f2ecbc looks like a decades-old print.',u:'https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua',sn:'Kanagawa',t:'editorial vintage yellow paper',b:'Reed & Press'},
+  {id:'butter-proof',g:'ed',n:'Butter paper, deep inks',c:['#fffbeb','#cfcfde','#1f1f1f','#644ac9','#a3144d','#036a96'],r:[0,1,2,3,4],ok:1,
+   m:'Alucard, the light variant of Dracula: butter background with darkened jewel accents. Light.',s:'When a dark theme goes light, deepen the accents rather than reusing the neons.',u:'https://github.com/dracula/dracula-theme',sn:'Dracula',t:'editorial light jewel',b:'Errata'},
+  {id:'ledger-navy',g:'ed',n:'Downriver report',c:['#F6F9FC','#ffffff','#0A2540','#635BFF','#00D4FF'],r:[0,1,2,3,4],ok:1,
+   m:'Stripe values as listed by third-party brand-colour sites. Cool off-white, navy type, violet action. Light.',s:'Navy #0A2540 as text colour makes an annual-report page feel less stark than black.',u:'https://colorpickercode.com/color-palette/brand-palettes/stripe/',sn:'colorpickercode (unofficial)',t:'editorial fintech navy violet',b:'Quarterly'},
+  {id:'plum-journal',g:'ed',n:'Plum journal',c:['#FDF7FD','#FBEBFB','#53195D','#953EA3','#FFC53D','#AB4ABA'],r:[0,1,2,3,4],ok:1,
+   m:'Radix plum steps with amber 9 as the counter colour. Light.',s:'Set text in the accent family (plum 12 #53195D) and add amber only for one marker.',u:'https://composables.com/colors/radix.md',sn:'Radix via Composables',t:'editorial plum two-tone',b:'Folio Violet'}
+  ];
+
+  function lum(h){var v=[1,3,5].map(function(i){var c=parseInt(h.slice(i,i+2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function on(h){return ratio(h,'#000000')>ratio(h,'#ffffff')?'#000000':'#ffffff'}
+  function el(s){var t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild}
+
+  function render(p){
+    var bg=p.c[p.r[0]],surface=p.c[p.r[1]],text=p.text||p.c[p.r[2]],primary=p.c[p.r[3]],accent=p.c[p.r[4]];
+    /* some schemes have no separate surface; a few use surface as the text ground */
+    var cr=ratio(text,surface),crBg=ratio(text,bg);
+    var vars='--bg:'+bg+';--surface:'+surface+';--text:'+text+';--primary:'+primary+';--accent:'+accent;
+    var sw=p.c.map(function(h){return '<button type="button" data-copy="'+h+'"></button>'}).join('');
+    var tag=p.ok?'<span class="tag ok">published</span>':'<span class="tag warn">approximate</span>';
+    return el('<article class="card" id="c-p-'+p.id+'" data-tags="palette '+p.t+'"><div class="stage auto"><div class="sw">'+sw+'</div>'+
+      '<div class="ui" style="'+vars+';--on-primary:'+on(primary)+';--on-accent:'+on(accent)+'"><div class="box">'+
+      '<div class="top"><span>'+p.b+'</span><span class="tg">New</span></div><h3>Made to be read slowly</h3>'+
+      '<p>A short line of body text sits here to test the pairing.</p><button type="button" class="bt">Start a draft</button></div>'+
+      '<span class="cr">text/bg '+crBg.toFixed(1)+':1'+(surface!==bg?' · text/card '+cr.toFixed(1)+':1':'')+'</span></div></div>'+
+      '<div class="meta"><b>'+p.n+'</b><span>'+p.m+'</span><span class="steal">'+p.s+'</span>'+
+      '<div class="row"><a class="src" href="'+p.u+'" target="_blank" rel="noopener noreferrer">'+p.sn+'</a>'+tag+
+      '<button type="button" class="copyall" data-copy="'+vars+';">Copy all</button></div></div></article>');
+  }
+  P.forEach(function(p){document.querySelector('.grid[data-g="'+p.g+'"]').appendChild(render(p))});
+  document.getElementById('pal-count').textContent=P.length;
+})();
+</script>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+</body>
+</html>

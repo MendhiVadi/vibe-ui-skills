@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours and designs - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+</head>
+<body>
+<section class="intro">
+  <h1>What do you want people to feel?</h1>
+  <p>Pick a colour to see what it usually suggests, where it works and where it goes wrong. Then find a palette, a texture or a whole style below.</p>
+</section>
+<main>
+  <div class="hues" id="hues" role="tablist" aria-label="Colours"></div>
+  <section class="hue" id="hue" role="tabpanel" aria-live="polite"></section>
+  <p class="note">These are common associations, not rules. Shade, culture and the colours next to it change the message, so check with the people you are designing for.</p>
+  <section class="shelf" id="sets">
+    <h2>Palettes, textures and styles</h2>
+    <p>Click a swatch to copy its code, or Use this to copy a prompt for the whole set.</p>
+  </section>
+</main>
+<footer class="end">Palettes marked published have codes printed by their source. The rest are approximate.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script src="gallery-frame.js"></script>
+<script src="colour-guide.js"></script>
+<script>
+(function () {
+  var el = Inspo.el, strip = document.getElementById('hues'), panel = document.getElementById('hue');
+  function lum(h) {
+    var v = [1, 3, 5].map(function (i) { var c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function on(h) { return lum(h) > 0.18 ? '#111314' : '#FFFFFF'; }
+
+  function show(c, focus) {
+    strip.querySelectorAll('button').forEach(function (b) {
+      var sel = b.dataset.id === c.id;
+      b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1;
+      if (sel && focus) b.focus();
+    });
+    var box = el('div', 'in'), demo = el('div', 'demo'), words = el('div'), shades = el('div', 'shades'), dl = el('dl');
+    demo.style.background = c.hex; demo.style.color = on(c.hex);
+    words.append(el('h3', '', c.name), el('p', '', c.feel));
+    c.shades.forEach(function (h) {
+      var b = el('button', '', h); b.type = 'button'; b.dataset.copy = h; b.style.background = h; b.style.color = on(h);
+      b.setAttribute('aria-label', 'Copy ' + h); shades.appendChild(b);
+    });
+    demo.append(words, shades);
+    [['Good for', c.good], ['Be careful', c.care], ['Around the world', c.world], ['Goes with', c.pairs]].forEach(function (r) {
+      var d = el('div'); d.append(el('dt', '', r[0]), el('dd', '', r[1])); dl.appendChild(d);
+    });
+    var foot = el('div', 'foot'), use = el('button', 'use', 'Use this colour'); use.type = 'button';
+    use.addEventListener('click', function () {
+      Inspo.copy([
+        InspoPrompt.START + c.name + ' as the main colour', '',
+        'The feeling I want: ' + c.feel,
+        'Main shade: ' + c.hex, 'Other shades, light to dark: ' + c.shades.join(', '),
+        'Goes with: ' + c.pairs, 'Be careful: ' + c.care, '',
+        'What I need from you',
+        '- Build a small palette around it: background, surface, text, muted text, main colour and one accent. Put them in my design tokens or CSS variables.',
+        '- Use the main colour where it should be noticed, not everywhere.',
+        '- Check contrast (4.5:1 for body text, 3:1 for large text and controls) in light and dark mode, and change the shade where it fails.',
+        '- Tell me if this colour sends the wrong message for my product or my audience.'
+      ].join('\n'), Inspo.PASTE);
+    });
+    foot.appendChild(use); dl.appendChild(foot);
+    box.append(demo, dl);
+    panel.replaceChildren(box);
+  }
+
+  COLOUR_GUIDE.forEach(function (c) {
+    var b = el('button', '', c.name); b.type = 'button'; b.dataset.id = c.id; b.setAttribute('role', 'tab');
+    b.style.background = c.hex; b.style.color = on(c.hex);
+    b.addEventListener('click', function () { show(c); });
+    strip.appendChild(b);
+  });
+  strip.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    var i = COLOUR_GUIDE.findIndex(function (c) { return c.id === document.activeElement.dataset.id; });
+    show(COLOUR_GUIDE[(i + step + COLOUR_GUIDE.length) % COLOUR_GUIDE.length], true);
+  });
+  show(COLOUR_GUIDE[0]);
+
+  Inspo.shelf(document.getElementById('sets'), [
+    { id: 'sites', label: 'Palettes: real sites', frames: [{ src: 'palettes-sites.html?embed', title: 'Palettes from real sites' }] },
+    { id: 'trending', label: 'Palettes: trending', frames: [{ src: 'palettes-trending.html?embed', title: 'Trending palettes' }] },
+    { id: 'moods', label: 'Palettes: moods', frames: [{ src: 'palettes-moods.html?embed', title: 'Palettes by mood, material and place' }] },
+    { id: 'boards', label: 'Textures: paper, grain, chrome', frames: [{ src: 'textures-boards.html?embed', title: 'Paper, grain and chrome textures' }] },
+    { id: 'web', label: 'Textures: patterns and light', frames: [{ src: 'textures-web.html?embed', title: 'Pattern and light textures' }] },
+    { id: 'styles', label: 'Named styles', frames: [InspoGallery.part('styles.html', null, 'Named visual styles')] }
+  ]);
+})();
+</script>
+</body>
+</html>

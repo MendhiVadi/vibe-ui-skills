@@ -77,11 +77,11 @@ test('detection looks only inside VIBE_UI_HOME', () => {
   assert.deepEqual(tools.detect().filter((t) => t.detected).map((t) => t.id), ['claude']);
 });
 
-test('listSkills returns 15 skills in two groups', () => {
+test('listSkills returns 16 skills in two groups', () => {
   const list = installer.listSkills();
-  assert.equal(list.length, 15);
+  assert.equal(list.length, 16);
   const visual = list.filter((s) => s.group === 'Visual design').map((s) => s.name).sort();
-  assert.deepEqual(visual, ['colour-palettes', 'surface-textures', 'ui-craft-checklist', 'visual-styles']);
+  assert.deepEqual(visual, ['colour-palettes', 'inspo', 'surface-textures', 'ui-craft-checklist', 'visual-styles']);
   assert.equal(list.filter((s) => s.group === 'Motion').length, 11);
   for (const s of list) {
     assert.ok(s.description, s.name);
@@ -154,15 +154,15 @@ test('uninstall removes only marked folders and keeps the skills folder', () => 
   fs.mkdirSync(path.join(CLAUDE, 'someone-elses'));
   const results = installer.uninstall(['claude'], {});
   assert.equal(results.filter((r) => r.action === 'removed').length, 2);
-  assert.equal(results.filter((r) => r.action === 'skipped').length, 13);
+  assert.equal(results.filter((r) => r.action === 'skipped').length, 14);
   assert.deepEqual(fs.readdirSync(CLAUDE), ['someone-elses']);
   installer.uninstall(['claude'], {});
   assert.ok(fs.existsSync(CLAUDE));
 });
 
-test('the default is all 15 skills', () => {
+test('the default is all 16 skills', () => {
   const results = installer.install(['claude'], {});
-  assert.equal(results.length, 15);
+  assert.equal(results.length, 16);
   assert.ok(results.every((r) => r.action === 'installed'));
 });
 

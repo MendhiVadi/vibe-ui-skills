@@ -111,7 +111,7 @@
 
   function buildBar() {
     var current = activePath();
-    var links = [['/', 'Home'], ['/skills.html', 'Skills'], ['/gallery/index.html', 'Gallery'], ['/settings.html', 'Settings']];
+    var links = [['/', 'Home'], ['/inspo/landing.html', 'Inspiration'], ['/skills.html', 'Skills'], ['/gallery/index.html', 'Gallery'], ['/settings.html', 'Settings']];
     var bar = el('header', { class: 'vibe-bar' },
       el('a', { class: 'vibe-brand', href: '/' }, 'Vibe UI'),
       el('nav', { class: 'vibe-nav', 'aria-label': 'Vibe UI' }, links.map(function (link) {

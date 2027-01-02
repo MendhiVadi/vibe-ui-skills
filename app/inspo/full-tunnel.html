@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hark: long recordings into searchable notes</title>
+<style>
+:root{--bg:#0C1512;--moss:#1E3A2F;--paper:#F1EFE4;--lime:#C8F04B;--clay:#D88C5A;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 "Segoe UI Variable Display","Avenir Next","Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;font-weight:600}
+h2{font-size:clamp(30px,4vw,54px)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.logo{font:700 22px var(--mono);letter-spacing:-.04em}
+nav{display:flex;gap:clamp(14px,2.6vw,30px);font-size:15px}
+nav a{text-decoration:none;padding:6px 0}
+.hero{padding-top:7vh;padding-bottom:7vh;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+h1{font-size:clamp(42px,6.6vw,94px);max-width:12ch}
+.hero p{max-width:32ch;margin-bottom:20px}
+.btn{display:inline-block;background:var(--lime);color:var(--bg);font:600 16px "Segoe UI",sans-serif;padding:13px 24px;border:0;border-radius:3px;text-decoration:none;cursor:pointer}
+.demo{background:var(--paper);color:var(--bg);padding-top:11vh;padding-bottom:11vh}
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.demo h2,.demo .lead{grid-column:1/-1}
+textarea{width:100%;min-height:250px;padding:18px;font:14px/1.8 var(--mono);background:#fff;color:var(--bg);border:1px solid var(--moss);border-radius:3px;resize:vertical}
+.demo .btn{background:var(--moss);color:var(--paper);margin-top:12px}
+.marked{white-space:pre-wrap;font:14px/2 var(--mono);border-left:3px solid var(--moss);padding-left:18px;overflow-wrap:anywhere;align-self:start}
+mark{color:var(--bg);padding:2px 3px}
+mark.d{background:var(--lime)}mark.a{background:#EFC3A0}mark.w{background:none;border-bottom:3px solid var(--moss)}
+.count{grid-column:1/-1;font-weight:600;min-height:1.5em}
+.wont{padding-top:12vh;padding-bottom:12vh;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.wont ul{list-style:none}
+.wont li{padding:22px 0;border-top:1px solid var(--moss);font-size:clamp(20px,2.4vw,30px);line-height:1.25}
+.wont li span{display:block;font-size:15px;color:#B9C4BC;margin-top:6px}
+.priv{background:var(--moss);padding-top:11vh;padding-bottom:11vh}
+.priv p{font-size:clamp(20px,2.6vw,32px);line-height:1.4;max-width:30ch;margin-top:28px}
+.priv dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.priv dt{font:600 15px var(--mono);color:var(--lime);border-top:1px solid #4A6B5C;padding-top:12px}
+.price{padding-top:12vh;padding-bottom:12vh}
+.rate{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:24px 0 28px}
+.rate b{font-size:clamp(72px,13vw,170px);line-height:1;color:var(--lime);letter-spacing:-.05em}
+input[type=range]{width:min(100%,520px);accent-color:var(--lime);display:block;margin:10px 0 14px}
+.sum{font:18px var(--mono)}
+.start{border-top:1px solid var(--moss);padding-top:13vh;padding-bottom:13vh;text-align:center}
+.start form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.start input{font:16px var(--mono);padding:12px 14px;width:min(100%,340px);background:var(--paper);border:0;border-radius:3px;color:var(--bg)}
+output{display:block;margin-top:16px;min-height:1.5em}
+footer{padding-top:24px;padding-bottom:32px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#B9C4BC}
+@media(max-width:760px){.demo .wrap,.wont,.priv dl{grid-template-columns:1fr}}
+</style>
+<style data-signature>
+/* Tall section, pinned stage with perspective. Items sit at different depths; scroll moves them toward the camera */
+#signature{height:500vh;position:relative}
+.stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;perspective:900px;
+ background:radial-gradient(ellipse at center,#16291F 0,#0C1512 68%)}
+.cam{position:absolute;inset:0;transform-style:preserve-3d}
+/* every item starts dead centre; JS writes translate3d and opacity */
+.it,.ring{position:absolute;left:50%;top:50%;will-change:transform,opacity;opacity:0}
+.ring{width:150vw;height:150vh;margin:-75vh 0 0 -75vw;border:3px solid #4A7A63;border-radius:40px}
+.it{width:350px;margin:-58px 0 0 -175px}
+.line,.tag{background:#1E3A2F;border:1px solid #3F6A56;border-radius:4px;padding:16px 18px;font:18px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;color:#F1EFE4}
+.line small,.wv small{display:block;font-size:13px;color:#D88C5A;margin-bottom:4px;font-family:ui-monospace,Consolas,monospace}
+.wv svg{display:block;width:100%}
+.tag{width:270px;margin-left:-135px;margin-top:-26px;display:flex;align-items:center;gap:10px}
+.tag i{width:12px;height:12px;border-radius:50%;flex:none}
+/* statements live in the clear centre; one at a time */
+.say{position:absolute;left:50%;top:50%;width:min(520px,84vw);text-wrap:balance;transform:translate(-50%,-50%);text-align:center;font-size:clamp(30px,3.4vw,48px);font-weight:600;line-height:1.08;letter-spacing:-.025em;opacity:0}
+/* the note we arrive at */
+.note{position:absolute;left:50%;top:50%;width:min(980px,92vw);max-height:94%;overflow:hidden;background:#F1EFE4;color:#0C1512;border-radius:6px;padding:clamp(18px,3.4vw,44px);
+ opacity:var(--n,0);transform:translate(-50%,-50%) scale(calc(.25 + var(--n,0) * .75))}
+.note h2{font-size:clamp(24px,4vw,58px)}
+.note h3{font-size:clamp(16px,1.5vw,21px);margin:clamp(14px,3vh,30px) 0 6px;letter-spacing:0}
+.note ul{list-style:none;font-size:clamp(15px,1.55vw,22px)}
+.note li{padding:clamp(6px,1.2vh,12px) 0;border-top:1px solid #C9C6B6}
+.note b{background:#C8F04B;padding:0 4px}
+/* Motion off: a still collage is dropped, statements and the note are simply listed */
+@media(prefers-reduced-motion:reduce){
+ #signature{height:auto}
+ .stage{position:static;height:auto;perspective:none;padding:40px 18px}
+ .cam{display:none}
+ .say{position:static;transform:none;opacity:1;margin:0 auto 20px}
+ .note{position:static;transform:none;opacity:1;margin:40px auto 0;max-height:none}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#top" style="text-decoration:none">hark_</a><nav aria-label="Main"><a href="#try">Try it</a><a href="#limits">Limits</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></nav></header>
+<main id="top">
+<div class="wrap hero"><h1>Find the sentence you half remember.</h1><div><p>Hark turns a long recording into notes you can search, with names, decisions and dates attached.</p><a class="btn" href="#try">Try it on a transcript</a></div></div>
+<section id="signature" data-capture="scroll" data-frames="8" aria-label="How a recording becomes a note">
+<div class="stage">
+<div class="cam" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+<div class="it line"><small>00:02:14 Priya</small>Right, the Alder Street refit. Where are we?</div>
+<div class="it wv"><svg viewBox="0 0 230 48" aria-hidden="true"><path d="M2 19.4v9.2M8 21.09957704596182v5.800845908076363M14 16.999293104541216v14.001413790917567M20 21.72538607777959v4.549227844440823M26 18.117302519442962v11.765394961114076M32 17.81358494201535v12.372830115969302M38 12.352916712424932v23.294166575150136M44 17.607622935249754v12.784754129500492M50 13.113735124474424v21.772529751051152M56 20.783860489020814v6.432279021958374M62 11.848972832945854v24.30205433410829M68 7.513828452546164v32.97234309490767M74 10.213842002886889v27.572315994226223M80 12.682490190511578v22.635019618976845M86 12.945133306906856v22.10973338618629M92 7.925486572876888v32.14902685424622M98 20.52375275532639v6.9524944893472185M104 14.548185366807228v18.903629266385543M110 9.514731972418742v28.970536055162516M116 15.000934513362777v17.998130973274446M122 17.016484398162717v13.967031203674562M128 7.159697468764868v33.68060506247026M134 5.865158111844586v36.26968377631083M140 14.301353603390016v19.397292793219968M146 16.342916222280145v15.314167555439708M152 18.321778462915837v11.356443074168325M158 13.520124528695906v20.95975094260819M164 15.96442125826476v16.07115748347048M170 14.128396889732336v19.743206220535328M176 20.416105508542064v7.167788982915872M182 17.860947837629993v12.278104324740012M188 12.761039866064257v22.477920267871486M194 21.666678066596724v4.6666438668065515M200 21.068908268059932v5.862183463880135M206 20.566841915193944v6.866316169612113M212 17.541043666487905v12.917912667024188M218 21.524971065103916v4.9500578697921656M224 22v4" stroke="#C8F04B" stroke-width="3" stroke-linecap="round" fill="none"/></svg><small>00:00 to 04:10</small></div>
+<div class="it line"><small>00:04:51 Tom</small>The joiner can start on the ninth, not before.</div>
+<div class="it tag"><i style="background:#D88C5A"></i>Speaker 2: Tom</div>
+<div class="it line"><small>00:11:08 Mei</small>Flooring quote came in at 4,200.</div>
+<div class="it line"><small>00:13:30 Priya</small>Fine. We go with the oak, not the vinyl.</div>
+<div class="it wv"><svg viewBox="0 0 230 48" aria-hidden="true"><path d="M2 21.4v5.2M8 16.59746227577091v14.805075448458181M14 13.748833622493006v20.502332755013988M20 14.860038022269293v18.279923955461413M26 16.02661926068148v15.94676147863704M32 15.881393376791664v16.237213246416673M38 12.008378023582965v23.98324395283407M44 20.901905733812438v6.196188532375123M50 16.204609863787667v15.590780272424665M56 11.865504075173442v24.268991849653116M62 16.07856748588508v15.842865028229836M68 17.61025104622611v12.779497907547778M74 8.400586926407946v31.198826147184107M80 6.626108814344104v34.74778237131179M86 14.374849100553142v19.250301798893716M92 16.1760634094663v15.647873181067403M98 18.063340680870375v11.87331863825925M104 12.561034797955822v22.877930404088357M110 15.008249904554496v17.983500190891007M116 12.501268268135197v22.997463463729606M122 20.006593759265087v7.9868124814698245M128 16.558555738547117v14.882888522905764M134 9.287700330544219v29.424599338911563M140 21.518834600211875v4.9623307995762485M146 20.585729055570035v6.828541888859927M152 19.701111539322397v8.597776921355202M158 14.412742999359494v19.17451400128101M164 21.137774465466393v5.724451069067211M170 22v4M176 19.228184639948612v9.543630720102776M182 20.494890122774542v7.0102197544509135M188 11.339661383920296v25.320677232159408M194 19.000102599370518v9.999794801258965M200 14.55126614447946v18.89746771104108M206 15.40747280989214v17.18505438021572M212 17.278752117457785v13.442495765084434M218 20.099884260415667v7.800231479168664M224 20.087732211430115v7.824535577139769" stroke="#D88C5A" stroke-width="3" stroke-linecap="round" fill="none"/></svg><small>13:30 to 17:05</small></div>
+<div class="it tag"><i style="background:#C8F04B"></i>Speaker 1: Priya</div>
+<div class="it line"><small>00:19:47 Tom</small>I can ring building control on Monday.</div>
+<div class="it line"><small>00:24:02 Mei</small>Do we still want the second sink?</div>
+<div class="it line"><small>00:25:16 Priya</small>Drop it. It costs us a week.</div>
+<div class="it tag"><i style="background:#F1EFE4"></i>Speaker 3: Mei</div>
+<div class="it wv"><svg viewBox="0 0 230 48" aria-hidden="true"><path d="M2 16.6v14.8M8 18.398308183847274v11.203383632305453M14 16.749257759768277v14.501484480463446M20 17.60617724447341v12.787645511053178M26 13.03992889102222v21.92014221795556M32 14.27123373910526v19.45753252178948M38 19.243690489264267v9.512619021471467M44 22v4M50 10.02286038516118v27.95427922967764M56 10.243984727201193v27.512030545597614M62 14.386729624709393v19.226540750581215M68 7.952803347923556v32.09439330415289M74 21.546686230880265v4.90662753823947M80 8.955486266716209v30.089027466567583M86 7.226270132321712v33.547459735356576M92 19.573359753944292v8.853280492111418M98 9.205857212828718v29.588285574342564M104 17.032123577871484v13.93575284425703M110 16.506482067864248v14.987035864271506M116 13.50113476622623v20.99773046754754M122 8.544507875039342v30.910984249921317M128 9.633081223970724v28.733837552058553M134 7.8208965225300915v32.35820695493982M140 9.008534205720652v29.982931588558696M146 18.70003446299675v10.599931074006497M152 16.022890002238235v15.954219995523527M158 20.214763058672823v7.570473882654356M164 13.377744654663944v21.24451069067211M170 21.585705099459595v4.828589801080806M176 16.85234290276171v14.295314194476584M182 17.108392899017264v13.78321420196547M188 12.050350624992276v23.899298750015447M194 18.00013679916069v11.999726401678622M200 14.861630055126149v18.276739889747702M206 21.140105149116366v5.719789701767268M212 15.705002823277043v16.589994353445913M218 14.162022574214632v19.675954851570737M224 16.475670833020335v15.048658333959333" stroke="#F1EFE4" stroke-width="3" stroke-linecap="round" fill="none"/></svg><small>31:00 to 36:20</small></div>
+<div class="it line"><small>00:38:40 Mei</small>I will send the tile samples by Friday.</div>
+<div class="it line"><small>00:44:12 Tom</small>Skip hire is booked for the 8th.</div>
+<div class="it tag"><i style="background:#D88C5A"></i>Crosstalk, 12 s</div>
+<div class="it line"><small>00:52:55 Priya</small>Same time next week. Tom, bring the drawings.</div>
+<div class="it wv"><svg viewBox="0 0 230 48" aria-hidden="true"><path d="M2 18.4v11.2M8 20.19915409192364v7.6016918161527265M14 19.749681897043548v8.500636205912905M20 20.35231646667753v7.295367066644942M26 19.90931674123852v8.181366517522964M32 12.983106028956136v22.033787942087727M38 14.420148845476731v19.159702309046537M44 10.653025916061864v26.693948167876272M50 16.590969206201823v14.818061587596354M56 22v4M62 12.6948917635337v22.6102164729326M68 12.781527197074832v22.436945605850337M74 19.28011738528159v9.439765229436821M80 11.750739209562735v24.49852158087453M86 16.281136825414855v15.437726349170287M92 6.469502425243462v35.060995149513076M98 16.587093436196767v14.82581312760647M104 21.006424715574298v5.987150568851406M110 17.505303510070746v12.989392979858506M116 14.50100126431726v18.99799747136548M122 14.52472659724408v18.95054680551184M128 19.031939493752972v9.936121012494052M134 6.354092714515961v35.29181457096808M140 12.376692004237519v23.246615991524962M146 17.28576351856679v13.428472962866422M152 12.344668465154074v23.310663069691852M158 10.842269116705138v26.315461766589724M164 19.844436163665986v8.311127672668029M170 21.171410198919194v5.657179602161613M176 14.872474788439288v18.255050423121425M182 13.345618205953624v21.308763588092752M188 12.405695245528266v23.18860950894347M194 16.666849065547588v14.666301868904828M200 15.482357876419528v17.035284247160945M206 17.41389412862062v13.172211742758762M212 14.131253529096304v19.737492941807393M218 16.299652781247005v15.40069443750599M224 20.3002064101601v7.399587179679795" stroke="#C8F04B" stroke-width="3" stroke-linecap="round" fill="none"/></svg><small>52:00 to 58:31</small></div></div>
+<p class="say">An hour of talk goes in.</p>
+<p class="say">Hark marks who said what.</p>
+<p class="say">It pulls out the decisions.</p>
+<p class="say">And who owes what, by when.</p>
+<article class="note"><h2>Alder Street refit, 2 March</h2><p>58 minutes. Priya, Tom, Mei.</p>
+<h3>Decided</h3><ul><li><b>Oak floor</b>, not vinyl. 13:30</li><li><b>No second sink.</b> It costs a week. 25:16</li></ul>
+<h3>To do</h3><ul><li>Tom rings building control, <b>Monday 8 March</b></li><li>Mei sends tile samples, <b>Friday 5 March</b></li><li>Tom brings drawings, <b>Tuesday 9 March</b></li></ul></article>
+</div>
+</section>
+<section id="try" class="demo" aria-labelledby="h-try"><div class="wrap"><h2 id="h-try">Paste a transcript. Press mark.</h2><p class="lead">This demo is a few pattern rules running in your browser. It marks <mark class="d">decisions</mark>, <mark class="a">dates</mark> and <mark class="w">owners</mark>. The real product does far more than match words.</p>
+<div><label for="src">Transcript, one line per speaker</label><textarea id="src" spellcheck="false">Priya: Flooring quote came in at 4,200.
+Priya: We decided to go with the oak, not the vinyl.
+Tom: I will ring building control on Monday.
+Mei: I will send the tile samples by Friday.
+Priya: Agreed, we drop the second sink.
+Tom: The joiner starts 9 March.</textarea><button type="button" class="btn" id="mark">Mark it</button></div>
+<div class="marked" id="out" aria-live="polite">Marked text appears here.</div><p class="count" id="count" role="status"></p></div></section>
+<section id="limits" class="wrap wont" aria-labelledby="h-wont"><h2 id="h-wont">What Hark will not do</h2><ul>
+<li>Join your call on its own.<span>You upload a file or press record. No bot turns up in the meeting.</span></li>
+<li>Guess a name it has not heard.<span>Unknown voices stay as Speaker 4 until you name them.</span></li>
+<li>Score how anyone sounded.<span>No mood, tone or engagement ratings. Words only.</span></li>
+<li>Write minutes you cannot check.<span>Each line in a note links to the second it was said.</span></li></ul></section>
+<section id="privacy" class="priv" aria-labelledby="h-priv"><div class="wrap"><h2 id="h-priv">Privacy, in plain words</h2><p>Your recording is yours. We use it to make your note and for nothing else. We do not train models on it.</p>
+<dl><div><dt>Audio</dt><dd>Deleted 30 days after the note is made, or sooner if you press delete.</dd></div><div><dt>Transcript</dt><dd>Kept until you remove it. Export as text at any time.</dd></div><div><dt>People</dt><dd>Tell everyone you are recording. Hark adds a spoken notice when you record in the app.</dd></div></dl></div></section>
+<section id="pricing" class="wrap price" aria-labelledby="h-price"><h2 id="h-price">Pay for hours of audio</h2><p class="rate"><b>£0.80</b><span>per hour of audio, billed by the minute. The first 2 hours are free.</span></p>
+<label for="hours">Hours you record in a month: <span id="hv">12</span></label><input type="range" id="hours" min="1" max="80" value="12"><p class="sum" id="sum">12 hours costs £8.00 in your first month, then £9.60.</p></section>
+<section class="start wrap" aria-labelledby="h-start"><h2 id="h-start">Bring your longest meeting.</h2><form id="form"><label for="email" style="width:100%">Work email</label><input id="email" type="email" required placeholder="you@yourfirm.co"><button class="btn">Start with 2 free hours</button></form><output aria-live="polite"></output></section>
+</main>
+<footer class="wrap"><span>Hark is an invented product.</span><a href="#top">Top</a></footer>
+<script type="application/json" id="brief">{"name":"Fly through a 3D tunnel","summary":"A pinned scene where scrolling flies the camera past transcript cards, waveforms and speaker tags hung in depth, with short statements in a clear centre, ending on one finished note.","how":["A 500vh section holds a sticky stage with CSS perspective 900px.","18 items and 8 rounded-rectangle rings are placed at fixed depths: item i at z = -700 - 320i, ring r at z = -400 - 900r.","Scroll progress p moves the camera: every z has p / 0.85 * 6200 added to it (rings wrap around by modulo).","Opacity is computed from the projected scale s = 900 / (900 - z): fade in from far, fade out before passing the camera, and drop to zero if the projected box would enter the central text rectangle.","Four statements take turns in the centre in fixed progress windows.","From p 0.80 to 0.95 one note scales from 0.25 to 1 and fades in to fill the view."],"values":["Section height 500vh, perspective 900px","18 items, first at z -700, spacing 320px; 8 rings spaced 900px","Camera travel 6200px over p 0 to 0.85","Item scale 1.22 on desktop, 0.72 under 700px","Item fade in: (s - 0.22) / 0.2; fade out: (2.6 - s) / 0.6","Clear centre half-size 270 x 95px (165 x 90 under 700px wide)","Statement windows 0 to 0.17, 0.21 to 0.37, 0.41 to 0.57, 0.61 to 0.79","Note: n = (p - 0.80) / 0.15, scale .25 + .75n"],"frames":["Statement 1 in the centre, a few cards floating far back", "Camera moving in, cards nearer the edges, statement 1 beginning to fade", "Statement 2, cards and waveforms rushing past", "Statement 3 fading, cards large near the corners", "No statement, cards streaking outward", "Statement 4, the last cards arriving", "Note growing in the centre as the tunnel empties", "The finished note fills the view"],"mobile":"Cards shrink from 122% to 72% and are placed above and below the text instead of to the sides.","pitfalls":["Letting far cards shrink into the middle: they cover the headline. Test the projected box against a clear rectangle and set opacity 0 inside it.","Not fading before z reaches the perspective distance: cards blow up and flip. Fade out by s = 2.6.","Moving one parent on translateZ: you lose per-item fading. Write each transform yourself.","Timers or lerp smoothing: frames stop matching scroll. Derive all values from p."]}</script>
+<script data-signature>
+/* Tunnel: camera distance comes from scroll; each item's position and opacity are pure functions of it */
+(()=>{
+const sec=document.getElementById('signature'),stage=sec.querySelector('.stage');
+const items=[...stage.querySelectorAll('.it')],rings=[...stage.querySelectorAll('.ring')];
+const says=[...stage.querySelectorAll('.say')],note=stage.querySelector('.note');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=v=>Math.max(0,Math.min(1,v));
+const P=900;
+/* places as fractions of the stage: [x, y] from the centre */
+const wide=[[-.47,-.3],[.48,.26],[.16,-.43],[-.5,.3],[.5,-.3],[-.55,.02],[-.14,.43],[.55,.04],[-.27,-.42]];
+const tall=[[-.2,-.31],[.2,.31],[.2,-.36],[-.2,.36],[-.16,-.4],[.16,.27],[-.2,.29],[.18,-.29],[0,-.37]];
+const windows=[[-1,.17],[.21,.37],[.41,.57],[.61,.79]];
+let queued=false;
+function paint(){
+ queued=false;
+ if(still.matches)return;
+ const bar=parseFloat(getComputedStyle(stage).top)||0;
+ const r=sec.getBoundingClientRect(),W=stage.clientWidth,H=stage.clientHeight;
+ const p=clamp((bar-r.top)/(r.height-H));
+ const narrow=W<700,k=narrow?.72:1.22,cw=narrow?165:270,ch=narrow?90:95;
+ const travel=p/.85*6200,gone=clamp((p-.79)/.06);
+ items.forEach((el,i)=>{
+  const z=-700-i*320+travel,s=z<P?P/(P-z):99;
+  const [fx,fy]=(narrow?tall:wide)[i%9],x=fx*W,y=fy*H;
+  /* projected distance from the centre, measured in "clear rectangles" */
+  const d=Math.max((Math.abs(x)-el.offsetWidth*k/2)*s/cw,(Math.abs(y)-el.offsetHeight*k/2)*s/ch);
+  const o=clamp((s-.22)/.2)*clamp((2.6-s)/.6)*clamp((d-.9)*5)*(1-gone);
+  el.style.opacity=o.toFixed(3);
+  el.style.transform='translate3d('+x+'px,'+y+'px,'+Math.min(z,600).toFixed(1)+'px) rotateY('+(-fx*50)+'deg) scale('+k+')';
+ });
+ rings.forEach((el,i)=>{
+  const z=(((-400-i*900+travel+6800)%7200)+7200)%7200-6800,s=P/(P-z);
+  el.style.transform='translateZ('+z.toFixed(1)+'px)';
+  el.style.opacity=(clamp((s-.3)/.3)*clamp((1.6-s)/.4)*(1-gone)).toFixed(3);
+ });
+ says.forEach((el,i)=>{
+  const [a,b]=windows[i];
+  el.style.opacity=Math.min(clamp((p-a)/.035),clamp((b-p)/.035)).toFixed(3);
+ });
+ note.style.setProperty('--n',clamp((p-.8)/.15).toFixed(3));
+}
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint);}};
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',ask);
+paint();
+})();
+</script>
+<script>
+(()=>{
+const out=document.getElementById('out'),src=document.getElementById('src');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const rule=/(^[ \t]*[A-Z][\w'-]{1,20}(?=:))|(\b(?:we (?:decided|agreed|will go)[^.\n]*|(?:agreed|decided)\b[^.\n]*|(?:go|going) with [^.,\n]*|let's [^.\n]*))|(\b(?:(?:next |by |on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|tomorrow|next week|\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:january|february|march|april|may|june|july|august|september|october|november|december))\b)/gim;
+document.getElementById('mark').addEventListener('click',()=>{
+ const n={w:0,d:0,a:0},owners=new Set();
+ let html='',last=0;
+ src.value.replace(rule,(m,who,dec,date,at)=>{
+  const c=who?'w':dec?'d':'a';
+  if(who)owners.add(who.trim());else n[c]++;
+  html+=esc(src.value.slice(last,at))+'<mark class="'+c+'">'+esc(m)+'</mark>';
+  last=at+m.length;return m;
+ });
+ out.innerHTML=html+esc(src.value.slice(last));
+ document.getElementById('count').textContent=src.value.trim()?'Found '+n.d+' decisions, '+n.a+' dates and '+owners.size+' owners.':'Paste some lines first.';
+});
+const hours=document.getElementById('hours');
+hours.addEventListener('input',()=>{const h=+hours.value;document.getElementById('hv').textContent=h;document.getElementById('sum').textContent=h+(h===1?' hour':' hours')+' costs £'+(Math.max(0,h-2)*.8).toFixed(2)+' in your first month, then £'+(h*.8).toFixed(2)+'.';});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.nextElementSibling.textContent='Check '+document.getElementById('email').value+' for a sign-in link. This demo sends nothing.';e.target.reset();});
+})();
+</script>
+<script src="page-bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial, brutalist and portfolio pages - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+/* ---------- shared stage helpers, scoped to card ids ---------- */
+[id^="c-"] .pg{position:absolute;inset:0;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;line-height:1.1}
+[id^="c-"] .stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+[id^="c-"] .serif{font-family:ui-serif,"Palatino Linotype",Georgia,serif}
+[id^="c-"] .cond{font-family:"Arial Narrow","Roboto Condensed",Impact,sans-serif;font-stretch:condensed}
+[id^="c-"] .mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+[id^="c-"] .abs{position:absolute}
+
+/* ================= 1 masthead ================= */
+#c-masthead .pg{background:#efe9dc;color:#16130f;--block:#d9361f}
+#c-masthead .rule{left:3cqw;right:3cqw;height:0;border-top:.35cqw solid #16130f}
+#c-masthead .name{left:3cqw;top:3cqw;font-size:11.2cqw;letter-spacing:-.05em;font-weight:700;white-space:nowrap;line-height:1}
+#c-masthead .block{left:58cqw;top:8cqw;width:39cqw;height:40cqw;background:var(--block);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#c-masthead svg{position:absolute;left:58cqw;top:0;width:39cqw;height:48cqw;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#c-masthead .stage:hover svg{transform:translateY(-1.6cqw) scale(1.03)}
+#c-masthead .stage:hover .block{transform:translate(-1.5cqw,1cqw)}
+#c-masthead .head{left:3cqw;top:21cqw;width:52cqw;font-size:6.4cqw;letter-spacing:-.02em;line-height:1}
+#c-masthead .cols{left:3cqw;top:42cqw;width:52cqw;columns:3;column-gap:2cqw;font-size:1.45cqw;line-height:1.45;text-align:justify}
+#c-masthead .tabs{left:3cqw;right:3cqw;bottom:2cqw;display:flex;gap:4cqw;font-size:1.7cqw;text-transform:uppercase;letter-spacing:.14em;border-top:.2cqw solid #16130f;padding-top:1.4cqw}
+#c-masthead .tabs button[aria-pressed=true]{color:var(--block);font-weight:700}
+
+/* ================= 2 spread zoom ================= */
+#c-spread .pg{background:#1d1c1a}
+#c-spread .sheet{position:absolute;left:0;top:0;width:100cqw;height:62.5cqw;transform-origin:0 0;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#c-spread .leaf{position:absolute;width:21cqw;height:26cqw;background:#f4f1ea;color:#141210;overflow:hidden;text-align:left;padding:1.2cqw}
+#c-spread .leaf i{display:block;height:13cqw;margin-bottom:1cqw;background:var(--art)}
+#c-spread .leaf b{display:block;font:italic 2.6cqw/1 ui-serif,Georgia,serif}
+#c-spread .leaf em{display:block;margin-top:1cqw;height:7cqw;background:repeating-linear-gradient(#6c665d 0 .25cqw,transparent .25cqw .9cqw)}
+#c-spread .note{left:2cqw;bottom:1.4cqw;color:#f4f1ea;font-size:1.6cqw;pointer-events:none}
+
+/* ================= 3 torn paper ================= */
+#c-torn .pg{background:#e9ddc6;color:#20302b}
+#c-torn .lay{position:absolute;left:-6cqw;right:-6cqw;bottom:-3cqw;height:40cqw;filter:drop-shadow(0 -.5cqw .7cqw rgb(40 25 10/.3));transform:translate(calc(var(--mx,0) * var(--d) * 1cqw),calc(var(--my,0) * var(--d) * .3cqw));transition:transform .25s ease-out}
+#c-torn .lay i{position:absolute;inset:0;background:var(--c)}
+#c-torn .sun{left:66cqw;top:12cqw;width:14cqw;height:14cqw;border-radius:50%;background:#d8602f}
+#c-torn nav{position:absolute;left:4cqw;right:4cqw;top:3cqw;display:flex;gap:3cqw;font-size:1.7cqw;letter-spacing:.12em;text-transform:uppercase}
+#c-torn nav b{margin-right:auto}
+#c-torn h3{position:absolute;left:4cqw;top:8.5cqw;margin:0;font-weight:400;font-size:7.6cqw;line-height:.95;letter-spacing:-.02em}
+#c-torn .go{position:absolute;right:4cqw;bottom:3cqw;background:#f3ead8;color:#20302b;padding:1.6cqw 3cqw;font-size:1.8cqw;clip-path:polygon(2% 8%,30% 0,62% 9%,99% 2%,97% 90%,70% 100%,34% 92%,0 98%)}
+
+/* ================= 4 soft-mask lookbook ================= */
+#c-mask .pg{background:#cfc6bb;color:#221d19}
+#c-mask svg{position:absolute;inset:0;width:100%;height:100%}
+#c-mask .blurred{filter:blur(1.8cqw) saturate(.7)}
+#c-mask .sharp{-webkit-mask-image:radial-gradient(circle 20cqw at var(--x,50%) var(--y,52%),#000 40%,transparent 100%);mask-image:radial-gradient(circle 20cqw at var(--x,50%) var(--y,52%),#000 40%,transparent 100%)}
+#c-mask.inview .sharp.idle{animation:mk-drift 7s ease-in-out infinite alternate}
+@keyframes mk-drift{from{transform:translateX(-1.5cqw)}to{transform:translateX(1.5cqw)}}
+#c-mask .t{left:3cqw;top:3cqw;font-size:5cqw;font-style:italic}
+#c-mask .b{right:3cqw;bottom:2.5cqw;font-size:1.6cqw;letter-spacing:.2em;text-transform:uppercase;text-align:right}
+
+/* ================= 5 archive detail layers ================= */
+#c-layers .pg{background:#111014;color:#e7e1d3}
+#c-layers .obj{left:28cqw;top:8cqw;width:34cqw;height:45cqw;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+#c-layers .obj svg{width:100%;height:100%}
+#c-layers .lv{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+#c-layers .dim{left:64cqw;top:8cqw;height:45cqw;border-left:.2cqw solid #e7e1d3;font-size:1.5cqw;padding-left:1.4cqw;display:flex;align-items:center}
+#c-layers .wid{left:28cqw;top:55cqw;width:34cqw;border-top:.2cqw solid #e7e1d3;font-size:1.5cqw;text-align:center;padding-top:.8cqw}
+#c-layers .chips{right:3cqw;top:18cqw;display:grid;gap:1cqw;font-size:1.5cqw}
+#c-layers .chips span{display:flex;align-items:center;gap:1cqw}
+#c-layers .chips i{width:4cqw;height:4cqw;background:var(--c)}
+#c-layers[data-l="1"] .obj,#c-layers[data-l="2"] .obj{transform:scale(1.04)}
+#c-layers[data-l="1"] .lv.d{opacity:1}
+#c-layers[data-l="2"] .lv.c{opacity:1}
+#c-layers[data-l="2"] .obj{transform:translateX(-12cqw) scale(1.7) translateY(3cqw)}
+#c-layers .ttl{z-index:2;left:3cqw;top:3cqw;font-size:4.6cqw;font-style:italic;font-weight:300}
+#c-layers .next{z-index:2;background:#111014;left:3cqw;bottom:3cqw;border:.2cqw solid #e7e1d3;padding:1.2cqw 2cqw;font-size:1.6cqw}
+
+/* ================= 6 numbered brutalist rows ================= */
+#c-rows .pg{background:#f2c400;color:#0d0c0a;display:grid;grid-template-rows:14cqw repeat(3,1fr)}
+#c-rows .top{display:flex;justify-content:space-between;align-items:center;padding:0 3cqw;border-bottom:.6cqw solid #0d0c0a}
+#c-rows .top b{font-size:11cqw;text-transform:uppercase;transform:scaleX(.82);transform-origin:left;white-space:nowrap}
+#c-rows .star{font-size:14cqw;line-height:.5;margin-top:4cqw;color:#d32616}
+#c-rows.inview .star{animation:rw-spin 9s linear infinite}
+@keyframes rw-spin{to{transform:rotate(360deg)}}
+#c-rows .row-b{position:relative;display:flex;align-items:center;gap:3cqw;padding:0 3cqw;border-bottom:.35cqw solid #0d0c0a;text-align:left;overflow:hidden;width:100%}
+#c-rows .row-b::before{content:"";position:absolute;inset:0;background:#0d0c0a;transform:scaleY(0);transform-origin:bottom;transition:transform .18s steps(4)}
+#c-rows .row-b:hover::before,#c-rows .row-b:focus-visible::before,#c-rows .row-b[aria-pressed=true]::before{transform:scaleY(1)}
+#c-rows .row-b span{position:relative;text-transform:uppercase;white-space:nowrap}
+#c-rows .row-b .n{font-size:2cqw}
+#c-rows .row-b .w{font-size:8cqw;font-weight:700}
+#c-rows .row-b .x{margin-left:auto;font-size:2cqw}
+#c-rows .row-b:hover span,#c-rows .row-b:focus-visible span,#c-rows .row-b[aria-pressed=true] span{color:#f2c400}
+
+/* ================= 7 spreadsheet ================= */
+#c-sheet .pg{background:#fff;color:#111;font-size:1.75cqw}
+#c-sheet .fx{height:6cqw;display:flex;align-items:center;gap:2cqw;padding:0 1.5cqw;border-bottom:.2cqw solid #bbb;background:#f1f3f1}
+#c-sheet .fx b{border:.2cqw solid #bbb;background:#fff;padding:.5cqw 1.2cqw;min-width:8cqw}
+#c-sheet .gr{display:grid;grid-template-columns:5cqw 26cqw 26cqw 20cqw 1fr}
+#c-sheet .gr>*{height:5.4cqw;border-right:.15cqw solid #ccc;border-bottom:.15cqw solid #ccc;padding:0 1cqw;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+#c-sheet .stage .gr button{width:100%;justify-content:flex-start}
+#c-sheet .hd>*{background:#e7ebe7;font-weight:700}
+#c-sheet .gr .cell:hover,#c-sheet .gr .cell:focus-visible{outline:.45cqw solid #1a73e8;outline-offset:-.45cqw;background:#e8f0fe}
+#c-sheet .rn{background:#f1f3f1;color:#666;justify-content:center}
+#c-sheet .tabsx{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.3cqw;background:#e7ebe7;padding:0 1.5cqw}
+#c-sheet .tabsx span{padding:1.2cqw 2.4cqw;background:#d5dad5}
+#c-sheet .tabsx span:first-child{background:#fff;font-weight:700}
+
+/* ================= 8 raw facet nav ================= */
+#c-facet .pg{background:#fff;color:#000;font-family:"Times New Roman",ui-serif,serif}
+#c-facet .field{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .15s steps(2)}
+#c-facet ul{position:relative;list-style:none;margin:0;padding:3cqw}
+#c-facet li button{display:block;font-size:8.6cqw;line-height:1.12;text-decoration:underline;color:#0000ee;text-align:left}
+#c-facet li button:hover,#c-facet li button:focus-visible{background:#000;color:#fff;text-decoration:none}
+#c-facet .f1{background:repeating-linear-gradient(45deg,#ff4d00 0 3cqw,#fff 3cqw 6cqw)}
+#c-facet .f2{background:radial-gradient(#000 35%,transparent 36%) 0 0/5cqw 5cqw,#b9ff3b}
+#c-facet .f3{background:repeating-conic-gradient(#8fa8ff 0 25%,#fff 0 50%) 0 0/9cqw 9cqw}
+#c-facet .f4{background:repeating-radial-gradient(circle at 80% 30%,#ff9ccb 0 2cqw,#fff 2cqw 4cqw)}
+#c-facet[data-f="1"] .f1,#c-facet[data-f="2"] .f2,#c-facet[data-f="3"] .f3,#c-facet[data-f="4"] .f4{opacity:1}
+#c-facet li span{font-family:ui-monospace,Consolas,monospace;font-size:1.6cqw;margin-right:2cqw;vertical-align:middle;background:#fff;color:#000;border:.15cqw solid #000;padding:.3cqw .8cqw}
+
+/* ================= 9 sticker canvas ================= */
+#c-canvas .pg{background:#f6f5f1;color:#111;touch-action:none}
+#c-canvas .area{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#c-canvas .it{position:absolute;display:grid;place-items:center;cursor:grab;user-select:none;width:var(--w);height:var(--h);background:var(--bg);color:var(--fg);border:.35cqw solid #111;font-size:3.4cqw;font-weight:800;box-shadow:.8cqw .8cqw 0 #111;transform:rotate(var(--r))}
+#c-canvas .it:active{cursor:grabbing}
+#c-canvas .title{left:3cqw;top:2.5cqw;font-size:4cqw;font-weight:800;pointer-events:none}
+#c-canvas .stage .clear{position:absolute;right:3cqw;bottom:2.5cqw;border:.35cqw solid #111;background:#fff;padding:1cqw 2.4cqw;font-size:1.8cqw;font-weight:700}
+
+/* ================= 10 stacks to list ================= */
+#c-stacks .pg{background:#dfe3da;color:#1a1d17}
+#c-stacks .pc{position:absolute;left:0;top:0;width:100cqw;height:0}
+#c-stacks .pc i{position:absolute;left:0;top:0;width:17cqw;height:21cqw;background:var(--art);box-shadow:0 .6cqw 2cqw rgb(0 0 0/.25);border:.6cqw solid #fff;transform:translate(var(--x),var(--y)) rotate(var(--r));transform-origin:0 0;transition:transform .75s cubic-bezier(.7,0,.2,1) calc(var(--n) * 40ms)}
+#c-stacks .pc span{position:absolute;left:19cqw;top:0;width:76cqw;display:flex;justify-content:space-between;font-size:2.2cqw;border-bottom:.2cqw solid #1a1d17;padding-bottom:1.6cqw;opacity:0;transform:translateY(calc(var(--n) * 8.6cqw + 13cqw));transition:opacity .3s}
+#c-stacks.list .pc i{transform:translate(5cqw,calc(var(--n) * 8.6cqw + 11.5cqw)) scale(.34)}
+#c-stacks.list .pc span{opacity:1;transition-delay:.5s}
+#c-stacks .sw2{left:4cqw;top:3cqw;background:#1a1d17;color:#dfe3da;border-radius:9cqw;padding:1.2cqw 2.6cqw;font-size:1.8cqw}
+#c-stacks .stage .sw2{background:#1a1d17;color:#dfe3da;padding:1.2cqw 2.6cqw}
+
+/* ================= 11 dial ================= */
+#c-dial .pg{background:radial-gradient(circle at 78% 50%,#2c2a27,#0c0b0a 70%);color:#eae3d4}
+#c-dial .wheel{left:58cqw;top:-1cqw;width:64cqw;height:64cqw;border-radius:50%;border:.2cqw solid #6d6456;background:repeating-conic-gradient(#b9ab8d 0 .5deg,transparent .5deg 6deg);-webkit-mask-image:radial-gradient(circle,transparent 57%,#000 58%);mask-image:radial-gradient(circle,transparent 57%,#000 58%);transform:rotate(var(--a,0deg));transition:transform .8s cubic-bezier(.3,1.35,.5,1)}
+#c-dial .needle{left:50cqw;top:30.9cqw;width:15cqw;height:.3cqw;background:#e2572b}
+#c-dial .art{left:5cqw;top:15cqw;width:40cqw;height:30cqw;background:var(--art);transition:opacity .25s}
+#c-dial .num{left:5cqw;top:5cqw;font-size:2cqw;letter-spacing:.3em}
+#c-dial h3{position:absolute;left:5cqw;bottom:4cqw;margin:0;font-weight:400;font-size:7cqw;font-style:italic}
+#c-dial .stage .ar{position:absolute;right:4cqw;width:7cqw;height:7cqw;border-radius:50%;border:.2cqw solid #eae3d4;font-size:2.6cqw;background:#0c0b0a}
+#c-dial .up{top:19cqw}#c-dial .dn{bottom:19cqw}
+
+/* ================= 12 rosette ================= */
+#c-rosette .pg{background:#f4ede2;color:#3a1f2b}
+#c-rosette svg.ring{position:absolute;left:25cqw;top:6cqw;width:50cqw;height:50cqw;overflow:visible}
+#c-rosette.inview svg.ring{animation:rs-turn 36s linear infinite}
+@keyframes rs-turn{to{transform:rotate(360deg)}}
+#c-rosette .stage .pet{position:absolute;font-size:2.2cqw;font-style:italic;background:#f4ede2;border:.2cqw solid #3a1f2b;border-radius:50%;width:15cqw;height:8cqw}
+#c-rosette .stage .pet:hover,#c-rosette .stage .pet[aria-pressed=true]{background:#3a1f2b;color:#f4ede2}
+#c-rosette .leafx{position:absolute;left:31cqw;top:16cqw;width:38cqw;height:30cqw;display:grid;place-items:center;text-align:center;font-size:3.3cqw;line-height:1.25;background:var(--c);border-radius:50% 50% 48% 52%/55% 45% 55% 45%;transform:scale(0) rotate(-25deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s;pointer-events:none}
+#c-rosette .leafx.on{transform:scale(1) rotate(0);opacity:1}
+
+/* ================= 13 contact sheet ripple ================= */
+#c-ripple .pg{background:#e8e4dc;color:#14110e}
+#c-ripple .logo{display:flex;justify-content:center;padding:2cqw 0 1cqw;font-size:10cqw;font-weight:800;line-height:1}
+#c-ripple .logo span{display:inline-block;transform:scaleY(var(--s,1));transform-origin:bottom;transition:transform .2s ease-out}
+#c-ripple .stage .rw{position:relative;display:flex;width:100%;height:9.2cqw;align-items:center;justify-content:space-between;padding:0 3cqw;border-top:.2cqw solid #14110e;overflow:hidden;font-size:2.6cqw}
+#c-ripple .rw i{position:absolute;left:var(--x,50%);top:var(--y,50%);width:4cqw;height:4cqw;margin:-2cqw;border-radius:50%;background:#1b35d8;transform:scale(0);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+#c-ripple .rw:hover i,#c-ripple .rw:focus-visible i{transform:scale(55)}
+#c-ripple .rw span{position:relative}
+#c-ripple .rw:hover span,#c-ripple .rw:focus-visible span{color:#fff}
+#c-ripple .strip{position:relative;display:flex;gap:.6cqw}
+#c-ripple .strip em{width:5cqw;height:6.4cqw;background:var(--c);opacity:.9}
+
+/* ================= 14 endless drag canvas ================= */
+#c-endless .pg{background:#101114;color:#fff;cursor:grab;touch-action:none}
+#c-endless .pg:active{cursor:grabbing}
+#c-endless .world{position:absolute;left:0;top:0}
+#c-endless .tl{position:absolute;background:var(--art);display:flex;align-items:flex-end;padding:1cqw;font-size:1.5cqw}
+#c-endless .hud{left:3cqw;bottom:2.5cqw;background:#fff;color:#101114;padding:1cqw 1.8cqw;font-size:1.6cqw;pointer-events:none}
+
+/* ================= 15 arc carousel ================= */
+#c-arc .pg{background:#080808;color:#eeeae2}
+#c-arc .sl{position:absolute;left:39cqw;top:15cqw;width:22cqw;height:29cqw;background:var(--art);transform:translate(var(--tx),var(--ty)) rotate(var(--tr)) scale(var(--sc));opacity:var(--op);transition:transform .7s cubic-bezier(.2,.8,.15,1),opacity .5s;z-index:var(--z)}
+#c-arc.open .sl{opacity:0}
+#c-arc.open .sl.cur{transform:translate(0,-1cqw) scale(4.7);opacity:.8;z-index:30}
+#c-arc .who{left:3cqw;top:3cqw;z-index:40;font-size:3cqw}
+#c-arc .nm{left:0;right:0;bottom:8cqw;text-align:center;z-index:40;font-size:3.4cqw;font-style:italic}
+#c-arc .ctl{left:0;right:0;bottom:2cqw;display:flex;justify-content:center;gap:2cqw;z-index:40;font-size:1.8cqw}
+#c-arc .stage .ctl button{border:.2cqw solid #eeeae2;border-radius:8cqw;padding:.8cqw 2.4cqw;background:#080808}
+
+/* ================= 16 cursor rings ================= */
+#c-rings .pg{background:#f7f5ef;color:#14205c;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(7,1fr);padding:2cqw 2cqw 7cqw}
+#c-rings .pg span{display:grid;place-items:center;font-size:5.4cqw;font-weight:200;font-family:"Segoe UI Variable Display",system-ui,sans-serif;pointer-events:none}
+#c-rings .cap{left:3cqw;right:3cqw;bottom:2cqw;display:flex;justify-content:space-between;font-size:1.7cqw;pointer-events:none}
+
+/* ================= 17 fuzz to focus ================= */
+#c-fuzz .pg{background:#ece6ef;color:#2b2140;padding:4cqw 5cqw}
+#c-fuzz .k{font-size:1.7cqw;letter-spacing:.2em;text-transform:uppercase}
+#c-fuzz .lines{margin-top:4cqw;font-size:9.4cqw;line-height:1.08;letter-spacing:-.03em;display:flex;flex-wrap:wrap;gap:0 2.2cqw}
+#c-fuzz .stage .w{position:relative;display:inline-block;line-height:1.08}
+#c-fuzz .w .soft{display:block;filter:url(#f-fuzz);transition:opacity .45s}
+#c-fuzz .w .crisp{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+#c-fuzz .w:hover .soft,#c-fuzz .w:focus-visible .soft,#c-fuzz .w[aria-pressed=true] .soft{opacity:0}
+#c-fuzz .w:hover .crisp,#c-fuzz .w:focus-visible .crisp,#c-fuzz .w[aria-pressed=true] .crisp{opacity:1}
+
+/* ================= 18 wind type ================= */
+#c-wind .pg{background:#17332f;color:#e9f3df;--wind:8}
+#c-wind .word{position:absolute;left:0;right:0;top:14cqw;display:flex;justify-content:center;font-size:19cqw;font-weight:800;letter-spacing:-.02em;line-height:1}
+#c-wind .word span{display:inline-block;transform-origin:bottom;transform:skewX(calc(var(--wind) * -.7deg))}
+#c-wind.inview .word span{animation:wd-gust calc(2.6s - var(--wind) * .08s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.17s)}
+@keyframes wd-gust{from{transform:skewX(calc(var(--wind) * -.2deg))}to{transform:skewX(calc(var(--wind) * -1.6deg)) translateX(calc(var(--wind) * .08cqw))}}
+#c-wind .top{left:4cqw;right:4cqw;top:3cqw;display:flex;justify-content:space-between;font-size:1.8cqw}
+#c-wind label{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;display:flex;gap:2cqw;align-items:center;font-size:1.8cqw}
+#c-wind input{flex:1;accent-color:#c8f169}
+
+/* ================= 19 knitted type ================= */
+#c-knit .pg{background:#e7ddcc;color:#4a1b17}
+#c-knit svg{position:absolute;inset:0;width:100%;height:100%}
+#c-knit .yarn{fill:none;stroke:#8e2f25;stroke-width:1.6;stroke-dasharray:420;stroke-dashoffset:0;stroke-linejoin:round}
+#c-knit.inview .yarn{animation:kn-draw 7s ease-in-out infinite}
+#c-knit .stage:hover .yarn{animation-play-state:paused}
+@keyframes kn-draw{0%{stroke-dashoffset:420}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+#c-knit .knit{transition:opacity .4s}
+#c-knit .stage:hover .knit,#c-knit:focus-within .knit{opacity:1}
+#c-knit .stage .dye{position:absolute;left:4cqw;bottom:3cqw;display:flex;gap:1.4cqw}
+#c-knit .dye button{width:4.4cqw;height:4.4cqw;border-radius:50%;background:var(--c);border:.35cqw solid #fff}
+
+/* ================= 20 pairing desk ================= */
+#c-pair .pg{background:#ff5a36;color:#1c0d08;display:grid;grid-template-columns:1fr 1fr}
+#c-pair .ctl{padding:4cqw;display:flex;flex-direction:column;gap:2cqw;font-size:1.8cqw}
+#c-pair .ctl input{font:2.2cqw system-ui,sans-serif;padding:1.4cqw;border:.3cqw solid #1c0d08;background:#fff4ec;color:#1c0d08;width:100%}
+#c-pair .stage .ctl button{display:block;width:100%;text-align:left;border-top:.25cqw solid #1c0d08;padding:1.6cqw 0;font-size:2.4cqw}
+#c-pair .stage .ctl button[aria-pressed=true]{font-weight:800}
+#c-pair .ctl button[aria-pressed=true]::after{content:" \25CF"}
+#c-pair .out{background:#fff4ec;padding:5cqw 4cqw;overflow:hidden}
+#c-pair .out h3{margin:0 0 2cqw;font-size:7.2cqw;line-height:1;overflow-wrap:anywhere;font-family:var(--h)}
+#c-pair .out p{margin:0;font-size:2.1cqw;line-height:1.5;font-family:var(--p)}
+
+/* ================= 21 echo headline ================= */
+#c-echo .pg{background:#0e1b3c;color:#f3efe4}
+#c-echo .stk{position:absolute;left:5cqw;top:17cqw;font-size:12cqw;line-height:.95;letter-spacing:-.03em}
+#c-echo .stk span{position:absolute;left:0;top:0;white-space:nowrap;opacity:var(--o);transform:translate(calc(var(--dx,0) * var(--k) * 1cqw),calc(var(--dy,0) * var(--k) * 1cqw));transition:transform calc(.12s + var(--k) * .11s) ease-out}
+#c-echo .stk span:last-child{position:relative;display:block;opacity:1}
+#c-echo.inview .stk.idle{animation:ec-sway 5s ease-in-out infinite alternate}
+@keyframes ec-sway{to{transform:translateX(2cqw)}}
+#c-echo .cols{left:5cqw;right:5cqw;bottom:4cqw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3cqw;font-size:1.6cqw;border-top:.2cqw solid #f3efe4;padding-top:1.6cqw}
+
+/* ================= 22 cross guides ================= */
+#c-cross .pg{background:#f4f2ee;color:#111}
+#c-cross .ln{position:absolute;background:#ff5a00;opacity:0;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
+#c-cross .h{left:0;right:0;height:.25cqw;transform:scaleX(0)}
+#c-cross .v{top:0;bottom:0;width:.25cqw;transform:scaleY(0)}
+#c-cross.on .ln{opacity:1;transform:none}
+#c-cross h3{position:absolute;left:10cqw;top:12cqw;width:80cqw;margin:0;font-size:9cqw;line-height:1;letter-spacing:-.045em;font-weight:700}
+#c-cross .stage .plus{position:absolute;left:46cqw;top:33cqw;width:8cqw;height:8cqw;font-size:8cqw;line-height:1;color:#ff5a00;transition:transform .5s}
+#c-cross.on .plus{transform:rotate(45deg)}
+#c-cross .info{left:10cqw;right:10cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;font-size:1.6cqw}
+#c-cross .info span{border-top:.5cqw solid #111;padding-top:1cqw}
+
+/* ================= 23 ruler and nav mask ================= */
+#c-ruler .pg{background:#202124;color:#e9e9e4;cursor:crosshair}
+#c-ruler .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);gap:1cqw;padding:0 2cqw;opacity:0;transition:opacity .2s;pointer-events:none}
+#c-ruler .cols i{background:rgb(255 70 90/.2)}
+#c-ruler.grid-on .cols{opacity:1}
+#c-ruler .nv{position:absolute;left:4cqw;top:4cqw;display:flex;font-size:2cqw}
+#c-ruler .stage .nv button{width:15cqw;height:5.6cqw;position:relative;z-index:1;mix-blend-mode:difference;color:#e9e9e4}
+#c-ruler .msk{position:absolute;left:4cqw;top:4cqw;width:15cqw;height:5.6cqw;background:#e9e9e4;transform:translateX(calc(var(--i,0) * 15cqw));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#c-ruler h3{position:absolute;left:4cqw;bottom:5cqw;margin:0;font-size:8cqw;line-height:1;font-weight:300;pointer-events:none}
+#c-ruler .stage .g{position:absolute;right:4cqw;bottom:4cqw;border:.2cqw solid #e9e9e4;padding:1cqw 2cqw;font-size:1.7cqw}
+#c-ruler .mk{position:absolute;width:0;height:0;pointer-events:none}
+#c-ruler .mk::before{content:"";position:absolute;left:-100cqw;width:200cqw;top:0;border-top:.2cqw dashed #ffd84a}
+#c-ruler .mk::after{content:"";position:absolute;top:-63cqw;height:126cqw;left:0;border-left:.2cqw dashed #ffd84a}
+#c-ruler .mk b{position:absolute;left:.8cqw;top:.8cqw;background:#ffd84a;color:#111;font-size:1.5cqw;padding:.3cqw .8cqw;white-space:nowrap;z-index:2}
+
+/* ================= 24 five-band title ================= */
+#c-bands .pg{background:#cfd6ff;color:#14123a}
+#c-bands .t{position:absolute;left:0;right:0;top:19cqw;height:22cqw;font-size:19cqw;font-weight:900;line-height:22cqw;text-align:center;letter-spacing:-.04em}
+#c-bands .t span{position:absolute;inset:0;clip-path:inset(calc(var(--i) * 20%) 0 calc(80% - var(--i) * 20%) 0);transform:translateX(var(--off));transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--i) * 50ms)}
+#c-bands.inview .t span{animation:bd-wipe 6s cubic-bezier(.7,0,.2,1) infinite;animation-delay:calc(var(--i) * 80ms)}
+@keyframes bd-wipe{0%,12%{transform:translateX(var(--off))}30%,82%{transform:none}100%{transform:translateX(var(--off))}}
+#c-bands .stage:hover .t span,#c-bands:focus-within .t span{animation:none;transform:none}
+#c-bands .stage .lbl{position:absolute;left:4cqw;bottom:4cqw;font-size:1.8cqw;border-bottom:.25cqw solid #14123a}
+#c-bands .top{left:4cqw;top:4cqw;font-size:1.8cqw;letter-spacing:.2em;text-transform:uppercase}
+
+/* ================= 25 polygon page wipe ================= */
+#c-wipe .pg{background:#111}
+#c-wipe .sheetx{position:absolute;inset:0;padding:5cqw;background:var(--bg);color:var(--fg);visibility:hidden}
+#c-wipe .sheetx.old{visibility:visible;z-index:1}
+#c-wipe .sheetx.cur{visibility:visible;z-index:2}
+#c-wipe .sheetx.go{animation:wp-in .98s cubic-bezier(.65,0,.2,1) both}
+@keyframes wp-in{
+  0%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+  22%{clip-path:polygon(0 82%,100% 94%,100% 100%,0 100%)}
+  100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+#c-wipe .sheetx h3{margin:6cqw 0 0;font-size:13cqw;line-height:.92;letter-spacing:-.03em;font-weight:400}
+#c-wipe .sheetx p{font-size:1.9cqw;max-width:44cqw;margin:2.4cqw 0 0}
+#c-wipe .dock{left:50%;bottom:3cqw;transform:translateX(-50%);z-index:5;display:flex;gap:.6cqw;background:#111;color:#fff;border-radius:9cqw;padding:.8cqw;font-size:1.8cqw}
+#c-wipe .stage .dock button{padding:1cqw 2.4cqw;border-radius:9cqw;color:#fff}
+#c-wipe .stage .dock button[aria-pressed=true]{background:#fff;color:#111}
+
+@media (prefers-reduced-motion:reduce){
+  #c-rows .star,#c-rosette svg.ring,#c-mask .sharp.idle,#c-wind .word span,#c-knit .yarn,#c-bands .t span,#c-echo .stk.idle,#c-wipe .sheetx.go{animation:none!important}
+  #c-bands .t span{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="f-fuzz" x="-20%" y="-30%" width="140%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.4"/>
+  </filter>
+</svg>
+
+<section class="intro"><span class="kicker">Landing pages · 25 ideas</span><h1>Editorial, brutalist and portfolio pages</h1>
+<p>Pages carried by type and layout instead of product screenshots, each rebuilt as a small live miniature with invented content. Gathered from Hoverstat.es, Codrops case studies, foundry coverage and a few Pinterest boards; colours in the demos are our own choices. Several sources describe a site in only a line or two, so the finer look of those demos is our interpretation.</p></section>
+
+<!-- ============ GROUP 1 ============ -->
+<section class="group">
+  <h2>Masthead and magazine <small>5</small></h2><p>Print habits moved to the screen: nameplates, spreads, cut-outs and plates.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-masthead" data-tags="editorial newspaper serif red block portrait masthead culture review">
+      <div class="stage"><div class="pg serif">
+        <div class="abs name">The Lantern</div>
+        <div class="abs block"></div>
+        <svg viewBox="0 0 390 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path fill="#1b1815" d="M205 62c-72 0-112 52-108 122 2 30-20 40-14 70 6 24 40 26 62 24l6 56C90 352 40 384 30 480h330c-10-96-58-128-122-146l4-52c42-8 62-52 62-112 0-66-36-108-99-108z"/>
+          <path fill="#8d857a" d="M215 108c-44 2-70 36-68 84 2 46 28 92 66 92s64-42 66-90c2-52-22-88-64-86z"/>
+          <path fill="#1b1815" d="M140 176c38-4 62-26 76-54 14 30 42 48 70 52-8-50-34-78-74-78s-70 30-72 80z"/>
+        </svg>
+        <div class="abs rule" style="top:19cqw"></div>
+        <div class="abs head">The people who still set type by hand</div>
+        <div class="abs cols">In a shed behind the fish market, two printers keep a press alive on beeswax and stubbornness. Orders arrive on postcards. Nothing leaves before the ink has slept a night. They would not call it a revival, since for them it never stopped. The waiting list runs to spring, and nobody seems to mind the wait at all.</div>
+        <div class="abs tabs">
+          <button type="button" aria-pressed="true" data-b="#d9361f">Autumn issue</button>
+          <button type="button" aria-pressed="false" data-b="#1d4ed8">Winter issue</button>
+          <button type="button" aria-pressed="false" data-b="#0f7a52">Spring issue</button>
+        </div>
+      </div><span class="hint">hover, click</span></div>
+      <div class="meta">
+        <b>Portrait cut into the nameplate</b>
+        <span>A cut-out head breaks over the masthead and a flat colour slab, so the page reads as a front cover before it reads as a website.</span>
+        <span class="steal">Layer order: nameplate, slab 39% wide, cut-out on top. One issue colour variable repaints slab and active tab.</span>
+        <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=editorial%20website%20design%20layout" target="_blank" rel="noopener noreferrer">Pinterest search</a><span class="tag">editorial</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-spread" data-tags="magazine spread zoom thumbnails overview flatplan click editorial">
+      <div class="stage"><div class="pg">
+        <div class="sheet"></div>
+        <div class="abs note mono">click a page to open it, click again for the flatplan</div>
+      </div><span class="hint">click</span></div>
+      <div class="meta">
+        <b>Flatplan that flies into a spread</b>
+        <span>A magazine site lets you click between a micro view and a full-width spread; here the micro view is the whole issue as small pages.</span>
+        <span class="steal">One transformed wrapper: translate to the page centre and scale 2.2 over 0.7s with cubic-bezier(.7,0,.2,1).</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/schema-magazine/" target="_blank" rel="noopener noreferrer">Hoverstat.es: Schema Magazine</a><span class="tag">editorial</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-torn" data-tags="torn paper landscape layers parallax travel serif hero collage">
+      <div class="stage"><div class="pg serif">
+        <div class="abs sun"></div>
+        <nav aria-hidden="true"><b>Slow Ridge</b><span>Routes</span><span>Huts</span><span>Journal</span></nav>
+        <h3>Walk until the<br><i>map runs out</i></h3>
+        <div class="lay" style="--d:.8;--c:#9fb3a5"><i style="clip-path:polygon(0 46%,6% 40%,11% 43%,19% 27%,24% 30%,31% 19%,36% 28%,44% 33%,52% 45%,60% 37%,66% 41%,74% 22%,79% 27%,86% 18%,92% 31%,100% 36%,100% 100%,0 100%)"></i></div>
+        <div class="lay" style="--d:1.8;--c:#5d7f6e"><i style="clip-path:polygon(0 54%,8% 58%,14% 51%,22% 55%,33% 44%,39% 52%,48% 60%,55% 56%,63% 66%,72% 55%,78% 57%,88% 46%,93% 52%,100% 50%,100% 100%,0 100%)"></i></div>
+        <div class="lay" style="--d:3.2;--c:#2f4a40"><i style="clip-path:polygon(0 70%,7% 66%,16% 74%,25% 72%,34% 81%,45% 76%,53% 84%,64% 79%,71% 82%,82% 72%,90% 76%,100% 68%,100% 100%,0 100%)"></i></div>
+        <span class="go">Plan a walk →</span>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta">
+        <b>Torn-paper landscape hero</b>
+        <span>The hills are ragged sheets stacked with soft shadows, so the travel page feels glued together by hand.</span>
+        <span class="steal">Three clip-path polygons, drop-shadow on the parent of each, pointer parallax at 0.8, 1.8 and 3.2 times.</span>
+        <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=editorial%20website%20design%20layout" target="_blank" rel="noopener noreferrer">Pinterest search</a><span class="tag">collage</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-mask" data-tags="lookbook fashion mask blur dreamy reveal pointer layered">
+      <div class="stage" tabindex="0" aria-label="Lookbook focus demo, move the pointer"><div class="pg serif">
+        <div class="abs" style="inset:0">
+          <svg class="blurred" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        </div>
+        <div class="abs sharp idle" style="inset:0">
+          <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g id="mk-art">
+              <rect width="160" height="100" fill="#d8cec0"/>
+              <rect x="0" y="72" width="160" height="28" fill="#a7917a"/>
+              <path d="M38 100l8-52c2-9 8-13 15-13s13 4 15 13l8 52z" fill="#b5482c"/>
+              <circle cx="61" cy="26" r="9" fill="#5a4036"/>
+              <path d="M90 100l5-58c1-8 7-12 14-12s13 4 14 12l5 58z" fill="#24302e"/>
+              <circle cx="109" cy="20" r="9" fill="#8a6a53"/>
+              <path d="M97 45h24M96 53h26M96 61h27M95 69h28" stroke="#d8cec0" stroke-width="1.4"/>
+              <circle cx="139" cy="24" r="11" fill="#e3a63b"/>
+            </g>
+          </svg>
+        </div>
+        <div class="abs t">Look 04, wool hour</div>
+        <div class="abs b mono">Marrow &amp; Finch<br>one page, nine looks</div>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta">
+        <b>One-page lookbook in soft focus</b>
+        <span>A single-page lookbook layers a mask and a blur for a dreamlike look; our version lets the pointer pull one area into focus.</span>
+        <span class="steal">Duplicate the image: bottom blur(1.8cqw), top sharp with radial-gradient mask of 20cqw, solid to 40%.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/any-given-moment/" target="_blank" rel="noopener noreferrer">Hoverstat.es feature notes</a><span class="tag">fashion</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-layers" data-tags="archive museum detail zoom metadata colour dimensions plate artist" data-l="0">
+      <div class="stage"><div class="pg serif">
+        <div class="abs ttl">Vessel, no. 31</div>
+        <div class="abs obj">
+          <svg viewBox="0 0 100 132" aria-hidden="true">
+            <path fill="#2e5b8a" d="M36 6h28l-4 18c22 10 34 30 32 56-2 28-20 46-42 46S10 108 8 80c-2-26 10-46 32-56z"/>
+            <path fill="#d9c9a0" d="M11 70c12 8 26-8 40 0s26-8 38 0l1 12c-12-8-26 8-40 0s-26 8-39 0z"/>
+            <path fill="#b9502f" d="M20 100c10 5 20-5 30 0s20-5 30 0l-4 8c-8-4-16 4-26 0s-18 4-26 0z"/>
+            <path fill="#e7e1d3" opacity=".25" d="M26 36c-9 10-12 22-11 36l6-2c0-12 3-22 9-30z"/>
+          </svg>
+        </div>
+        <div class="lv d"><div class="abs dim mono">412 mm</div><div class="abs wid mono">268 mm</div></div>
+        <div class="lv c"><div class="abs chips mono"><span><i style="--c:#2e5b8a"></i>cobalt slip</span><span><i style="--c:#d9c9a0"></i>bone band</span><span><i style="--c:#b9502f"></i>iron red</span></div></div>
+        <button type="button" class="abs next mono">Next layer</button>
+      </div><span class="hint">click</span></div>
+      <div class="meta">
+        <b>Archive plate with stacked data layers</b>
+        <span>Each work zooms in steps, and every step adds information such as size, then colour, instead of opening a separate spec page.</span>
+        <span class="steal">Keep one object centred; cycle a data-l attribute that fades overlays in 0.4s and scales the object 1.7x.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/elisa-breyer-archive/" target="_blank" rel="noopener noreferrer">Hoverstat.es: artist archive</a><span class="tag">archive</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ GROUP 2 ============ -->
+<section class="group">
+  <h2>Raw brutalism <small>4</small></h2><p>Unstyled links, office software and hard edges used on purpose.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-rows" data-tags="brutalist yellow black condensed numbered rows asterisk grid">
+      <div class="stage"><div class="pg cond">
+        <div class="top"><b>Loud House</b><span class="star" aria-hidden="true">✱</span></div>
+        <button type="button" class="row-b" aria-pressed="false"><span class="n mono">01</span><span class="w">Posters</span><span class="x mono">24 works</span></button>
+        <button type="button" class="row-b" aria-pressed="false"><span class="n mono">02</span><span class="w">Identity</span><span class="x mono">11 works</span></button>
+        <button type="button" class="row-b" aria-pressed="false"><span class="n mono">03</span><span class="w">Noise</span><span class="x mono">57 works</span></button>
+      </div><span class="hint">hover, click</span></div>
+      <div class="meta">
+        <b>Numbered slab rows</b>
+        <span>The whole menu is three full-width bars with huge condensed words, thick rules and one spinning asterisk.</span>
+        <span class="steal">#f2c400 ground, #0d0c0a rules, fill on hover with scaleY in steps(4) over .18s so it snaps rather than eases.</span>
+        <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=editorial%20website%20design%20layout" target="_blank" rel="noopener noreferrer">Pinterest search</a><span class="tag">brutalist</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-sheet" data-tags="spreadsheet exhibition graduate show table cells sort brutalist">
+      <div class="stage"><div class="pg">
+        <div class="fx mono"><b class="ref">A1</b><span class="val">=GRADUATE_SHOW(2027)</span></div>
+        <div class="gr hd"><span class="rn"></span><button type="button" data-s="0">Name ↕</button><button type="button" data-s="1">Work ↕</button><button type="button" data-s="2">Room ↕</button><span></span></div>
+        <div class="bd"></div>
+        <div class="tabsx"><span>Works</span><span>Talks</span><span>Visit</span></div>
+      </div><span class="hint">hover, sort</span></div>
+      <div class="meta">
+        <b>The exhibition is a spreadsheet</b>
+        <span>A school exhibition site styled as a spreadsheet; our version adds cell references, a formula bar and sheet tabs.</span>
+        <span class="steal">Grid columns as the layout; hovering a cell writes its reference and content into a fixed formula bar.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/beckmans-examensutstaellning-2024/" target="_blank" rel="noopener noreferrer">Hoverstat.es: school show</a><span class="tag">brutalist</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-facet" data-tags="brutalist raw links times new roman navigation facets practice artist" data-f="0">
+      <div class="stage"><div class="pg">
+        <div class="field f1"></div><div class="field f2"></div><div class="field f3"></div><div class="field f4"></div>
+        <ul>
+          <li><button type="button" data-f="1"><span>A</span>ceramics</button></li>
+          <li><button type="button" data-f="2"><span>B</span>bad drawings</button></li>
+          <li><button type="button" data-f="3"><span>C</span>floor pieces</button></li>
+          <li><button type="button" data-f="4"><span>D</span>writing, mostly</button></li>
+          <li><button type="button" data-f="0"><span>E</span>email me</button></li>
+        </ul>
+      </div><span class="hint">hover</span></div>
+      <div class="meta">
+        <b>Default blue links, giant</b>
+        <span>A raw, near-brutalist menu lays out each side of an artist practice; we push it to default links and one crude pattern each.</span>
+        <span class="steal">#0000ee underlined serif at 8.6cqw; backgrounds swap with a 2-step opacity change, no soft fades.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/any-given-moment/" target="_blank" rel="noopener noreferrer">Hoverstat.es feature notes</a><span class="tag">brutalist</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-canvas" data-tags="blank canvas drag stickers click add interactive portfolio playful">
+      <div class="stage"><div class="pg">
+        <div class="area" aria-label="Canvas, click to add a block"></div>
+        <div class="abs title">Robin Vale builds things. You arrange them.</div>
+        <button type="button" class="clear">Clear</button>
+      </div><span class="hint">click, drag</span></div>
+      <div class="meta">
+        <b>Portfolio as an empty table</b>
+        <span>The page starts almost blank; visitors click to drop items, then drag them around and make their own composition.</span>
+        <span class="steal">Pointer capture for dragging, random rotation of up to 8 degrees, 2px border with a solid offset shadow.</span>
+        <div class="row"><a class="src" href="https://onepagelove.com/?p=36370" target="_blank" rel="noopener noreferrer">One Page Love roundup</a><span class="tag">playful</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ GROUP 3 ============ -->
+<section class="group">
+  <h2>Portfolio index tricks <small>6</small></h2><p>Ways to list work that are not a grid of thumbnails.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-stacks" data-tags="portfolio scattered stack ordered list toggle flip layout">
+      <div class="stage"><div class="pg">
+        <div class="pc" style="--n:0"><i style="--x:12cqw;--y:14cqw;--r:-11deg;--art:linear-gradient(160deg,#e4572e,#f3a712)"></i><span><b>Kiln Radio</b><em>identity, 2027</em></span></div>
+        <div class="pc" style="--n:1"><i style="--x:29cqw;--y:28cqw;--r:7deg;--art:radial-gradient(circle at 40% 35%,#cfe8ff,#1e4fa3 70%)"></i><span><b>Salt Index</b><em>book, 2027</em></span></div>
+        <div class="pc" style="--n:2"><i style="--x:44cqw;--y:11cqw;--r:-3deg;--art:repeating-linear-gradient(45deg,#1a1d17 0 1cqw,#dfe3da 1cqw 2.4cqw)"></i><span><b>Night Ferry</b><em>film titles, 2026</em></span></div>
+        <div class="pc" style="--n:3"><i style="--x:61cqw;--y:26cqw;--r:12deg;--art:conic-gradient(from 40deg,#2f7d5b,#b7e4c7,#2f7d5b)"></i><span><b>Plot 9</b><em>signage, 2026</em></span></div>
+        <div class="pc" style="--n:4"><i style="--x:75cqw;--y:13cqw;--r:-8deg;--art:linear-gradient(#7b2cbf 50%,#ffb4a2 50%)"></i><span><b>Small Weather</b><em>web, 2025</em></span></div>
+        <button type="button" class="abs sw2" aria-pressed="false">Tidy up</button>
+      </div><span class="hint">click</span></div>
+      <div class="meta">
+        <b>Loose pile that files itself</b>
+        <span>One button moves the same items from a scattered desk to a ruled list, showing personality first and order second.</span>
+        <span class="steal">Animate only transforms: 0.75s cubic-bezier(.7,0,.2,1) with 40ms stagger, list text fades in after 0.5s.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/tiger-dingsun/" target="_blank" rel="noopener noreferrer">Hoverstat.es: tiger.exposed</a><span class="tag">portfolio</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-dial" data-tags="dial wheel navigation mechanical luxury projects knob">
+      <div class="stage"><div class="pg serif">
+        <div class="abs wheel"></div><div class="abs needle"></div>
+        <div class="abs num mono">01 / 04</div>
+        <div class="abs art"></div>
+        <h3>Harbour House</h3>
+        <button type="button" class="ar up" data-d="-1" aria-label="Previous project">↑</button>
+        <button type="button" class="ar dn" data-d="1" aria-label="Next project">↓</button>
+      </div><span class="hint">click, drag up or down</span></div>
+      <div class="meta">
+        <b>Camera-dial project picker</b>
+        <span>A dial steps through projects with a mechanical, luxurious feel; our wheel bleeds off the edge like an instrument.</span>
+        <span class="steal">Tick ring from repeating-conic-gradient (6 degrees apart), 30 degrees per project, overshoot ease (.3,1.35,.5,1).</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/any-given-moment/" target="_blank" rel="noopener noreferrer">Hoverstat.es: Any Given Moment</a><span class="tag">navigation</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-rosette" data-tags="rosette circular typography navigation poetic layers petals">
+      <div class="stage"><div class="pg serif">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="rs-c1" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1 -184 0"/><path id="rs-c2" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0"/></defs>
+          <text font-size="12.5" font-style="italic" fill="#3a1f2b"><textPath href="#rs-c1" textLength="574">songs for small rooms · letters to the sea · songs for small rooms · </textPath></text>
+          <text font-size="9" letter-spacing="3" fill="#a0456a"><textPath href="#rs-c2" textLength="462">✿ OPEN A PETAL ✿ OPEN A PETAL ✿ OPEN A PETAL ✿ OPEN A PETAL </textPath></text>
+        </svg>
+        <div class="leafx" style="--c:#f7b7a3">Seven new songs,<br>out in April</div>
+        <div class="leafx" style="--c:#c9d8a6">Rooms we play:<br>kitchens, chapels</div>
+        <div class="leafx" style="--c:#b9cdea">Letters arrive<br>each new moon</div>
+        <button type="button" class="pet" style="left:4cqw;top:8cqw" aria-pressed="false">listen</button>
+        <button type="button" class="pet" style="right:4cqw;top:27cqw" aria-pressed="false">visit</button>
+        <button type="button" class="pet" style="left:4cqw;bottom:7cqw" aria-pressed="false">write</button>
+      </div><span class="hint">click a petal</span></div>
+      <div class="meta">
+        <b>Typographic rosette as the menu</b>
+        <span>Navigation is a slowly turning wreath of text, and choosing a petal opens a new layer inside it rather than a new page.</span>
+        <span class="steal">Two SVG textPath circles, 36s per turn; layers enter from scale 0 and -25deg with (.3,1.4,.5,1).</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/anaiis/" target="_blank" rel="noopener noreferrer">Hoverstat.es: anaiis</a><span class="tag">kinetic type</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-ripple" data-tags="contact sheet portfolio ripple hover rows warping logo production">
+      <div class="stage"><div class="pg">
+        <div class="logo cond" aria-label="Orbit Films"><span>O</span><span>R</span><span>B</span><span>I</span><span>T</span><span>&nbsp;</span><span>F</span><span>I</span><span>L</span><span>M</span><span>S</span></div>
+        <button type="button" class="rw"><i></i><span>The Long Lunch</span><span class="strip"><em style="--c:#c94a2c"></em><em style="--c:#e3a63b"></em><em style="--c:#35524a"></em><em style="--c:#222"></em></span><span class="mono">01:12</span></button>
+        <button type="button" class="rw"><i></i><span>Paper Tigers</span><span class="strip"><em style="--c:#6d597a"></em><em style="--c:#b56576"></em><em style="--c:#eaac8b"></em><em style="--c:#355070"></em></span><span class="mono">00:45</span></button>
+        <button type="button" class="rw"><i></i><span>Low Tide Club</span><span class="strip"><em style="--c:#2a6f97"></em><em style="--c:#61a5c2"></em><em style="--c:#f0d9b5"></em><em style="--c:#01497c"></em></span><span class="mono">02:30</span></button>
+        <button type="button" class="rw"><i></i><span>Good Neighbours</span><span class="strip"><em style="--c:#588157"></em><em style="--c:#a3b18a"></em><em style="--c:#dad7cd"></em><em style="--c:#344e41"></em></span><span class="mono">00:30</span></button>
+      </div><span class="hint">hover rows and logo</span></div>
+      <div class="meta">
+        <b>Contact-sheet rows with a ripple</b>
+        <span>Every project is one ruled row of frames; hovering floods it from the cursor, while the wordmark stretches near the pointer.</span>
+        <span class="steal">Circle at the entry point scaled 55x in .55s; each logo letter gets scaleY up to 1.45 by distance.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/e-f-prodcutions/" target="_blank" rel="noopener noreferrer">Hoverstat.es: E.F Productions</a><span class="tag">portfolio</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-endless" data-tags="infinite drag canvas endless lab tiles wrap experiments">
+      <div class="stage"><div class="pg mono" tabindex="0" aria-label="Endless lab, drag or use arrow keys">
+        <div class="world"></div>
+        <div class="abs hud">LAB / drag anywhere</div>
+      </div><span class="hint">drag</span></div>
+      <div class="meta">
+        <b>Endless experiments table</b>
+        <span>A lab page is one fixed cluster of work repeated in every direction; you move the viewpoint and never reach an edge.</span>
+        <span class="steal">Store one x,y offset, wrap it by the cluster size, and draw a 3 by 3 set of copies so seams never show.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/" target="_blank" rel="noopener noreferrer">Codrops: Juan Mora Romero</a><span class="tag">infinite</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-arc" data-tags="arc carousel curved dark photo portfolio open transition webgl">
+      <div class="stage"><div class="pg serif">
+        <div class="abs who">Ines Moreau, photographer</div>
+        <div class="slides"></div>
+        <div class="abs nm">Salt flats</div>
+        <div class="abs ctl"><button type="button" data-a="-1">Prev</button><button type="button" data-a="0">Open</button><button type="button" data-a="1">Next</button></div>
+      </div><span class="hint">click</span></div>
+      <div class="meta">
+        <b>Work on an oval arc that becomes the backdrop</b>
+        <span>Slides sit on a half ellipse, shrinking and dimming at the ends; the one you open grows into the case study background.</span>
+        <span class="steal">Ground rgb(8,8,8); angle per slide maps to x=sin, y=1-cos, scale and opacity. A CSS stand-in for a WebGPU scene.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/05/mathias-adolfsson-portfolio/" target="_blank" rel="noopener noreferrer">Codrops: Mathias Adolfsson</a><span class="tag">3d</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ GROUP 4 ============ -->
+<section class="group">
+  <h2>Type specimen as hero <small>6</small></h2><p>The letters are the product, the image and the interface.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-rings" data-tags="variable font glyph grid cursor rings weight colour specimen">
+      <div class="stage" tabindex="0" aria-label="Glyph field, move the pointer"><div class="pg"></div>
+        <div class="abs cap mono" style="position:absolute;color:#14205c"><span>Tidemark Sans</span><span>9 weights, one field</span></div>
+        <span class="hint">move pointer</span></div>
+      <div class="meta">
+        <b>Glyph field with seven rings</b>
+        <span>No headline and no instructions: a wall of lowercase reacts in rings, navy and thin outside, red and heavy at the cursor.</span>
+        <span class="steal">Ring = round(distance in cells), capped at 7; weight 900 down to 200, colour #d8261c to #14205c.</span>
+        <div class="row"><a class="src" href="https://abduzeedo.com/node/89291" target="_blank" rel="noopener noreferrer">Abduzeedo: Exat microsite</a><span class="tag">specimen</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-fuzz" data-tags="fuzzy soft blurred text focus svg filter editorial reading">
+      <div class="stage"><div class="pg serif">
+        <div class="k mono">Field notes, essay 12</div>
+        <div class="lines"></div>
+      </div><span class="hint">hover words</span></div>
+      <div class="meta">
+        <b>Furry words that sharpen when touched</b>
+        <span>The editorial headline arrives soft and woolly; attention is what brings each word into focus.</span>
+        <span class="steal">feTurbulence .75, 2 octaves, displacement 9, blur 1.4; cross-fade to a crisp copy in .45s (never animate the filter).</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/soft-labor/" target="_blank" rel="noopener noreferrer">Hoverstat.es: Soft Labor</a><span class="tag">texture type</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-wind" data-tags="wind live data kinetic type skew studio weather">
+      <div class="stage"><div class="pg">
+        <div class="abs top mono"><span>Studio Gale, coastal office</span><span class="rd">wind 8 m/s</span></div>
+        <div class="word cond" aria-label="Gust"><span style="--i:0">G</span><span style="--i:1">U</span><span style="--i:2">S</span><span style="--i:3">T</span></div>
+        <label class="mono">calm <input type="range" min="0" max="18" value="8" aria-label="Wind speed"> storm</label>
+      </div><span class="hint">drag the slider</span></div>
+      <div class="meta">
+        <b>Headline driven by the weather</b>
+        <span>A studio name leans and flutters according to live wind speed, so the page is different every visit. Here a slider stands in for the feed.</span>
+        <span class="steal">One --wind number sets skew (-1.6deg per unit), gust duration and the readout; stagger letters by .17s.</span>
+        <div class="row"><a class="src" href="https://hoverstat.es/features/three-zero-five-studio/" target="_blank" rel="noopener noreferrer">Hoverstat.es: studio site</a><span class="tag">kinetic type</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-knit" data-tags="yarn knit material type physical object specimen stitch">
+      <div class="stage"><div class="pg">
+        <svg viewBox="0 0 160 100" aria-hidden="true">
+          <defs><pattern id="kn-st" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="var(--yarn,#8e2f25)"/>
+            <path d="M0 0L2 2.6L4 0M0 4L2 6.6L4 4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/>
+          </pattern></defs>
+          <text class="knit" x="80" y="66" text-anchor="middle" font-family="Arial Black,system-ui,sans-serif" font-weight="900" font-size="52" fill="url(#kn-st)" opacity=".28">wool</text>
+          <text class="yarn" x="80" y="66" text-anchor="middle" font-family="Arial Black,system-ui,sans-serif" font-weight="900" font-size="52">wool</text>
+          <path d="M6 82c22-10 30 12 52 2s24-4 40 2 30-12 56-2" fill="none" stroke="var(--yarn,#8e2f25)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <div class="abs serif" style="left:4cqw;top:3cqw;font-size:3cqw"><i>Purl Grotesk, a face made of thread</i></div>
+        <div class="dye">
+          <button type="button" style="--c:#8e2f25" data-c="#8e2f25" aria-label="Madder red yarn"></button>
+          <button type="button" style="--c:#24497a" data-c="#24497a" aria-label="Indigo yarn"></button>
+          <button type="button" style="--c:#4f6b34" data-c="#4f6b34" aria-label="Moss yarn"></button>
+        </div>
+      </div><span class="hint">hover, pick a dye</span></div>
+      <div class="meta">
+        <b>The typeface knitted into an object</b>
+        <span>The specimen renders the font in yarn, tying an abstract family to something you can almost touch.</span>
+        <span class="steal">Fill text with a 4px V-stitch SVG pattern and draw its outline with stroke-dashoffset over 7s.</span>
+        <div class="row"><a class="src" href="https://blog.readymag.com/how-foundries-and-creatives-showcase-their-typefaces/" target="_blank" rel="noopener noreferrer">Readymag: foundry sites</a><span class="tag">material</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-pair" data-tags="font pairing playground live preview type your own foundry">
+      <div class="stage"><div class="pg">
+        <div class="ctl">
+          <input type="text" value="Slow mornings" maxlength="28" aria-label="Your headline">
+          <div>
+            <button type="button" aria-pressed="true" data-h="ui-serif,Georgia,serif" data-p="system-ui,sans-serif">Old Harbour + Plain</button>
+            <button type="button" aria-pressed="false" data-h="Impact,'Arial Narrow',sans-serif" data-p="ui-serif,Georgia,serif">Stack + Old Harbour</button>
+            <button type="button" aria-pressed="false" data-h="ui-monospace,Consolas,monospace" data-p="system-ui,sans-serif">Ticket Mono + Plain</button>
+          </div>
+        </div>
+        <div class="out" style="--h:ui-serif,Georgia,serif;--p:system-ui,sans-serif"><h3>Slow mornings</h3><p>Coffee goes cold while the proofs dry on the sill. We check every comma twice, then once more after lunch, and send nothing before it reads well aloud.</p></div>
+      </div><span class="hint">type, click</span></div>
+      <div class="meta">
+        <b>Pairing desk on the foundry page</b>
+        <span>Curated two-font combinations that you fill with your own words, so the choice is judged in context.</span>
+        <span class="steal">Split 50/50: controls on the brand colour, live sheet on cream; presets swap two custom properties, --h and --p.</span>
+        <div class="row"><a class="src" href="https://typography-daily.com/blog/2026/03/23/playtime-approved-blazetypes-new-site-lets-the-fonts-do-the-talking/" target="_blank" rel="noopener noreferrer">Typography Daily: BlazeType</a><span class="tag">foundry</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-echo" data-tags="echo trail letters ghost hover headline three column">
+      <div class="stage" tabindex="0" aria-label="Echoing headline, move the pointer"><div class="pg serif">
+        <div class="abs stk idle"><span style="--k:4;--o:.12">after<br>hours</span><span style="--k:3;--o:.2">after<br>hours</span><span style="--k:2;--o:.32">after<br>hours</span><span style="--k:1;--o:.5">after<br>hours</span><span style="--k:0;--o:1">after<br>hours</span></div>
+        <div class="abs cols"><span class="mono">Sound &amp; image, Lisbon</span><span><i>Selected scores for short films</i></span><span class="mono">Sound off / on</span></div>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta">
+        <b>Headline that leaves its past positions</b>
+        <span>Letters keep a brief echo of where they were, turning a quiet three-column page into something musical.</span>
+        <span class="steal">Four copies at .5 to .12 opacity, each following the pointer with .11s more lag than the last.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/10/20/maria-vasilyeva-portfolio/" target="_blank" rel="noopener noreferrer">Codrops: Maria Vasilyeva</a><span class="tag">kinetic type</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ GROUP 5 ============ -->
+<section class="group">
+  <h2>Grids and seams on show <small>4</small></h2><p>Construction lines, rulers, slices and wipes left visible as decoration.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-cross" data-tags="swiss grid guides cross orange reveal construction lines">
+      <div class="stage"><div class="pg">
+        <div class="ln h" style="top:10cqw"></div><div class="ln h" style="top:31cqw"></div><div class="ln h" style="top:44cqw"></div>
+        <div class="ln v" style="left:9cqw"></div><div class="ln v" style="left:50cqw"></div><div class="ln v" style="left:91cqw"></div>
+        <h3>Order, then<br>one surprise.</h3>
+        <button type="button" class="plus" aria-pressed="false" aria-label="Show grid guides">+</button>
+        <div class="abs info mono"><span>Theo Brandt</span><span>Design and code</span><span class="clk">00:00</span><span>Open for work</span></div>
+      </div><span class="hint">click the cross</span></div>
+      <div class="meta">
+        <b>A cross that summons the grid</b>
+        <span>Swiss layout in orange, white and black, where clicking the central mark draws the rules that frame the title.</span>
+        <span class="steal">Lines scale from 0 and fade over .5s; keep a live local time and availability note in the footer row.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/03/05/inside-corentin-bernadous-portfolio-swiss-inspired-layouts-webgl-geometry-and-thoughtful-motion/" target="_blank" rel="noopener noreferrer">Codrops: Corentin Bernadou</a><span class="tag">swiss</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-ruler" data-tags="ruler markers figma grid toggle nav mask sliding tool portfolio">
+      <div class="stage"><div class="pg">
+        <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="msk"></div>
+        <div class="nv mono"><button type="button">Work</button><button type="button">About</button><button type="button">Lab</button><button type="button">Say hi</button></div>
+        <h3>Measure twice.<br>Ship once.</h3>
+        <button type="button" class="g mono" aria-pressed="false">12 columns</button>
+      </div><span class="hint">click to drop rulers</span></div>
+      <div class="meta">
+        <b>The page behaves like a design file</b>
+        <span>Visitors can pin ruler guides anywhere and switch the layout grid on, while one shared block slides between nav links.</span>
+        <span class="steal">Nav mask .45s ease-out-quint with mix-blend-mode difference; a button does what Option+G does on the original.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/03/05/inside-corentin-bernadous-portfolio-swiss-inspired-layouts-webgl-geometry-and-thoughtful-motion/" target="_blank" rel="noopener noreferrer">Codrops: Corentin Bernadou</a><span class="tag">swiss</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-bands" data-tags="title slices five bands wipe transition reveal">
+      <div class="stage"><div class="pg">
+        <div class="abs top mono">Project 07</div>
+        <div class="t cond" aria-label="Undertow"></div>
+        <button type="button" class="lbl mono">focus to align</button>
+      </div><span class="hint">hover to lock</span></div>
+      <div class="meta">
+        <b>Title assembled from five bands</b>
+        <span>Project names arrive as horizontal slices that slide in from alternating sides and line up into one word.</span>
+        <span class="steal">Five copies clipped to 20% each, offsets of plus or minus 30cqw, 80ms apart.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/" target="_blank" rel="noopener noreferrer">Codrops: Goodgrowth</a><span class="tag">transition</span></div>
+      </div>
+    </article>
+
+    <article class="card" id="c-wipe" data-tags="page transition clip-path polygon wipe dock magazine spreads">
+      <div class="stage"><div class="pg serif">
+        <div class="sheetx cur" style="--bg:#efe7d8;--fg:#1d1a16"><div class="mono" style="font-size:1.8cqw">Home</div><h3>Presence<br>comes first</h3><p>A portrait, a name and room to breathe. Everything else can wait for the second page.</p></div>
+        <div class="sheetx" style="--bg:#233a2f;--fg:#eaf2e3"><div class="mono" style="font-size:1.8cqw">Projects</div><h3>Nine rooms,<br>one key</h3><p>Case notes on hotels, libraries and a very small cinema.</p></div>
+        <div class="sheetx" style="--bg:#c8412b;--fg:#fff6e8"><div class="mono" style="font-size:1.8cqw">Insights</div><h3>Notes, set<br>as spreads</h3><p>Longer thoughts laid out like magazine pages.</p></div>
+        <div class="abs dock mono"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Projects</button><button type="button" aria-pressed="false">Insights</button></div>
+      </div><span class="hint">click the dock</span></div>
+      <div class="meta">
+        <b>Slanted two-stage page wipe</b>
+        <span>A floating dock replaces the navbar, and each new page cuts in as a tilted sliver before sweeping up.</span>
+        <span class="steal">clip-path through three polygons: first leg 0.22s, second 0.76s, about 0.98s in all.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/04/07/r-k-26-the-thinking-and-code-behind-a-portfolio-led-by-presence/" target="_blank" rel="noopener noreferrer">Codrops: R—K '26</a><span class="tag">transition</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script>
+(function () {
+  var $ = function (id, sel) { return document.getElementById(id).querySelector(sel); };
+  var $$ = function (id, sel) { return [].slice.call(document.getElementById(id).querySelectorAll(sel)); };
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function press(list, on) { list.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
+  function rel(e, el) {
+    var r = el.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+  }
+
+  /* 1 masthead issue colours */
+  $$('c-masthead', '.tabs button').forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      press(all, b);
+      $('c-masthead', '.pg').style.setProperty('--block', b.dataset.b);
+    });
+  });
+
+  /* 2 flatplan zoom */
+  (function () {
+    var sheet = $('c-spread', '.sheet');
+    var names = ['Tides', 'Bakers', 'Night bus', 'Quarry', 'Gardens', 'Radio', 'Ferns', 'Letters'];
+    var arts = ['linear-gradient(150deg,#e4572e,#f3a712)', 'radial-gradient(circle at 50% 70%,#f4d35e 30%,#8a5a44 31%)',
+      'linear-gradient(#1b2a5e 60%,#f0c04a 60% 66%,#1b2a5e 66%)', 'repeating-linear-gradient(160deg,#8b8f8c 0 1.5cqw,#5d615f 1.5cqw 3cqw)',
+      'conic-gradient(from 90deg at 50% 100%,#2f7d5b,#b7e4c7,#2f7d5b)', 'repeating-radial-gradient(circle,#c8412b 0 .8cqw,#f1e4cf .8cqw 1.8cqw)',
+      'linear-gradient(60deg,#264027,#6c9a5b)', 'linear-gradient(#cfd6ff 50%,#ff9ccb 50%)'];
+    var open = -1;
+    names.forEach(function (n, i) {
+      var b = document.createElement('button');
+      var x = 4 + (i % 4) * 23.7, y = 3 + Math.floor(i / 4) * 27.5;
+      b.type = 'button'; b.className = 'leaf';
+      b.style.left = x + 'cqw'; b.style.top = y + 'cqw';
+      b.style.setProperty('--art', arts[i]);
+      b.innerHTML = '<i></i><b>' + n + '</b><em></em>';
+      b.addEventListener('click', function () {
+        if (open === i) { open = -1; sheet.style.transform = ''; return; }
+        open = i;
+        var s = 2.2;
+        sheet.style.transform = 'translate(' + (50 - (x + 10.5) * s) + 'cqw,' + (31.25 - (y + 13) * s) + 'cqw) scale(' + s + ')';
+      });
+      sheet.appendChild(b);
+    });
+  })();
+
+  /* 3 torn paper parallax */
+  (function () {
+    var st = $('c-torn', '.stage'), pg = $('c-torn', '.pg');
+    st.addEventListener('pointermove', function (e) {
+      var p = rel(e, st);
+      pg.style.setProperty('--mx', ((p.x / p.w - .5) * 2).toFixed(3));
+      pg.style.setProperty('--my', ((p.y / p.h - .5) * 2).toFixed(3));
+    });
+    st.addEventListener('pointerleave', function () { pg.style.setProperty('--mx', 0); pg.style.setProperty('--my', 0); });
+  })();
+
+  /* 4 soft-mask lookbook */
+  (function () {
+    var st = $('c-mask', '.stage'), sharp = $('c-mask', '.sharp');
+    var art = document.getElementById('mk-art').cloneNode(true);
+    art.removeAttribute('id');
+    $('c-mask', '.blurred').appendChild(art);
+    st.addEventListener('pointermove', function (e) {
+      var p = rel(e, st);
+      sharp.classList.remove('idle');
+      sharp.style.setProperty('--x', p.x + 'px');
+      sharp.style.setProperty('--y', p.y + 'px');
+    });
+    st.addEventListener('pointerleave', function () {
+      sharp.classList.add('idle');
+      sharp.style.removeProperty('--x'); sharp.style.removeProperty('--y');
+    });
+  })();
+
+  /* 5 archive layers */
+  $('c-layers', '.next').addEventListener('click', function () {
+    var c = document.getElementById('c-layers');
+    c.dataset.l = (Number(c.dataset.l) + 1) % 3;
+  });
+
+  /* 6 slab rows */
+  $$('c-rows', '.row-b').forEach(function (b, i, all) {
+    b.addEventListener('click', function () { press(all, b.getAttribute('aria-pressed') === 'true' ? null : b); });
+  });
+
+  /* 7 spreadsheet */
+  (function () {
+    var rows = [['A. Okafor', 'Chair, bent ash', 'R2'], ['M. Lindqvist', 'Rain map', 'R5'], ['J. Sato', 'Quiet alarm', 'R1'],
+      ['P. Duarte', 'Wool armour', 'R4'], ['E. Novak', 'Soap type', 'R3'], ['K. Haile', 'Folding stage', 'R2']];
+    var bd = $('c-sheet', '.bd'), ref = $('c-sheet', '.ref'), val = $('c-sheet', '.val'), dir = 1, last = -1;
+    function draw() {
+      bd.innerHTML = rows.map(function (r, i) {
+        return '<div class="gr"><span class="rn">' + (i + 2) + '</span>' + r.map(function (v, j) {
+          return '<button type="button" class="cell" data-r="' + 'BCD'[j] + (i + 2) + '">' + v + '</button>';
+        }).join('') + '<span></span></div>';
+      }).join('');
+    }
+    function show(e) {
+      var c = e.target.closest('.cell');
+      if (c) { ref.textContent = c.dataset.r; val.textContent = c.textContent; }
+    }
+    bd.addEventListener('pointerover', show);
+    bd.addEventListener('focusin', show);
+    $$('c-sheet', '.hd button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = Number(b.dataset.s);
+        dir = k === last ? -dir : 1; last = k;
+        rows.sort(function (a, z) { return a[k].localeCompare(z[k]) * dir; });
+        ref.textContent = 'BCD'[k] + '1';
+        val.textContent = '=SORT(B2:D7,' + (k + 1) + ',' + (dir > 0 ? 'A-Z' : 'Z-A') + ')';
+        draw();
+      });
+    });
+    draw();
+  })();
+
+  /* 8 facet links */
+  (function () {
+    var card = document.getElementById('c-facet');
+    $$('c-facet', 'li button').forEach(function (b) {
+      ['pointerenter', 'focus', 'click'].forEach(function (ev) {
+        b.addEventListener(ev, function () { card.dataset.f = b.dataset.f; });
+      });
+    });
+  })();
+
+  /* 9 sticker canvas */
+  (function () {
+    var pg = $('c-canvas', '.pg'), area = $('c-canvas', '.area'), n = 0;
+    var kit = [['chair', '#ff5a36', '#111', 20, 11], ['✱', '#ffd400', '#111', 11, 11], ['type', '#2b4bff', '#fff', 18, 9],
+      ['lamp', '#b9ff3b', '#111', 14, 16], ['zine', '#ff9ccb', '#111', 13, 17], ['→', '#fff', '#111', 16, 8]];
+    function add(x, y, k) {
+      var el = document.createElement('div'), d = kit[k % kit.length];
+      el.className = 'it'; el.textContent = d[0];
+      el.style.cssText = '--bg:' + d[1] + ';--fg:' + d[2] + ';--w:' + d[3] + 'cqw;--h:' + d[4] + 'cqw;--r:' + ((Math.random() * 16) - 8).toFixed(1) + 'deg;left:' + x + '%;top:' + y + '%';
+      pg.insertBefore(el, pg.querySelector('.title'));
+      var all = pg.querySelectorAll('.it');
+      if (all.length > 24) all[0].remove();
+      var sx, sy, ox, oy, on = false;
+      el.addEventListener('pointerdown', function (e) {
+        on = true; el.setPointerCapture(e.pointerId);
+        sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!on) return;
+        el.style.left = (ox + e.clientX - sx) / pg.clientWidth * 100 + '%';
+        el.style.top = (oy + e.clientY - sy) / pg.clientHeight * 100 + '%';
+      });
+      el.addEventListener('pointerup', function () { on = false; });
+      el.addEventListener('pointercancel', function () { on = false; });
+    }
+    function seed() { add(8, 24, 0); add(42, 48, 1); add(64, 26, 2); n = 3; }
+    area.addEventListener('click', function (e) {
+      var p = rel(e, pg);
+      add(p.x / p.w * 100 - 6, p.y / p.h * 100 - 8, n++);
+    });
+    $('c-canvas', '.clear').addEventListener('click', function () {
+      $$('c-canvas', '.it').forEach(function (el) { el.remove(); });
+      n = 0;
+    });
+    seed();
+  })();
+
+  /* 10 stacks to list */
+  $('c-stacks', '.sw2').addEventListener('click', function () {
+    var on = document.getElementById('c-stacks').classList.toggle('list');
+    this.setAttribute('aria-pressed', on);
+    this.textContent = on ? 'Mess it up' : 'Tidy up';
+  });
+
+  /* 11 dial */
+  (function () {
+    var data = [['Harbour House', 'linear-gradient(170deg,#c9b79c 45%,#40606b 45%)'],
+      ['Quiet Clinic', 'radial-gradient(circle at 70% 30%,#f2d7a1 18%,#7d8f7a 19%)'],
+      ['Brick Choir', 'repeating-linear-gradient(0deg,#9c4a34 0 2.4cqw,#d9b99b 2.4cqw 2.9cqw)'],
+      ['North Orchard', 'conic-gradient(from 200deg at 60% 80%,#2e4a2f,#c2cf8a,#2e4a2f)']];
+    var i = 0, turns = 0, st = $('c-dial', '.stage'), sy = null;
+    function go(d) {
+      turns += d; i = (i + d + data.length) % data.length;
+      $('c-dial', '.wheel').style.setProperty('--a', (turns * -30) + 'deg');
+      $('c-dial', '.num').textContent = '0' + (i + 1) + ' / 04';
+      $('c-dial', 'h3').textContent = data[i][0];
+      $('c-dial', '.art').style.setProperty('--art', data[i][1]);
+    }
+    $$('c-dial', '.ar').forEach(function (b) { b.addEventListener('click', function () { go(Number(b.dataset.d)); }); });
+    st.addEventListener('pointerdown', function (e) { sy = e.clientY; });
+    st.addEventListener('pointerup', function (e) {
+      if (sy !== null && Math.abs(e.clientY - sy) > 30) go(e.clientY < sy ? 1 : -1);
+      sy = null;
+    });
+    go(0);
+  })();
+
+  /* 12 rosette petals */
+  $$('c-rosette', '.pet').forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      press(all, on ? b : null);
+      $$('c-rosette', '.leafx').forEach(function (l, j) { l.classList.toggle('on', on && j === i); });
+    });
+  });
+
+  /* 13 ripple rows and warping logo */
+  (function () {
+    $$('c-ripple', '.rw').forEach(function (r) {
+      r.addEventListener('pointerenter', function (e) {
+        var p = rel(e, r);
+        r.style.setProperty('--x', p.x + 'px'); r.style.setProperty('--y', p.y + 'px');
+      });
+    });
+    var st = $('c-ripple', '.stage'), ls = $$('c-ripple', '.logo span');
+    st.addEventListener('pointermove', function (e) {
+      if (still) return;
+      ls.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        var d = Math.abs(e.clientX - (r.left + r.width / 2));
+        s.style.setProperty('--s', (1 + Math.max(0, 1 - d / 80) * .45).toFixed(2));
+      });
+    });
+    st.addEventListener('pointerleave', function () { ls.forEach(function (s) { s.style.removeProperty('--s'); }); });
+  })();
+
+  /* 14 endless canvas */
+  (function () {
+    var pg = $('c-endless', '.pg'), world = $('c-endless', '.world');
+    var W = 120, H = 80, ox = -8, oy = -6, drag = null;
+    var tiles = [[2, 3, 26, 34, 'linear-gradient(150deg,#ff5a36,#7b1fa2)', 'ripple study'],
+      [34, 8, 34, 22, 'repeating-linear-gradient(90deg,#e8e2d0 0 1cqw,#101114 1cqw 2cqw)', 'bar code'],
+      [74, 2, 22, 28, 'radial-gradient(circle,#b9ff3b,#0b5d3b 70%)', 'glow'],
+      [99, 18, 18, 24, '#2b4bff', 'flat blue'],
+      [6, 43, 34, 30, 'conic-gradient(#ffd400,#ff9ccb,#3ad6ff,#ffd400)', 'wheel'],
+      [46, 36, 24, 36, 'linear-gradient(#cfd6ff,#14123a)', 'dusk'],
+      [77, 48, 36, 28, 'repeating-radial-gradient(circle at 30% 40%,#c8412b 0 1cqw,#f1e4cf 1cqw 2.4cqw)', 'rings']];
+    for (var cx = -1; cx <= 1; cx++) for (var cy = -1; cy <= 1; cy++) tiles.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'tl'; d.textContent = t[5];
+      d.style.cssText = 'left:' + (t[0] + cx * W) + 'cqw;top:' + (t[1] + cy * H) + 'cqw;width:' + t[2] + 'cqw;height:' + t[3] + 'cqw;--art:' + t[4];
+      world.appendChild(d);
+    });
+    function paint() {
+      ox = ((ox % W) - W) % W; oy = ((oy % H) - H) % H;
+      world.style.transform = 'translate(' + ox + 'cqw,' + oy + 'cqw)';
+    }
+    pg.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; pg.setPointerCapture(e.pointerId); });
+    pg.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var u = pg.clientWidth / 100;
+      ox += (e.clientX - drag[0]) / u; oy += (e.clientY - drag[1]) / u;
+      drag = [e.clientX, e.clientY]; paint();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { pg.addEventListener(ev, function () { drag = null; }); });
+    pg.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
+      if (k) { e.preventDefault(); ox += k[0]; oy += k[1]; paint(); }
+    });
+    paint();
+  })();
+
+  /* 15 arc carousel */
+  (function () {
+    var box = $('c-arc', '.slides'), card = document.getElementById('c-arc'), name = $('c-arc', '.nm');
+    var data = [['Salt flats', 'linear-gradient(#d9cdb8 55%,#8f7a66 55%)'], ['Night swim', 'radial-gradient(circle at 50% 30%,#7fd0d6,#0d2b45 60%)'],
+      ['Orange room', 'linear-gradient(115deg,#f08a3c 50%,#7a2e18 50%)'], ['Pine fog', 'linear-gradient(#c6d1cc,#2f4a40)'],
+      ['Violet hour', 'linear-gradient(200deg,#f4b4c4,#4b2e83)'], ['Red kite', 'radial-gradient(circle at 65% 35%,#d9361f 16%,#d8d3c8 17%)'],
+      ['Tiles', 'repeating-conic-gradient(#35607a 0 25%,#d6e2e6 0 50%) 0 0/6cqw 6cqw']];
+    var N = data.length, cur = 0, els = [];
+    data.forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'sl'; el.style.setProperty('--art', d[1]); box.appendChild(el); els.push(el);
+    });
+    function paint() {
+      els.forEach(function (el, i) {
+        var o = ((i - cur) % N + N) % N; if (o > N / 2) o -= N;
+        var a = o * 28 * Math.PI / 180, c = Math.cos(a);
+        el.style.setProperty('--tx', (Math.sin(a) * 46).toFixed(1) + 'cqw');
+        el.style.setProperty('--ty', ((1 - c) * 17).toFixed(1) + 'cqw');
+        el.style.setProperty('--tr', (o * 9) + 'deg');
+        el.style.setProperty('--sc', (.45 + c * c * c * .55).toFixed(2));
+        el.style.setProperty('--op', Math.abs(o) > 2 ? .12 : 1 - Math.abs(o) * .25);
+        el.style.setProperty('--z', 10 - Math.abs(o));
+        el.classList.toggle('cur', o === 0);
+      });
+      name.textContent = data[cur][0];
+    }
+    $$('c-arc', '.ctl button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = Number(b.dataset.a);
+        if (a === 0) card.classList.toggle('open');
+        else { card.classList.remove('open'); cur = (cur + a + N) % N; paint(); }
+        $('c-arc', '[data-a="0"]').textContent = card.classList.contains('open') ? 'Close' : 'Open';
+      });
+    });
+    paint();
+  })();
+
+  /* 16 glyph rings */
+  (function () {
+    var st = $('c-rings', '.stage'), pg = $('c-rings', '.pg');
+    var letters = 'tidemarksanshgbfqwyxzvcjpluo', cells = [], COLS = 13, ROWS = 7;
+    var cols = ['#d8261c', '#c22a35', '#a12c4d', '#7f2c64', '#5e2a70', '#43286f', '#2a2467', '#14205c'];
+    for (var i = 0; i < COLS * ROWS; i++) {
+      var s = document.createElement('span');
+      s.textContent = letters[(i * 5 + Math.floor(i / COLS)) % letters.length];
+      pg.appendChild(s); cells.push(s);
+    }
+    function paint(cx, cy) {
+      cells.forEach(function (s, i) {
+        var r = Math.min(7, Math.round(Math.hypot(i % COLS - cx, Math.floor(i / COLS) - cy)));
+        s.style.fontWeight = 900 - r * 100;
+        s.style.color = cols[r];
+        s.style.transform = 'scale(' + (1 + Math.max(0, 3 - r) * .09) + ')';
+      });
+    }
+    st.addEventListener('pointermove', function (e) {
+      var p = rel(e, pg);
+      paint(p.x / p.w * COLS - .5, p.y / p.h * ROWS - .5);
+    });
+    var k = 0;
+    st.addEventListener('keydown', function (e) {
+      if (e.key.indexOf('Arrow') === 0) { e.preventDefault(); k = (k + 1) % COLS; paint(k, 3); }
+    });
+    paint(4, 3);
+  })();
+
+  /* 17 fuzzy words */
+  (function () {
+    var box = $('c-fuzz', '.lines');
+    'Some work only shows itself if you stay with it'.split(' ').forEach(function (w) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'w'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', w);
+      b.innerHTML = '<span class="soft" aria-hidden="true">' + w + '</span><span class="crisp" aria-hidden="true">' + w + '</span>';
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+      box.appendChild(b);
+    });
+  })();
+
+  /* 18 wind */
+  $('c-wind', 'input').addEventListener('input', function () {
+    $('c-wind', '.pg').style.setProperty('--wind', this.value);
+    $('c-wind', '.rd').textContent = 'wind ' + this.value + ' m/s';
+  });
+
+  /* 19 yarn dye */
+  $$('c-knit', '.dye button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pg = $('c-knit', '.pg');
+      pg.style.setProperty('--yarn', b.dataset.c);
+      $('c-knit', '.yarn').style.stroke = b.dataset.c;
+    });
+  });
+
+  /* 20 pairing desk */
+  (function () {
+    var out = $('c-pair', '.out'), h = $('c-pair', '.out h3');
+    $('c-pair', 'input').addEventListener('input', function () { h.textContent = this.value || 'Say something'; });
+    $$('c-pair', '.ctl button').forEach(function (b, i, all) {
+      b.addEventListener('click', function () {
+        press(all, b);
+        out.style.setProperty('--h', b.dataset.h);
+        out.style.setProperty('--p', b.dataset.p);
+      });
+    });
+  })();
+
+  /* 21 echo headline */
+  (function () {
+    var st = $('c-echo', '.stage'), stk = $('c-echo', '.stk');
+    st.addEventListener('pointermove', function (e) {
+      if (still) return;
+      var p = rel(e, st);
+      stk.classList.remove('idle');
+      stk.style.setProperty('--dx', ((p.x / p.w - .4) * 5).toFixed(2));
+      stk.style.setProperty('--dy', ((p.y / p.h - .5) * 4).toFixed(2));
+    });
+    st.addEventListener('pointerleave', function () {
+      stk.classList.add('idle');
+      stk.style.setProperty('--dx', 0); stk.style.setProperty('--dy', 0);
+    });
+  })();
+
+  /* 22 grid cross and clock */
+  (function () {
+    var card = document.getElementById('c-cross'), clk = $('c-cross', '.clk');
+    $('c-cross', '.plus').addEventListener('click', function () {
+      this.setAttribute('aria-pressed', card.classList.toggle('on'));
+    });
+    function tick() {
+      var d = new Date();
+      clk.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' local';
+    }
+    tick(); setInterval(tick, 20000);
+  })();
+
+  /* 23 rulers and nav mask */
+  (function () {
+    var card = document.getElementById('c-ruler'), pg = $('c-ruler', '.pg');
+    $$('c-ruler', '.nv button').forEach(function (b, i) {
+      ['pointerenter', 'focus'].forEach(function (ev) {
+        b.addEventListener(ev, function () { pg.style.setProperty('--i', i); });
+      });
+    });
+    pg.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      var p = rel(e, pg), m = document.createElement('div');
+      m.className = 'mk mono'; m.style.left = p.x + 'px'; m.style.top = p.y + 'px';
+      m.innerHTML = '<b>' + Math.round(p.x / p.w * 1440) + ', ' + Math.round(p.y / p.h * 900) + '</b>';
+      pg.appendChild(m);
+      var all = pg.querySelectorAll('.mk');
+      if (all.length > 3) all[0].remove();
+    });
+    $('c-ruler', '.g').addEventListener('click', function () {
+      var on = card.classList.toggle('grid-on');
+      this.setAttribute('aria-pressed', on);
+      if (!on) $$('c-ruler', '.mk').forEach(function (m) { m.remove(); });
+    });
+  })();
+
+  /* 24 five bands */
+  (function () {
+    var t = $('c-bands', '.t');
+    for (var i = 0; i < 5; i++) {
+      var s = document.createElement('span');
+      s.textContent = 'UNDERTOW';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--i', i);
+      s.style.setProperty('--off', (i % 2 ? 30 : -30) + 'cqw');
+      t.appendChild(s);
+    }
+  })();
+
+  /* 25 polygon wipe */
+  (function () {
+    var sheets = $$('c-wipe', '.sheetx'), btns = $$('c-wipe', '.dock button'), cur = 0;
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (i === cur) return;
+        press(btns, b);
+        sheets.forEach(function (s) { s.classList.remove('cur', 'old', 'go'); });
+        sheets[cur].classList.add('old');
+        void sheets[i].offsetWidth;
+        sheets[i].classList.add('cur', 'go');
+        cur = i;
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

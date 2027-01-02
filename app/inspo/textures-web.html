@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textures from around the web - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+/* shared card furniture, scoped to this page's cards */
+[id^="c-"] .tx{position:absolute;inset:0;overflow:hidden}
+[id^="c-"] .ctl{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;display:flex;gap:8px;align-items:center;padding:5px 9px;border-radius:8px;background:rgb(0 0 0/.62);color:#fff;font:500 10.5px/1 var(--mono);cursor:default}
+[id^="c-"] .ctl input{flex:1;min-width:0;accent-color:#ff6a4d;margin:0;height:16px}
+[id^="c-"] .ctl output{min-width:5ch;text-align:right}
+[id^="c-"] .demo{position:absolute;left:8cqw;top:8cqw;z-index:2;pointer-events:none;font:400 8.5cqw/1 var(--display)}
+</style>
+<style id="tx-css">
+/* One block per card, opened by an @id comment. Each block is also the click-to-copy text. */
+
+/*@c-litgrain*/
+#c-litgrain .tx{background:#2b3a8c}
+#c-litgrain .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:screen;opacity:var(--v);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeSpecularLighting surfaceScale='4' specularExponent='14' lighting-color='%23ffd9a8'%3E%3CfeDistantLight azimuth='45' elevation='38'/%3E%3C/feSpecularLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+/*@c-papertooth*/
+#c-papertooth .tx{background:#efe4cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='3'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+background-size:var(--v);background-blend-mode:multiply}
+
+/*@c-hatch*/
+#c-hatch .tx{background:#e9e2d0}
+#c-hatch .tx::before{content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(var(--v),#1b2340 0 1px,transparent 1px 5px),repeating-linear-gradient(calc(var(--v) + 72deg),#1b2340 0 1px,transparent 1px 7px);
+-webkit-mask:radial-gradient(90% 120% at 100% 100%,#000 20%,transparent 75%);mask:radial-gradient(90% 120% at 100% 100%,#000 20%,transparent 75%)}
+#c-hatch .tx::after{content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(calc(var(--v) - 40deg),#1b2340 0 1px,transparent 1px 8px);
+-webkit-mask:radial-gradient(60% 80% at 20% 25%,#000,transparent 80%);mask:radial-gradient(60% 80% at 20% 25%,#000,transparent 80%)}
+
+/*@c-stipple*/
+#c-stipple .tx{isolation:isolate}
+#c-stipple .tx::before{content:"";position:absolute;inset:0;filter:contrast(40) brightness(var(--v));
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#000 10%,#fff 90%)}
+#c-stipple .tx::after{content:"";position:absolute;inset:0;background:#e4572e;mix-blend-mode:screen}
+
+/*@c-exclusion*/
+#c-exclusion .tx{background:linear-gradient(120deg,#ff5f8f,#5b3df5 50%,#19d3b0)}
+#c-exclusion .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:exclusion;opacity:var(--v);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/*@c-fibre*/
+#c-fibre .tx{background:#c9a87c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .13 0 0 0 0 .05 3 0 0 0 -1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+background-size:var(--v) 400px}
+
+/*@c-flecks*/
+#c-flecks .tx{background:#e8ded3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .29 0 0 0 0 .2 30 0 0 0 -18.5'/%3E%3C/filter%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .19 0 0 0 0 .2 30 0 0 0 -19'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+background-size:var(--v)}
+
+/*@c-plus*/
+#c-plus .tx{background:#12343b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath fill='%23e1b382' d='M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z'/%3E%3C/svg%3E");
+background-size:var(--v)}
+
+/*@c-tenprint*/
+#c-tenprint .tx{background:#1a1a2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath stroke='%23f5f0e1' stroke-width='3' stroke-linecap='round' d='M0 0l20 20M40 0l-20 20M60 0l-20 20M60 0l20 20M20 20l-20 20M40 20l-20 20M40 20l20 20M60 20l20 20M0 40l20 20M40 40l-20 20M40 40l20 20M80 40l-20 20M20 60l-20 20M20 60l20 20M40 60l20 20M80 60l-20 20'/%3E%3C/svg%3E");
+background-size:var(--v)}
+
+/*@c-bauhaus*/
+#c-bauhaus .tx{background:#f1e9da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath fill='%23d7452b' d='M0 0h50A50 50 0 010 50z'/%3E%3Cpath fill='%231f4e9c' d='M100 0v50A50 50 0 0150 0z'/%3E%3Ccircle fill='%23161616' cx='25' cy='75' r='17'/%3E%3Cpath fill='%23eab02a' d='M50 100V50h50a50 50 0 01-50 50z'/%3E%3C/svg%3E");
+background-size:var(--v)}
+
+/*@c-ledger*/
+#c-ledger .tx{background-color:#f7f5ee;
+background-image:linear-gradient(#d0472f 2px,transparent 2px),linear-gradient(90deg,#d0472f 2px,transparent 2px),linear-gradient(#b9c4cf 1px,transparent 1px),linear-gradient(90deg,#b9c4cf 1px,transparent 1px);
+background-size:calc(var(--v) * 5) calc(var(--v) * 5),calc(var(--v) * 5) calc(var(--v) * 5),var(--v) var(--v),var(--v) var(--v)}
+
+/*@c-waves*/
+#c-waves .tx{background:linear-gradient(#0b1d3a,#123a63)}
+#c-waves .tx::before{content:"";position:absolute;inset:0;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' preserveAspectRatio='none'%3E%3Cpath fill='%231b6f8c' d='M0 120C100 70 200 170 300 120S500 70 600 120V300H0z'/%3E%3Cpath fill='%2323a6a0' d='M0 170C120 220 180 120 300 170S480 220 600 170V300H0z'/%3E%3Cpath fill='%237fd1ae' d='M0 230C90 190 210 270 300 230S510 190 600 230V300H0z'/%3E%3C/svg%3E") repeat-x bottom/var(--v) 100%}
+
+/*@c-lowpoly*/
+#c-lowpoly .tx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' stroke-width='.6'%3E%3Cpath fill='%23d9d2c5' stroke='%23d9d2c5' d='M0 0L70 0 45 52z'/%3E%3Cpath fill='%23c4bcae' stroke='%23c4bcae' d='M70 0H120L45 52z'/%3E%3Cpath fill='%23ebe6dc' stroke='%23ebe6dc' d='M120 0V66L45 52z'/%3E%3Cpath fill='%23b3aa9b' stroke='%23b3aa9b' d='M120 66L45 52 82 120H120z'/%3E%3Cpath fill='%23d0c9bb' stroke='%23d0c9bb' d='M45 52L82 120H0z'/%3E%3Cpath fill='%23e3ded3' stroke='%23e3ded3' d='M45 52L0 120V62z'/%3E%3Cpath fill='%23bbb3a4' stroke='%23bbb3a4' d='M0 0L45 52 0 62z'/%3E%3C/svg%3E");
+background-size:var(--v)}
+
+/*@c-scales*/
+#c-scales .tx{--s:var(--v);background-color:#0f3d3e;
+background-image:radial-gradient(circle at 50% 100%,#e2b659 0 8%,#0f3d3e 9% 24%,#2c7a6b 25% 38%,#0f3d3e 39% 54%,#e2b659 55% 58%,#0f3d3e 59% 69%,transparent 70%),radial-gradient(circle at 50% 100%,#e2b659 0 8%,#0f3d3e 9% 24%,#2c7a6b 25% 38%,#0f3d3e 39% 54%,#e2b659 55% 58%,#0f3d3e 59% 69%,transparent 70%);
+background-size:var(--s) var(--s);background-position:0 0,calc(var(--s) / 2) calc(var(--s) / 2)}
+
+/*@c-hounds*/
+#c-hounds .tx{background:repeating-conic-gradient(#21201e 0 25%,#ded6c6 0 50%) 0 0/var(--v) var(--v)}
+#c-hounds .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:difference;opacity:.85;
+background:repeating-linear-gradient(135deg,#000 0 calc(var(--v) / 11.31),#777 0 calc(var(--v) / 5.66));
+-webkit-mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) calc(var(--v) / 4) calc(var(--v) / 4)/var(--v) var(--v);mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) calc(var(--v) / 4) calc(var(--v) / 4)/var(--v) var(--v)}
+
+/*@c-panels*/
+#c-panels .tx{background:#08070d;perspective:600px}
+#c-panels .tx i{position:absolute;left:50%;top:14%;width:34%;height:72%;transform-origin:0 50%;mix-blend-mode:screen;
+background:linear-gradient(90deg,transparent,var(--c));border-right:1px solid #fff8;
+transform:rotateY(calc(var(--n) * 60deg)) skewY(var(--v))}
+#c-panels.inview .tx i{animation:panels 14s linear infinite}
+@keyframes panels{to{transform:rotateY(calc(var(--n) * 60deg + 360deg)) skewY(var(--v))}}
+
+/*@c-godrays*/
+#c-godrays .tx{background:#0d0a1f}
+#c-godrays .tx::before{content:"";position:absolute;inset:-60%;
+background:repeating-conic-gradient(from 0deg,#ffcf8a55 0 calc(var(--v) / 3),transparent 0 var(--v)),repeating-conic-gradient(from 7deg,#ff6b6b44 0 3deg,transparent 0 23deg);
+-webkit-mask:radial-gradient(closest-side,#000 5%,transparent 70%);mask:radial-gradient(closest-side,#000 5%,transparent 70%)}
+#c-godrays .tx::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff3d6 0,#ffb45466 9%,transparent 30%);mix-blend-mode:screen}
+#c-godrays.inview .tx::before{animation:godrays 40s linear infinite}
+@keyframes godrays{to{transform:rotate(1turn)}}
+
+/*@c-border*/
+#c-border .tx{background:#07070a;display:grid;place-items:center}
+#c-border .tx i{position:absolute;inset:16%;border-radius:22px;padding:4px;
+background:conic-gradient(#ff3d7f,#00000000 18%,#ffb02e 34%,#00000000 52%,#35d6ff 68%,#00000000 86%,#ff3d7f)}
+#c-border .tx i:first-child{filter:blur(var(--v))}
+#c-border .tx i::after{content:"";position:absolute;inset:4px;border-radius:18px;background:#07070a}
+#c-border.inview .tx i{animation:border 2.4s ease-in-out infinite alternate}
+@keyframes border{from{opacity:.55}to{opacity:1}}
+
+/*@c-metaballs*/
+/* SVG filter #f-goo: feGaussianBlur stdDeviation 9, then feColorMatrix alpha row 0 0 0 22 -10 */
+#c-metaballs .tx{background:#f4efe4}
+#c-metaballs .tx::before{content:"";position:absolute;inset:0;filter:url(#f-goo);
+background:radial-gradient(circle at calc(50% - var(--v)) 50%,#e8442a 0 17%,transparent 17.3%),radial-gradient(circle at calc(50% + var(--v)) 42%,#e8442a 0 12%,transparent 12.3%),radial-gradient(circle at 52% calc(50% + var(--v)),#e8442a 0 8%,transparent 8.3%),radial-gradient(circle at 44% calc(46% - var(--v)),#e8442a 0 6%,transparent 6.3%)}
+
+/*@c-warp*/
+/* SVG filter #f-warp: feTurbulence baseFrequency .007, numOctaves 2, then feDisplacementMap scale 110 */
+#c-warp .tx::before{content:"";position:absolute;inset:-70px;filter:url(#f-warp);
+background:repeating-linear-gradient(115deg,#1d1b4c 0 var(--v),#f2a65a 0 calc(var(--v) * 2),#d9455f 0 calc(var(--v) * 3))}
+
+/*@c-smoke*/
+/* SVG filter #f-smoke: feTurbulence baseFrequency .018, numOctaves 2, then feDisplacementMap scale 60 */
+#c-smoke .tx{background:#05060a}
+#c-smoke .tx::before{content:"";position:absolute;inset:-40px;filter:url(#f-smoke) blur(2px);
+background:radial-gradient(circle,transparent calc(var(--v) - 12%),#7c5cff 0,#d7f1ff var(--v),#2bd4c8 calc(var(--v) + 3%),transparent calc(var(--v) + 13%))}
+
+/*@c-orbit*/
+#c-orbit .tx{background:#101418}
+#c-orbit .tx::before,#c-orbit .tx::after{content:"";position:absolute;inset:-30px;
+background:radial-gradient(circle,#ffd166 0 3px,transparent 3.5px) 0 0/var(--v) var(--v)}
+#c-orbit .tx::after{background-image:radial-gradient(circle,#ef476f 0 2px,transparent 2.5px);background-position:calc(var(--v) / 2) calc(var(--v) / 2)}
+#c-orbit.inview .tx::before{animation:orbit 3s linear infinite}
+#c-orbit.inview .tx::after{animation:orbit 4.5s linear infinite reverse}
+@keyframes orbit{from{transform:rotate(0) translateX(7px) rotate(0)}to{transform:rotate(1turn) translateX(7px) rotate(-1turn)}}
+
+/*@c-neuro*/
+#c-neuro .tx{background:radial-gradient(circle at 40% 45%,#1b2a6b,#05040f 75%)}
+#c-neuro .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='e' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='.015' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .95 0 0 0 0 .9 -7 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23e)'/%3E%3C/svg%3E") 0 0/var(--v)}
+
+/*@c-bayer*/
+#c-bayer .tx{isolation:isolate}
+#c-bayer .tx::before{content:"";position:absolute;inset:0;filter:contrast(80);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cg opacity='.5'%3E%3Cpath fill='%23080808' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23888' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23282828' d='M2 2h1v1H2z'/%3E%3Cpath fill='%23a8a8a8' d='M0 2h1v1H0z'/%3E%3Cpath fill='%23484848' d='M1 1h1v1H1z'/%3E%3Cpath fill='%23c8c8c8' d='M3 1h1v1H3z'/%3E%3Cpath fill='%23686868' d='M3 3h1v1H3z'/%3E%3Cpath fill='%23e8e8e8' d='M1 3h1v1H1z'/%3E%3Cpath fill='%23b8b8b8' d='M1 0h1v1H1z'/%3E%3Cpath fill='%23383838' d='M3 0h1v1H3z'/%3E%3Cpath fill='%23989898' d='M3 2h1v1H3z'/%3E%3Cpath fill='%23181818' d='M1 2h1v1H1z'/%3E%3Cpath fill='%23f8f8f8' d='M0 1h1v1H0z'/%3E%3Cpath fill='%23787878' d='M2 1h1v1H2z'/%3E%3Cpath fill='%23d8d8d8' d='M2 3h1v1H2z'/%3E%3Cpath fill='%23585858' d='M0 3h1v1H0z'/%3E%3C/g%3E%3C/svg%3E") 0 0/var(--v) var(--v),radial-gradient(circle at 68% 40%,#fff,#000 68%)}
+#c-bayer .tx::after{content:"";position:absolute;inset:0;background:#2a1a6e;mix-blend-mode:screen}
+
+/*@c-crt*/
+#c-crt .tx{background:#031006;color:#5dff8f;font:11px/11px var(--mono);white-space:pre;letter-spacing:1px;text-shadow:0 0 6px #35ff7a}
+#c-crt .tx::after{content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(transparent 0 2px,rgb(0 0 0/var(--v)) 2px 4px),radial-gradient(120% 110% at 50% 50%,transparent 55%,#000c)}
+
+/*@c-retrogrid*/
+#c-retrogrid .tx{background:linear-gradient(#170a2e 0,#3b1152 48%,#0c0618 48%);perspective:200px}
+#c-retrogrid .tx i{position:absolute;left:-75%;right:-75%;top:48%;bottom:-40%;transform-origin:50% 0;transform:rotateX(62deg);overflow:hidden;
+-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+#c-retrogrid .tx i::before{content:"";position:absolute;inset:-100px 0 0;
+background:linear-gradient(#ff5fc4 1px,transparent 1px) 0 0/var(--v) var(--v),linear-gradient(90deg,#ff5fc4 1px,transparent 1px) 50% 0/var(--v) var(--v)}
+#c-retrogrid.inview .tx i::before{animation:retrogrid 1.4s linear infinite}
+@keyframes retrogrid{to{transform:translateY(var(--v))}}
+
+/*@c-flicker*/
+#c-flicker .tx{background:#0e1116}
+#c-flicker .tx::before,#c-flicker .tx::after{content:"";position:absolute;inset:0;
+background:conic-gradient(from 90deg at var(--v) var(--v),transparent 25%,#7dd3fc 0) 0 0/calc(var(--v) + 4px) calc(var(--v) + 4px)}
+#c-flicker .tx::before{opacity:.12}
+#c-flicker .tx::after{opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 18 0 0 0 -10'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 18 0 0 0 -10'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")}
+#c-flicker.inview .tx::after{animation:flicker 2.2s steps(6) infinite alternate}
+@keyframes flicker{from{opacity:.05}to{opacity:.6}}
+
+/*@c-dotfade*/
+#c-dotfade .tx{background:#fbfaf6;color:#15130f}
+#c-dotfade .tx::before{content:"";position:absolute;inset:0;
+background:radial-gradient(#15130f 1px,transparent 1.5px) 0 0/16px 16px;
+-webkit-mask:radial-gradient(ellipse at center,#000,transparent var(--v));mask:radial-gradient(ellipse at center,#000,transparent var(--v))}
+
+/*@c-spot*/
+/* set --mx / --my from pointermove */
+#c-spot .tx{background:#0b0b0f radial-gradient(#ffffff1c 1px,transparent 1.5px) 0 0/14px 14px}
+#c-spot .tx::before{content:"";position:absolute;inset:0;
+background:radial-gradient(#ffd27a 1.6px,transparent 2px) 0 0/14px 14px;
+-webkit-mask:radial-gradient(circle var(--v) at var(--mx,50%) var(--my,45%),#000,transparent);mask:radial-gradient(circle var(--v) at var(--mx,50%) var(--my,45%),#000,transparent)}
+#c-spot .tx::after{content:"";position:absolute;inset:0;background:radial-gradient(circle var(--v) at var(--mx,50%) var(--my,45%),#ffb34733,transparent)}
+
+/*@c-beams*/
+#c-beams .tx{background:#08090d}
+#c-beams .tx i{position:absolute;inset:-60%;transform:rotate(var(--v));
+background:repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 34px);
+}
+#c-beams .tx i::before,#c-beams .tx i::after{content:"";position:absolute;inset:0;
+background:linear-gradient(transparent 0,#38bdf8 60px,transparent 62px) 0 0/100% 330px;
+-webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 170px);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 170px)}
+#c-beams .tx i::after{background:linear-gradient(transparent 100px,#c084fc 200px,transparent 202px) 0 0/100% 440px;
+-webkit-mask-position:102px 0;mask-position:102px 0}
+#c-beams.inview .tx i::before{animation:beams-a 3s linear infinite}
+#c-beams.inview .tx i::after{animation:beams-b 4.4s linear infinite}
+@keyframes beams-a{from{background-position:0 0}to{background-position:0 330px}}
+@keyframes beams-b{from{background-position:0 0}to{background-position:0 440px}}
+
+/*@c-meteors*/
+#c-meteors .tx{background:linear-gradient(#0a0f24,#1c1440)}
+#c-meteors .tx i{position:absolute;left:var(--x);top:var(--y);width:1.5px;height:70px;transform:rotate(var(--v));
+background:linear-gradient(transparent,#fff)}
+#c-meteors .tx i::after{content:"";position:absolute;bottom:-2px;left:-1.5px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #8ab4ff}
+#c-meteors.inview .tx i{animation:meteor var(--t) linear var(--d) infinite backwards}
+@keyframes meteor{0%{transform:rotate(var(--v)) translateY(-260px);opacity:1}80%{opacity:1}100%{transform:rotate(var(--v)) translateY(420px);opacity:0}}
+
+/*@c-lamp*/
+#c-lamp .tx{background:#060b16}
+#c-lamp .tx::before{content:"";position:absolute;inset:0;
+background:conic-gradient(from 90deg at calc(50% - var(--v) / 2) 34%,#22d3eecc,transparent 70deg) 0 0/50% 100% no-repeat,conic-gradient(from 200deg at calc(50% + var(--v) / 2 - 0%) 34%,transparent,#22d3eecc 70deg,transparent 70.2deg) 100% 0/50% 100% no-repeat;
+-webkit-mask:radial-gradient(70% 60% at 50% 36%,#000 30%,transparent);mask:radial-gradient(70% 60% at 50% 36%,#000 30%,transparent)}
+#c-lamp .tx::after{content:"";position:absolute;left:calc(50% - var(--v) / 2);width:var(--v);top:34%;height:2px;background:#a5f3fc;box-shadow:0 0 18px 4px #22d3ee}
+
+/*@c-gutter*/
+#c-gutter .tx{background:#f6f3ec;color:#1b1915}
+#c-gutter .tx::before{content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(315deg,#1b191540 0 1px,transparent 0 50%) 0 0/var(--v) var(--v);
+-webkit-mask:linear-gradient(90deg,#000 11%,transparent 0 89%,#000 0);mask:linear-gradient(90deg,#000 11%,transparent 0 89%,#000 0)}
+#c-gutter .tx::after{content:"";position:absolute;left:11%;right:11%;top:0;bottom:0;border-inline:1px solid #1b191533;
+background:linear-gradient(transparent 0 66%,#1b191533 0 calc(66% + 1px),transparent 0)}
+
+/*@c-progblur*/
+#c-progblur .tx{background:repeating-linear-gradient(90deg,#ff7a45 0 18px,#ffe9c7 18px 30px,#2d5bff 30px 52px,#101020 52px 58px)}
+#c-progblur .tx i{position:absolute;left:0;right:0;bottom:0;height:70%;
+-webkit-backdrop-filter:blur(calc(var(--v) * var(--k)));backdrop-filter:blur(calc(var(--v) * var(--k)));
+-webkit-mask:linear-gradient(transparent var(--a),#000 var(--b));mask:linear-gradient(transparent var(--a),#000 var(--b))}
+
+/*@c-feather*/
+#c-feather .tx{background:repeating-conic-gradient(from 45deg,#1f7a5c 0 25%,#f4d35e 0 50%) 0 0/46px 46px}
+#c-feather .tx i{position:absolute;inset:8%;background:#ffffff14;
+-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+-webkit-mask:radial-gradient(closest-side,#000 calc(100% - var(--v)),transparent);mask:radial-gradient(closest-side,#000 calc(100% - var(--v)),transparent)}
+
+/*@c-glassedge*/
+#c-glassedge .tx{background:radial-gradient(circle at 20% 55%,#ff5d8f 0 16%,transparent 16.5%),radial-gradient(circle at 62% 68%,#ffd23f 0 22%,transparent 22.5%),radial-gradient(circle at 84% 30%,#3bceac 0 13%,transparent 13.5%),#23213d}
+#c-glassedge .tx i{position:absolute;left:0;right:0;top:0;height:56%;background:#ffffff1a;
+-webkit-backdrop-filter:blur(var(--v));backdrop-filter:blur(var(--v))}
+#c-glassedge .tx i + i{top:56%;height:7px;background:#ffffff26;border-top:1px solid #ffffff80;
+-webkit-backdrop-filter:blur(calc(var(--v) / 2)) brightness(1.5);backdrop-filter:blur(calc(var(--v) / 2)) brightness(1.5)}
+
+/*@c-lens*/
+/* SVG filter #f-lens: feTurbulence .012, numOctaves 2 + feDisplacementMap scale 40. Chromium only. */
+#c-lens .tx{background:repeating-linear-gradient(0deg,#111 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 22px),linear-gradient(120deg,#f7b267,#f25c54)}
+#c-lens .tx i{position:absolute;left:var(--v);top:16%;width:42%;aspect-ratio:1;border-radius:50%;
+box-shadow:inset 0 0 0 1px #fffa,inset 8px 10px 22px #fff6,0 14px 30px #0005;
+-webkit-backdrop-filter:blur(2px) brightness(1.15);backdrop-filter:url(#f-lens) brightness(1.15)}
+
+/*@c-aurora*/
+#c-aurora .tx{background:#04040a}
+#c-aurora .tx::before{content:"";position:absolute;inset:-20px;filter:blur(var(--v)) saturate(1.6) brightness(1.35);
+background-image:repeating-linear-gradient(100deg,#000 0 7%,transparent 10% 12%,#000 16%),repeating-linear-gradient(100deg,#3b82f6 10%,#a5b4fc 15%,#34d399 20%,#c4b5fd 25%,#22d3ee 30%);
+background-size:300% 100%,200% 100%;
+-webkit-mask:radial-gradient(120% 110% at 75% 0,#000 40%,transparent 90%);mask:radial-gradient(120% 110% at 75% 0,#000 40%,transparent 90%)}
+#c-aurora.inview .tx::before{animation:aurora 24s linear infinite alternate}
+@keyframes aurora{from{background-position:50% 50%,50% 50%}to{background-position:350% 50%,250% 50%}}
+
+/*@c-holo*/
+#c-holo .tx{background:linear-gradient(var(--v),#ff9ad5,#ffe29a 20%,#a8ffce 40%,#9ad8ff 60%,#cdb4ff 80%,#ff9ad5)}
+#c-holo .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:.55;
+background:repeating-linear-gradient(calc(var(--v) * -1),#000 0 6px,#777 9px,#000 12px 22px),conic-gradient(from var(--v),#000,#999,#000,#777,#000)}
+#c-holo .tx::after{content:"";position:absolute;inset:0;mix-blend-mode:overlay;
+background:conic-gradient(from calc(var(--v) * 2) at 65% 35%,#fff0,#fff,#fff0 25%,#fff0 50%,#fff,#fff0 75%)}
+
+/*@c-concrete*/
+#c-concrete .tx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .08 14 0 0 0 -8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.5'/%3E%3C/svg%3E") 0 0/var(--v),
+radial-gradient(60% 50% at 25% 30%,#b9b6ae,transparent),radial-gradient(55% 60% at 80% 75%,#77746e,transparent),#98958d}
+#c-concrete .tx::after{content:"W";position:absolute;inset:0;display:grid;place-items:center;font:700 84px/1 var(--display);color:transparent;
+background:linear-gradient(115deg,#7a5312 20%,#ffe9a6 45%,#b8861f 55%,#fff3c4 70%,#8a6118);-webkit-background-clip:text;background-clip:text}
+
+/*@c-linen*/
+#c-linen .tx{background-color:#23211f;
+background-image:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px var(--v)),repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px var(--v)),repeating-linear-gradient(90deg,#0007 0 1px,transparent 1px 7px,#fff1 7px 8px,transparent 8px 17px),repeating-linear-gradient(0deg,#0006 0 2px,transparent 2px 11px,#fff1 11px 12px,transparent 12px 23px)}
+
+/*@c-carbon*/
+#c-carbon .tx{--s:var(--v);background:radial-gradient(#0000 45%,#000b),
+linear-gradient(27deg,#242424 25%,transparent 0) 0 0,linear-gradient(207deg,#242424 25%,transparent 0) calc(var(--s) / 2) calc(var(--s) / 2),
+linear-gradient(27deg,#5a5a5a 25%,transparent 0) 0 calc(var(--s) / 16),linear-gradient(207deg,#5a5a5a 25%,transparent 0) calc(var(--s) / 2) calc(var(--s) * .62),
+linear-gradient(90deg,#2c2c2c 50%,transparent 0) 0 0,linear-gradient(#323232 25%,#2b2b2b 25% 50%,transparent 50% 75%,#404040 75%) #1f1f1f;
+background-size:100% 100%,var(--s) var(--s),var(--s) var(--s),var(--s) var(--s),var(--s) var(--s),var(--s) var(--s),var(--s) var(--s)}
+
+/*@c-denim*/
+#c-denim .tx{background:repeating-linear-gradient(62deg,#c9d8f433 0 1px,transparent 1px var(--v)),repeating-linear-gradient(90deg,#0b163033 0 2px,transparent 2px 5px),#2c4670}
+#c-denim .tx::before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#c-denim .tx::after{content:"";position:absolute;left:-2%;right:-2%;top:22%;height:14px;border-block:2px dashed #e0a447}
+
+/*@c-cmyk*/
+#c-cmyk .tx{background:#f3ecdc;isolation:isolate}
+#c-cmyk .tx i{position:absolute;inset:-50%;mix-blend-mode:multiply;
+background:radial-gradient(circle,var(--ink) 0 32%,transparent 36%) 0 0/var(--v) var(--v);transform:rotate(var(--r))}
+#c-cmyk .tx b{position:absolute;inset:0;display:block;mix-blend-mode:screen;
+background:radial-gradient(circle at 50% 46%,transparent 0 22%,#f3ecdc 52%)}
+
+/*@c-facets*/
+#c-facets .tx{background:#7f86d8}
+#c-facets .tx i{position:absolute;left:24%;top:9%;width:52%;height:82%;
+clip-path:polygon(50% 0,82% 22%,94% 66%,62% 100%,22% 88%,6% 48%,24% 16%);
+background:conic-gradient(from var(--v) at 46% 42%,#f5d9e6 0 52deg,#9b4d78 0 111deg,#e59ac0 0 166deg,#5e2a52 0 219deg,#c9719e 0 287deg,#fbeef3 0 318deg,#a85a86 0)}
+#c-facets .tx i::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;
+background:radial-gradient(#3a1140 34%,transparent 36%) 0 0/4px 4px;
+-webkit-mask:linear-gradient(135deg,transparent 30%,#000);mask:linear-gradient(135deg,transparent 30%,#000)}
+
+/*@end*/
+</style>
+<style>
+@media (prefers-reduced-motion:reduce){
+  [id^="c-"] .tx *,[id^="c-"] .tx::before,[id^="c-"] .tx::after,[id^="c-"] .tx *::before,[id^="c-"] .tx *::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="f-goo" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9"/>
+      <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/>
+    </filter>
+    <filter id="f-warp" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="f-smoke" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="8"/>
+      <feDisplacementMap in="SourceGraphic" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="f-lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<section class="intro"><span class="kicker">Textures · 45 ideas</span><h1>Textures from around the web</h1>
+<p>Surface and background techniques seen in current SVG generators, shader libraries, component kits and CSS articles, each rebuilt here in plain CSS and inline SVG. Drag the slider to change one value, then click the surface to copy the CSS with that value in it.</p></section>
+
+<section class="group">
+  <h2>Noise and grain recipes <small>7</small></h2><p>What happens after the turbulence: lighting it, thresholding it, stretching it, blending it.</p>
+  <div class="grid">
+    <article class="card" id="c-litgrain" data-tags="noise grain lighting specular svg filter sand">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="light" data-min="0.1" data-max="1" data-step="0.05" data-val="0.7"></div></div>
+      <div class="meta"><b>Lit noise (specular grain)</b><span>Noise used as a height map and lit from an angle, so the grain glints like sand. Use for: dark hero panels, premium cards.</span>
+        <span class="steal">feTurbulence .55, then feSpecularLighting surfaceScale 4, elevation 38, screened over #2B3A8C.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/nnnoise/" target="_blank" rel="noopener noreferrer">fffuel nnnoise</a><span class="tag">grain</span></div></div>
+    </article>
+    <article class="card" id="c-papertooth" data-tags="paper rough diffuse lighting cream svg">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="tile" data-min="500" data-max="1400" data-step="20" data-val="700" data-u="px"></div></div>
+      <div class="meta"><b>Diffuse-lit paper tooth</b><span>Soft hills from low-frequency noise under a distant light; no torn edge, only surface. Use for: editorial and reading backgrounds.</span>
+        <span class="steal">baseFrequency .04 to .05, feDiffuseLighting surfaceScale 2 to 3, azimuth 45, elevation 60, multiplied over cream.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2019/02/19/svg-filter-effects-creating-texture-with-feturbulence/" target="_blank" rel="noopener noreferrer">Codrops feTurbulence</a><span class="tag">paper</span></div></div>
+    </article>
+    <article class="card" id="c-hatch" data-tags="ink hatching crosshatch engraving illustration mask">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="angle" data-min="0" data-max="180" data-step="1" data-val="34" data-u="deg"></div></div>
+      <div class="meta"><b>Masked cross-hatching</b><span>Stripe families that build up where the shade is darker and thin out where it is light. Use for: illustrated and archival brands. Approximation: the source warps and breaks its strokes in a WebGPU shader.</span>
+        <span class="steal">Two 1px stripe sets 72deg apart at 5px and 7px, each faded by its own radial mask.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/12/03/procedural-organic-texture/" target="_blank" rel="noopener noreferrer">Codrops ink shader</a><span class="tag warn">approximation</span></div></div>
+    </article>
+    <article class="card" id="c-stipple" data-tags="stipple threshold noise gradient fade print contrast">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="cover" data-min="0.6" data-max="1.6" data-step="0.05" data-val="1"></div></div>
+      <div class="meta"><b>Noise-threshold stipple</b><span>A grey ramp mixed with noise, then crushed to two tones, so the fade breaks into dots instead of banding. Use for: two-colour posters, section transitions.</span>
+        <span class="steal">Half-opacity noise over a linear ramp, filter: contrast(40), then screen one ink colour on top.</span>
+        <div class="row"><a class="src" href="https://frontendmasters.com/blog/grainy-gradients/" target="_blank" rel="noopener noreferrer">Ana Tudor, grainy gradients</a><span class="tag">print</span></div></div>
+    </article>
+    <article class="card" id="c-exclusion" data-tags="exclusion blend mode iridescent speckle gradient noise">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="grain" data-min="0" data-max="1" data-step="0.05" data-val="0.65"></div></div>
+      <div class="meta"><b>Exclusion-blend colour static</b><span>Full-colour noise kept unfiltered and blended with exclusion, which inverts speckles into confetti hues. Use for: music, event and youth brands.</span>
+        <span class="steal">mix-blend-mode: exclusion at .65 opacity over a three-stop gradient.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/gggrain/" target="_blank" rel="noopener noreferrer">fffuel gggrain</a><span class="tag">blend</span></div></div>
+    </article>
+    <article class="card" id="c-fibre" data-tags="wood veneer fibre brushed anisotropic noise">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="stretch" data-min="200" data-max="1200" data-step="20" data-val="500" data-u="px"></div></div>
+      <div class="meta"><b>Stretched-frequency veneer</b><span>Two different base frequencies pull noise into long fibres that read as wood or brushed stock. Use for: craft, furniture, food.</span>
+        <span class="steal">baseFrequency ".006 .22", one colour matrix to tint and set alpha.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2019/02/19/svg-filter-effects-creating-texture-with-feturbulence/" target="_blank" rel="noopener noreferrer">Codrops feTurbulence</a><span class="tag">material</span></div></div>
+    </article>
+    <article class="card" id="c-flecks" data-tags="terrazzo speckle spots ceramic flecks organic">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="size" data-min="130" data-max="520" data-step="10" data-val="260" data-u="px"></div></div>
+      <div class="meta"><b>Thresholded terrazzo flecks</b><span>Two noise seeds cut hard into scattered chips of two colours. Use for: ceramics, interiors, packaging sites.</span>
+        <span class="steal">Alpha row "30 0 0 0 -18.5" turns smooth noise into crisp flecks; change the seed for a new layout.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/ssspot/" target="_blank" rel="noopener noreferrer">fffuel ssspot</a><span class="tag">ceramic</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Pattern generators <small>8</small></h2><p>Tiles and repeats in the spirit of the online generators, redrawn from scratch.</p>
+  <div class="grid">
+    <article class="card" id="c-plus" data-tags="svg tile icon repeat plus data uri">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="tile" data-min="18" data-max="90" data-val="40" data-u="px"></div></div>
+      <div class="meta"><b>One-path data-URI tile</b><span>A single small path as a self-contained repeating background with no image request. Use for: footers, pricing bands.</span>
+        <span class="steal">40px tile, #E1B382 glyph on #12343B; escape # as %23.</span>
+        <div class="row"><a class="src" href="https://heropatterns.com/" target="_blank" rel="noopener noreferrer">Hero Patterns</a><span class="tag">svg</span></div></div>
+    </article>
+    <article class="card" id="c-tenprint" data-tags="10 print maze generative diagonal retro computing">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="tile" data-min="40" data-max="200" data-step="4" data-val="80" data-u="px"></div></div>
+      <div class="meta"><b>Ten-print maze</b><span>Randomly leaning diagonals that join into a maze, a classic home-computer one-liner. Use for: developer tools.</span>
+        <span class="steal">A 4 by 4 hand-mixed tile of slashes, 3px round caps.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/ttten/" target="_blank" rel="noopener noreferrer">fffuel ttten</a><span class="tag">generative</span></div></div>
+    </article>
+    <article class="card" id="c-bauhaus" data-tags="bauhaus geometric quarter circles primary colours">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="tile" data-min="50" data-max="220" data-val="100" data-u="px"></div></div>
+      <div class="meta"><b>Bauhaus quadrant tile</b><span>Quarter circles and one dot in a four-cell repeat. Use for: culture, education, portfolio covers.</span>
+        <span class="steal">#D7452B, #1F4E9C, #EAB02A and near-black on warm white, 50px cells.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/qqquad/" target="_blank" rel="noopener noreferrer">fffuel qqquad</a><span class="tag">bauhaus</span></div></div>
+    </article>
+    <article class="card" id="c-ledger" data-tags="grid lines blueprint ledger accent every fifth">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="cell" data-min="8" data-max="32" data-val="16" data-u="px"></div></div>
+      <div class="meta"><b>Accent-every-fifth grid</b><span>A fine grid with a heavier coloured rule on every fifth line, which gives scale without more ink. Use for: data and finance heroes.</span>
+        <span class="steal">1px #B9C4CF cells, 2px #D0472F at five times the cell.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/ooorganize/" target="_blank" rel="noopener noreferrer">fffuel ooorganize</a><span class="tag">grid</span></div></div>
+    </article>
+    <article class="card" id="c-waves" data-tags="waves layered section divider svg ocean">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="length" data-min="160" data-max="900" data-step="10" data-val="460" data-u="px"></div></div>
+      <div class="meta"><b>Stacked wave floor</b><span>Layered curves, darkest at the back, that tile sideways and stretch to any height. Use for: section footers, travel and wellness.</span>
+        <span class="steal">Three paths in one SVG, repeat-x bottom, only the width of the tile varies.</span>
+        <div class="row"><a class="src" href="https://haikei.app/generators/" target="_blank" rel="noopener noreferrer">Haikei generators</a><span class="tag">svg</span></div></div>
+    </article>
+    <article class="card" id="c-lowpoly" data-tags="low poly triangles crumpled paper facets">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="facet" data-min="60" data-max="320" data-step="10" data-val="150" data-u="px"></div></div>
+      <div class="meta"><b>Low-poly crumple</b><span>Triangles in close neutral shades read as a creased sheet. Use for: quiet backgrounds behind product shots.</span>
+        <span class="steal">Seven triangles, shades within #B3AA9B to #EBE6DC; keep corners matching so it tiles.</span>
+        <div class="row"><a class="src" href="https://haikei.app/generators/" target="_blank" rel="noopener noreferrer">Haikei Low Poly Grid</a><span class="tag">paper</span></div></div>
+    </article>
+    <article class="card" id="c-scales" data-tags="scales deco fan seigaiha radial gradient">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="scale" data-min="30" data-max="130" data-step="2" data-val="66" data-u="px"></div></div>
+      <div class="meta"><b>Deco fan scales</b><span>Two offset layers of ringed radial gradients overlap into scales. Use for: hospitality, tea, cosmetics.</span>
+        <span class="steal">Same gradient twice, second offset by half the tile in both axes.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/ssscales/" target="_blank" rel="noopener noreferrer">fffuel ssscales</a><span class="tag">deco</span></div></div>
+    </article>
+    <article class="card" id="c-hounds" data-tags="houndstooth textile fashion conic gradient pattern">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="check" data-min="24" data-max="100" data-step="4" data-val="48" data-u="px"></div></div>
+      <div class="meta"><b>Toothed check in gradients</b><span>A checkerboard broken by masked diagonal slivers into a houndstooth-like weave. Use for: fashion and editorial. Approximation of a true houndstooth.</span>
+        <span class="steal">conic checker plus 135deg stripes, masked to offset cells, blended with difference.</span>
+        <div class="row"><a class="src" href="https://css-pattern.com/" target="_blank" rel="noopener noreferrer">css-pattern.com</a><span class="tag warn">approximation</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Shader looks in plain CSS <small>10</small></h2><p>The originals run on the GPU. These are stand-ins that keep the silhouette of each look.</p>
+  <div class="grid">
+    <article class="card" id="c-panels" data-tags="3d panels rotating translucent axis shader">
+      <div class="stage"><div class="tx"><i style="--n:0;--c:#ff6b35"></i><i style="--n:1;--c:#f7c548"></i><i style="--n:2;--c:#32e0c4"></i><i style="--n:3;--c:#3a86ff"></i><i style="--n:4;--c:#8338ec"></i><i style="--n:5;--c:#ff006e"></i></div><div class="ctl" data-v="--v" data-label="skew" data-min="-30" data-max="30" data-val="12" data-u="deg"></div></div>
+      <div class="meta"><b>Rotating colour panels</b><span>Translucent planes turning around one vertical axis, screened so overlaps glow. Use for: launch heroes. Approximation: the source blurs and fades panels with depth in WebGL.</span>
+        <span class="steal">Six planes 60deg apart, transform-origin on the axis, 14s per turn.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/color-panels" target="_blank" rel="noopener noreferrer">Paper color panels</a><span class="tag">3d</span></div></div>
+    </article>
+    <article class="card" id="c-godrays" data-tags="god rays sunburst light conic rotating">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="spacing" data-min="8" data-max="40" data-val="16" data-u="deg"></div></div>
+      <div class="meta"><b>Two-speed god rays</b><span>Uneven conic wedges from a hot centre, faded out radially. Use for: reveals, awards, offers. Approximation: no noise flicker along each ray.</span>
+        <span class="steal">Two repeating-conic sets at unrelated periods (16deg and 23deg) so they never look like a clock face.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/god-rays" target="_blank" rel="noopener noreferrer">Paper god rays</a><span class="tag">light</span></div></div>
+    </article>
+    <article class="card" id="c-border" data-tags="pulsing border glow conic ring ai prompt box">
+      <div class="stage"><div class="tx"><i></i><i></i></div><div class="ctl" data-v="--v" data-label="bloom" data-min="2" data-max="36" data-val="18" data-u="px"></div></div>
+      <div class="meta"><b>Breathing light contour</b><span>Colour spots around a rounded rectangle, one crisp copy over one blurred. Use for: prompt boxes, featured plans. Approximation: the spots do not travel or smoke.</span>
+        <span class="steal">Same conic ring twice, blur 18px on the back one, opacity .55 to 1 over 2.4s.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/pulsing-border" target="_blank" rel="noopener noreferrer">Paper pulsing border</a><span class="tag">glow</span></div></div>
+    </article>
+    <article class="card" id="c-metaballs" data-tags="metaballs goo blobs merge svg filter liquid">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="apart" data-min="6" data-max="34" data-val="17" data-u="%"></div></div>
+      <div class="meta"><b>Gooey metaballs</b><span>Circles that neck together as they approach, from blur followed by a steep alpha curve. Use for: playful brands, loaders, nav pills.</span>
+        <span class="steal">stdDeviation 9, alpha row "0 0 0 22 -10".</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/metaballs" target="_blank" rel="noopener noreferrer">Paper metaballs</a><span class="tag">liquid</span></div></div>
+    </article>
+    <article class="card" id="c-warp" data-tags="warp domain distortion marbled stripes displacement">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="stripe" data-min="8" data-max="56" data-val="26" data-u="px"></div></div>
+      <div class="meta"><b>Domain-warped stripes</b><span>Straight bands pushed around by slow noise into marbling. Use for: album art, creative studios. Approximation: static, the shader version flows.</span>
+        <span class="steal">feTurbulence .007 into feDisplacementMap scale 110; oversize the layer by 70px to hide edges.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/warp" target="_blank" rel="noopener noreferrer">Paper warp</a><span class="tag warn">approximation</span></div></div>
+    </article>
+    <article class="card" id="c-smoke" data-tags="smoke ring portal displacement glow dark">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="radius" data-min="24" data-max="58" data-val="42" data-u="%"></div></div>
+      <div class="meta"><b>Smoke ring portal</b><span>A soft annulus torn by fine noise, leaving a dark eye for a headline. Use for: AI and space-themed heroes. Approximation: does not drift.</span>
+        <span class="steal">Radial ring, then displacement .018 at scale 60 and 2px blur.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/smoke-ring" target="_blank" rel="noopener noreferrer">Paper smoke ring</a><span class="tag warn">approximation</span></div></div>
+    </article>
+    <article class="card" id="c-orbit" data-tags="dot orbit animated dots motion grid">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="pitch" data-min="24" data-max="64" data-val="36" data-u="px"></div></div>
+      <div class="meta"><b>Orbiting dot lattice</b><span>Two interleaved dot grids circling in opposite directions. Use for: ambient product backgrounds. Approximation: the shader gives each dot its own phase.</span>
+        <span class="steal">7px orbit radius, 3s clockwise against 4.5s counter-clockwise.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/dot-orbit" target="_blank" rel="noopener noreferrer">Paper dot orbit</a><span class="tag">motion</span></div></div>
+    </article>
+    <article class="card" id="c-neuro" data-tags="neuro noise filaments electric caustics web">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="scale" data-min="200" data-max="800" data-step="20" data-val="400" data-u="px"></div></div>
+      <div class="meta"><b>Filament noise web</b><span>Only the creases of turbulence noise are kept, giving glowing veins. Use for: biotech, neural and underwater themes. Approximation: still image.</span>
+        <span class="steal">type turbulence at .015, alpha row "-7 0 0 0 1" so dark creases light up.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/neuro-noise" target="_blank" rel="noopener noreferrer">Paper neuro noise</a><span class="tag">glow</span></div></div>
+    </article>
+    <article class="card" id="c-bayer" data-tags="dithering bayer ordered 1-bit pixel retro">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="matrix" data-min="4" data-max="24" data-step="4" data-val="8" data-u="px"></div></div>
+      <div class="meta"><b>True 4x4 ordered dither</b><span>A real Bayer matrix mixed with a gradient and thresholded, with no canvas. Use for: retro-tech heroes, image-free art.</span>
+        <span class="steal">Matrix at half opacity over the ramp, contrast(80), screen the ink. Cell sizes in multiples of 4px stay crisp.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2025/07/30/interactive-webgl-backgrounds-a-quick-guide-to-bayer-dithering/" target="_blank" rel="noopener noreferrer">Codrops Bayer guide</a><span class="tag">dither</span></div></div>
+    </article>
+    <article class="card" id="c-crt" data-tags="ascii crt terminal scanlines phosphor characters">
+      <div class="stage"><div class="tx" aria-hidden="true"></div><div class="ctl" data-v="--v" data-label="scan" data-min="0" data-max="0.9" data-step="0.05" data-val="0.55"></div></div>
+      <div class="meta"><b>ASCII field with CRT glass</b><span>Brightness mapped to a character ramp, under scanlines and a vignette. Use for: developer and security brands. Approximation: no screen curvature or channel split.</span>
+        <span class="steal">Ramp " .:-=+*#%@", 2px on 2px off scanlines, 6px phosphor glow. The copy holds the styles; fill the box with your own characters.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/01/04/efecto-building-real-time-ascii-and-dithering-effects-with-webgl-shaders/" target="_blank" rel="noopener noreferrer">Codrops Efecto</a><span class="tag">ascii</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Grids, dots and beams <small>8</small></h2><p>The component-library staples, each with one change worth keeping.</p>
+  <div class="grid">
+    <article class="card" id="c-retrogrid" data-tags="retro grid perspective synthwave horizon">
+      <div class="stage"><div class="tx"><i></i></div><div class="demo" style="color:#ffd9f2">Night mode</div><div class="ctl" data-v="--v" data-label="cell" data-min="20" data-max="90" data-val="48" data-u="px"></div></div>
+      <div class="meta"><b>Scrolling floor grid</b><span>A tilted line grid rolling toward the viewer and fading at the horizon. Use for: games, events, synthwave.</span>
+        <span class="steal">Tilt about 62deg; scroll exactly one cell per loop so it never jumps.</span>
+        <div class="row"><a class="src" href="https://magicui.design/docs/components/retro-grid" target="_blank" rel="noopener noreferrer">Magic UI Retro Grid</a><span class="tag">retro</span></div></div>
+    </article>
+    <article class="card" id="c-flicker" data-tags="flickering grid squares twinkle data">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="square" data-min="3" data-max="16" data-val="5" data-u="px"></div></div>
+      <div class="meta"><b>Flickering square field</b><span>Tiny squares, a few of which pulse. Use for: status, compute and analytics sections. Approximation: the library flickers each square randomly on a canvas.</span>
+        <span class="steal">4px squares on a few pixels of gap, a masked bright copy stepping opacity .05 to .6.</span>
+        <div class="row"><a class="src" href="https://magicui.design/docs/components/flickering-grid" target="_blank" rel="noopener noreferrer">Magic UI Flickering Grid</a><span class="tag">motion</span></div></div>
+    </article>
+    <article class="card" id="c-dotfade" data-tags="dot pattern mask fade light minimal">
+      <div class="stage"><div class="tx"></div><div class="demo">Less, but<br>dotted.</div><div class="ctl" data-v="--v" data-label="reach" data-min="35" data-max="120" data-val="72" data-u="%"></div></div>
+      <div class="meta"><b>Centre-weighted dot sheet</b><span>A dot grid that dissolves before reaching the edges, so it never needs a border. Use for: docs and SaaS heroes.</span>
+        <span class="steal">1px dots on 16px, mask radial-gradient(ellipse, black, transparent 72%).</span>
+        <div class="row"><a class="src" href="https://magicui.design/docs/components/dot-pattern" target="_blank" rel="noopener noreferrer">Magic UI Dot Pattern</a><span class="tag">minimal</span></div></div>
+    </article>
+    <article class="card" id="c-spot" data-tags="spotlight pointer cursor reveal dots">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="radius" data-min="40" data-max="220" data-val="110" data-u="px"></div></div>
+      <div class="meta"><b>Cursor-lit dot matrix</b><span>Move over it: only the dots near the pointer light up. Use for: dark feature grids.</span>
+        <span class="steal">Second dot layer masked by a circle at the pointer position held in --mx and --my.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/categories/backgrounds" target="_blank" rel="noopener noreferrer">Aceternity backgrounds</a><span class="tag">interactive</span></div></div>
+    </article>
+    <article class="card" id="c-beams" data-tags="beams lines travelling light rails">
+      <div class="stage"><div class="tx"><i></i></div><div class="ctl" data-v="--v" data-label="tilt" data-min="-60" data-max="60" data-val="28" data-u="deg"></div></div>
+      <div class="meta"><b>Light running on rails</b><span>Hairline tracks with short glints travelling along some of them. Use for: infrastructure and API pages. Approximation: straight rails, where the component uses curves.</span>
+        <span class="steal">Tracks every 34px, glints on every fifth, two periods of 3s and 4.4s.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/categories/backgrounds" target="_blank" rel="noopener noreferrer">Aceternity backgrounds</a><span class="tag">motion</span></div></div>
+    </article>
+    <article class="card" id="c-meteors" data-tags="meteors shooting stars night sky streaks">
+      <div class="stage"><div class="tx"><i style="--x:18%;--y:8%;--t:2.8s;--d:-.4s"></i><i style="--x:34%;--y:46%;--t:3.9s;--d:-2s"></i><i style="--x:52%;--y:22%;--t:2.3s;--d:-1.1s"></i><i style="--x:67%;--y:58%;--t:4.4s;--d:-3s"></i><i style="--x:81%;--y:4%;--t:3.1s;--d:-.2s"></i><i style="--x:95%;--y:34%;--t:3.6s;--d:-2.6s"></i></div><div class="ctl" data-v="--v" data-label="angle" data-min="0" data-max="60" data-val="34" data-u="deg"></div></div>
+      <div class="meta"><b>Meteor shower cards</b><span>A few gradient tails falling at one angle with unrelated timings. Use for: a single highlighted card or CTA.</span>
+        <span class="steal">70px tail, glowing 4px head, durations 2.3s to 4.4s with negative delays.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/categories/backgrounds" target="_blank" rel="noopener noreferrer">Aceternity backgrounds</a><span class="tag">motion</span></div></div>
+    </article>
+    <article class="card" id="c-lamp" data-tags="lamp glow section header conic light cone">
+      <div class="stage"><div class="tx"></div><div class="demo" style="left:0;right:0;top:54%;text-align:center;color:#e6fbff">Lights on</div><div class="ctl" data-v="--v" data-label="width" data-min="60" data-max="260" data-val="150" data-u="px"></div></div>
+      <div class="meta"><b>Strip-lamp section header</b><span>A glowing bar with a soft cone each side, lighting the headline underneath. Use for: section openers on dark sites.</span>
+        <span class="steal">Two mirrored conic gradients starting at the ends of a 2px bar.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/components/lamp-effect" target="_blank" rel="noopener noreferrer">Aceternity Lamp</a><span class="tag">light</span></div></div>
+    </article>
+    <article class="card" id="c-gutter" data-tags="diagonal lines scales gutter frame hatched margin">
+      <div class="stage"><div class="tx"></div><div class="demo" style="left:16cqw">Ruled in,<br>not boxed.</div><div class="ctl" data-v="--v" data-label="size" data-min="5" data-max="22" data-val="10" data-u="px"></div></div>
+      <div class="meta"><b>Hatched side gutters</b><span>Fine diagonals fill only the margins, framing the column like a drawing sheet. Use for: technical and developer sites.</span>
+        <span class="steal">10px diagonal units, masked to the outer 11% each side, 1px rules on the inner edges.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/components/scales" target="_blank" rel="noopener noreferrer">Aceternity Scales</a><span class="tag">technical</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Glass and light <small>6</small></h2><p>Blur that is shaped, layered or bent, and light that moves over a surface.</p>
+  <div class="grid">
+    <article class="card" id="c-progblur" data-tags="progressive blur gradual backdrop filter layers">
+      <div class="stage"><div class="tx"><i style="--k:1;--a:0%;--b:30%"></i><i style="--k:2;--a:20%;--b:50%"></i><i style="--k:4;--a:40%;--b:70%"></i><i style="--k:8;--a:60%;--b:90%"></i></div><div class="ctl" data-v="--v" data-label="step" data-min="0" data-max="3" data-step="0.1" data-val="1" data-u="px"></div></div>
+      <div class="meta"><b>Progressive blur stack</b><span>Several blurred layers, each stronger and starting lower, so sharpness fades with no seam. Use for: sticky bars, photo captions.</span>
+        <span class="steal">Four layers at 1, 2, 4, 8 times the step, overlapping linear masks. The source suggests about seven and notes the GPU cost.</span>
+        <div class="row"><a class="src" href="https://dev.to/devyatov/liquid-glass-on-the-web-6-ways-to-build-it-with-css-and-svg-3m07" target="_blank" rel="noopener noreferrer">six liquid glass methods</a><span class="tag">glass</span></div></div>
+    </article>
+    <article class="card" id="c-feather" data-tags="feathered frost soft edge radial mask backdrop">
+      <div class="stage"><div class="tx"><i></i></div><div class="ctl" data-v="--v" data-label="feather" data-min="1" data-max="80" data-val="45" data-u="%"></div></div>
+      <div class="meta"><b>Edgeless frost patch</b><span>The blur itself fades out, so there is a calm zone for text and no visible card. Use for: headlines over busy art.</span>
+        <span class="steal">blur(14px) saturate(180%) under a radial mask; solid stop at 100% minus the feather.</span>
+        <div class="row"><a class="src" href="https://dev.to/devyatov/liquid-glass-on-the-web-6-ways-to-build-it-with-css-and-svg-3m07" target="_blank" rel="noopener noreferrer">six liquid glass methods</a><span class="tag">glass</span></div></div>
+    </article>
+    <article class="card" id="c-glassedge" data-tags="glass edge thickness header bar brightness frosted">
+      <div class="stage"><div class="tx"><i></i><i></i></div><div class="ctl" data-v="--v" data-label="blur" data-min="0" data-max="30" data-val="16" data-u="px"></div></div>
+      <div class="meta"><b>Pane with a lit edge</b><span>A thin second strip with less blur and more brightness reads as the cut edge of thick glass. Use for: sticky headers.</span>
+        <span class="steal">Main blur 16px, edge blur 8px with a brightness boost, 1px light line on top.</span>
+        <div class="row"><a class="src" href="https://www.joshwcomeau.com/css/backdrop-filter/" target="_blank" rel="noopener noreferrer">Josh Comeau, backdrop-filter</a><span class="tag">glass</span></div></div>
+    </article>
+    <article class="card" id="c-lens" data-tags="liquid glass refraction lens displacement chromium">
+      <div class="stage"><div class="tx"><i></i></div><div class="ctl" data-v="--v" data-label="move" data-min="0" data-max="58" data-val="30" data-u="%"></div></div>
+      <div class="meta"><b>Bending lens over a grid</b><span>An SVG displacement inside backdrop-filter distorts whatever is behind the disc. Use for: one hero object. Chromium only: elsewhere it shows a plain glass disc.</span>
+        <span class="steal">backdrop-filter: url(#lens) brightness(1.15), with inset highlights for the rim.</span>
+        <div class="row"><a class="src" href="https://dev.to/devyatov/liquid-glass-on-the-web-6-ways-to-build-it-with-css-and-svg-3m07" target="_blank" rel="noopener noreferrer">six liquid glass methods</a><span class="tag warn">Chromium only</span></div></div>
+    </article>
+    <article class="card" id="c-aurora" data-tags="aurora northern lights stripes blur animated">
+      <div class="stage"><div class="tx"></div><div class="demo" style="color:#fff">Stay up late</div><div class="ctl" data-v="--v" data-label="blur" data-min="0" data-max="26" data-val="10" data-u="px"></div></div>
+      <div class="meta"><b>Striped-gradient aurora</b><span>Dark slats over a rainbow ramp, sliding at different widths and blurred into curtains. Use for: dark heroes.</span>
+        <span class="steal">Sizes 300% and 200% so the layers drift apart, 24s alternate, mask toward one corner.</span>
+        <div class="row"><a class="src" href="https://ui.aceternity.com/categories/backgrounds" target="_blank" rel="noopener noreferrer">Aceternity Aurora</a><span class="tag">motion</span></div></div>
+    </article>
+    <article class="card" id="c-holo" data-tags="holographic foil iridescent sticker color dodge">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="tilt" data-min="0" data-max="180" data-val="55" data-u="deg"></div></div>
+      <div class="meta"><b>Holographic foil sheet</b><span>Pastel ramp, grooves in color-dodge and a turning glint: the slider acts like tilting the card. Use for: tickets, memberships, drops.</span>
+        <span class="steal">Counter-rotate the groove angle against the colour angle.</span>
+        <div class="row"><a class="src" href="https://www.fffuel.co/hhholographic/" target="_blank" rel="noopener noreferrer">fffuel hhholographic</a><span class="tag">foil</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Physical materials <small>6</small></h2><p>Stone, cloth, weave, ink and mineral.</p>
+  <div class="grid">
+    <article class="card" id="c-concrete" data-tags="concrete cement stone aggregate gold trophy">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="grit" data-min="160" data-max="600" data-step="10" data-val="300" data-u="px"></div></div>
+      <div class="meta"><b>Cast concrete with a gold inlay</b><span>Mottled grey with dark aggregate, against one mirror-bright letter. Use for: architecture, awards, studios.</span>
+        <span class="steal">Two soft tonal patches plus sparse dark specks; keep exactly one glossy element.</span>
+        <div class="row"><a class="src" href="https://www.awwwards.com/a-brutalist-reinterpretation-of-digital-excellence-the-new-awwwards-trophies.html" target="_blank" rel="noopener noreferrer">Awwwards trophy story</a><span class="tag">stone</span></div></div>
+    </article>
+    <article class="card" id="c-linen" data-tags="linen fabric weave cloth dark">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="thread" data-min="2" data-max="7" data-step="0.5" data-val="3" data-u="px"></div></div>
+      <div class="meta"><b>Black linen weave</b><span>A tight crosshatch with slubs at irregular intervals, which stops it looking like graph paper. Use for: luxury and apparel.</span>
+        <span class="steal">Fine 3px weave plus two uneven stripe sets (17px and 23px repeats) on #23211F.</span>
+        <div class="row"><a class="src" href="https://www.transparenttextures.com/" target="_blank" rel="noopener noreferrer">Transparent Textures</a><span class="tag">fabric</span></div></div>
+    </article>
+    <article class="card" id="c-carbon" data-tags="carbon fibre weave automotive dark gradient">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="weave" data-min="10" data-max="40" data-step="2" data-val="20" data-u="px"></div></div>
+      <div class="meta"><b>Carbon fibre twill</b><span>Angled wedges in three near-blacks build a glossy woven tow with no image file. Use for: automotive, hardware, sport.</span>
+        <span class="steal">27deg and 207deg wedges offset by half a tile, under a dark radial vignette.</span>
+        <div class="row"><a class="src" href="https://www.transparenttextures.com/" target="_blank" rel="noopener noreferrer">Transparent Textures</a><span class="tag">weave</span></div></div>
+    </article>
+    <article class="card" id="c-denim" data-tags="denim fabric twill stitch blue">
+      <div class="stage"><div class="tx"></div><div class="ctl" data-v="--v" data-label="twill" data-min="3" data-max="9" data-step="0.5" data-val="4" data-u="px"></div></div>
+      <div class="meta"><b>Twill denim with topstitch</b><span>Diagonal ribs, vertical streaking and stretched noise, finished with two rows of amber thread. Use for: workwear and retail.</span>
+        <span class="steal">62deg ribs on #2C4670, noise ".8 .25" in soft-light, 2px dashed #E0A447.</span>
+        <div class="row"><a class="src" href="https://www.transparenttextures.com/" target="_blank" rel="noopener noreferrer">Transparent Textures</a><span class="tag">fabric</span></div></div>
+    </article>
+    <article class="card" id="c-cmyk" data-tags="halftone cmyk print dots screen angles offset">
+      <div class="stage"><div class="tx"><i style="--ink:#00aeef;--r:15deg"></i><i style="--ink:#ec008c;--r:75deg"></i><i style="--ink:#fff200;--r:0deg"></i><b></b></div><div class="ctl" data-v="--v" data-label="pitch" data-min="5" data-max="22" data-val="9" data-u="px"></div></div>
+      <div class="meta"><b>Three-screen CMY rosette</b><span>Three dot screens at print angles, multiplied into rosettes and faded at the edges. Use for: zines, festivals, risograph-adjacent posters. Approximation: dot size does not follow an image.</span>
+        <span class="steal">Screens at 15deg, 75deg and 0deg, mix-blend-mode: multiply.</span>
+        <div class="row"><a class="src" href="https://shaders.paper.design/halftone-cmyk" target="_blank" rel="noopener noreferrer">Paper halftone CMYK</a><span class="tag">print</span></div></div>
+    </article>
+    <article class="card" id="c-facets" data-tags="mineral crystal gem facets specimen dither periwinkle">
+      <div class="stage"><div class="tx"><i></i></div><div class="ctl" data-v="--v" data-label="turn" data-min="0" data-max="360" data-val="25" data-u="deg"></div></div>
+      <div class="meta"><b>Catalogued crystal specimen</b><span>A faceted solid with a fine dot screen on its shaded side, floating on flat periwinkle like a museum plate. Use for: collections, launches. Drawn facets, where the source dithers generated photos.</span>
+        <span class="steal">clip-path silhouette, hard conic stops as faces, 4px dot shading from one corner.</span>
+        <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/03/mineral-collection/" target="_blank" rel="noopener noreferrer">Codrops mineral posters</a><span class="tag">editorial</span></div></div>
+    </article>
+  </div>
+</section>
+
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script>
+(function () {
+  var css = document.getElementById('tx-css').textContent;
+  var blocks = {};
+  css.split('/*@').slice(1).forEach(function (part) {
+    var end = part.indexOf('*/');
+    blocks[part.slice(0, end)] = part.slice(end + 2).trim();
+  });
+
+  function copyText(card, name, value) {
+    var out = (blocks[card.id] || '')
+      .split('#' + card.id + '.inview').join('.texture')
+      .split('#' + card.id).join('')
+      .split('.texture .tx').join('.texture')
+      .replace(/(^|[,}\n])\s*\.tx/g, '$1.texture')
+      .split('var(' + name + ')').join(value);
+    return '.texture{position:relative;overflow:hidden;min-height:240px}\n' + out;
+  }
+
+  // ASCII field: brightness from two sine waves mapped onto a character ramp
+  var crt = document.querySelector('#c-crt .tx');
+  var ramp = ' .:-=+*#%@', rows = [];
+  for (var y = 0; y < 34; y++) {
+    var line = '';
+    for (var x = 0; x < 90; x++) {
+      var d = Math.hypot((x - 30) / 1.7, y - 14);
+      var v = (Math.sin(d * 0.55) + Math.sin(x * 0.11 + y * 0.23) + 2) / 4;
+      line += ramp.charAt(Math.min(ramp.length - 1, Math.floor(v * ramp.length)));
+    }
+    rows.push(line);
+  }
+  crt.textContent = rows.join('\n');
+
+  document.querySelectorAll('.card .ctl').forEach(function (ctl) {
+    var card = ctl.closest('.card'), stage = card.querySelector('.stage'), d = ctl.dataset;
+    var unit = d.u || '';
+    var label = document.createElement('span');
+    label.textContent = d.label;
+    var input = document.createElement('input');
+    input.type = 'range';
+    input.min = d.min; input.max = d.max; input.step = d.step || 1; input.value = d.val;
+    input.setAttribute('aria-label', d.label + ' for ' + card.querySelector('.meta b').textContent);
+    var out = document.createElement('output');
+    ctl.append(label, input, out);
+    ctl.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copyall'; btn.textContent = 'Copy CSS';
+    card.querySelector('.meta .row').appendChild(btn);
+
+    var hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = card.id === 'c-spot' ? 'move, drag, click to copy' : 'drag, click to copy';
+    stage.appendChild(hint);
+
+    function apply() {
+      var value = input.value + unit;
+      stage.style.setProperty(d.v, value);
+      out.textContent = value;
+      stage.dataset.copy = btn.dataset.copy = copyText(card, d.v, value);
+    }
+    input.addEventListener('input', apply);
+    apply();
+  });
+
+  var spot = document.querySelector('#c-spot .stage');
+  spot.addEventListener('pointermove', function (e) {
+    var r = spot.getBoundingClientRect();
+    spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+})();
+</script>
+</body>
+</html>

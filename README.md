@@ -1,6 +1,28 @@
 # vibe-ui-skills
 
-Vibe UI is 15 UI and motion skills for AI coding agents, with a setup tool that copies them into Claude Code, Codex, Antigravity and other tools. It also runs a website on your own computer where you can read the skills and try live demos, with an assistant you can ask, in words or by voice, which one to use. Ask your agent to "make this button feel alive" or "stop this looking like every AI site" and it has concrete patterns, timings and code to work from.
+**Type `/inspo` in your AI coding tool, pick a design you like, and paste the prompt back.**
+
+![Landing pages in /inspo](docs/images/landing.jpg)
+
+`/inspo` opens three pages on your own computer:
+
+1. **Landing pages:** 12 complete pages, each built around one animation, plus 103 smaller ideas.
+2. **UI elements:** live buttons, menus, toggles, loaders, forms and more, sorted by type.
+3. **Colours and designs:** what each colour usually suggests, with palettes, textures and named styles.
+
+Everything has a button that copies a ready prompt. For a full page, it gives your AI the steps, the exact values, the working code and eight labelled frames of the animation, so it can see what to build:
+
+![Eight frames of a rotating wheel animation](app/inspo/frames/wheel-sheet.jpg)
+
+| UI elements | Colours and designs |
+|---|---|
+| ![UI elements by type](docs/images/elements.jpg) | ![The colour guide](docs/images/colours.jpg) |
+
+[How to use /inspo](docs/INSPO.md), including with Codex and ChatGPT.
+
+## What else is inside
+
+Vibe UI is also 15 UI and motion skills for AI coding agents, with a setup tool that copies them into Claude Code, Codex, Antigravity and other tools. It also runs a website on your own computer where you can read the skills and try live demos, with an assistant you can ask, in words or by voice, which one to use. Ask your agent to "make this button feel alive" or "stop this looking like every AI site" and it has concrete patterns, timings and code to work from.
 
 Each skill is a folder in the [Agent Skills](https://agentskills.io/specification) format: a short `SKILL.md` your agent reads when the task matches, a `reference.md` it opens only when needed, and a self-contained `example.html` you can open in a browser. Nothing is added to your project's dependencies.
 
@@ -50,13 +72,13 @@ These routes copy the skills only. See [setup](docs/SETUP.md#skills-only-without
 1. Looks for the settings folders of the supported tools.
 2. Lists every tool, with the ones it found ticked.
 3. Asks which to set up. Press Enter for the ticked ones, type numbers, `a` for all or `n` for none. If none was found, Enter picks the shared folder `~/.agents/skills`.
-4. Copies the 15 skills into each chosen folder. A folder of the same name that Vibe UI did not create is left alone.
+4. Copies the 15 skills and `/inspo` into each chosen folder. A folder of the same name that Vibe UI did not create is left alone.
 5. Tells you what to do next for each tool, such as restarting it.
 6. Offers to open the local site.
 
 Add `--yes` to install into every found tool without being asked. The same happens when there is no terminal to ask in.
 
-Then describe the problem to your agent in your own words:
+Then type `/inspo` to browse (in Codex, `$inspo`), or describe the problem to your agent in your own words:
 
 - "The list jumps when I sort it."
 - "Add a loading state to this button."
@@ -67,7 +89,7 @@ You can also name a skill: "use the loader-motion skill here".
 
 ## The voice feature: ask the assistant
 
-Say or type what you are building. The assistant answers which effect, texture, palette or style to use, points at live tiles in the gallery, and can read its answer aloud. It is a round microphone button in the corner of every page of the local site.
+Say or type what you are building. The assistant answers which effect, texture, palette or style to use, points at live tiles in the gallery, and can read its answer aloud. It is a round microphone button in the corner of the local site's pages, except the `/inspo` pages.
 
 It needs your own [Google Gemini API key](https://aistudio.google.com/apikey): open **Settings**, paste it under **Assistant**, then press **Save** and **Test**. Chrome, Edge and Safari can generally hear you with nothing extra; in a browser without speech recognition you type, or add the optional speech-to-text key below. Details: [assistant](docs/ASSISTANT.md).
 
@@ -78,6 +100,7 @@ The site runs on `127.0.0.1`, normally on port 4747, and only your computer can 
 | Page | What it is for |
 |---|---|
 | Home | One card per tool: install, update or remove the skills, and stop the site |
+| Inspiration | The three `/inspo` pages |
 | Skills | Each skill's text and working example |
 | Gallery | Live demos of the patterns |
 | Settings | The Gemini key for the assistant, and the optional speech-to-text key |
@@ -129,13 +152,20 @@ For a tool without skill support, copy the `skills/` folder and [`AGENTS.md`](AG
 | `vibe-ui install claude codex` | Install or update. Options: `--all`, `--project`, `--dir <path>`, `--skills a,b`, `--force` |
 | `vibe-ui uninstall claude` | Remove. Options: `--all`, `--project`, `--dir <path>`, `--skills a,b` |
 | `vibe-ui status` | What is installed in each tool's user-level folder |
-| `vibe-ui start` | Run the local site. Options: `--port <n>`, `--no-open` |
+| `vibe-ui inspo` | Open the three inspiration pages and return. Add `landing`, `elements` or `colours` for one page, `--no-open` to print the links |
+| `vibe-ui start` | Run the local site. Options: `--port <n>`, `--no-open`, `--idle <minutes>` |
 | `vibe-ui stop` | Stop a site started earlier |
 | `vibe-ui tools` | List supported tools and their folders |
 | `vibe-ui help` | Show the help. Also `--help`, `-h` |
 | `vibe-ui --version` | Show the version. Also `-v` |
 
 ## Skills
+
+### Browse
+
+| Skill | Reach for it when |
+|---|---|
+| [`inspo`](skills/inspo/SKILL.md) | You want to see designs, animations and colours and pick one |
 
 ### Motion
 
@@ -179,11 +209,11 @@ Details: [security](docs/SECURITY.md).
 npx github:MendhiVadi/vibe-ui-skills uninstall --all
 ```
 
-This removes the skills the setup tool installed at user level, from the tools it can find. Name a tool to remove from one only. Project and `--dir` installs are removed with the same option you installed them with. To delete your settings and saved keys, delete the `.vibe-ui` folder in your home folder. See [removing](docs/SETUP.md#removing) for the skills-only routes.
+This removes the skills the setup tool installed at user level, from the tools it can find. Name a tool to remove from one only. Project and `--dir` installs are removed with the same option you installed them with. Removing `/inspo` from your last tool also removes the copy of the app in `~/.vibe-ui/app`. To delete your settings and saved keys, delete the `.vibe-ui` folder in your home folder. See [removing](docs/SETUP.md#removing) for the skills-only routes.
 
 ## Where this comes from
 
-The patterns are distilled from studying screen recordings of public short-form design and motion videos, frame by frame, plus web research for textures and palettes. The write-ups and example code were produced with AI assistance. No videos, frames, audio or transcripts are included.
+The patterns are distilled from studying screen recordings of public short-form design and motion videos, frame by frame, plus web research for landing pages, textures and palettes. The 12 full pages are original designs for invented brands. The write-ups and example code were produced with AI assistance. No videos, frames, audio or transcripts are included.
 
 What that means for you:
 

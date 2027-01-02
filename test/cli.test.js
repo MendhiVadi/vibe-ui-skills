@@ -54,7 +54,7 @@ test('install --dir and uninstall --dir', () => {
   const dir = path.join(HOME, 'custom');
   const res = cli('install', '--dir', dir);
   assert.equal(res.status, 0, res.stderr);
-  assert.equal(installed(dir), 15);
+  assert.equal(installed(dir), 16);
   assert.equal(cli('uninstall', '--dir', dir).status, 0);
   assert.equal(installed(dir), 0);
 });
@@ -73,7 +73,7 @@ test('setup without a terminal installs into every detected tool', () => {
   for (const args of [[], ['setup', '--yes']]) {
     const res = cli(...args);
     assert.equal(res.status, 0, res.stderr);
-    assert.equal(installed(CLAUDE), 15);
+    assert.equal(installed(CLAUDE), 16);
   }
   assert.ok(!fs.existsSync(path.join(HOME, '.agents')));
 });

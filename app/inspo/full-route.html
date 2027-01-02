@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedal Post. Cargo bike delivery across town</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#FBF7EE;--road:#23262B;--red:#E5322D;--red-d:#C0241F;--sky:#9CC9E0;--grass:#7FA650;--head:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Segoe UI Variable Display","Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font:17px/1.55 "Segoe UI Variable Text","Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--road);overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:var(--head);line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,62px);margin-bottom:14px}
+a{color:inherit}
+:focus-visible{outline:3px solid #1457D9;outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--sky)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-size:26px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:30px;height:22px;background:var(--red);border-radius:6px 6px 3px 3px;border:3px solid var(--road)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--road)}
+.btn{display:inline-block;font:700 17px var(--head);background:var(--red-d);color:#fff;border:3px solid var(--road);border-radius:14px;padding:13px 22px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--road)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--road)}
+.btn.alt{background:var(--paper);color:var(--road)}
+.hero{background:var(--sky);position:relative;padding-top:34px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+h1{font-size:clamp(46px,7.6vw,106px);padding-bottom:18px}
+.hero p{max-width:30em;font-size:19px;margin-bottom:26px}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap;padding-bottom:56px}
+.hero svg{width:100%;height:auto;display:block}
+.street{height:26px;background:var(--road);border-top:8px solid var(--grass)}
+.price{padding:100px 0}
+.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.meter{background:#fff;border:3px solid var(--road);border-radius:24px;padding:30px;box-shadow:10px 10px 0 var(--sky)}
+.meter output{display:block;font:700 clamp(70px,10vw,128px)/1 var(--head)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:2px dashed #b9b2a2;padding:10px 0;font-weight:600}
+.sizes{background:var(--road);color:var(--paper);padding:100px 0}
+.shelf{display:grid;grid-template-columns:.7fr .95fr 1.15fr 1.5fr;gap:18px;align-items:end;margin-top:40px}
+.shelf figure svg{width:100%;height:auto;display:block}
+.shelf figcaption{border-top:8px solid #C99B62;padding-top:14px;font-size:15px}
+.shelf b{display:block;font:700 22px var(--head)}
+.rota{padding:100px 0}
+table{width:100%;border-collapse:collapse;margin-top:26px}
+th,td{text-align:left;padding:14px 12px;border-bottom:3px solid var(--road);vertical-align:middle}
+th{font-family:var(--head)}
+.chip{display:inline-block;width:38px;height:38px;border-radius:50%;border:3px solid var(--road);margin-right:12px;vertical-align:middle;text-align:center;line-height:32px;font:700 15px var(--head);background:var(--sky)}
+.area{background:var(--grass);padding:100px 0}
+.area .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;align-items:center}
+.area .txt{background:var(--paper);border-radius:22px;border:3px solid var(--road);padding:28px}
+.area li{list-style:none;display:flex;justify-content:space-between;padding:7px 0;border-bottom:2px dashed #b9b2a2}
+.area svg{width:100%;height:auto;border:3px solid var(--road);border-radius:22px;background:var(--paper)}
+.book{padding:100px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;max-width:800px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input:not([type=range]),select{font:inherit;padding:13px;border:3px solid var(--road);border-radius:12px;background:#fff;color:var(--road);width:100%}
+.full{grid-column:1/-1}
+#ok{font-weight:700;font-size:19px;min-height:30px}
+.end{background:var(--red-d);color:#fff;padding:90px 0;text-align:center}
+.end p{margin:0 auto 28px;max-width:30em}
+footer{background:var(--road);color:var(--paper);padding:36px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:820px){
+ .hero .wrap,.price .wrap,.area .wrap{grid-template-columns:1fr}
+ .shelf{grid-template-columns:1fr 1fr}
+ form{grid-template-columns:1fr}
+ th,td{padding:10px 6px;font-size:15px}
+ .chip{display:none}
+ nav{gap:14px}
+ .area svg text{font-size:27px}
+}
+</style>
+<style data-signature>
+/* The tall map: not pinned, the page scrolls through it */
+#signature{position:relative;height:400vh;background:#7FA650;overflow:hidden}
+#signature svg.route{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Three strokes of one path: tarmac, lane dashes, then the red route that draws on top */
+.route path{fill:none;stroke-linecap:round}
+.tarmac{stroke:#23262B;stroke-width:46}
+.lane{stroke:#FBF7EE;stroke-width:3;stroke-dasharray:14 18}
+.drawn{stroke:#E5322D;stroke-width:16}
+/* Bike sits on the leading end; JS sets translate + rotate */
+#bike{position:absolute;left:0;top:0;width:132px;height:70px;margin:-35px 0 0 -66px;z-index:3;will-change:transform}
+#bike svg{width:100%;height:100%;display:block}
+/* Stops are placed by JS beside the path and pop when reached */
+.stop{position:absolute;width:300px;z-index:2;background:#FBF7EE;border:3px solid #23262B;border-radius:20px;padding:14px 18px;
+  box-shadow:0 8px 0 rgba(35,38,43,.35);opacity:0;transform:scale(.4);
+  transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stop.on{opacity:1;transform:scale(1)}
+.stop svg{display:block;width:100%;height:96px;margin-bottom:8px}
+.stop time{display:inline-block;background:#23262B;color:#FBF7EE;border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.stop h3{margin:8px 0 2px;font-size:23px}
+.stop p{font-size:15px;line-height:1.4}
+@media(max-width:820px){
+  #signature .stop{width:calc(100% - 156px);padding:10px 12px}
+  #signature .stop svg{height:64px}
+  #bike{width:92px;height:49px;margin:-24px 0 0 -46px}
+  .tarmac{stroke-width:32}.drawn{stroke-width:11}
+}
+@media(prefers-reduced-motion:reduce){
+  #signature .stop{opacity:1;transform:none;transition:none}
+  #bike{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Pedal Post</a>
+  <nav aria-label="Main"><a href="#signature">A morning run</a><a href="#price">Prices</a><a href="#sizes">Parcel sizes</a><a href="#rota">Riders</a><a href="#area">Area</a><a href="#book">Book</a></nav>
+ </div>
+</header>
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Across town by cargo bike.</h1>
+   <p>Bread, proofs, blood samples, the keys you left at work. We collect within 25 minutes and ride it straight there, Monday to Saturday, 7am to 7pm.</p>
+   <div class="cta"><a class="btn" href="#book">Book a pickup</a><a class="btn alt" href="#price">Work out a price</a></div>
+  </div>
+  <svg viewBox="0 0 520 360" role="img" aria-label="A rider on a red cargo bike with a loaded front box">
+   <circle cx="430" cy="66" r="34" fill="#FBF7EE"/><circle cx="398" cy="82" r="26" fill="#FBF7EE"/><circle cx="462" cy="86" r="22" fill="#FBF7EE"/>
+   <g stroke="#23262B" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="110" cy="284" r="62" fill="#FBF7EE"/><circle cx="440" cy="296" r="50" fill="#FBF7EE"/>
+    <path d="M110 284L196 284L166 188L110 284M196 284L282 190L166 188M282 190L300 288L440 296M282 190L270 150L312 138" stroke="#E5322D" stroke-width="14"/>
+    <path d="M148 180h40"/><circle cx="196" cy="284" r="20" fill="#E5322D"/><path d="M196 284l26 30h18"/>
+    <path d="M168 176L196 100L262 148" stroke-width="22"/><path d="M168 176L238 220L214 300" stroke-width="20"/>
+   </g>
+   <circle cx="216" cy="62" r="30" fill="#FBF7EE" stroke="#23262B" stroke-width="8"/><path d="M184 58c0-42 66-44 66-4l14 8H184z" fill="#E5322D" stroke="#23262B" stroke-width="7"/>
+   <g stroke="#23262B" stroke-width="7" stroke-linejoin="round"><rect x="312" y="160" width="66" height="60" fill="#C99B62"/><rect x="384" y="138" width="56" height="82" fill="#FBF7EE"/><path d="M298 214h182l-22 66H322z" fill="#E5322D"/></g>
+   <path d="M345 160v60M384 172h56" stroke="#23262B" stroke-width="5"/><text x="389" y="256" text-anchor="middle" font-size="27" font-weight="700" fill="#FBF7EE" font-family="Arial Rounded MT Bold,Segoe UI,sans-serif">PEDAL POST</text>
+  </svg>
+ </div>
+ <div class="street"></div>
+</div>
+
+<section id="signature" data-capture="scroll" data-frames="8" aria-label="One morning run, four stops">
+ <svg class="route" aria-hidden="true"><g class="decor"></g><path class="tarmac"/><path class="lane"/><path class="drawn"/></svg>
+ <div id="bike" aria-hidden="true">
+  <svg viewBox="0 0 132 70">
+   <rect x="2" y="29" width="30" height="12" rx="6" fill="#23262B"/><rect x="104" y="29" width="28" height="12" rx="6" fill="#23262B"/>
+   <path d="M18 35H116" stroke="#23262B" stroke-width="7"/>
+   <rect x="58" y="10" width="50" height="50" rx="10" fill="#E5322D" stroke="#23262B" stroke-width="4"/>
+   <rect x="65" y="17" width="20" height="36" rx="3" fill="#C99B62"/><rect x="87" y="17" width="15" height="20" rx="3" fill="#FBF7EE"/><circle cx="94" cy="47" r="7" fill="#9CC9E0"/>
+   <path d="M34 20L55 16M34 50L55 54" stroke="#23262B" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="30" cy="35" rx="13" ry="21" fill="#9CC9E0" stroke="#23262B" stroke-width="4"/><circle cx="36" cy="35" r="11" fill="#FBF7EE" stroke="#23262B" stroke-width="4"/>
+  </svg>
+ </div>
+ <article class="stop">
+  <svg viewBox="0 0 260 96" aria-hidden="true"><rect x="20" y="30" width="220" height="66" fill="#C99B62"/><path d="M12 30L36 6h188l24 24z" fill="#23262B"/><path d="M20 30h220v14q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0z" fill="#E5322D"/><rect x="36" y="58" width="110" height="38" fill="#9CC9E0"/><g fill="#A8641F"><ellipse cx="62" cy="84" rx="19" ry="10"/><ellipse cx="104" cy="84" rx="19" ry="10"/><ellipse cx="84" cy="70" rx="17" ry="9"/></g><rect x="170" y="56" width="44" height="40" fill="#23262B"/></svg>
+  <time datetime="07:12">07:12</time><h3>Hollin Street Bakery</h3><p>18 sourdoughs and a crate of buns, still warm, for two cafés.</p>
+ </article>
+ <article class="stop">
+  <svg viewBox="0 0 260 96" aria-hidden="true"><rect x="24" y="16" width="212" height="80" fill="#9CC9E0"/><rect x="24" y="8" width="212" height="18" fill="#23262B"/><g stroke="#23262B" stroke-width="3"><rect x="44" y="40" width="46" height="56" fill="#FBF7EE"/><rect x="100" y="40" width="80" height="38" fill="#FBF7EE"/><rect x="192" y="48" width="30" height="48" fill="#E5322D"/></g><g fill="#E5322D"><circle cx="118" cy="59" r="11"/></g><rect x="138" y="50" width="30" height="5" fill="#23262B"/><rect x="138" y="62" width="22" height="5" fill="#23262B"/><path d="M52 52h30M52 62h30M52 72h22" stroke="#23262B" stroke-width="4"/></svg>
+  <time datetime="07:48">07:48</time><h3>Quill &amp; Roller Print</h3><p>Two tubes of A1 proofs, needed before a 9 o'clock meeting.</p>
+ </article>
+ <article class="stop">
+  <svg viewBox="0 0 260 96" aria-hidden="true"><rect x="30" y="20" width="200" height="76" fill="#FBF7EE" stroke="#23262B" stroke-width="4"/><rect x="104" y="4" width="52" height="46" rx="6" fill="#E5322D"/><path d="M130 12v30M115 27h30" stroke="#FBF7EE" stroke-width="10"/><g fill="#9CC9E0" stroke="#23262B" stroke-width="3"><rect x="46" y="34" width="38" height="24"/><rect x="176" y="34" width="38" height="24"/><rect x="46" y="66" width="38" height="24"/><rect x="176" y="66" width="38" height="24"/><rect x="108" y="58" width="44" height="38"/></g><path d="M130 58v38" stroke="#23262B" stroke-width="3"/></svg>
+  <time datetime="08:20">08:20</time><h3>Marlow Road Clinic</h3><p>Sample bag in the chilled box. Signed for at the desk.</p>
+ </article>
+ <article class="stop">
+  <svg viewBox="0 0 260 96" aria-hidden="true"><rect x="58" y="6" width="144" height="90" fill="#E5322D" stroke="#23262B" stroke-width="4"/><g fill="#9CC9E0" stroke="#23262B" stroke-width="3"><rect x="72" y="18" width="30" height="24"/><rect x="115" y="18" width="30" height="24"/><rect x="158" y="18" width="30" height="24"/><rect x="72" y="56" width="30" height="24"/><rect x="158" y="56" width="30" height="24" fill="#FBF7EE"/></g><rect x="114" y="54" width="32" height="42" fill="#23262B"/><circle cx="36" cy="62" r="24" fill="#7FA650"/><rect x="33" y="74" width="6" height="22" fill="#23262B"/><rect x="212" y="78" width="26" height="18" fill="#C99B62" stroke="#23262B" stroke-width="3"/></svg>
+  <time datetime="08:41">08:41</time><h3>Flat 4B, Tanner's Yard</h3><p>One forgotten set of keys. Sam is back indoors.</p>
+ </article>
+</section>
+
+<section class="price" id="price">
+ <div class="wrap">
+  <div>
+   <h2>Priced by the kilometre.</h2>
+   <p>£4.50 covers the first 2 km. After that it is £1.10 for each extra kilometre. No booking fee, and waiting is free for the first five minutes.</p>
+   <div class="row" style="margin-top:24px"><span>Same hour</span><span>included</span></div>
+   <div class="row"><span>Chilled box</span><span>+ £1.50</span></div>
+   <div class="row"><span>Second rider for stairs</span><span>+ £6.00</span></div>
+  </div>
+  <div class="meter">
+   <label for="km">Distance: <span id="kmv">5 km</span></label>
+   <input type="range" id="km" min="1" max="12" step=".5" value="5">
+   <output id="cost" for="km">£7.80</output>
+   <p id="eta">At your door in about 21 minutes after pickup.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sizes" id="sizes">
+ <div class="wrap">
+  <h2>Will it fit in the box?</h2>
+  <p>The front box is 90 × 60 × 55 cm and carries 80 kg. Four common shapes, drawn to rough scale.</p>
+  <div class="shelf">
+   <figure><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 42h80v56H10z" fill="#FBF7EE"/><path d="M10 42l40 30 40-30" fill="none" stroke="#23262B" stroke-width="3"/><rect x="70" y="80" width="14" height="12" fill="#E5322D"/></svg><figcaption><b>Envelope</b>Up to 1 kg. A4 folder, keys, a passport.</figcaption></figure>
+   <figure><svg viewBox="0 0 130 130" aria-hidden="true"><path d="M12 48h106v80H12z" fill="#C99B62"/><path d="M12 48l14-18h106l-14 18z" fill="#E0BB87"/><path d="M55 30h16l-12 18H45zM45 48h14v30H45z" fill="#E5322D"/></svg><figcaption><b>Shoebox</b>Up to 6 kg. Shoes, a cake, a laptop.</figcaption></figure>
+   <figure><svg viewBox="0 0 160 180" aria-hidden="true"><path d="M8 66h144v112H8z" fill="#B7854B"/><path d="M8 66l18-24h126l-0 24z" fill="#E0BB87"/><path d="M66 66h28v112H66z" fill="#9CC9E0"/><path d="M22 150h30M22 162h20" stroke="#23262B" stroke-width="5"/></svg><figcaption><b>Crate</b>Up to 20 kg. Bread run, wine case, files.</figcaption></figure>
+   <figure><svg viewBox="0 0 210 220" aria-hidden="true"><path d="M8 60h194v158H8z" fill="#E5322D"/><path d="M8 60l20-28h162l12 28z" fill="#FF7A72"/><g stroke="#FBF7EE" stroke-width="7" fill="none"><path d="M8 108h194M8 168h194M70 60v158M140 60v158"/></g></svg><figcaption><b>Full box</b>Up to 80 kg. A small move, market stock.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="rota" id="rota">
+ <div class="wrap">
+  <h2>Who is riding this week.</h2>
+  <p>Four riders, all paid by the hour. Ask for someone by name when you book.</p>
+  <table>
+   <thead><tr><th scope="col">Rider</th><th scope="col">Days</th><th scope="col">Hours</th><th scope="col">Patch</th></tr></thead>
+   <tbody>
+    <tr><th scope="row"><span class="chip" aria-hidden="true">NO</span>Nia Okafor</th><td>Mon to Thu</td><td>7 to 3</td><td>Old Town</td></tr>
+    <tr><th scope="row"><span class="chip" style="background:#E5322D" aria-hidden="true">TB</span>Tomek Barr</th><td>Tue to Sat</td><td>11 to 7</td><td>Canal side</td></tr>
+    <tr><th scope="row"><span class="chip" style="background:#7FA650" aria-hidden="true">PS</span>Priya Sethi</th><td>Mon, Wed, Fri</td><td>7 to 3</td><td>Hospital loop</td></tr>
+    <tr><th scope="row"><span class="chip" style="background:#C99B62" aria-hidden="true">LM</span>Lou Marchetti</th><td>Thu to Sat</td><td>9 to 5</td><td>Northfields</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="area" id="area">
+ <div class="wrap">
+  <div class="txt">
+   <h2>Where we ride.</h2>
+   <ul><li><span>Old Town</span><b>20 min</b></li><li><span>Canal side</span><b>25 min</b></li><li><span>Northfields</span><b>35 min</b></li><li><span>Harbour End</span><b>40 min</b></li></ul>
+   <p style="margin-top:12px">Times are the usual wait for a rider to reach you.</p>
+  </div>
+  <svg viewBox="0 0 640 440" role="img" aria-label="Map of the delivery area with a canal, main roads and our depot in the middle">
+   <path d="M90 70Q260 10 430 60T590 220Q600 380 430 400T130 370Q30 290 40 200T90 70z" fill="#F4C9C4" stroke="#E5322D" stroke-width="5" stroke-dasharray="14 10"/>
+   <path d="M-10 300C120 260 190 340 320 310S500 200 660 230" fill="none" stroke="#9CC9E0" stroke-width="34"/>
+   <g stroke="#23262B" stroke-width="9" fill="none"><path d="M0 130L640 180M200 0L270 440M470 0L390 440M60 440L330 220L600 60"/></g>
+   <g fill="#7FA650"><circle cx="140" cy="210" r="34"/><circle cx="175" cy="228" r="24"/><rect x="480" y="300" width="70" height="48" rx="16"/></g>
+   <circle cx="330" cy="220" r="17" fill="#E5322D" stroke="#23262B" stroke-width="6"/>
+   <g font-family="Arial Rounded MT Bold,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#23262B" stroke="#FBF7EE" stroke-width="6" paint-order="stroke"><text x="346" y="262">Depot</text><text x="80" y="118">Northfields</text><text x="440" y="128">Old Town</text><text x="95" y="360">Canal side</text><text x="430" y="384">Harbour End</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="book" id="book">
+ <div class="wrap">
+  <h2>Book a pickup.</h2>
+  <p>Tell us where from and where to. A rider confirms by text, usually inside three minutes.</p>
+  <form id="form">
+   <label>Collect from<input required name="from" placeholder="12 Hollin Street"></label>
+   <label>Deliver to<input required name="to" placeholder="Flat 4B, Tanner's Yard"></label>
+   <label>Parcel<select name="size"><option>Envelope</option><option>Shoebox</option><option>Crate</option><option>Full box</option></select></label>
+   <label>Mobile number<input required type="tel" name="tel" placeholder="07700 900123"></label>
+   <div class="full"><button class="btn" type="submit">Send a rider</button></div>
+   <p class="full" id="ok" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<div class="end">
+ <div class="wrap"><h2>Leave the van at home.</h2><p>Most jobs under 5 km arrive sooner by bike, because we do not look for parking.</p><a class="btn alt" href="#book">Book a pickup</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>Pedal Post Cooperative, Arch 7, Canal Wharf</span><span>Mon to Sat, 7am to 7pm</span><a href="#top">Back to the top</a></div></footer>
+
+<script type="application/json" id="brief">{
+ "name": "A route draws itself down the page",
+ "summary": "A thick red route winds down a tall map as you scroll, a top-view cargo bike rides its leading end near mid-screen, and four delivery stops pop open as the bike reaches them.",
+ "how": [
+  "Make one 400vh section (not pinned) with a full-size SVG; build one path in pixel coordinates from smooth S-curves whose y only ever increases, and reuse it for tarmac, lane dashes and the red route.",
+  "Set the red path's stroke-dasharray to its total length.",
+  "On scroll, take progress p through the section and the target y = p * (height - viewport) + viewport / 2, then binary search getPointAtLength for the length at that y.",
+  "Set stroke-dashoffset to total minus that length, move the bike to that point and rotate it by the angle to a point 24px further along.",
+  "Add the class 'on' to each stop card once the bike's y passes the card's y."
+ ],
+ "values": ["Section height 400vh", "Path swings between 34% and 66% of width (40px and 100px from the left on phones)", "Stops at progress 0.14, 0.40, 0.66, 0.92", "Card pop: scale .4 to 1, .45s cubic-bezier(.3,1.6,.5,1)", "A card opens 40px before the bike reaches it", "Strokes: tarmac 46px, route 16px (32px and 11px on phones)", "Bike 132x70px (92x49px on phones)"],
+ "frames":["Bike at the top of the map, short red tail, no cards yet", "Bakery card open at 07:12 beside the bike", "Bike between bakery and print shop", "Print shop card open at 07:48", "Bike on the long bend toward the clinic", "Clinic card starting to fade in beside the bike", "Bike swinging toward the last stop", "Flat 4B card open at 08:41, route complete"],
+ "mobile": "The path hugs the left edge and every stop card sits to its right; the bike and strokes are smaller.",
+ "pitfalls": ["A path that doubles back upward breaks the y search: keep y monotonic.", "Driving the dash by scroll percentage lets the bike drift off screen: solve for the length at mid-screen y instead.", "A stretched viewBox distorts getPointAtLength and the bike angle: build the path in real pixels and rebuild on resize."]
+}</script>
+<script data-signature>
+/* Route draws down the page; bike rides the leading end at mid-screen */
+(() => {
+  const sec = document.getElementById('signature');
+  const paths = sec.querySelectorAll('.route path');
+  const drawn = sec.querySelector('.drawn');
+  const bike = document.getElementById('bike');
+  const stops = [...sec.querySelectorAll('.stop')];
+  const AT = [.14, .40, .66, .92];           // where each stop sits, as progress
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let W, H, vh, total, stopY = [], ticking = false;
+
+  function build() {
+    W = sec.clientWidth; H = sec.offsetHeight; vh = innerHeight;
+    const phone = W <= 820;
+    const L = phone ? 40 : W * .34, R = phone ? 100 : W * .66;
+    const yAt = p => p * (H - vh) + vh / 2;
+    stopY = AT.map(yAt);
+    // knots: start, the four stops alternating sides, end
+    const pts = [[phone ? 70 : W / 2, -40], ...stopY.map((y, i) => [i % 2 ? R : L, y]), [phone ? 70 : W / 2, H + 40]];
+    let d = 'M' + pts[0];
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2;
+      d += `C${x0},${m} ${x1},${m} ${x1},${y1}`;   // vertical tangents: y never goes back
+    }
+    paths.forEach(p => p.setAttribute('d', d));
+    total = drawn.getTotalLength();
+    drawn.style.strokeDasharray = total;
+    stops.forEach((s, i) => {
+      const left = i % 2 ? true : false;          // card goes opposite the bend
+      const x = phone ? 140 : left ? R - 400 : L + 100;
+      s.style.left = x + 'px';
+      s.style.top = (stopY[i] - s.offsetHeight / 2) + 'px';
+    });
+    paint();
+  }
+
+  function lengthAtY(y) {                        // binary search along the path
+    let a = 0, b = total;
+    for (let i = 0; i < 22; i++) {
+      const m = (a + b) / 2;
+      drawn.getPointAtLength(m).y < y ? a = m : b = m;
+    }
+    return a;
+  }
+
+  function paint() {
+    ticking = false;
+    const top = sec.getBoundingClientRect().top + scrollY;
+    const p = Math.min(1, Math.max(0, (scrollY - top) / (H - vh)));
+    const y = calm.matches ? H : p * (H - vh) + vh / 2;
+    const len = lengthAtY(y);
+    drawn.style.strokeDashoffset = total - len;
+    const a = drawn.getPointAtLength(len), b = drawn.getPointAtLength(len + 24);
+    const deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    bike.style.transform = `translate(${a.x}px,${a.y}px) rotate(${deg}deg)`;
+    stops.forEach((s, i) => s.classList.toggle('on', calm.matches || y >= stopY[i] - 40));
+  }
+
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', build);
+  calm.addEventListener('change', build);
+  build();
+})();
+</script>
+<script>
+/* map scenery: houses, trees and side streets, placed the same way every load */
+(() => {
+  const sec = document.getElementById('signature'), g = sec.querySelector('.decor');
+  function scatter() {
+    const W = sec.clientWidth, H = sec.offsetHeight, phone = W <= 820;
+    let seed = 7, out = '';
+    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 120; y < H; y += 340) out += `<path d="M0 ${y}L${W} ${y + 60}" stroke="#FBF7EE" stroke-width="22" opacity=".55" style="stroke-linecap:butt"/>`;
+    const cols = phone ? 3 : Math.ceil(W / 150);
+    for (let y = 40; y < H; y += 125) for (let c = 0; c < cols; c++) {
+      const x = c * (W / cols) + r() * 60 + 14, yy = y + r() * 50, k = r();
+      if (k < .36) { const f = ['#FBF7EE', '#C99B62', '#9CC9E0', '#E9877F'][r() * 4 | 0], w = 50 + r() * 34;
+        out += `<g transform="translate(${x} ${yy}) rotate(${r() * 12 - 6})"><rect x="6" y="8" width="${w}" height="52" fill="#23262B" opacity=".18"/><rect width="${w}" height="52" fill="${f}" stroke="#23262B" stroke-width="3"/><path d="M0 26H${w}" stroke="#23262B" stroke-width="3"/><rect x="${w - 18}" y="6" width="9" height="9" fill="#23262B"/></g>`; }
+      else if (k < .74) out += `<circle cx="${x + 5}" cy="${yy + 6}" r="19" fill="#23262B" opacity=".18"/><circle cx="${x}" cy="${yy}" r="${14 + r() * 10}" fill="#5F8A38"/><circle cx="${x - 5}" cy="${yy - 5}" r="7" fill="#9BBF6C"/>`;
+    }
+    g.innerHTML = out;
+  }
+  addEventListener('resize', scatter); scatter();
+
+  const km = document.getElementById('km');
+  km.addEventListener('input', () => {
+    const d = +km.value;
+    document.getElementById('kmv').textContent = d + ' km';
+    document.getElementById('cost').textContent = '£' + (4.5 + Math.max(0, d - 2) * 1.1).toFixed(2);
+    document.getElementById('eta').textContent = `At your door in about ${Math.round(6 + d * 3)} minutes after pickup.`;
+  });
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    document.getElementById('ok').textContent = `Booked: ${f.size.value.toLowerCase()} from ${f.from.value} to ${f.to.value}. A rider will text ${f.tel.value}.`;
+  });
+})();
+</script>
+<script src="page-bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI elements - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+</head>
+<body>
+<section class="intro">
+  <h1>UI elements, moving</h1>
+  <p>Pick a type, then press, hover, drag or scroll each one. Use this copies a prompt with the name, the timings and the code.</p>
+</section>
+<main><section class="shelf" id="types" aria-label="UI elements by type"></section></main>
+<footer class="end">Timings and easings are estimates. Adjust them to your own interface.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script src="gallery-frame.js"></script>
+<script>
+(function () {
+  // [id, label, rules]. A rule is [gallery page, section or null for any, name test or null for all].
+  // The first type that claims a tile keeps it, so the order matters.
+  var C = 'controls.html', T = 'transitions.html', N = 'numbers-loaders.html', P = 'pointer-scroll.html', A = 'thinking-features.html';
+  var TYPES = [
+    ['buttons', 'Buttons', [[C, null, /button|hold to delete|slide to confirm|tap ripple|focus ring/i], [T, null, /^press feedback|scale from/i], [N, null, /button/i], [P, null, /^magnetic button|chevron nudge|hold to fill/i], [A, null, /contact button|copy buttons/i]]],
+    ['menus', 'Menus and navigation', [[T, 'Mobile navigation', null], [C, 'Dock and toolbar', null], [C, null, /burger|sliding tab|stretchy pill|floating highlight/i], [T, null, /menu|dropdown|underline sweep|sticky header/i], [P, null, /menu|sticky titles/i], [A, null, /menu|sticky headers|sidebar|breadcrumbs|command palette|action sheet|back to top|skip to content/i]]],
+    ['toggles', 'Toggles, sliders and pickers', [[C, 'Press and toggle', null], [C, 'Selection', null], [C, null, /stepper|picker|presets|entry|selector|case & unit|light switch/i], [T, null, /toggle|theme switch/i], [N, null, /^rating$|^dial$/i], [A, null, /switch|slider|picker|rating|dark mode/i]]],
+    ['forms', 'Forms and search', [[C, null, null], [T, null, /label|otp|input|shake|success check/i], [A, null, /form|search bar|site search|password|autosave|onboarding/i]]],
+    ['loaders', 'Loaders', [[N, 'Waiting', null], [N, 'Page preloaders', null], [N, 'Which loader would you wait for', null], [T, null, /skeleton|shimmer/i], [A, null, /skeleton|loading|progress bars/i]]],
+    ['numbers', 'Numbers', [[N, null, null]]],
+    ['icons', 'Icons', [['icons.html', null, null], [T, null, /icon|chevron/i]]],
+    ['popups', 'Dialogs, toasts and swaps', [[T, 'Surfaces', null], [T, 'Swaps in place', null], [T, 'Asymmetric open and close', null], [T, null, /sheet|accordion|tooltip|banners|badge/i], [A, null, /modal|tooltip|cookie|error state|success state|faq|accordion/i]]],
+    ['layout', 'Lists and layout', [[T, null, null]]],
+    ['hover', 'Hover and cursor', [[P, 'Pointer reactive', null], [P, 'Cursor moments', null], [P, 'Hover and page moves', null], [A, null, /hover states/i]]],
+    ['scroll', 'Scroll and page effects', [[P, null, null]]],
+    ['ai', 'AI and app patterns', [[A, null, null]]]
+  ];
+  fetch('/gallery/search-index.json').then(function (r) { return r.json(); }).then(function (tiles) {
+    var taken = new Set();
+    Inspo.shelf(document.getElementById('types'), TYPES.map(function (type) {
+      var pages = new Map(), count = 0;
+      type[2].forEach(function (rule) {
+        tiles.forEach(function (t) {
+          var key = t.page + '#' + t.id;
+          if (t.page !== rule[0] || taken.has(key) || (rule[1] && t.section !== rule[1]) || (rule[2] && !rule[2].test(t.name))) return;
+          taken.add(key); count += 1;
+          if (!pages.has(t.page)) pages.set(t.page, []);
+          pages.get(t.page).push(t.id);
+        });
+      });
+      return { id: type[0], label: type[1], count: count, frames: Array.from(pages, function (p) { return InspoGallery.part(p[0], p[1], type[1]); }) };
+    }));
+  }).catch(function () {
+    document.getElementById('types').appendChild(Inspo.el('p', 'wait', 'The list of elements could not be read. Run /inspo again, then reload this page.'));
+  });
+})();
+</script>
+</body>
+</html>

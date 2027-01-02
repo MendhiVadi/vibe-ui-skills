@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product and SaaS landing pages - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+<style>
+/* shared base, limited to elements inside cards with a c- id */
+[id^="c-"] .pg{position:absolute;inset:0;overflow:hidden;font:2.2cqw/1.4 var(--body)}
+[id^="c-"] .nv{position:absolute;left:4cqw;right:4cqw;top:3cqw;display:flex;gap:3cqw;align-items:center;font:600 1.9cqw/1 var(--body);z-index:3}
+[id^="c-"] .nv i{font-style:normal;margin-right:auto;font-weight:800;letter-spacing:-.02em;font-size:2.4cqw}
+[id^="c-"] .nv em{font-style:normal;opacity:.7}
+[id^="c-"] .pg button{font:600 2cqw/1 var(--body);border:0;border-radius:99px;padding:1.5cqw 2.4cqw;cursor:pointer}
+[id^="c-"] .pg input[type=range]{width:100%;margin:0}
+[id^="c-"] .h{margin:0;font:700 6cqw/1.02 var(--body);letter-spacing:-.035em}
+
+/* 1 command bar */
+#c-command .pg{background:#F6F5F2;color:#15161A}
+#c-command .h{position:absolute;left:0;right:0;top:9cqw;text-align:center;font-size:5.4cqw}
+#c-command .box{position:absolute;left:12cqw;right:12cqw;top:23cqw;bottom:-2cqw;background:#fff;border:1px solid #DDD9D0;border-radius:2.4cqw;padding:2.4cqw;box-shadow:0 2cqw 5cqw rgb(30 25 10/.1)}
+#c-command .ask{display:flex;gap:1.4cqw;align-items:center;border-bottom:1px solid #E8E5DE;padding-bottom:1.8cqw;font:500 2.4cqw/1.2 var(--mono);min-height:5cqw}
+#c-command .ask b{color:#3B5BDB}
+#c-command .chips{display:flex;gap:1.2cqw;margin:1.8cqw 0}
+#c-command .chips button{background:#EFEDE7;color:#15161A;font-size:1.8cqw}
+#c-command .chips button[aria-pressed=true]{background:#15161A;color:#fff}
+#c-command .res p{margin:0 0 1cqw;display:flex;justify-content:space-between;padding:1.3cqw 1.6cqw;border-radius:1cqw;background:#F6F5F2;font-size:2cqw;animation:none}
+#c-command .res p.in{animation:c-cmd-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes c-cmd-in{from{opacity:0;transform:translateY(1.6cqw)}}
+
+/* 2 waveform dictation */
+#c-voice .pg{background:#FBF6E9;color:#14130F}
+#c-voice .h{position:absolute;left:5cqw;right:5cqw;top:9cqw;font:italic 400 7.4cqw/1 var(--display)}
+#c-voice svg{position:absolute;left:0;top:25cqw;width:200%;height:15cqw}
+#c-voice path{fill:none;stroke:#14130F;stroke-width:2;vector-effect:non-scaling-stroke}
+#c-voice.inview svg{animation:c-wave 6s linear infinite}
+#c-voice.inview .pg:hover svg{animation-duration:2.4s}
+@keyframes c-wave{to{transform:translateX(-50%)}}
+#c-voice .say{position:absolute;left:5cqw;right:5cqw;top:41cqw;font:500 2.5cqw/1.5 var(--body)}
+#c-voice .say span{opacity:.14;display:inline-block;margin-right:.6cqw;transition:opacity .3s,transform .3s}
+#c-voice .say span.on{opacity:1;transform:translateY(-.4cqw)}
+#c-voice button{position:absolute;right:5cqw;bottom:4cqw;background:#B6F09C;color:#14130F;border:2px solid #14130F!important}
+
+/* 3 hover to hear */
+#c-cast .pg{background:#101014;color:#F4F2EC;--v:#F59E4B}
+#c-cast .h{position:absolute;left:5cqw;top:10cqw;font-size:5.6cqw;width:50cqw}
+#c-cast .list{position:absolute;right:5cqw;top:10cqw;width:34cqw;display:grid;gap:1.4cqw}
+#c-cast .list button{display:flex;align-items:center;gap:1.6cqw;background:#1B1B21;color:#F4F2EC;border-radius:1.6cqw;text-align:left;padding:1.6cqw}
+#c-cast .list button::before{content:"";width:4cqw;height:4cqw;border-radius:50%;background:var(--c);flex:none}
+#c-cast .list button[aria-pressed=true]{background:#F4F2EC;color:#101014;transform:translateX(-2cqw)}
+#c-cast .eq{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;height:18cqw;display:flex;gap:.8cqw;align-items:center}
+#c-cast .eq b{flex:1;height:100%;border-radius:99px;background:var(--v);transform:scaleY(.08);transition:transform .16s}
+
+/* 4 8-bit world */
+#c-arcade .pg{background:#111A2E;color:#F7F1DC;font-family:var(--mono)}
+#c-arcade .side{position:absolute;left:0;top:0;bottom:0;width:20cqw;border-right:.6cqw solid #F7F1DC;padding:3cqw 2cqw;display:grid;gap:2cqw;align-content:start;font:700 1.9cqw/1 var(--mono);text-transform:uppercase}
+#c-arcade .side i{font-style:normal;color:#FFC857}
+#c-arcade .world{position:absolute;left:20.6cqw;right:0;top:0;bottom:0}
+#c-arcade .h{position:absolute;left:4cqw;top:5cqw;font:800 4.8cqw/1.15 var(--mono);text-shadow:.6cqw .6cqw 0 #3A4A7A}
+#c-arcade .ground{position:absolute;left:0;right:0;bottom:0;height:13cqw;background:repeating-linear-gradient(90deg,#4C9A5A 0 4cqw,#3F844C 4cqw 8cqw);border-top:1.2cqw solid #82CE7C}
+#c-arcade .hut{position:absolute;bottom:13cqw;width:11cqw;height:9cqw;background:#C85C4A;border:0;border-radius:0!important;padding:0!important;color:#fff;font:700 1.7cqw/1.2 var(--mono)!important;clip-path:polygon(50% 0,100% 35%,100% 100%,0 100%,0 35%)}
+#c-arcade .bot{position:absolute;left:3cqw;bottom:13cqw;width:5cqw;height:6cqw;transition:transform .7s steps(8)}
+#c-arcade .bot svg{width:100%;height:100%;display:block}
+#c-arcade .quest{position:absolute;left:4cqw;right:4cqw;top:21cqw;border:.5cqw solid #F7F1DC;background:#111A2E;padding:1.4cqw 2cqw;font-size:1.9cqw}
+
+/* 5 parallax valley */
+#c-valley .pg{background:linear-gradient(#EAD9B8,#F4E9D2 60%);color:#24301F}
+#c-valley .lyr{position:absolute;left:-6%;right:-6%;bottom:-3cqw;width:112%;height:40cqw;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#c-valley .sun{position:absolute;left:80cqw;top:20cqw;width:13cqw;height:13cqw;border-radius:50%;background:#E5854B;transition:transform .5s}
+#c-valley .h{position:absolute;left:0;right:0;top:11cqw;text-align:center;font:400 7cqw/1 var(--display)}
+#c-valley .go{position:absolute;left:50%;top:21cqw;transform:translateX(-50%);background:#24301F;color:#F4E9D2;z-index:4}
+#c-valley .veil{position:absolute;inset:0;background:#24301F;color:#F4E9D2;display:grid;place-items:center;font:400 5cqw var(--display);z-index:6;clip-path:circle(0% at 50% 50%);pointer-events:none}
+#c-valley .veil.run{animation:c-veil 1.6s cubic-bezier(.7,0,.2,1)}
+@keyframes c-veil{0%,45%{clip-path:circle(75% at 50% 50%)}100%{clip-path:circle(0% at 50% 50%)}}
+
+/* 6 ascii dither */
+#c-ascii .pg{background:#0A0C08;color:#EDF3DF;font-family:var(--mono)}
+#c-ascii canvas{position:absolute;inset:0;width:100%;height:100%}
+#c-ascii .h{position:absolute;left:5cqw;top:16cqw;font:700 6cqw/1.05 var(--mono);text-shadow:0 0 2cqw #0A0C08,0 0 1cqw #0A0C08}
+#c-ascii code{position:absolute;left:5cqw;bottom:6cqw;background:#0A0C08;border:1px solid #C8FF3D;padding:1.6cqw 2cqw;font:500 2.1cqw var(--mono);color:#C8FF3D}
+
+/* 7 horizon */
+#c-horizon .pg{background:#04050B;color:#F3F5FF;text-align:center}
+#c-horizon .orb{position:absolute;left:-30cqw;width:160cqw;height:160cqw;top:40cqw;border-radius:50%;background:#04050B;box-shadow:0 -.3cqw 0 #BFD4FF,0 -2cqw 7cqw #4C78FF,0 -6cqw 16cqw #3521A8,inset 0 2cqw 8cqw rgb(90 130 255/.45)}
+#c-horizon .flare{position:absolute;left:32cqw;top:36cqw;width:36cqw;height:8cqw;border-radius:50%;background:radial-gradient(closest-side,#fff,rgb(120 160 255/.6) 35%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#c-horizon .h{position:absolute;left:8cqw;right:8cqw;top:12cqw;font-weight:500}
+#c-horizon button{position:absolute;left:50%;top:28cqw;transform:translateX(-50%);background:#F3F5FF;color:#04050B}
+
+/* 8 iris */
+#c-iris .pg{background:#0B0B0F;color:#EDEBF5;font-family:var(--mono);text-align:center}
+#c-iris .eye{position:absolute;left:12cqw;right:12cqw;top:10cqw;height:43cqw;transition:transform .4s}
+#c-iris .lid{position:absolute;inset:0;clip-path:ellipse(50% 36% at 50% 50%);filter:blur(1px)}
+#c-iris .ir{position:absolute;left:50%;top:50%;width:80cqw;height:80cqw;margin:-40cqw;border-radius:50%;background:conic-gradient(#7CF5D4,#8AA8FF,#E49BFF,#FFB38A,#F7FF9A,#7CF5D4);-webkit-mask:radial-gradient(closest-side,transparent 14%,#000 30%,transparent 78%);mask:radial-gradient(closest-side,transparent 14%,#000 30%,transparent 78%)}
+#c-iris.inview .ir{animation:c-spin 14s linear infinite}
+@keyframes c-spin{to{transform:rotate(1turn)}}
+#c-iris .h{position:absolute;left:0;right:0;top:27cqw;font:500 4.4cqw/1.2 var(--mono);text-shadow:0 0 2cqw #000}
+#c-iris button{position:absolute;left:50%;bottom:5cqw;transform:translateX(-50%);background:none;color:#EDEBF5;border:1px solid #6B6880!important;font-family:var(--mono)}
+
+/* 9 liquid glass noir */
+#c-glass .pg{background:#0C0B0A;color:#F5EFE4}
+#c-glass .blob{position:absolute;border-radius:50%;filter:blur(3cqw)}
+#c-glass .b1{width:38cqw;height:38cqw;left:8cqw;top:10cqw;background:#B8571F}
+#c-glass .b2{width:30cqw;height:30cqw;right:8cqw;top:22cqw;background:#1F5C6B}
+#c-glass.inview .b1{animation:c-drift 9s ease-in-out infinite alternate}
+#c-glass.inview .b2{animation:c-drift 7s ease-in-out infinite alternate-reverse}
+@keyframes c-drift{to{transform:translate(18cqw,-6cqw) scale(1.15)}}
+#c-glass .h{position:absolute;left:5cqw;top:11cqw;font:italic 400 8.2cqw/1 var(--display)}
+#c-glass .pane{position:absolute;left:44cqw;top:30cqw;width:42cqw;padding:2.6cqw;border-radius:3cqw;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.25);box-shadow:inset 0 .3cqw 1.4cqw rgb(255 255 255/.28);backdrop-filter:blur(14px) saturate(1.8);cursor:grab;touch-action:none}
+#c-glass .pane b{display:block;font:italic 400 3.6cqw var(--display)}
+
+/* 10 control deck */
+#c-deck .pg{background:radial-gradient(120% 90% at 50% 0,#172038,#07090F 70%);color:#DCE6FF;--on:0}
+#c-deck .h{position:absolute;left:5cqw;top:10cqw;width:44cqw;font-size:5.2cqw}
+#c-deck .rack{position:absolute;right:5cqw;top:10cqw;width:40cqw;padding:2.4cqw;border-radius:2.4cqw;background:linear-gradient(#232A3D,#141927);box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 3cqw 5cqw #0009;display:grid;gap:1.8cqw}
+#c-deck .sw1{display:flex;justify-content:space-between;align-items:center;background:#0A0D16!important;color:#DCE6FF;border-radius:1.4cqw!important;padding:1.6cqw!important;box-shadow:inset 0 .4cqw 1cqw #000}
+#c-deck .sw1 i{width:9cqw;height:4.6cqw;border-radius:99px;background:#05070C;box-shadow:inset 0 .3cqw .8cqw #000,0 1px 0 #3A4463;position:relative;display:block}
+#c-deck .sw1 i::after{content:"";position:absolute;left:.3cqw;top:.3cqw;width:4cqw;height:4cqw;border-radius:50%;background:linear-gradient(#E6ECFA,#8C97B5);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#c-deck .sw1[aria-pressed=true] i{background:#2F6BFF}
+#c-deck .sw1[aria-pressed=true] i::after{transform:translateX(4.4cqw)}
+#c-deck .lamp{position:absolute;left:5cqw;bottom:6cqw;display:flex;gap:2cqw}
+#c-deck .lamp b{width:5cqw;height:5cqw;border-radius:50%;background:#111726;box-shadow:inset 0 .3cqw .7cqw #000;position:relative}
+#c-deck .lamp b::after{content:"";position:absolute;inset:.9cqw;border-radius:50%;background:#62A0FF;box-shadow:0 0 3cqw 1cqw #2F6BFF;opacity:0;transition:opacity .2s}
+#c-deck .lamp b.on::after{opacity:1}
+
+/* 11 grumpy eyes */
+#c-eyes .pg{background:#FFD84A;color:#1A1608}
+#c-eyes .h{position:absolute;left:5cqw;top:9cqw;right:5cqw;text-align:center}
+#c-eyes .face{position:absolute;left:25cqw;right:25cqw;top:23cqw;height:28cqw;background:none!important;padding:0!important;border-radius:0!important;display:flex;justify-content:center;gap:4cqw;align-items:center}
+#c-eyes .eb{width:19cqw;height:19cqw;border-radius:50%;background:#fff;border:.8cqw solid #1A1608;position:relative;display:block;overflow:hidden}
+#c-eyes .pu{position:absolute;left:50%;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw;border-radius:50%;background:#1A1608;transition:transform .08s}
+#c-eyes .br{position:absolute;left:-10%;width:120%;height:60%;top:-60%;background:#1A1608;transition:transform .25s}
+#c-eyes .msg{position:absolute;left:0;right:0;bottom:4cqw;text-align:center;font:700 2.6cqw var(--mono)}
+#c-eyes .pg.blink .eb{transform:scaleY(.1)}
+
+/* 12 shape clock */
+#c-clock .pg{background:#EFE9DC;color:#20201C}
+#c-clock canvas{position:absolute;right:3cqw;top:7cqw;width:50cqw;height:50cqw;touch-action:none}
+#c-clock .h{position:absolute;left:5cqw;top:14cqw;width:38cqw;font-size:5.4cqw}
+#c-clock button{position:absolute;left:5cqw;top:40cqw;background:#20201C;color:#EFE9DC}
+
+/* 13 sliding tiles */
+#c-tiles .pg{background-color:#F26B52;background-image:linear-gradient(rgb(0 0 0/.09) 1px,transparent 1px),linear-gradient(90deg,rgb(0 0 0/.09) 1px,transparent 1px);background-size:8cqw 8cqw;color:#26120D}
+#c-tiles .field{position:absolute;left:46cqw;top:11cqw;width:48cqw;height:40cqw}
+#c-tiles .t{position:absolute;left:0;top:0;width:7.4cqw;height:7.4cqw;transition:transform .55s cubic-bezier(.7,0,.2,1),border-radius .55s,clip-path .55s}
+#c-tiles .h{position:absolute;left:5cqw;top:14cqw;width:38cqw;font-weight:800}
+#c-tiles button{position:absolute;left:5cqw;bottom:7cqw;background:#26120D;color:#FBE9D8}
+
+/* 14 funnel machine */
+#c-machine .pg{background:#CDE9F6;color:#15313A}
+#c-machine svg{position:absolute;inset:0;width:100%;height:100%}
+#c-machine .h{position:absolute;left:5cqw;top:8cqw;width:44cqw;font-size:4.8cqw}
+#c-machine button{position:absolute;left:5cqw;top:22cqw;background:#15313A;color:#fff}
+
+/* 15 doodle faces */
+#c-doodle .pg{background:#FFFDF8;color:#181818}
+#c-doodle .h{position:absolute;left:22cqw;right:22cqw;top:20cqw;text-align:center;font-size:5.6cqw}
+#c-doodle button{position:absolute;left:50%;top:41cqw;transform:translateX(-50%);background:#181818;color:#fff}
+#c-doodle .f{position:absolute;width:15cqw;height:15cqw;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#c-doodle .f path,#c-doodle .f circle{fill:none;stroke:#181818;stroke-width:2.6;stroke-linecap:round}
+#c-doodle .f .m2{opacity:0}
+#c-doodle .pg:hover .f .m1,#c-doodle .pg:focus-within .f .m1{opacity:0}
+#c-doodle .pg:hover .f .m2,#c-doodle .pg:focus-within .f .m2{opacity:1}
+#c-doodle .pg:hover .f:nth-of-type(odd){transform:rotate(-10deg) scale(1.08)}
+#c-doodle .pg:hover .f:nth-of-type(even){transform:rotate(9deg) translateY(-1.5cqw)}
+
+/* 16 pixel mascot */
+#c-pixel .pg{background:#FF9EC4;color:#2B0A1C;font-family:var(--mono)}
+#c-pixel .h{position:absolute;left:5cqw;top:14cqw;width:52cqw;font:800 5.6cqw/1.12 var(--mono)}
+#c-pixel .pet{position:absolute;right:7cqw;bottom:9cqw;width:28cqw;height:28cqw;background:none!important;padding:0!important;border-radius:0!important}
+#c-pixel .pet svg{width:100%;height:100%;display:block}
+#c-pixel .pet.hop{animation:c-hop .5s steps(6)}
+@keyframes c-hop{40%{transform:translateY(-8cqw)}}
+#c-pixel .shadow{position:absolute;right:9cqw;bottom:7cqw;width:24cqw;height:2cqw;background:rgb(43 10 28/.25)}
+#c-pixel .bubble{position:absolute;left:5cqw;bottom:8cqw;background:#2B0A1C;color:#FFD6E7;padding:1.6cqw 2cqw;font-size:2.1cqw}
+
+/* 17 desktop OS */
+#c-desktop .pg{background:#E9E6D8;color:#1D1D18}
+#c-desktop .menu{position:absolute;left:0;right:0;top:0;height:5cqw;background:#FDFCF6;border-bottom:1px solid #B9B5A3;display:flex;gap:3cqw;align-items:center;padding:0 2cqw;font:700 1.9cqw var(--body)}
+#c-desktop .ic{position:absolute;left:3cqw;display:grid;justify-items:center;gap:.6cqw;background:none!important;color:#1D1D18;border-radius:1cqw!important;padding:.6cqw!important;font-size:1.7cqw!important}
+#c-desktop .ic::before{content:"";width:6cqw;height:5cqw;border-radius:.8cqw;background:var(--c);border:.3cqw solid #1D1D18}
+#c-desktop .win{position:absolute;left:0;top:0;width:44cqw;background:#FDFCF6;border:.3cqw solid #1D1D18;border-radius:1.4cqw;box-shadow:1cqw 1cqw 0 rgb(0 0 0/.18);overflow:hidden}
+#c-desktop .win[hidden]{display:none}
+#c-desktop .cap{display:flex;justify-content:space-between;align-items:center;padding:.8cqw 1.4cqw;background:#F3A93C;border-bottom:.3cqw solid #1D1D18;cursor:grab;touch-action:none;font:700 1.9cqw var(--body)}
+#c-desktop .cap button{padding:.5cqw 1.2cqw;background:#FDFCF6;color:#1D1D18}
+#c-desktop .body{padding:2cqw;font-size:2.1cqw}
+#c-desktop .body b{display:block;font:800 3.6cqw/1.1 var(--body);margin-bottom:1cqw}
+
+/* 18 cell figures */
+#c-cells .pg{background:#1E2B25;color:#1E2B25}
+#c-cells canvas{position:absolute;inset:0;width:100%;height:100%}
+#c-cells .box{position:absolute;left:30cqw;right:30cqw;top:18cqw;padding:3cqw 2cqw;background:#F1EBDD;text-align:center;border-radius:1.4cqw}
+#c-cells .h{font-size:4.6cqw;margin-bottom:2cqw}
+#c-cells button{background:#1E2B25;color:#F1EBDD}
+
+/* 19 code hover */
+#c-code .pg{background:#FAFAFA;color:#111}
+#c-code .h{position:absolute;left:5cqw;top:5cqw;font-size:4.4cqw}
+#c-code .ed{position:absolute;left:5cqw;top:14cqw;width:44cqw;bottom:5cqw;background:#111;border-radius:1.6cqw;padding:2cqw 1cqw;display:grid;gap:.8cqw;align-content:start}
+#c-code .ed button{display:block;text-align:left;background:transparent;color:#B9C2D0;font:500 1.9cqw/1.4 var(--mono);border-radius:.8cqw;padding:1cqw 1.2cqw;white-space:nowrap}
+#c-code .ed button[aria-pressed=true]{background:#263246;color:#fff}
+#c-code .view{position:absolute;right:5cqw;top:14cqw;width:41cqw;bottom:5cqw;border:1px solid #DDD;background:#fff;border-radius:1.6cqw;overflow:hidden}
+#c-code .sc{position:absolute;inset:0;padding:3cqw;opacity:0;transform:translateY(3cqw);transition:opacity .3s,transform .3s}
+#c-code .sc.on{opacity:1;transform:none}
+#c-code .sc b{display:block;font:800 3.4cqw var(--body);margin-bottom:2cqw}
+#c-code .sk{height:3cqw;border-radius:99px;background:#E8E8E8;margin-bottom:1.6cqw}
+
+/* 20 type lab */
+#c-specimen .pg{background:#E9F24E;color:#14150A}
+#c-specimen .word{position:absolute;left:4cqw;top:7cqw;font:400 17cqw/1 var(--body);letter-spacing:-.05em;transform-origin:left}
+#c-specimen .cyc{position:absolute;left:5cqw;top:28cqw;display:flex;gap:2.4cqw;font:600 3.2cqw var(--mono)}
+#c-specimen .ctl{position:absolute;left:5cqw;right:5cqw;bottom:4cqw;display:grid;grid-template-columns:14cqw 1fr;gap:1.4cqw;align-items:center;font:600 1.8cqw var(--mono)}
+#c-specimen input{accent-color:#14150A}
+
+/* 21 words fly into app */
+#c-fly .pg{background:#17142A;color:#F4F1FF}
+#c-fly .h{position:absolute;left:5cqw;right:5cqw;top:7cqw;font:500 4.6cqw/1.45 var(--body)}
+#c-fly .slot{display:inline-block;width:8cqw;height:5cqw;vertical-align:middle;margin:0 .6cqw;border-radius:1cqw;border:1px dashed #5B5484}
+#c-fly .chip{position:absolute;left:0;top:0;width:8cqw;height:5cqw;border-radius:1cqw;transform-origin:0 0;transition:transform .7s cubic-bezier(.7,0,.2,1);z-index:2}
+#c-fly .app{position:absolute;left:14cqw;right:14cqw;top:28cqw;bottom:-2cqw;background:#242040;border-radius:2cqw;border:1px solid #3B3566}
+#c-fly .dock{position:absolute;width:19cqw;height:12cqw;border-radius:1.4cqw;border:1px dashed #5B5484;top:31cqw}
+#c-fly button{position:absolute;right:4cqw;bottom:4cqw;background:#F4F1FF;color:#17142A;z-index:4}
+
+/* 22 editorial collage */
+#c-collage .pg{background:#EDF2FA;color:#0F1E45}
+#c-collage .h{position:absolute;left:5cqw;top:10cqw;width:50cqw;font:400 6.4cqw/1.04 var(--display)}
+#c-collage .pc{position:absolute;border-radius:1cqw;box-shadow:0 1.6cqw 3cqw rgb(15 30 69/.22);border:.8cqw solid #fff;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#c-collage .p1{right:14cqw;top:8cqw;width:26cqw;height:32cqw;background:radial-gradient(circle at 50% 42%,#0F1E45 0 8%,#7EA4E6 9% 26%,transparent 27%),linear-gradient(160deg,#C9D9F6,#3564C4);transform:rotate(-5deg)}
+#c-collage .p2{right:5cqw;top:24cqw;width:20cqw;height:24cqw;background:repeating-radial-gradient(circle at 30% 70%,#1E3C86 0 .8cqw,#5C84D4 .8cqw 1.8cqw);transform:rotate(7deg)}
+#c-collage .p3{right:30cqw;top:36cqw;width:18cqw;height:13cqw;background:#F7E9B0;transform:rotate(3deg);font:italic 2.4cqw/1.3 var(--display);padding:1.4cqw}
+#c-collage .pg:hover .p1{transform:rotate(-10deg) translate(-4cqw,-1cqw)}
+#c-collage .pg:hover .p2{transform:rotate(12deg) translate(2cqw,3cqw)}
+#c-collage .pg:hover .p3{transform:rotate(-4deg) translate(-7cqw,1cqw)}
+#c-collage .nums{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:4cqw;font:400 4.4cqw/1 var(--display)}
+#c-collage .nums small{display:block;font:500 1.6cqw var(--body);opacity:.7}
+
+/* 23 sticky note pricing */
+#c-note .pg{background:#D9E4D0;color:#1F2618}
+#c-note .h{position:absolute;left:5cqw;top:9cqw;width:38cqw;font-size:5cqw}
+#c-note .seg{position:absolute;left:5cqw;top:30cqw;display:flex;gap:1cqw}
+#c-note .seg button{background:#fff;color:#1F2618}
+#c-note .seg button[aria-pressed=true]{background:#1F2618;color:#fff}
+#c-note .paper{position:absolute;right:10cqw;top:9cqw;width:36cqw;height:42cqw;background:linear-gradient(175deg,#FFF3A8,#FFE66B);box-shadow:0 2cqw 3cqw rgb(31 38 24/.25);padding:4cqw;transform-origin:50% 0;transform:rotate(2deg);transition:transform .35s}
+#c-note .paper::after{content:"";position:absolute;right:0;bottom:0;width:8cqw;height:8cqw;background:linear-gradient(315deg,#D9E4D0 50%,#E8CF4A 50%);transform:scale(.3);transform-origin:100% 100%;transition:transform .35s}
+#c-note .pg.peek .paper::after{transform:scale(1.5)}
+#c-note .pg.peek .paper{transform:rotate(5deg) skewX(-2deg)}
+#c-note .paper.fly{animation:c-fly-off 1.1s cubic-bezier(.45,0,.55,1)}
+@keyframes c-fly-off{45%{transform:translate(60cqw,-12cqw) rotate(38deg) skewY(12deg)}46%{opacity:0;transform:translate(0,-55cqw)}55%{opacity:1}100%{transform:rotate(2deg)}}
+#c-note .price{display:block;font:800 11cqw/1 var(--body);letter-spacing:-.05em;margin:3cqw 0 1cqw;font-variant-numeric:tabular-nums}
+
+/* 24 talking slider */
+#c-talk .pg{background:#1C1233;color:#F7F0FF}
+#c-talk .h{position:absolute;left:0;right:0;top:7cqw;text-align:center;font-size:4.4cqw}
+#c-talk .amt{position:absolute;left:0;right:0;top:16cqw;text-align:center;font:800 13cqw/1 var(--body);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#c-talk .reply{position:absolute;left:0;right:0;top:32cqw;text-align:center;font:italic 3cqw var(--display);color:#FFB86B}
+#c-talk .sl{position:absolute;left:12cqw;right:12cqw;top:41cqw}
+#c-talk input{accent-color:#FF7AD9}
+#c-talk .sl span{display:block;text-align:center;font:600 2cqw var(--mono);margin-top:1.4cqw}
+
+/* 25 savings calculator */
+#c-savings .pg{background:#F4EEE1;color:#1A2B22}
+#c-savings .h{position:absolute;left:5cqw;top:8cqw;font:400 5cqw/1.1 var(--display);width:44cqw}
+#c-savings .in{position:absolute;left:5cqw;width:40cqw;top:24cqw;display:grid;gap:1.2cqw;font:600 2cqw var(--body)}
+#c-savings input{accent-color:#1F6B4A}
+#c-savings .rc{position:absolute;right:6cqw;top:7cqw;width:36cqw;bottom:0;background:#fff;padding:3cqw;font:500 1.9cqw/2.1 var(--mono);box-shadow:0 1cqw 3cqw rgb(26 43 34/.15);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 2cqw) no-repeat,conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) bottom/4cqw 2cqw repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 2cqw) no-repeat,conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) bottom/4cqw 2cqw repeat-x}
+#c-savings .rc p{margin:0;display:flex;justify-content:space-between;border-bottom:1px dashed #BBB}
+#c-savings .rc strong{display:block;font:800 7cqw/1.3 var(--mono);color:#1F6B4A;margin-top:2cqw}
+
+/* 26 fee blocks */
+#c-fees .pg{background:#111;color:#111;display:grid;grid-template-rows:1fr 1fr;font-family:var(--body)}
+#c-fees .blk{position:relative;border:0;border-radius:0;padding:0 5cqw;text-align:left;display:flex;align-items:center;justify-content:space-between;background:var(--c);overflow:hidden}
+#c-fees .blk strong{font:900 14cqw/1 var(--body);letter-spacing:-.06em;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#c-fees .blk span{width:40cqw;font:600 2.6cqw/1.35 var(--body)}
+#c-fees .blk:hover strong,#c-fees .blk:focus-visible strong{transform:scale(1.14) rotate(-3deg)}
+#c-fees .blk:focus-visible{outline-offset:-5px;outline-color:#111}
+
+@media (prefers-reduced-motion:reduce){
+  [id^="c-"] .stage *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<section class="intro"><span class="kicker">Landing pages · 26 ideas</span><h1>Product and SaaS landing pages</h1>
+<p>Heroes, feature sections and pricing blocks that skip the centred headline and screenshot routine. Gathered from design galleries, build write-ups, roundups and Pinterest boards; where a card rests on a search summary or a written description only, its text says so.</p></section>
+
+<section class="group">
+  <h2>Hero devices <small>6</small></h2><p>The first screen does something the visitor can poke.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-command" data-tags="command bar ai search hero live demo">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>orbitdesk</i><em>Product</em><em>Pricing</em></div>
+        <h3 class="h">Ask your pipeline anything</h3>
+        <div class="box">
+          <div class="ask"><b>›</b><span class="typed"></span></div>
+          <div class="chips"><button type="button" data-k="0">Stalled deals</button><button type="button" data-k="1">Renewals</button><button type="button" data-k="2">Hot leads</button></div>
+          <div class="res" aria-live="polite"></div>
+        </div>
+      </div><span class="hint">click</span></div>
+      <div class="meta"><b>Hero that runs a real command</b><span>The product's ask bar sits in the hero and executes a query in front of you, so the headline and the demo are the same object. Described from a roundup's account of a CRM site.</span><span class="steal">Three preset chips, type the query at ~28ms a character, then stagger result rows 90ms apart with a 450ms rise.</span>
+      <div class="row"><a class="src" href="https://toimi.pro/blog/best-saas-website-designs/" target="_blank" rel="noopener noreferrer">toimi.pro</a><span class="tag">live demo</span></div></div>
+    </article>
+
+    <article class="card" id="c-voice" data-tags="waveform voice dictation squiggle hero editorial">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>murmur</i><em>Uses</em><em>Pricing</em></div>
+        <h3 class="h">Talk it. It's typed.</h3>
+        <svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <div class="say"></div>
+        <button type="button">Replay</button>
+      </div><span class="hint">hover, replay</span></div>
+      <div class="meta"><b>One long squiggle as the hero image</b><span>A hand-inked voice waveform crosses the whole page and words surface under it, so dictation is shown without a single screenshot.</span><span class="steal">A 2px path twice the page width, translateX(-50%) on a 6s linear loop (2.4s on hover); words light up one by one every 260ms.</span>
+      <div class="row"><a class="src" href="https://www.marketermilk.com/blog/best-saas-websites" target="_blank" rel="noopener noreferrer">marketermilk</a><span class="tag">kinetic</span><span class="tag">hand-drawn</span></div></div>
+    </article>
+
+    <article class="card" id="c-cast" data-tags="voice picker audio equaliser hover dark ai">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>timbre/ai</i><em>Voices</em><em>API</em></div>
+        <h3 class="h">Pick a voice before you sign up</h3>
+        <div class="list">
+          <button type="button" style="--c:#F59E4B" data-s="1.3">Juniper, warm</button>
+          <button type="button" style="--c:#63D2C6" data-s="3.1">Castor, brisk</button>
+          <button type="button" style="--c:#C79BFF" data-s="0.6">Vesper, hushed</button>
+        </div>
+        <div class="eq"></div>
+      </div><span class="hint">hover a voice</span></div>
+      <div class="meta"><b>Hover a selector, sample the product</b><span>The roundup says the original plays a real voice on hover. This silent rebuild swaps colour and waveform rhythm instead.</span><span class="steal">40 pill bars scaled with scaleY only, one accent per voice; the chosen row slides 2cqw out of the list. Add audio only after a click.</span>
+      <div class="row"><a class="src" href="https://toimi.pro/blog/best-saas-website-designs/" target="_blank" rel="noopener noreferrer">toimi.pro</a><span class="tag">ai tool</span></div></div>
+    </article>
+
+    <article class="card" id="c-arcade" data-tags="pixel 8-bit retro game sidebar navigation playful">
+      <div class="stage"><div class="pg">
+        <div class="side"><i>★ crewlet</i><span>Start</span><span>Quests</span><span>Price</span><span>Log</span></div>
+        <div class="world">
+          <h3 class="h">Hire a tiny<br>night shift</h3>
+          <div class="quest" aria-live="polite">Pick a building to send your helper.</div>
+          <button type="button" class="hut" style="left:18cqw" data-x="18" data-m="Inbox sorted while you slept.">MAIL</button>
+          <button type="button" class="hut" style="left:40cqw" data-x="40" data-m="Invoices chased. Two replied.">CASH</button>
+          <button type="button" class="hut" style="left:62cqw" data-x="62" data-m="Release notes drafted.">SHIP</button>
+          <div class="ground"></div>
+          <div class="bot"><svg viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FFC857" d="M2 1h6v4H2zM3 5h4v1H3z"/><path fill="#111A2E" d="M3 2h1v2H3zM6 2h1v2H6z"/><path fill="#7DD3FC" d="M2 6h6v4H2z"/><path fill="#F7F1DC" d="M1 6h1v3H1zM8 6h1v3H8zM3 10h1v2H3zM6 10h1v2H6z"/></svg></div>
+        </div>
+      </div><span class="hint">click a building</span></div>
+      <div class="meta"><b>SaaS as an 8-bit overworld</b><span>Retro game art, a left sidebar in place of the top nav, and use cases you play instead of read.</span><span class="steal">Move the sprite with a transform transition using steps(8) so it walks in frames; make each use case a building that writes to a quest box.</span>
+      <div class="row"><a class="src" href="https://www.marketermilk.com/blog/best-saas-websites" target="_blank" rel="noopener noreferrer">marketermilk</a><span class="tag">pixel art</span><span class="tag">game</span></div></div>
+    </article>
+
+    <article class="card" id="c-valley" data-tags="parallax nature landscape loader earthy scroll">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>fernline</i><em>Platform</em><em>Stories</em></div>
+        <div class="sun"></div>
+        <h3 class="h">Grow better prompts</h3>
+        <button type="button" class="go">Replay the entrance</button>
+        <svg class="lyr" data-d="1" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#A9B68C" d="M0 22 18 12 34 21 52 8 70 20 86 13 100 19V40H0z"/></svg>
+        <svg class="lyr" data-d="2.2" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#6F8458" d="M0 26C15 18 27 32 45 27S75 18 100 29V40H0z"/></svg>
+        <svg class="lyr" data-d="4" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#3C5232" d="M0 34C20 26 38 40 60 35S85 30 100 33V40H0z"/></svg>
+        <div class="veil">planting…</div>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta"><b>AI infrastructure as a walk into a valley</b><span>A short loading screen opens onto a parallax hero that turns into a nature scene, in earth colours where a dashboard would usually be.</span><span class="steal">Three flat SVG ridges moving 1×, 2.2× and 4× the pointer offset; open the loader with a 1.6s clip-path circle.</span>
+      <div class="row"><a class="src" href="https://www.marketermilk.com/blog/best-saas-websites" target="_blank" rel="noopener noreferrer">marketermilk</a><span class="tag">parallax</span><span class="tag">earthy</span></div></div>
+    </article>
+
+    <article class="card" id="c-ascii" data-tags="ascii dither terminal developer tool canvas monospace">
+      <div class="stage"><div class="pg">
+        <canvas aria-hidden="true"></canvas>
+        <div class="nv"><i>halcyon_</i><em>docs</em><em>changelog</em></div>
+        <h3 class="h">Deploys that<br>explain themselves</h3>
+        <code>$ npx halcyon init</code>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta"><b>Ordered-dither ASCII field</b><span>The whole background is a slow interference pattern printed in characters, with the pointer leaving a lime glow. From a developer tool's pull request.</span><span class="steal">4×4 Bayer matrix onto a glyph ramp, cursor glow #C8FF3D, cap at 30fps, one still frame for reduced motion.</span>
+      <div class="row"><a class="src" href="https://github.com/aetosdios27/hyperion/pull/33" target="_blank" rel="noopener noreferrer">GitHub PR</a><span class="tag ok">published hex</span><span class="tag">ascii</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="group">
+  <h2>Dark heroes with one light source <small>4</small></h2><p>Everything near black, and a single thing glows.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-horizon" data-tags="dark horizon arc planet glow hero">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>apogee</i><em>Features</em><em>Pricing</em></div>
+        <h3 class="h">Launch from a quieter place</h3>
+        <button type="button">Get early access</button>
+        <div class="orb"></div><div class="flare"></div>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta"><b>Planet-rim horizon</b><span>A giant circle below the fold leaves only its lit edge, and the headline sits in the dark above it. Seen on Pinterest boards.</span><span class="steal">A 160cqw circle with three stacked upward shadows (#BFD4FF, #4C78FF, #3521A8, approximate) and a flare that slides along the rim.</span>
+      <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=saas%20landing%20page%20hero%20dark" target="_blank" rel="noopener noreferrer">Pinterest</a><span class="tag warn">approximate</span></div></div>
+    </article>
+
+    <article class="card" id="c-iris" data-tags="iridescent eye glow monospace ai dark">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>sightline</i><em>models</em><em>api</em></div>
+        <div class="eye"><div class="lid"><div class="ir"></div></div></div>
+        <h3 class="h">it reads<br>what you skim</h3>
+        <button type="button">request_key</button>
+      </div><span class="hint">move pointer</span></div>
+      <div class="meta"><b>Monospace over an iridescent eye</b><span>A soft lens-shaped spectrum that looks back at the pointer, under deliberately small mono type. Seen on Pinterest boards.</span><span class="steal">Conic gradient, radial mask for the pupil, clipped by ellipse(50% 36%), 14s rotation; shift the whole eye a few px toward the cursor.</span>
+      <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=saas%20landing%20page%20hero%20dark" target="_blank" rel="noopener noreferrer">Pinterest</a><span class="tag">iridescent</span></div></div>
+    </article>
+
+    <article class="card" id="c-glass" data-tags="liquid glass cinematic italic editorial dark drag">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>Nocturne</i><em>Work</em><em>Plans</em></div>
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <h3 class="h">Meetings,<br>after dark.</h3>
+        <div class="pane" tabindex="0" role="group" aria-label="Glass note, drag or use arrow keys"><b>Drag the glass</b>Tonight's summary is ready for 6 calls.</div>
+      </div><span class="hint">drag</span></div>
+      <div class="meta"><b>Cinematic noir with liquid-glass cards</b><span>Italic editorial headlines over slow warm and cool light, with panels of thick glass. Based on a gallery's text description of a dark SaaS template.</span><span class="steal">blur(14px) saturate(1.8), a 25% white border and an inset top highlight; let visitors drag one pane across the light.</span>
+      <div class="row"><a class="src" href="https://sitesplaced.com/blog/best-landing-pages-of-2026" target="_blank" rel="noopener noreferrer">SitesPlaced</a><span class="tag">glass</span><span class="tag">editorial</span></div></div>
+    </article>
+
+    <article class="card" id="c-deck" data-tags="skeuomorphic switches blue black hardware toggles">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>relay.</i><em>Docs</em><em>Sign in</em></div>
+        <h3 class="h">Flip your workflow on</h3>
+        <div class="rack">
+          <button type="button" class="sw1" aria-pressed="true">Triage tickets<i></i></button>
+          <button type="button" class="sw1" aria-pressed="false">Draft replies<i></i></button>
+          <button type="button" class="sw1" aria-pressed="false">Close stale<i></i></button>
+        </div>
+        <div class="lamp" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
+      </div><span class="hint">click switches</span></div>
+      <div class="meta"><b>Black-and-blue control deck</b><span>Skeuomorphism back on a software page: the features are physical switches with lamps. The gallery lists the source as dark, skeuomorphic, black and blue; the hardware here is my own.</span><span class="steal">Inset shadows for wells, a 1px top light on the chassis, knob travel with cubic-bezier(.3,1.6,.5,1) over 250ms.</span>
+      <div class="row"><a class="src" href="https://www.a1.gallery/websites/hand-drawn-landing" target="_blank" rel="noopener noreferrer">A1 gallery</a><span class="tag">skeuomorphic</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="group">
+  <h2>Playful product personality <small>7</small></h2><p>Characters, physics and toys that carry the brand.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-eyes" data-tags="eyes follow cursor mascot annoyed click playful">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>peekwise</i><em>Search</em><em>Teams</em></div>
+        <h3 class="h">We find the clip</h3>
+        <button type="button" class="face" aria-label="Poke the eyes">
+          <span class="eb"><span class="br"></span><span class="pu"></span></span>
+          <span class="eb"><span class="br"></span><span class="pu"></span></span>
+        </button>
+        <div class="msg" aria-live="polite">go on, poke</div>
+      </div><span class="hint">move, then poke</span></div>
+      <div class="meta"><b>Eyes that get angrier each click</b><span>A pair of eyes tracks the cursor, blinks at random and escalates from shocked to furious.</span><span class="steal">Clamp pupils to 4cqw of travel, slide a black brow down and tilt it per anger level, blink at random intervals.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/01/14/a-site-for-sore-eyes-combining-gsap-and-webflow-to-showcase-flim/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">mascot</span></div></div>
+    </article>
+
+    <article class="card" id="c-clock" data-tags="physics clock shapes pile canvas interactive">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>shiftbell</i><em>Tour</em><em>Price</em></div>
+        <h3 class="h">Time, swept into shape</h3>
+        <button type="button">Shake it</button>
+        <canvas role="img" aria-label="A clock whose hands push a pile of coloured shapes"></canvas>
+      </div><span class="hint">stir, shake</span></div>
+      <div class="meta"><b>Clock full of loose shapes</b><span>A dial with shapes heaped at the bottom that the hands plough around, running faster than real time; the cursor stirs them.</span><span class="steal">The write-up: 84 shapes, 11× real time, 240Hz fixed physics, push speed capped so the pile settles in 1–2s.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/28/loopsii/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">physics</span></div></div>
+    </article>
+
+    <article class="card" id="c-tiles" data-tags="sliding tiles grid logo morph coral geometric">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>roundel</i><em>Projects</em><em>Price</em></div>
+        <h3 class="h">Small projects, closed loops</h3>
+        <button type="button">Shuffle</button>
+        <div class="field" aria-hidden="true"></div>
+      </div><span class="hint">loops, shuffle</span></div>
+      <div class="meta"><b>Sliding-puzzle logo that always comes home</b><span>Tiles step into empty cells, morph shape, pack toward the mark, then retrace every move.</span><span class="steal">Three steps out, three back, prefer vertical moves 5 to 1, squares win most shape draws.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/28/loopsii/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">geometric</span><span class="tag">loop</span></div></div>
+    </article>
+
+    <article class="card" id="c-machine" data-tags="illustration funnel tubes balls data machine hills playful">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>sluice</i><em>Sources</em><em>Docs</em></div>
+        <svg viewBox="0 0 100 62.5" aria-hidden="true">
+          <path fill="#8FCB6B" d="M0 52Q25 40 50 52T100 49V63H0z"/><path fill="#6DAE52" d="M0 58Q30 49 60 58T100 55V63H0z"/>
+          <path fill="none" stroke="#15313A" stroke-width="5.4" stroke-linecap="round" d="M104 10H84Q74 10 74 20"/><path fill="none" stroke="#fff" stroke-width="4" d="M104 10H84Q74 10 74 20"/>
+          <path fill="#FF8A5B" stroke="#15313A" stroke-width=".7" d="M60 20H88L77 37V46H71V37Z"/>
+          <path fill="#FFD25B" stroke="#15313A" stroke-width=".7" d="M62 48H86V56H62z"/>
+          <g class="balls"></g>
+        </svg>
+        <h3 class="h">Pour in messy data</h3>
+        <button type="button">Add records</button>
+      </div><span class="hint">click to pour</span></div>
+      <div class="meta"><b>Data platform as a toy machine</b><span>A playful machine of funnels and tubes explains a data product where a diagram would normally be. The reviewer finds it memorable but not explanatory.</span><span class="steal">Flat shapes with one dark outline; balls enter grey, leave the funnel coloured. The colour change is the whole product story.</span>
+      <div class="row"><a class="src" href="https://siguro.co/blog/saas-landing-page-examples/" target="_blank" rel="noopener noreferrer">siguro</a><span class="tag">illustration</span></div></div>
+    </article>
+
+    <article class="card" id="c-doodle" data-tags="hand-drawn doodle faces friendly white forms">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>quillform</i><em>Templates</em><em>Price</em></div>
+        <h3 class="h">Forms people finish</h3>
+        <button type="button">Make one free</button>
+      </div><span class="hint">hover</span></div>
+      <div class="meta"><b>Doodles orbiting the copy</b><span>Playful ink drawings around a plain headline keep a serious form tool human. The faces here are my own.</span><span class="steal">2.6px round-capped strokes, no fills, four faces at the corners; swap to a grin on hover with an overshoot tilt.</span>
+      <div class="row"><a class="src" href="https://www.pages.report/blog/saas-landing-page-examples" target="_blank" rel="noopener noreferrer">pages.report</a><span class="tag">hand-drawn</span></div></div>
+    </article>
+
+    <article class="card" id="c-pixel" data-tags="pixel art mascot pink hop playful">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>BLOOP</i><em>app</em><em>shop</em></div>
+        <h3 class="h">Your habits have a pet now</h3>
+        <div class="shadow"></div>
+        <button type="button" class="pet" aria-label="Feed the pet"></button>
+        <div class="bubble" aria-live="polite">feed me a habit</div>
+      </div><span class="hint">click the pet</span></div>
+      <div class="meta"><b>Pixel mascot on flat pink</b><span>One big sprite is the hero art and the interaction. The pink pixel direction is from Pinterest boards.</span><span class="steal">Draw the sprite as a 12×12 text map turned into SVG rects; hop with steps(6) so motion matches the pixels.</span>
+      <div class="row"><a class="src" href="https://in.pinterest.com/search/pins/?q=saas%20landing%20page%20hero%20dark" target="_blank" rel="noopener noreferrer">Pinterest</a><span class="tag">pixel art</span></div></div>
+    </article>
+
+    <article class="card" id="c-desktop" data-tags="operating system desktop windows draggable navigation">
+      <div class="stage"><div class="pg">
+        <div class="menu"><span>hedge/OS</span><span>File</span><span>Products</span><span>Help</span></div>
+        <button type="button" class="ic" style="top:8cqw;--c:#F3A93C" data-w="0">Read me</button>
+        <button type="button" class="ic" style="top:20cqw;--c:#69A8F0" data-w="1">Pricing</button>
+        <button type="button" class="ic" style="top:32cqw;--c:#8BCB7A" data-w="2">Demo</button>
+        <div class="win"><div class="cap"><span>readme.md</span><button type="button" aria-label="Close window">×</button></div><div class="body"><b>Analytics you can rummage in</b>Open a file. Drag things. Nothing is a funnel page.</div></div>
+        <div class="win" hidden><div class="cap"><span>pricing.xls</span><button type="button" aria-label="Close window">×</button></div><div class="body"><b>Free, then per use</b>Events: first million free.</div></div>
+        <div class="win" hidden><div class="cap"><span>demo.app</span><button type="button" aria-label="Close window">×</button></div><div class="body"><b>▶ 40-second tour</b>No email gate on this window.</div></div>
+      </div><span class="hint">open, drag</span></div>
+      <div class="meta"><b>Website as a desktop operating system</b><span>Pages become files and windows. A pull request on the company's brand site mentions this desktop chrome only in passing, so this window design is my own.</span><span class="steal">Menu bar instead of nav, icons as the sitemap, pointer capture on title bars, raise z-index on grab.</span>
+      <div class="row"><a class="src" href="https://github.com/PostHog/brand/pull/37" target="_blank" rel="noopener noreferrer">GitHub PR</a><span class="tag">odd navigation</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="group">
+  <h2>Bento and feature sections <small>5</small></h2><p>Middle-of-page blocks that are more than six rounded rectangles.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-cells" data-tags="cells dots crosses halftone figures footer cursor trail">
+      <div class="stage"><div class="pg">
+        <canvas aria-hidden="true"></canvas>
+        <div class="box"><h3 class="h">Say hello to the grid</h3><button type="button">Swap figure</button></div>
+      </div><span class="hint">trail the pointer</span></div>
+      <div class="meta"><b>Figures assembled from background cells</b><span>Two large figures flank the closing card, drawn by the page grid itself: each cell shows a solid fill, a cross or a dot, and the cursor trail flips cells as it passes.</span><span class="steal">Three marks only, chosen by brightness. The original reads synced video and depth maps; this uses simple maths shapes.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/28/loopsii/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">halftone</span></div></div>
+    </article>
+
+    <article class="card" id="c-code" data-tags="code hover preview deploy developer infrastructure">
+      <div class="stage"><div class="pg">
+        <h3 class="h">Hover a line, see it live</h3>
+        <div class="ed">
+          <button type="button" aria-pressed="true">hero({ title })</button>
+          <button type="button" aria-pressed="false">pricing({ plans })</button>
+          <button type="button" aria-pressed="false">signup({ fields })</button>
+          <button type="button" aria-pressed="false">deploy()</button>
+        </div>
+        <div class="view">
+          <div class="sc on"><b>Ship on Friday</b><div class="sk"></div><div class="sk" style="width:60%"></div></div>
+          <div class="sc"><b>$0 · $12 · $40</b><div class="sk" style="height:14cqw;border-radius:1cqw"></div></div>
+          <div class="sc"><b>Join the list</b><div class="sk"></div><div class="sk" style="background:#111;width:45%"></div></div>
+          <div class="sc"><b style="color:#0A7F45">● Live in 9s</b><div class="sk" style="background:#CDEFD9"></div></div>
+        </div>
+      </div><span class="hint">hover code</span></div>
+      <div class="meta"><b>Hover a row, light its part of the picture</b><span>Rows under or beside an illustration highlight the matching piece on hover or Tab, and cycle on their own when idle. My version makes the rows lines of code.</span><span class="steal">Make each row a real button, hold the highlight while it is in use, otherwise advance every 3.6s; cross-fade with a 3cqw rise in 300ms.</span>
+      <div class="row"><a class="src" href="https://github.com/UPB-FLL/New-Wave-Redesign/pull/208" target="_blank" rel="noopener noreferrer">GitHub PR</a><span class="tag">dev tool</span></div></div>
+    </article>
+
+    <article class="card" id="c-specimen" data-tags="type specimen sliders weight variable font lab">
+      <div class="stage"><div class="pg">
+        <div class="word">Howdy.</div>
+        <div class="cyc">★ Hola → Ciao ⌘ Namaste ♥</div>
+        <div class="ctl">
+          <label for="sp-w">WEIGHT</label><input id="sp-w" type="range" min="100" max="900" value="400">
+          <label for="sp-t">TRACKING</label><input id="sp-t" type="range" min="-8" max="6" value="-5">
+          <label for="sp-s">SLANT</label><input id="sp-s" type="range" min="0" max="18" value="0">
+        </div>
+      </div><span class="hint">drag sliders</span></div>
+      <div class="meta"><b>The page is the test bench</b><span>A typeface's product page: giant wordmark, mixed greetings and symbols, then live axis sliders and weight ladders. Works for any configurable product.</span><span class="steal">Put 2–3 sliders in the first screen that change the headline itself. Weight steps here depend on the fonts installed.</span>
+      <div class="row"><a class="src" href="https://allo.joshpuckett.me/" target="_blank" rel="noopener noreferrer">allo.joshpuckett.me</a><span class="tag">type as image</span></div></div>
+    </article>
+
+    <article class="card" id="c-fly" data-tags="scroll flip images fly into interface sentence">
+      <div class="stage"><div class="pg">
+        <h3 class="h">Drop a <span class="slot"></span> sketch or a <span class="slot"></span> photo and get a <span class="slot"></span> page.</h3>
+        <div class="app"></div>
+        <div class="dock" style="left:18cqw"></div><div class="dock" style="left:40.5cqw"></div><div class="dock" style="left:63cqw"></div>
+        <div class="chip" style="background:linear-gradient(135deg,#FF9A76,#FF4F8B)"></div>
+        <div class="chip" style="background:linear-gradient(135deg,#7DF3C0,#2B9BD8)"></div>
+        <div class="chip" style="background:linear-gradient(135deg,#FFE27A,#B57BFF)"></div>
+        <button type="button">Send to app</button>
+      </div><span class="hint">click</span></div>
+      <div class="meta"><b>Pictures leave the sentence and land in the product</b><span>Images set inline with the copy travel into a rebuilt app interface as you scroll, joining pitch and demo in one move.</span><span class="steal">Measure both rects, translate and scale one element (FLIP) with 700ms cubic-bezier(.7,0,.2,1); tie it to scroll on a real page.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/01/14/a-site-for-sore-eyes-combining-gsap-and-webflow-to-showcase-flim/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">scroll trick</span></div></div>
+    </article>
+
+    <article class="card" id="c-collage" data-tags="editorial collage blue serif health warm enterprise">
+      <div class="stage"><div class="pg">
+        <div class="nv"><i>Lumen Clinic AI</i><em>Science</em><em>Team</em></div>
+        <h3 class="h">Care notes that write themselves</h3>
+        <div class="pc p1"></div><div class="pc p2"></div><div class="pc p3">“Out by five.”</div>
+        <div class="nums"><div>31k<small>notes a week</small></div><div>2 min<small>median review</small></div></div>
+      </div><span class="hint">hover</span></div>
+      <div class="meta"><b>Enterprise AI dressed as a magazine</b><span>Blue colour washes, medical photography, layered collage and generous type, with metrics and team further down. Figures here are invented placeholders.</span><span class="steal">Three overlapping prints with 0.8cqw white borders that fan apart on hover; serif headline, sans only for labels.</span>
+      <div class="row"><a class="src" href="https://onepagelove.com/aren" target="_blank" rel="noopener noreferrer">One Page Love</a><span class="tag">collage</span><span class="tag">editorial</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="group">
+  <h2>Pricing and proof done differently <small>4</small></h2><p>Price as an object, a conversation, a receipt, a poster.</p>
+  <div class="grid wide">
+
+    <article class="card" id="c-note" data-tags="pricing sticky note page curl toggle monthly yearly">
+      <div class="stage"><div class="pg">
+        <h3 class="h">One plan, on one note</h3>
+        <div class="seg"><button type="button" aria-pressed="true" data-p="14">Monthly</button><button type="button" aria-pressed="false" data-p="120">Yearly</button></div>
+        <div class="paper"><b>The whole thing</b><span class="price">$14</span><span class="per">per month</span></div>
+      </div><span class="hint">hover, click toggle</span></div>
+      <div class="meta"><b>Sticky-note price that blows away</b><span>Hovering the billing switch curls the note; clicking turns it and a gust carries it off. The original ripples the paper in WebGL.</span><span class="steal">Curl a corner on hover as a preview, then count the new price over 1.1s with a power2.inOut ease.</span>
+      <div class="row"><a class="src" href="https://tympanus.net/codrops/2026/11/28/loopsii/" target="_blank" rel="noopener noreferrer">Codrops</a><span class="tag">physical metaphor</span></div></div>
+    </article>
+
+    <article class="card" id="c-talk" data-tags="pricing slider copy reply personality">
+      <div class="stage"><div class="pg">
+        <h3 class="h">How big is the crew?</h3>
+        <div class="amt">$24</div>
+        <div class="reply" aria-live="polite"></div>
+        <div class="sl"><input type="range" min="1" max="60" value="4" aria-label="Seats"><span></span></div>
+      </div><span class="hint">drag</span></div>
+      <div class="meta"><b>A slider that talks back</b><span>The entry plan is replaced by a slider that starts at a set price and answers with a friendly line under the number.</span><span class="steal">Write 5 replies for 5 ranges and set the default where the joke is already visible; tabular-nums so the price does not jitter.</span>
+      <div class="row"><a class="src" href="https://screenrove.com/blog/saas-pricing-page-examples" target="_blank" rel="noopener noreferrer">Screenrove</a><span class="tag">copywriting</span></div></div>
+    </article>
+
+    <article class="card" id="c-savings" data-tags="calculator receipt savings roi proof inputs">
+      <div class="stage"><div class="pg">
+        <h3 class="h">Your typing, itemised</h3>
+        <div class="in">
+          <label for="sv-h">Hours typing per day: <b></b></label><input id="sv-h" type="range" min="1" max="8" value="3">
+          <label for="sv-r">Your hourly rate: <b></b></label><input id="sv-r" type="range" min="15" max="200" step="5" value="45">
+        </div>
+        <div class="rc" aria-live="polite">RECEIPT #0412<p><span>Hours saved / mo</span><span class="a"></span></p><p><span>Coffee breaks</span><span class="c"></span></p>Back to you monthly<strong></strong></div>
+      </div><span class="hint">drag</span></div>
+      <div class="meta"><b>Savings calculator printed as a receipt</b><span>The source page takes daily typing hours and hourly rate and returns monthly savings. The torn receipt is my addition.</span><span class="steal">Two sliders, one huge result. Show the assumption (here: half the time saved, 21 days) so the proof is honest.</span>
+      <div class="row"><a class="src" href="https://www.stigg.io/blog-posts/7-great-saas-pricing-page-examples-and-why-they-work" target="_blank" rel="noopener noreferrer">Stigg</a><span class="tag">calculator</span></div></div>
+    </article>
+
+    <article class="card" id="c-fees" data-tags="pricing poster giant fee text no plan cards brutalist">
+      <div class="stage"><div class="pg">
+        <button type="button" class="blk" style="--c:#FF90C8"><strong>8%</strong><span>when we bring you the buyer. Nothing monthly.</span></button>
+        <button type="button" class="blk" style="--c:#F1F333"><strong>3%</strong><span>when you bring your own. That is the page.</span></button>
+      </div><span class="hint">hover</span></div>
+      <div class="meta"><b>Pricing with no plan cards</b><span>Two large colour blocks of fee text do the whole job. The percentages and colours here are invented.</span><span class="steal">Two full-width colour bands, a 14cqw number each, one sentence each. Delete the comparison table.</span>
+      <div class="row"><a class="src" href="https://screenrove.com/blog/saas-pricing-page-examples" target="_blank" rel="noopener noreferrer">Screenrove</a><span class="tag">brutalist</span></div></div>
+    </article>
+
+  </div>
+</section>
+
+<footer class="end">Demos are original rebuilds of ideas seen at the linked sources. Gathered 28 Dec 2026.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function card(id) { return document.getElementById(id); }
+  function all(el, s) { return [].slice.call(el.querySelectorAll(s)); }
+  function point(el, fn) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      fn((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+  }
+  /* run fn every ms while the card is on screen */
+  function every(c, ms, fn) { setInterval(function () { if (!reduce && c.classList.contains('inview') && !c.hidden) fn(); }, ms); }
+  function press(btns, chosen) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b === chosen); }); }
+
+  /* 1 command */
+  (function () {
+    var c = card('c-command'), typed = c.querySelector('.typed'), res = c.querySelector('.res'), btns = all(c, '.chips button'), timer;
+    var data = [
+      ['which deals went quiet?', [['Harbor Foods', '21 days'], ['Pinecrest Labs', '16 days'], ['Volta Bikes', '12 days']]],
+      ['who renews this month?', [['Mosswood Co', '$8,400'], ['Kite & Kiln', '$3,100'], ['Ferry Studio', '$2,700']]],
+      ['who should I call today?', [['Ines at Quarry', 'score 94'], ['Dev at Lumo', 'score 88'], ['Ama at Tidal', 'score 81']]]
+    ];
+    function run(k, instant) {
+      clearInterval(timer); press(btns, btns[k]); res.innerHTML = ''; typed.textContent = '';
+      var q = data[k][0], i = instant || reduce ? q.length : 0;
+      function step() {
+        typed.textContent = q.slice(0, i);
+        if (i++ >= q.length) {
+          clearInterval(timer);
+          data[k][1].forEach(function (r, n) {
+            var p = document.createElement('p'); p.className = 'in'; p.style.animationDelay = n * 90 + 'ms';
+            p.innerHTML = '<span></span><b></b>'; p.firstChild.textContent = r[0]; p.lastChild.textContent = r[1]; res.appendChild(p);
+          });
+        }
+      }
+      timer = setInterval(step, 28); step();
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { run(+b.dataset.k); }); });
+    run(0, true);
+  })();
+
+  /* 2 waveform */
+  (function () {
+    var c = card('c-voice'), d = '';
+    for (var x = 0; x <= 800; x += 4) {
+      var p = x % 400 / 400, amp = Math.pow(Math.sin(p * Math.PI * 3), 2) * 34 + 2;
+      d += (x ? 'L' : 'M') + x + ' ' + (40 + Math.sin(p * Math.PI * 46) * amp).toFixed(1);
+    }
+    c.querySelector('path').setAttribute('d', d);
+    var say = c.querySelector('.say');
+    say.innerHTML = 'move the launch to Thursday and tell the team why'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+    var w = all(say, 'span'), n = reduce ? w.length : 0;
+    if (reduce) w.forEach(function (s) { s.classList.add('on'); });
+    every(c, 260, function () { if (n < w.length) w[n++].classList.add('on'); });
+    c.querySelector('button').addEventListener('click', function () {
+      n = 0; w.forEach(function (s) { s.classList.toggle('on', reduce); });
+    });
+  })();
+
+  /* 3 voices */
+  (function () {
+    var c = card('c-cast'), pg = c.querySelector('.pg'), eq = c.querySelector('.eq'), btns = all(c, '.list button'), speed = 1.3, t = 0;
+    eq.innerHTML = new Array(41).join('<b></b>');
+    var bars = all(eq, 'b');
+    function draw() {
+      bars.forEach(function (b, i) {
+        var v = Math.abs(Math.sin(i * .37 * speed + t) * Math.sin(i * .11 + t * .7));
+        b.style.transform = 'scaleY(' + (.08 + v * .92).toFixed(2) + ')';
+      });
+    }
+    function pick(b) { press(btns, b); speed = +b.dataset.s; pg.style.setProperty('--v', b.style.getPropertyValue('--c')); t += 1; draw(); }
+    btns.forEach(function (b) { ['pointerenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, function () { pick(b); }); }); });
+    pick(btns[0]);
+    every(c, 140, function () { t += .25 * speed; draw(); });
+  })();
+
+  /* 4 arcade */
+  (function () {
+    var c = card('c-arcade'), bot = c.querySelector('.bot'), q = c.querySelector('.quest');
+    all(c, '.hut').forEach(function (h) {
+      h.addEventListener('click', function () {
+        bot.style.transform = 'translateX(' + (+h.dataset.x) + 'cqw)';
+        q.textContent = h.dataset.m;
+      });
+    });
+  })();
+
+  /* 5 valley */
+  (function () {
+    var c = card('c-valley'), pg = c.querySelector('.pg'), layers = all(c, '.lyr'), sun = c.querySelector('.sun'), veil = c.querySelector('.veil');
+    point(pg, function (x, y) {
+      layers.forEach(function (l) { var d = +l.dataset.d; l.style.transform = 'translate(' + (.5 - x) * d + 'cqw,' + (.5 - y) * d * .5 + 'cqw)'; });
+      sun.style.transform = 'translateY(' + (y - .5) * 6 + 'cqw)';
+    });
+    c.querySelector('.go').addEventListener('click', function () { veil.classList.remove('run'); void veil.offsetWidth; veil.classList.add('run'); });
+  })();
+
+  /* 6 ascii dither */
+  (function () {
+    var c = card('c-ascii'), cv = c.querySelector('canvas'), g = cv.getContext('2d'), mx = -9, my = -9, t = 0;
+    var B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], ramp = ' .:-=+*#';
+    function draw() {
+      var w = cv.clientWidth, h = cv.clientHeight;
+      if (!w) return;
+      if (cv.width !== w) { cv.width = w; cv.height = h; }
+      g.clearRect(0, 0, w, h);
+      var cell = Math.max(7, w / 62);
+      g.font = cell + 'px Consolas, monospace';
+      for (var j = 0; j * cell < h; j++) for (var i = 0; i * cell < w; i++) {
+        var x = i * cell, y = j * cell;
+        var v = (Math.sin(i * .23 + t) + Math.sin(Math.hypot(i - 45, j - 8) * .35 - t * 1.3) + 2) / 4;
+        var near = Math.max(0, 1 - Math.hypot(x / w - mx, (y / h - my) * .62) / .2);
+        var k = Math.floor((v * .75 + near * .6) * (ramp.length - 1) + B[(j % 4) * 4 + i % 4] / 16);
+        k = Math.min(ramp.length - 1, k);
+        if (k < 1) continue;
+        g.fillStyle = near > .15 ? '#C8FF3D' : 'rgba(160,185,130,.38)';
+        g.fillText(ramp[k], x, y + cell);
+      }
+    }
+    point(c.querySelector('.pg'), function (x, y) { mx = x; my = y; if (reduce) draw(); });
+    new ResizeObserver(draw).observe(cv);
+    every(c, 33, function () { t += .03; draw(); });
+  })();
+
+  /* 7 horizon */
+  (function () {
+    var c = card('c-horizon'), f = c.querySelector('.flare');
+    point(c.querySelector('.pg'), function (x) {
+      var dx = (x - .5) * 56;
+      f.style.transform = 'translate(' + dx + 'cqw,' + dx * dx / 160 + 'cqw)';
+    });
+  })();
+
+  /* 8 iris */
+  (function () {
+    var c = card('c-iris'), eye = c.querySelector('.eye');
+    point(c.querySelector('.pg'), function (x, y) { eye.style.transform = 'translate(' + (x - .5) * 7 + 'cqw,' + (y - .5) * 5 + 'cqw)'; });
+  })();
+
+  /* shared drag: move with transform, keep inside the stage */
+  function drag(handle, target, stage, pos, onStart) {
+    var sx, sy, ox, oy, on = false;
+    function place(x, y) {
+      var s = stage.getBoundingClientRect(), maxX = s.width - target.offsetWidth - target.offsetLeft, maxY = s.height - target.offsetHeight * .4 - target.offsetTop;
+      pos.x = Math.max(-target.offsetLeft, Math.min(maxX, x));
+      pos.y = Math.max(-target.offsetTop, Math.min(maxY, y));
+      target.style.transform = 'translate(' + pos.x + 'px,' + pos.y + 'px)';
+    }
+    handle.addEventListener('pointerdown', function (e) {
+      if (e.target !== handle && e.target.closest('button')) return;
+      on = true; sx = e.clientX; sy = e.clientY; ox = pos.x; oy = pos.y; handle.setPointerCapture(e.pointerId); if (onStart) onStart();
+    });
+    handle.addEventListener('pointermove', function (e) { if (on) place(ox + e.clientX - sx, oy + e.clientY - sy); });
+    handle.addEventListener('pointerup', function () { on = false; });
+    handle.addEventListener('pointercancel', function () { on = false; });
+    return place;
+  }
+
+  /* 9 glass */
+  (function () {
+    var c = card('c-glass'), pane = c.querySelector('.pane'), pos = { x: 0, y: 0 };
+    var place = drag(pane, pane, c.querySelector('.pg'), pos);
+    pane.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
+      if (k) { e.preventDefault(); place(pos.x + k[0], pos.y + k[1]); }
+    });
+  })();
+
+  /* 10 deck */
+  (function () {
+    var c = card('c-deck'), sw = all(c, '.sw1'), lamps = all(c, '.lamp b');
+    sw.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', on); lamps[i].classList.toggle('on', on);
+      });
+    });
+  })();
+
+  /* 11 eyes */
+  (function () {
+    var c = card('c-eyes'), pg = c.querySelector('.pg'), pu = all(c, '.pu'), br = all(c, '.br'), msg = c.querySelector('.msg'), anger = 0;
+    var lines = ['go on, poke', 'oh!', 'hey.', 'seriously?', 'THAT IS IT.'];
+    point(pg, function (x, y) {
+      var dx = x - .5, dy = y - .6, d = Math.max(.2, Math.hypot(dx, dy)), k = 4 / d * Math.min(d * 2, .9);
+      pu.forEach(function (p) { p.style.transform = 'translate(' + dx * k + 'cqw,' + dy * k + 'cqw)'; });
+    });
+    c.querySelector('.face').addEventListener('click', function () {
+      anger = (anger + 1) % lines.length; msg.textContent = lines[anger];
+      br.forEach(function (b, i) { b.style.transform = anger < 2 ? '' : 'translateY(' + (anger * 13) + '%) rotate(' + (i ? -1 : 1) * anger * 6 + 'deg)'; });
+      pg.style.background = anger === 4 ? '#FF6B4A' : '';
+    });
+    every(c, 900, function () {
+      if (Math.random() < .3) { pg.classList.add('blink'); setTimeout(function () { pg.classList.remove('blink'); }, 130); }
+    });
+  })();
+
+  /* 12 shape clock */
+  (function () {
+    var c = card('c-clock'), cv = c.querySelector('canvas'), g = cv.getContext('2d'), S = 300, R = 144, cur = null, sh = [];
+    var cols = ['#E4572E', '#2E86AB', '#F3A712', '#6B8F71', '#7B4B94'];
+    var sim = (Date.now() - new Date().getTimezoneOffset() * 60000) / 1000;
+    cv.width = cv.height = S;
+    for (var i = 0; i < 70; i++) sh.push({ x: 60 + (i % 14) * 13, y: 170 + Math.floor(i / 14) * 18, vx: 0, vy: 0, r: 7 + (i % 3) * 2, k: i % 3, c: cols[i % 5] });
+    function hand(a, len, p) {
+      var ux = Math.sin(a), uy = -Math.cos(a), t = Math.max(0, Math.min(len, (p.x - 150) * ux + (p.y - 150) * uy));
+      var dx = p.x - 150 - ux * t, dy = p.y - 150 - uy * t, d = Math.hypot(dx, dy) || 1, m = p.r + 4;
+      if (d < m) { var o = Math.min(2, m - d); p.x += dx / d * o; p.y += dy / d * o; p.vx += dx / d * o * .4; p.vy += dy / d * o * .4; }
+    }
+    function step(dt) {
+      sim += dt * 11;
+      var sa = sim % 60 / 60 * Math.PI * 2, ma = sim % 3600 / 3600 * Math.PI * 2, ha = sim % 43200 / 43200 * Math.PI * 2;
+      sh.forEach(function (p) {
+        p.vy += .22; p.vx *= .97; p.vy *= .97;
+        if (cur) { var dx = p.x - cur.x, dy = p.y - cur.y, d = Math.hypot(dx, dy) || 1; if (d < 34) { p.vx += dx / d * 1.3; p.vy += dy / d * 1.3; } }
+        var sp = Math.hypot(p.vx, p.vy); if (sp > 6) { p.vx *= 6 / sp; p.vy *= 6 / sp; }
+        p.x += p.vx; p.y += p.vy;
+        hand(sa, 134, p); hand(ma, 116, p); hand(ha, 80, p);
+      });
+      for (var a = 0; a < sh.length; a++) for (var b = a + 1; b < sh.length; b++) {
+        var p = sh[a], q = sh[b], x = q.x - p.x, y = q.y - p.y, m = p.r + q.r, d2 = x * x + y * y;
+        if (d2 < m * m && d2 > 0) {
+          var d = Math.sqrt(d2), o = (m - d) / d * .5;
+          p.x -= x * o; p.y -= y * o; q.x += x * o; q.y += y * o;
+          p.vx -= x * o * .3; p.vy -= y * o * .3; q.vx += x * o * .3; q.vy += y * o * .3;
+        }
+      }
+      sh.forEach(function (p) {
+        var x = p.x - 150, y = p.y - 150, d = Math.hypot(x, y), m = R - p.r;
+        if (d > m) { p.x = 150 + x / d * m; p.y = 150 + y / d * m; p.vx *= .7; p.vy *= .7; }
+      });
+    }
+    function line(a, len, w) { g.lineWidth = w; g.beginPath(); g.moveTo(150, 150); g.lineTo(150 + Math.sin(a) * len, 150 - Math.cos(a) * len); g.stroke(); }
+    function draw() {
+      g.clearRect(0, 0, S, S);
+      g.fillStyle = '#FFFDF7'; g.strokeStyle = '#20201C'; g.lineWidth = 4; g.beginPath(); g.arc(150, 150, 147, 0, 7); g.fill(); g.stroke();
+      sh.forEach(function (p) {
+        g.fillStyle = p.c; g.beginPath();
+        if (p.k === 0) g.arc(p.x, p.y, p.r, 0, 7);
+        else if (p.k === 1) g.rect(p.x - p.r * .85, p.y - p.r * .85, p.r * 1.7, p.r * 1.7);
+        else { g.moveTo(p.x, p.y - p.r * 1.15); g.lineTo(p.x + p.r, p.y + p.r * .7); g.lineTo(p.x - p.r, p.y + p.r * .7); }
+        g.fill();
+      });
+      g.lineCap = 'round';
+      line(sim % 43200 / 43200 * Math.PI * 2, 80, 8); line(sim % 3600 / 3600 * Math.PI * 2, 116, 5); line(sim % 60 / 60 * Math.PI * 2, 134, 2);
+    }
+    function settle() { for (var i = 0; i < 90; i++) step(1 / 60); draw(); }
+    cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); cur = { x: (e.clientX - r.left) / r.width * S, y: (e.clientY - r.top) / r.height * S }; });
+    cv.addEventListener('pointerleave', function () { cur = null; });
+    c.querySelector('button').addEventListener('click', function () {
+      sh.forEach(function (p) { p.vx += (Math.random() - .5) * 12; p.vy -= Math.random() * 10; });
+      if (reduce) settle();
+    });
+    settle();
+    every(c, 16, function () { step(1 / 60); draw(); });
+  })();
+
+  /* 13 sliding tiles */
+  (function () {
+    var c = card('c-tiles'), f = c.querySelector('.field'), history = [], n = 0, W = 6, H = 5, tiles = [], used = {};
+    var cols = ['#FBE9D8', '#26120D', '#FFC24B', '#2F6F6A', '#FBE9D8'];
+    var shapes = [['0', 'none'], ['0', 'none'], ['50%', 'none'], ['0', 'polygon(0 100%,100% 0,100% 100%)'], ['100% 0 0 0', 'none']];
+    [[0,0],[1,0],[3,0],[5,0],[0,1],[2,1],[3,1],[4,1],[1,2],[4,2],[5,2],[0,3],[2,3],[3,3],[5,3],[1,4],[2,4],[4,4]].forEach(function (p, i) {
+      var t = document.createElement('div'); t.className = 't'; t.style.background = cols[i % 5]; f.appendChild(t);
+      tiles.push({ el: t, x: p[0], y: p[1] }); used[p] = 1;
+    });
+    var logo = document.createElement('div'); logo.className = 't'; logo.style.cssText += 'background:#FFF;border-radius:50%;border:1.6cqw solid #26120D'; f.appendChild(logo);
+    used[[2, 2]] = 1; used[[3, 2]] = 1;
+    function put(t) { t.el.style.transform = 'translate(' + t.x * 8 + 'cqw,' + t.y * 8 + 'cqw)'; }
+    logo.style.transform = 'translate(20cqw,16cqw) scale(1.5)';
+    function morph() {
+      for (var k = 0; k < 2; k++) {
+        var t = tiles[Math.random() * tiles.length | 0], s = shapes[Math.random() * shapes.length | 0];
+        t.el.style.borderRadius = s[0]; t.el.style.clipPath = s[1];
+      }
+    }
+    function move() {
+      var moved = [], taken = {};
+      tiles.slice().sort(function () { return Math.random() - .5; }).some(function (t) {
+        var dirs = Math.random() < .83 ? [[0,1],[0,-1]] : [[1,0],[-1,0]];
+        dirs.some(function (d) {
+          var x = t.x + d[0], y = t.y + d[1];
+          if (x < 0 || y < 0 || x >= W || y >= H || used[[x, y]] || taken[[x, y]]) return false;
+          delete used[[t.x, t.y]]; moved.push([t, t.x, t.y]); t.x = x; t.y = y; used[[x, y]] = 1; taken[[x, y]] = 1; put(t); return true;
+        });
+        return moved.length >= 4;
+      });
+      history.push(moved);
+    }
+    function back() {
+      var m = history.pop() || [];
+      m.slice().reverse().forEach(function (r) { var t = r[0]; delete used[[t.x, t.y]]; t.x = r[1]; t.y = r[2]; used[[t.x, t.y]] = 1; put(t); });
+    }
+    function tick() { if (n++ % 6 < 3) move(); else back(); morph(); }
+    tiles.forEach(put);
+    every(c, 800, tick);
+    c.querySelector('button').addEventListener('click', tick);
+  })();
+
+  /* 14 funnel machine */
+  (function () {
+    var c = card('c-machine'), g = c.querySelector('.balls'), balls = [], cols = ['#E4572E', '#2E86AB', '#7B4B94', '#2F9E6A'], n = 0;
+    function add(p) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      el.setAttribute('r', '1.7'); el.setAttribute('stroke', '#15313A'); el.setAttribute('stroke-width', '.4');
+      g.appendChild(el); balls.push({ el: el, p: p, c: cols[n++ % 4] }); move(balls[balls.length - 1]);
+    }
+    function move(b) {
+      var p = b.p, x, y;
+      if (p < .4) { x = 104 - p / .4 * 30; y = 10; }
+      else if (p < .75) { x = 74 + Math.sin(p * 40) * (.75 - p) * 16; y = 10 + (p - .4) / .35 * 30; }
+      else { x = 74 + Math.sin(b.c.length + p * 3) * 1.5 + (p - .75) * 10; y = 40 + (p - .75) / .25 * 14; }
+      b.el.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+      b.el.setAttribute('fill', p < .68 ? '#AEB9BD' : b.c);
+    }
+    [.1, .3, .52, .8, .95].forEach(add);
+    function tick() {
+      balls.forEach(function (b) { b.p += .012; if (b.p > 1) b.p -= 1; move(b); });
+    }
+    every(c, 40, tick);
+    c.querySelector('button').addEventListener('click', function () {
+      if (balls.length > 24) return;
+      add(0); add(.08); add(.16);
+    });
+  })();
+
+  /* 15 doodle faces */
+  (function () {
+    var pg = card('c-doodle').querySelector('.pg');
+    var heads = ['M20 22Q45 2 72 18T78 66Q60 92 30 80T20 22', 'M16 40Q18 8 52 12T86 48Q84 86 48 86T16 40', 'M24 14Q60 6 76 26T72 74Q44 94 22 70T24 14', 'M14 30Q34 8 68 16T82 60Q70 88 36 84T14 30'];
+    var hair = ['M30 14q6-12 12-2q6-12 12 0', 'M20 22q10 10 20-8q14 16 40 8', 'M24 16l8-10 6 10 8-11 7 12 9-9', 'M62 14q18-6 12 10q-8 8-12-2'];
+    var pos = ['left:4cqw;top:8cqw', 'right:4cqw;top:9cqw', 'left:7cqw;bottom:3cqw', 'right:6cqw;bottom:4cqw'];
+    pos.forEach(function (p, i) {
+      pg.insertAdjacentHTML('beforeend', '<svg class="f" style="' + p + '" viewBox="0 0 100 100" aria-hidden="true"><path d="' + heads[i] + '"/><path d="' + hair[i] + '"/><circle cx="38" cy="44" r="2.5"/><circle cx="62" cy="43" r="2.5"/><path class="m1" d="M40 64q10 4 22-1"/><path class="m2" d="M34 58q16 26 34-2z"/></svg>');
+    });
+  })();
+
+  /* 16 pixel mascot */
+  (function () {
+    var c = card('c-pixel'), pet = c.querySelector('.pet'), say = c.querySelector('.bubble'), n = 0;
+    var map = ['...k....k...', '..kwk..kwk..', '..kwwkkwwk..', '.kwwwwwwwwk.', 'kwwwwwwwwwwk', 'kwwekwwekwwk', 'kwwkkwwkkwwk', 'kwpwwwwwwpwk', 'kwwwwkkwwwwk', '.kwwwwwwwwk.', '..kkkkkkkk..', '..kk....kk..'];
+    var col = { k: '#2B0A1C', w: '#FFF6FA', e: '#FFFFFF', p: '#FF5C9D' }, r = '';
+    map.forEach(function (row, y) { row.split('').forEach(function (ch, x) { if (col[ch]) r += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + col[ch] + '"/>'; }); });
+    pet.innerHTML = '<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
+    var lines = ['yum, you drank water', 'walk logged. nice.', 'bed by eleven? bold.', 'streak: 4 days'];
+    pet.addEventListener('click', function () { say.textContent = lines[n++ % lines.length]; pet.classList.remove('hop'); void pet.offsetWidth; pet.classList.add('hop'); });
+  })();
+
+  /* 17 desktop */
+  (function () {
+    var c = card('c-desktop'), pg = c.querySelector('.pg'), wins = all(c, '.win'), z = 2;
+    var start = [[17, 9], [34, 16], [48, 26]];
+    wins.forEach(function (w, i) {
+      w.style.left = start[i][0] + 'cqw'; w.style.top = start[i][1] + 'cqw';
+      var pos = { x: 0, y: 0 };
+      drag(w.querySelector('.cap'), w, pg, pos, function () { w.style.zIndex = ++z; });
+      w.querySelector('button').addEventListener('click', function () { w.hidden = true; });
+    });
+    all(c, '.ic').forEach(function (b) {
+      b.addEventListener('click', function () { var w = wins[+b.dataset.w]; w.hidden = false; w.style.zIndex = ++z; });
+    });
+  })();
+
+  /* 18 cell figures */
+  (function () {
+    var c = card('c-cells'), cv = c.querySelector('canvas'), g = cv.getContext('2d'), t = 0, shape = 0, hot = {};
+    var COLS = 40, ROWS = 25;
+    function inside(x, y) {
+      var s = Math.sin(t) * .8;
+      if (shape === 0) return Math.hypot(x, y - 7 - s) < 3.2 || (Math.pow(x / 5.2, 2) + Math.pow((y - 16) / 6, 2) < 1);
+      return Math.abs(x) + Math.abs(y - 8 - s) < 5 || (Math.abs(x) < 4 - s && y > 14 && y < 21);
+    }
+    function draw() {
+      var w = cv.clientWidth;
+      if (!w) return;
+      if (cv.width !== w) { cv.width = w; cv.height = cv.clientHeight; }
+      var u = w / COLS;
+      g.clearRect(0, 0, w, cv.height);
+      for (var j = 0; j < ROWS; j++) for (var i = 0; i < COLS; i++) {
+        var k = i + ',' + j, on = inside(i - 5.5, j) || inside(i - 33.5, j + 1), m = on ? ((i + j + (t * 2 | 0)) % 7 === 0 ? 2 : 1) : 0;
+        if (hot[k]) { m = (m + 1) % 3; if (!--hot[k]) delete hot[k]; }
+        var x = i * u + u / 2, y = j * u + u / 2;
+        g.fillStyle = g.strokeStyle = '#B9E28C';
+        if (m === 1) g.fillRect(x - u * .42, y - u * .42, u * .84, u * .84);
+        else if (m === 2) { g.lineWidth = u * .14; g.beginPath(); g.moveTo(x - u * .28, y - u * .28); g.lineTo(x + u * .28, y + u * .28); g.moveTo(x + u * .28, y - u * .28); g.lineTo(x - u * .28, y + u * .28); g.stroke(); }
+        else { g.fillStyle = '#4A5E52'; g.fillRect(x - u * .07, y - u * .07, u * .14, u * .14); }
+      }
+    }
+    point(c.querySelector('.pg'), function (x, y) { hot[(x * COLS | 0) + ',' + (y * ROWS | 0)] = 14; if (reduce) draw(); });
+    c.querySelector('button').addEventListener('click', function () { shape = 1 - shape; draw(); });
+    new ResizeObserver(draw).observe(cv);
+    every(c, 70, function () { t += .1; draw(); });
+  })();
+
+  /* 19 code */
+  (function () {
+    var c = card('c-code'), btns = all(c, '.ed button'), sc = all(c, '.sc');
+    btns.forEach(function (b, i) {
+      ['pointerenter', 'focus', 'click'].forEach(function (ev) {
+        b.addEventListener(ev, function () { show(i); });
+      });
+    });
+    function show(i) { at = i; press(btns, btns[i]); sc.forEach(function (s, j) { s.classList.toggle('on', i === j); }); }
+    var at = 0, ed = c.querySelector('.ed');
+    every(c, 3600, function () { if (!ed.matches(':hover, :focus-within')) show((at + 1) % btns.length); });
+  })();
+
+  /* 20 specimen */
+  (function () {
+    var c = card('c-specimen'), word = c.querySelector('.word'), inputs = all(c, 'input');
+    function apply() {
+      word.style.fontWeight = inputs[0].value;
+      word.style.letterSpacing = inputs[1].value / 100 + 'em';
+      word.style.transform = 'skewX(-' + inputs[2].value + 'deg)';
+    }
+    inputs.forEach(function (i) { i.addEventListener('input', apply); });
+    apply();
+  })();
+
+  /* 21 fly into app */
+  (function () {
+    var c = card('c-fly'), pg = c.querySelector('.pg'), slots = all(c, '.slot'), docks = all(c, '.dock'), chips = all(c, '.chip'), btn = c.querySelector('button'), inApp = false;
+    function place() {
+      var base = pg.getBoundingClientRect();
+      chips.forEach(function (ch, i) {
+        var r = (inApp ? docks : slots)[i].getBoundingClientRect();
+        if (!ch.offsetWidth) return;
+        ch.style.transform = 'translate(' + (r.left - base.left) + 'px,' + (r.top - base.top) + 'px) scale(' + r.width / ch.offsetWidth + ',' + r.height / ch.offsetHeight + ')';
+      });
+    }
+    btn.addEventListener('click', function () { inApp = !inApp; btn.textContent = inApp ? 'Back to sentence' : 'Send to app'; place(); });
+    new ResizeObserver(place).observe(pg);
+  })();
+
+  /* 23 sticky note */
+  (function () {
+    var c = card('c-note'), pg = c.querySelector('.pg'), seg = c.querySelector('.seg'), btns = all(seg, 'button'), paper = c.querySelector('.paper'), price = c.querySelector('.price'), per = c.querySelector('.per'), val = 14, raf;
+    seg.addEventListener('pointerenter', function () { pg.classList.add('peek'); });
+    seg.addEventListener('pointerleave', function () { pg.classList.remove('peek'); });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var to = +b.dataset.p, from = val, t0 = performance.now();
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        press(btns, b); pg.classList.remove('peek'); per.textContent = to > 50 ? 'per year' : 'per month';
+        paper.classList.remove('fly'); void paper.offsetWidth; paper.classList.add('fly');
+        cancelAnimationFrame(raf);
+        (function count(now) {
+          var k = reduce ? 1 : Math.max(0, Math.min(1, (now - t0) / 1100));
+          k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          val = Math.round(from + (to - from) * k); price.textContent = '$' + val;
+          if (k < 1) raf = requestAnimationFrame(count);
+        })(t0);
+      });
+    });
+  })();
+
+  /* 24 talking slider */
+  (function () {
+    var c = card('c-talk'), input = c.querySelector('input'), amt = c.querySelector('.amt'), reply = c.querySelector('.reply'), label = c.querySelector('.sl span');
+    function apply() {
+      var n = +input.value;
+      amt.textContent = '$' + n * 6;
+      label.textContent = n + (n === 1 ? ' seat' : ' seats');
+      reply.textContent = n === 1 ? 'Just you? We respect the focus.' : n < 6 ? 'A cosy crew. One pizza covers it.' : n < 16 ? 'Now you need a calendar.' : n < 40 ? 'Someone here is in charge of snacks.' : 'That is a small village. Hello, village.';
+    }
+    input.addEventListener('input', apply); apply();
+  })();
+
+  /* 25 receipt */
+  (function () {
+    var c = card('c-savings'), inputs = all(c, 'input'), labels = all(c, '.in label b'), a = c.querySelector('.a'), co = c.querySelector('.c'), total = c.querySelector('strong');
+    function apply() {
+      var h = +inputs[0].value, r = +inputs[1].value, saved = h * 21 * .5;
+      labels[0].textContent = h; labels[1].textContent = '$' + r;
+      a.textContent = Math.round(saved); co.textContent = Math.round(saved * 4);
+      total.textContent = '$' + Math.round(saved * r).toLocaleString('en-US');
+    }
+    inputs.forEach(function (i) { i.addEventListener('input', apply); });
+    apply();
+  })();
+})();
+</script>
+</body>
+</html>

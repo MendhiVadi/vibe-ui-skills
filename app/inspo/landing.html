@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing pages - Vibe UI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="inspo.css">
+</head>
+<body>
+<section class="intro">
+  <h1>Landing pages that move</h1>
+  <p>Twelve complete pages, each built around one animation. Open one and scroll it from top to bottom. Copy prompt gives your AI the steps, the exact values, timed frames and the working code.</p>
+</section>
+<main>
+  <section class="fulls" id="fulls" aria-label="Full landing pages"></section>
+  <section class="shelf" id="ideas">
+    <h2>More ideas in miniature</h2>
+    <p>Small working versions of ideas seen on design galleries and live sites. Each links to where it was seen.</p>
+  </section>
+</main>
+<footer class="end">The pages are original designs with invented brands. Linked sites belong to their owners.</footer>
+<script src="prompt.js"></script>
+<script src="inspo.js"></script>
+<script src="pages.js"></script>
+<script>
+(function () {
+  var el = Inspo.el, still = matchMedia('(prefers-reduced-motion: reduce)');
+  var grid = document.getElementById('fulls');
+
+  // Hovering (or focusing) a preview plays the captured frames in order.
+  function preview(shot, p) {
+    var imgs = [], dots = el('span', 'dots'), timer = 0, at = 0;
+    function add(i) {
+      var img = el('img'); img.alt = ''; img.decoding = 'async';
+      img.src = 'frames/' + p.id + '-' + (i + 1) + '.jpg';
+      shot.insertBefore(img, dots); dots.appendChild(el('i')); imgs.push(img);
+    }
+    function show(i) {
+      at = i;
+      imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); dots.children[k].classList.toggle('on', k === i); });
+    }
+    shot.appendChild(dots);
+    var cover = p.cover || 0;
+    for (var i = 0; i < 8; i += 1) add(i);
+    show(cover);
+    function play() { if (timer || still.matches) return; show(0); timer = setInterval(function () { show((at + 1) % imgs.length); }, 420); }
+    function stop() { clearInterval(timer); timer = 0; show(cover); }
+    shot.addEventListener('pointerenter', play); shot.addEventListener('pointerleave', stop);
+    shot.addEventListener('focus', play); shot.addEventListener('blur', stop);
+  }
+
+  INSPO_PAGES.forEach(function (p) {
+    var url = 'full-' + p.id + '.html';
+    var card = el('article', 'full');
+    card.dataset.tags = p.tags;
+    var shot = el('a', 'shot'); shot.href = url; shot.setAttribute('aria-label', 'Open ' + p.name);
+    preview(shot, p);
+    var h = el('h3'), link = el('a', '', p.name); link.href = url; h.appendChild(link);
+    var acts = el('div', 'acts'), use = el('button', 'use', 'Copy prompt'), open = el('a', '', 'Open page');
+    use.type = 'button'; open.href = url;
+    var text = null;
+    function prepare() {
+      return text || (text = InspoPrompt.fetchPage(p.id).then(InspoPrompt.page));
+    }
+    // Ready before the press, so the browser still counts the copy as the user's own action.
+    card.addEventListener('pointerenter', prepare, { once: true });
+    card.addEventListener('focusin', prepare, { once: true });
+    use.addEventListener('click', function () {
+      prepare().then(function (t) { Inspo.copy(t, Inspo.PASTE); }, function () { text = null; Inspo.say('The prompt could not be read. Reload the page.'); });
+    });
+    acts.append(use, open);
+    card.append(shot, h, el('p', '', p.what), acts);
+    if (p.real && p.real.length) {
+      var real = el('div', 'real', 'See it elsewhere: ');
+      p.real.forEach(function (r, i) {
+        var a = el('a', '', r.label); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = r.note;
+        if (i) real.append(', ');
+        real.appendChild(a);
+      });
+      card.appendChild(real);
+    }
+    grid.appendChild(card);
+  });
+
+  Inspo.shelf(document.getElementById('ideas'), [
+    { id: 'wild', label: 'Experimental', count: 26, frames: [{ src: 'landing-wild.html?embed', title: 'Experimental landing page ideas' }] },
+    { id: 'product', label: 'Product and SaaS', count: 26, frames: [{ src: 'landing-product.html?embed', title: 'Product and SaaS page ideas' }] },
+    { id: 'editorial', label: 'Editorial and portfolio', count: 25, frames: [{ src: 'landing-editorial.html?embed', title: 'Editorial and portfolio page ideas' }] },
+    { id: 'concepts', label: 'Design platform concepts', count: 26, frames: [{ src: 'landing-concepts.html?embed', title: 'Concepts from design platforms' }] }
+  ]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightjar. A stargazing companion</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--noon:#BFE0EA;--gold:#F4B860;--dusk:#C8553D;--indigo:#1C2541;--night:#0B1020;--lantern:#FFD98A;--ink:#EEF1F8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{font:17px/1.6 "Seravek","Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+h1,h2,h3{line-height:1.08;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lantern);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{background:var(--noon);color:var(--night)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:8px}
+header :focus-visible,.hero :focus-visible,.light :focus-visible{outline-color:var(--indigo)}
+.brand{font-size:24px;font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand svg{width:28px;height:28px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--noon);color:var(--night);padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero p{font-size:19px;max-width:28em}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:600;background:var(--night);color:#fff;border:2px solid var(--night);border-radius:8px;padding:13px 22px;text-decoration:none;cursor:pointer;margin-top:18px}
+.btn.lamp{background:var(--lantern);border-color:var(--lantern);color:var(--night)}
+.tonight{background:var(--night);padding:110px 0 90px}
+.hours{list-style:none;margin-top:34px;border-left:2px solid #3b4669;margin-left:8px}
+.hours li{display:grid;grid-template-columns:90px 1fr auto;gap:20px;padding:18px 0 18px 28px;position:relative;border-bottom:1px solid #232b49}
+.hours li::before{content:"";position:absolute;left:-8px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--c,#C8553D)}
+.hours time{font:600 22px ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--lantern)}
+.hours span{color:#aeb7d2;font-size:15px;text-align:right}
+.screens{background:var(--indigo);padding:110px 0}
+.big{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:center;margin-top:34px}
+.big svg,.tilt svg{width:100%;height:auto;display:block}
+.notes{list-style:none}
+.notes li{border-top:1px solid #56618a;padding:20px 0}
+.notes b{display:block;color:var(--lantern);font-size:21px}
+.strip{margin-top:70px;background:var(--night);border-radius:16px;padding:26px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end}
+.strip div{text-align:center;font-size:13px}
+.strip i{display:block;background:var(--lantern);border-radius:4px 4px 0 0;height:var(--h)}
+.saved{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.saved ul{list-style:none;background:#FFF7E4;color:var(--night);border-radius:14px;padding:12px 22px;transform:rotate(1.2deg)}
+.saved li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed #9a8f74}
+.saved li:last-child{border:0}
+.light{background:var(--noon);color:var(--night);padding:110px 0}
+.place{display:grid;grid-template-columns:1.3fr 1fr auto;gap:24px;align-items:center;padding:22px 0;border-top:2px solid var(--night)}
+.place h3{font-size:26px}
+.scale{display:flex;gap:4px}
+.scale i{width:18px;height:26px;border:2px solid var(--night);border-radius:3px}
+.scale i.on{background:var(--night)}
+.plans{background:var(--night);padding:110px 0}
+.scroller{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{padding:16px 10px;border-bottom:1px solid #2c3558;text-align:left}
+td:nth-child(3),thead th:nth-child(3){background:#1C2541;color:var(--lantern)}
+thead th{font-size:24px}
+.get{background:var(--dusk);color:#fff;padding:100px 0;text-align:center}
+.get h2,.get p{text-shadow:0 1px 2px rgba(11,16,32,.55)}
+.get p{font-size:19px;font-weight:600}
+.get .btn{margin:22px 6px 0}
+#msg{min-height:30px;margin-top:16px}
+footer{padding:34px 0;font-size:15px;color:#aeb7d2}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){
+ .hero .wrap,.big,.saved{grid-template-columns:1fr}
+ .big>svg{max-width:300px;margin:0 auto}
+ .hours li{grid-template-columns:70px 1fr}
+ .hours span{grid-column:2;text-align:left}
+ .place{grid-template-columns:1fr}
+ .strip{grid-template-columns:repeat(4,1fr)}
+ th,td{padding:12px 6px;font-size:15px}
+}
+</style>
+<style data-signature>
+/* 420vh of scroll, one pinned viewport */
+#signature{height:420vh;position:relative}
+.pin{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;background:#BFE0EA}
+.pin>*{position:absolute}
+/* Sky: stacked flat layers, each faded in over the one below */
+.sky{inset:0}
+/* Sun, stars and constellations */
+.sun{left:0;top:0;width:110px;height:110px;margin:-55px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 0 18px rgba(255,217,138,.35),0 0 0 40px rgba(255,217,138,.15)}
+.stars{inset:0;width:100%;height:100%}
+.cons{left:29%;top:4%;width:41%;height:54%}
+.cons polyline{fill:none;stroke:#FFD98A;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.cons circle{fill:#fff}
+.cons text{fill:#FFD98A;font:600 15px "Avenir Next","Segoe UI",sans-serif;letter-spacing:.04em}
+/* Landscape layers: oversized so parallax never shows a gap */
+.land{left:0;bottom:-8%;width:100%;height:68%;will-change:transform}
+.land svg{position:absolute;inset:0;width:100%;height:100%}
+.land .shade{opacity:var(--n,0)}
+/* Caption and phone */
+.cap{left:max(20px,4vw);top:28px;width:min(360px,calc(100% - 40px));background:#0B1020;color:#EEF1F8;border-radius:14px;padding:18px 22px;border-left:5px solid #FFD98A}
+.cap>div{grid-area:1/1;opacity:0}
+.cap{display:grid}
+.cap h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:6px}
+.cap p{font-size:15px;line-height:1.45}
+.phone{right:7%;bottom:4%;height:min(72%,600px);aspect-ratio:9/18.5;background:#05070F;border:3px solid #39415f;border-radius:38px;padding:9px}
+.screen{position:relative;height:100%;border-radius:28px;overflow:hidden}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media(max-width:820px){
+  .phone{right:auto;left:50%;margin-left:-11.5vh;height:46%;bottom:2%;border-radius:28px;padding:6px}
+  .screen{border-radius:22px}
+  .cap{left:20px;top:14px;padding:12px 16px}
+  .sun{width:70px;height:70px;margin:-35px}
+  .cons{left:5%;width:90%;top:22%;height:28%}
+}
+@media(min-width:821px) and (max-width:1200px){ .cons{left:40%;width:32%} }
+@media(max-width:820px){ .cons text{font-size:19px} }
+/* Motion off: one tall, unpinned night scene */
+@media(prefers-reduced-motion:reduce){ #signature{height:auto}.pin{position:relative;top:0;height:900px} }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12q10 2 14 10q4-8 14-10q-2 12-14 16q-12-4-14-16z" fill="#1C2541"/><circle cx="16" cy="7" r="4" fill="#C8553D"/></svg>Nightjar</a>
+ <nav aria-label="Main"><a href="#signature">An evening</a><a href="#tonight">Tonight</a><a href="#app">The app</a><a href="#places">Dark places</a><a href="#plans">Plans</a><a href="#get">Download</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+ <h1>Know what is above you, before it gets dark.</h1>
+ <div><p>Nightjar tells you when the first stars will show from where you are standing, then names them with you. Works with no signal.</p><a class="btn" href="#get">Get Nightjar</a></div>
+</div></div>
+
+<section id="signature" data-capture="scroll" data-frames="8" aria-label="One evening by the lake, from noon to night">
+<div class="pin">
+ <div class="sky" style="background:linear-gradient(#BFE0EA 40%,#e4f2f3)"></div>
+ <div class="sky" data-sky style="background:linear-gradient(#e9c58a,#F4B860 55%,#fbd596)"></div>
+ <div class="sky" data-sky style="background:linear-gradient(#6b3f63,#C8553D 52%,#F4B860 80%)"></div>
+ <div class="sky" data-sky style="background:linear-gradient(#131a33,#1C2541 50%,#6a4766 82%)"></div>
+ <div class="sky" data-sky style="background:linear-gradient(#0B1020 45%,#1C2541)"></div>
+ <svg class="stars" aria-hidden="true"></svg>
+ <svg class="cons" viewBox="270 40 370 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Constellations Cassiopeia, Lyra and Cygnus drawn with labels">
+  <g><polyline pathLength="1" points="285,95 325,140 362,112 398,158 445,125"/><circle cx="285" cy="95" r="3"/><circle cx="325" cy="140" r="4"/><circle cx="362" cy="112" r="4"/><circle cx="398" cy="158" r="3"/><circle cx="445" cy="125" r="3"/><text x="322" y="72">Cassiopeia</text></g>
+  <g><polyline pathLength="1" points="560,70 553,122 586,132 578,188 545,176 553,122"/><circle cx="560" cy="70" r="6"/><circle cx="553" cy="122" r="3"/><circle cx="586" cy="132" r="3"/><circle cx="578" cy="188" r="3"/><circle cx="545" cy="176" r="3"/><text x="580" y="78">Lyra</text></g>
+  <g><polyline pathLength="1" points="400,215 452,245 498,268 545,295 600,325 545,295 522,240 498,268 462,315"/><circle cx="400" cy="215" r="5"/><circle cx="498" cy="268" r="4"/><circle cx="600" cy="325" r="3"/><circle cx="522" cy="240" r="3"/><circle cx="462" cy="315" r="3"/><circle cx="452" cy="245" r="2"/><circle cx="545" cy="295" r="2"/><text x="330" y="234">Cygnus</text></g>
+ </svg>
+ <div class="sun" aria-hidden="true"></div>
+
+ <div class="land" data-depth=".02" aria-hidden="true"><svg fill="#8fb4bd" viewBox="0 0 1440 600" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><path id="r1" d="M0 250L150 160L260 215L420 90L560 200L700 150L860 235L1040 100L1180 190L1300 140L1440 210V600H0z"/><use href="#r1" class="shade" style="fill:#1a2240"/></svg></div>
+ <div class="land" data-depth=".04" aria-hidden="true"><svg fill="#5f8f86" viewBox="0 0 1440 600" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><path id="r2" d="M0 300Q180 200 340 285T660 270Q800 210 960 290T1440 250V600H0z"/><use href="#r2" class="shade" style="fill:#141b33"/></svg></div>
+ <div class="land" data-depth=".065" aria-hidden="true"><svg fill="#2f5e52" viewBox="0 0 1440 600" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><path id="pines"/><use href="#pines" class="shade" style="fill:#0d1428"/></svg></div>
+ <div class="land" data-depth=".09" aria-hidden="true"><svg fill="#86bccb" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+  <path id="lake" d="M0 385H1440V600H0z"/><use href="#lake" class="shade" style="fill:#121a38"/>
+  <g opacity=".3" fill="#16302f"><path d="M0 385Q180 470 340 400T660 415Q800 460 960 405T1440 425V385z"/></g>
+  <g class="glint" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"><path d="M-70 0h140M-48 17h96M-60 34h120M-30 51h60M-42 68h84"/></g>
+  <g class="shade" stroke="#cfd8f5" stroke-width="2" stroke-linecap="round"><path d="M200 420h40M420 470h70M610 430h26M780 500h60M930 445h34M520 520h30"/></g>
+ </svg></div>
+ <div class="land" data-depth=".12" aria-hidden="true"><svg fill="#48734a" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+  <path id="shore" d="M0 470Q200 430 420 485T760 540Q1000 570 1200 510T1440 500V600H0z"/><use href="#shore" class="shade" style="fill:#0a1020"/>
+  <g transform="translate(560 398)"><path d="M0 100L75 0L150 100z" fill="#C8553D"/><path d="M75 0L150 100H195L120 8z" fill="#9c3f2d"/><path d="M52 100L75 45L98 100z" fill="#4a1f1a"/><path class="shade" d="M52 100L75 45L98 100z" fill="#FFD98A"/><circle class="shade" cx="215" cy="88" r="11" fill="#FFD98A"/><circle class="shade" cx="215" cy="88" r="28" fill="#FFD98A" fill-opacity=".22"/></g>
+ </svg></div>
+ <div class="land" data-depth=".16" aria-hidden="true"><svg fill="#294a33" viewBox="0 0 1440 600" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><path id="grass"/><use href="#grass" class="shade" style="fill:#05080f"/></svg></div>
+
+ <div class="cap">
+  <div><h2>12:00. Nothing yet.</h2><p>Clear until morning, says the forecast. Moon sets at 21:10, so it will be a dark night.</p></div>
+  <div><h2>19:40. Golden hour.</h2><p>Pitch now. Nightjar buzzes twenty minutes before sunset at your exact spot.</p></div>
+  <div><h2>20:35. First light out there.</h2><p>Vega shows first, high overhead. Hold the phone up and it is named.</p></div>
+  <div><h2>21:30. Shapes appear.</h2><p>Cassiopeia's W in the north east, then Lyra. Lines draw as your eyes adjust.</p></div>
+  <div><h2>23:00. The whole field.</h2><p>Cygnus flies down the Milky Way. Red screen on, so your night vision stays.</p></div>
+ </div>
+ <div class="phone" aria-hidden="true"><div class="screen">
+  <svg viewBox="0 0 270 555" preserveAspectRatio="xMidYMid slice"><rect width="270" height="555" fill="#eef7f8"/><g font-family="Avenir Next,Segoe UI,sans-serif" fill="#0B1020"><text x="24" y="58" font-size="16">Tonight at Heron Water</text><text x="24" y="130" font-size="64" font-weight="600">9°</text><text x="24" y="160" font-size="15">Clear, light wind</text><rect x="24" y="200" width="222" height="84" rx="14" fill="#0B1020"/><text x="40" y="232" font-size="14" fill="#fff">Sunset</text><text x="40" y="265" font-size="30" fill="#FFD98A">20:04</text><rect x="24" y="296" width="222" height="84" rx="14" fill="#BFE0EA"/><text x="40" y="328" font-size="14">Moon sets</text><text x="40" y="361" font-size="30">21:10</text><text x="24" y="430" font-size="15">Sky quality: very good</text><rect x="24" y="446" width="222" height="12" rx="6" fill="#d3e4e8"/><rect x="24" y="446" width="180" height="12" rx="6" fill="#1C2541"/></g></svg>
+  <svg viewBox="0 0 270 555" preserveAspectRatio="xMidYMid slice"><rect width="270" height="555" fill="#F4B860"/><g font-family="Avenir Next,Segoe UI,sans-serif" fill="#0B1020"><text x="24" y="58" font-size="16">Sunset in</text><text x="24" y="122" font-size="58" font-weight="600">24 min</text><path d="M20 350Q135 120 250 350" fill="none" stroke="#0B1020" stroke-width="3" stroke-dasharray="6 7"/><circle cx="196" cy="258" r="22" fill="#FFF3C4"/><path d="M10 352h250" stroke="#0B1020" stroke-width="3"/><text x="24" y="405" font-size="15">Time to pitch the tent</text><text x="24" y="432" font-size="15">and find the torch.</text><rect x="24" y="466" width="222" height="48" rx="10" fill="#0B1020"/><text x="135" y="496" font-size="16" text-anchor="middle" fill="#fff">Remind me at dusk</text></g></svg>
+  <svg viewBox="0 0 270 555" preserveAspectRatio="xMidYMid slice"><rect width="270" height="555" fill="#1C2541"/><g font-family="Avenir Next,Segoe UI,sans-serif" fill="#EEF1F8"><text x="24" y="58" font-size="16">First star</text><text x="24" y="104" font-size="42" font-weight="600" fill="#FFD98A">Vega</text><circle cx="135" cy="260" r="96" fill="none" stroke="#56618a" stroke-width="2"/><circle cx="135" cy="260" r="54" fill="none" stroke="#56618a" stroke-width="2"/><path d="M135 150v220M25 260h220" stroke="#56618a"/><circle cx="160" cy="222" r="8" fill="#FFD98A"/><circle cx="160" cy="222" r="20" fill="none" stroke="#FFD98A" stroke-width="2"/><text x="24" y="420" font-size="15">Look east, high up</text><text x="24" y="448" font-size="15">25 light years away</text><text x="24" y="476" font-size="15">Blue white, very steady</text></g></svg>
+  <svg viewBox="0 0 270 555" preserveAspectRatio="xMidYMid slice"><rect width="270" height="555" fill="#0B1020"/><g fill="none" stroke="#FFD98A" stroke-width="2"><path d="M130 130l-9 78 48 14-12 84-48-18 12-80"/></g><g fill="#fff"><circle cx="130" cy="130" r="8"/><circle cx="121" cy="208" r="4"/><circle cx="169" cy="222" r="4"/><circle cx="157" cy="306" r="4"/><circle cx="109" cy="288" r="4"/><circle cx="50" cy="110" r="2"/><circle cx="220" cy="160" r="2"/><circle cx="60" cy="330" r="2"/></g><g font-family="Avenir Next,Segoe UI,sans-serif" fill="#EEF1F8"><text x="24" y="58" font-size="16">Identified</text><text x="24" y="400" font-size="40" font-weight="600" fill="#FFD98A">Lyra</text><text x="24" y="432" font-size="15">The harp. Five main stars,</text><text x="24" y="456" font-size="15">brightest is Vega.</text><rect x="24" y="480" width="222" height="44" rx="10" fill="#FFD98A"/><text x="135" y="508" text-anchor="middle" font-size="16" fill="#0B1020">Save to log</text></g></svg>
+  <svg viewBox="0 0 270 555" preserveAspectRatio="xMidYMid slice"><rect width="270" height="555" fill="#1a0705"/><g font-family="Avenir Next,Segoe UI,sans-serif" fill="#ff8a70"><text x="24" y="58" font-size="16">Red light mode</text><text x="24" y="104" font-size="36" font-weight="600">Your log</text><g font-size="15"><text x="24" y="170">20:35  Vega</text><text x="24" y="220">21:18  Cassiopeia</text><text x="24" y="270">21:30  Lyra</text><text x="24" y="320">22:52  Cygnus</text><text x="24" y="370">23:04  Satellite pass</text></g><path d="M24 188h222M24 238h222M24 288h222M24 338h222M24 388h222" stroke="#6b2a20"/><text x="24" y="470" font-size="54" font-weight="600">5</text><text x="66" y="468" font-size="15">things seen tonight</text></g></svg>
+ </div></div>
+</div>
+</section>
+
+<section class="tonight" id="tonight"><div class="wrap">
+ <h2>Tonight at Heron Water, hour by hour.</h2>
+ <p>A sample evening in late September, 53° north.</p>
+ <ol class="hours">
+  <li style="--c:#F4B860"><time datetime="20:00">20:00</time><div><b>Sunset.</b> Low bright point in the west is a planet, not a star.</div><span>naked eye</span></li>
+  <li><time datetime="21:00">21:00</time><div><b>Summer Triangle</b> is up: Vega, Deneb, Altair.</div><span>naked eye</span></li>
+  <li style="--c:#7b86b5"><time datetime="22:00">22:00</time><div><b>Milky Way</b> runs from north east to south, through Cygnus.</div><span>dark sky needed</span></li>
+  <li style="--c:#7b86b5"><time datetime="23:00">23:00</time><div><b>Andromeda Galaxy</b>, a faint smudge below Cassiopeia.</div><span>binoculars help</span></li>
+  <li style="--c:#FFD98A"><time datetime="00:00">00:00</time><div><b>Pleiades</b> clear the eastern ridge. Count how many you get.</div><span>six is good</span></li>
+ </ol>
+</div></section>
+
+<section class="screens" id="app"><div class="wrap">
+ <h2>Three screens you will use.</h2>
+ <div class="big">
+  <svg viewBox="0 0 270 520" role="img" aria-label="Sky view screen with named stars">
+   <rect x="2" y="2" width="266" height="516" rx="34" fill="#0B1020" stroke="#56618a" stroke-width="4"/><path d="M14 420Q80 370 140 415T256 400V480q0 26-26 26H40q-26 0-26-26z" fill="#1a2240"/>
+   <g fill="none" stroke="#FFD98A" stroke-width="1.5"><path d="M50 140l28 34 27-20 27 34 35-25M110 250l40 22 40 26 40 24M150 272l22-36"/></g>
+   <g fill="#fff"><circle cx="50" cy="140" r="3"/><circle cx="78" cy="174" r="4"/><circle cx="105" cy="154" r="4"/><circle cx="132" cy="188" r="3"/><circle cx="167" cy="163" r="3"/><circle cx="110" cy="250" r="6"/><circle cx="150" cy="272" r="4"/><circle cx="190" cy="298" r="3"/><circle cx="172" cy="236" r="3"/><circle cx="216" cy="92" r="6"/></g>
+   <g font-family="Avenir Next,Segoe UI,sans-serif" font-size="14" fill="#EEF1F8"><text x="22" y="46">Sky view, facing north east</text><text x="56" y="216" fill="#FFD98A">Cassiopeia</text><text x="96" y="236">Deneb</text><text x="196" y="118">Vega</text><text x="22" y="478">Move the phone to look around</text></g>
+  </svg>
+  <ul class="notes">
+   <li><b>Sky view</b>Point and read. Names sit where the stars are, checked against your compass and tilt.</li>
+   <li><b>Works offline</b>9,000 stars and 88 constellations live on the phone. No bars at the lake, no problem.</li>
+   <li><b>Red light mode</b>One swipe turns the whole screen deep red so your eyes stay adjusted.</li>
+  </ul>
+ </div>
+ <h3 style="margin-top:80px;font-size:30px">Cloud for the next eight hours</h3>
+ <p>Shorter bar, clearer sky.</p>
+ <div class="strip" style="margin-top:20px">
+  <div><i style="--h:84px"></i>18:00<br>60%</div><div><i style="--h:56px"></i>19:00<br>40%</div><div><i style="--h:28px"></i>20:00<br>20%</div><div><i style="--h:11px"></i>21:00<br>8%</div><div><i style="--h:7px"></i>22:00<br>5%</div><div><i style="--h:7px"></i>23:00<br>5%</div><div><i style="--h:21px"></i>00:00<br>15%</div><div><i style="--h:49px"></i>01:00<br>35%</div>
+ </div>
+ <div class="saved">
+  <div><h3 style="font-size:30px;margin-bottom:12px">Your night log</h3><p>Every sighting is saved with its time and place. Add a line of your own, like who was with you or how cold it was.</p></div>
+  <ul><li><b>Perseid meteor</b><span>12 Aug, Carr Fell</span></li><li><b>Saturn, rings visible</b><span>3 Sep, back garden</span></li><li><b>Andromeda Galaxy</b><span>21 Sep, Heron Water</span></li></ul>
+ </div>
+</div></section>
+
+<section class="light" id="places"><div class="wrap">
+ <h2>Dark places worth the drive.</h2>
+ <p style="margin-bottom:28px">Darkness out of five. Five filled means you will see your shadow cast by the Milky Way's glow, or close to it.</p>
+ <div class="place"><div><h3>Carr Fell car park</h3><p>Flat gravel, open to the south. 900 m from the road.</p></div><p>50 minutes from town. Gate stays open.</p><div class="scale" role="img" aria-label="5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+ <div class="place"><div><h3>Heron Water, north shore</h3><p>Reflections on still nights. Small camp site.</p></div><p>35 minutes. £8 a pitch.</p><div class="scale" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+ <div class="place"><div><h3>Beacon Lane meadow</h3><p>Good for a first try after school or work.</p></div><p>15 minutes. Bus 14, then a short walk.</p><div class="scale" role="img" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+</div></section>
+
+<section class="plans" id="plans"><div class="wrap">
+ <h2>Free is enough for most nights.</h2>
+ <div class="scroller"><table>
+  <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Lantern, £18 a year</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Sky view and names</th><td>Yes</td><td>Yes</td></tr>
+   <tr><th scope="row">Sunset and first star alerts</th><td>Yes</td><td>Yes</td></tr>
+   <tr><th scope="row">Offline star list</th><td>1,500 stars</td><td>9,000 stars</td></tr>
+   <tr><th scope="row">Cloud forecast</th><td>Tonight</td><td>Seven nights</td></tr>
+   <tr><th scope="row">Dark place finder</th><td>3 nearest</td><td>All, with access notes</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="get" id="get"><div class="wrap">
+ <h2>The next clear night is close.</h2>
+ <p>Download Nightjar and set one reminder. It does the rest.</p>
+ <button class="btn" type="button" data-get="iPhone">Download for iPhone</button><button class="btn lamp" type="button" data-get="Android">Download for Android</button>
+ <p id="msg" role="status"></p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Nightjar, made by people who get cold on purpose.</span><a href="#top">Back to the top</a></div></footer>
+
+<script type="application/json" id="brief">{
+ "name": "Day turns to night",
+ "summary": "A pinned lakeside landscape goes from noon to night as you scroll: the sun arcs down, the sky changes colour, stars come out, constellations draw themselves and a phone shows the matching app screen.",
+ "how": [
+  "Pin a full-height scene inside a 420vh section and turn scroll into progress p from 0 to 1.",
+  "Stack five flat sky layers (noon, gold, dusk, indigo, night) and fade each one in over the last in turn; fade a night-coloured copy of every landscape shape in the same way.",
+  "Move the sun along an arc from high left of centre to below the ridge line, carry its reflection across the lake, and slide the six land layers up or down by their own depth.",
+  "Give each star a magnitude and reveal the brightest first; draw three constellation polylines with pathLength=1 and stroke-dashoffset, then fade their labels.",
+  "Split p into five stages and cross-fade the caption and phone screen for each."
+ ],
+ "values": ["Section height 420vh", "Sky layers fade in over p .14-.30, .30-.48, .46-.64, .62-.80", "Sun: x 38% to 66% of width, y 20% to 80% of height, gone by p .58", "Land depth offsets .02 .04 .065 .09 .12 .16 of viewport height, times (0.5 - p)", "260 stars, appearing from p .45 to .95 by brightness", "Constellations draw over p .66-.76, .74-.84, .82-.94", "Stages change at p .2, .4, .6, .8 with a .06 cross-fade"],
+ "frames":["Noon: pale blue sky, high sun, forecast screen", "Still pale blue, sun sliding right and down", "Golden hour: gold sky, sun near the ridge, sunset countdown screen", "Dusk: orange and violet sky, sun at the ridge, first star screen", "Indigo: bright stars out, lantern and tent lit", "Night: Cassiopeia starting to draw, Lyra screen", "Cassiopeia and Lyra labelled, Cygnus drawing, red-light log screen", "Full night: three labelled constellations, red-light log screen"],
+ "mobile": "Caption sits at the top, the phone shrinks and moves to the bottom centre, the sun is smaller.",
+ "pitfalls": ["Animating gradient colours repaints everything: stack fixed layers and change only opacity.", "Random stars that move on reload break screenshots: use a seeded generator.", "Land layers cut to the exact height show gaps under parallax: let them hang below the viewport.", "Text over a changing sky loses contrast: keep captions on a solid panel."]
+}</script>
+<script data-signature>
+/* Day to night: everything is a pure function of scroll progress p */
+(() => {
+  const sec = document.getElementById('signature'), pin = sec.querySelector('.pin');
+  const $ = s => [...sec.querySelectorAll(s)];
+  const skies = $('[data-sky]'), lands = $('.land'), caps = $('.cap>div'), screens = $('.screen svg');
+  const lines = $('.cons polyline'), labels = $('.cons text'), dots = $('.cons g');
+  const sun = sec.querySelector('.sun'), glint = sec.querySelector('.glint'), field = sec.querySelector('.stars');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const span = (p, a, b) => clamp((p - a) / (b - a));   // 0..1 while p goes a..b
+
+  // 260 stars, seeded so every load is identical; low "mag" = bright = early
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 260 }, () => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), mag = rnd();
+    c.setAttribute('cx', (rnd() * 100).toFixed(2) + '%');
+    c.setAttribute('cy', (rnd() * 62).toFixed(2) + '%');
+    c.setAttribute('r', (2.3 - mag * 1.7).toFixed(2));
+    c.setAttribute('fill', '#fff');
+    field.append(c);
+    return [c, .45 + mag * .45];
+  });
+
+  let ticking = false;
+  function paint() {
+    ticking = false;
+    const W = pin.clientWidth, H = pin.clientHeight;
+    const top = sec.getBoundingClientRect().top + scrollY;
+    const p = calm.matches ? 1 : clamp((scrollY - top) / (sec.offsetHeight - innerHeight));
+
+    [[.14, .30], [.30, .48], [.46, .64], [.62, .80]].forEach(([a, b], i) => skies[i].style.opacity = span(p, a, b));
+    pin.style.setProperty('--n', span(p, .25, .75));     // night tint on the land
+
+    const s = span(p, 0, .58);                           // sun arc
+    const x = W * (.38 + .28 * Math.sin(s * Math.PI / 2));
+    const y = H * (.2 + .6 * s * s);
+    sun.style.transform = `translate(${x}px,${y}px)`;
+    sun.style.opacity = 1 - span(p, .5, .6);
+    const vb = Math.max(W / 1440, (H * .68) / 600);      // lake viewBox scale
+    glint.setAttribute('transform', `translate(${(x - W / 2) / vb + 720} 405)`);
+    glint.style.opacity = span(p, .15, .35) * (1 - span(p, .45, .58));
+
+    lands.forEach(l => l.style.transform = `translateY(${(.5 - p) * l.dataset.depth * H}px)`);
+    stars.forEach(([c, at]) => c.style.opacity = span(p, at, at + .07));
+
+    lines.forEach((line, i) => {
+      const a = [.66, .74, .82][i];
+      line.style.strokeDashoffset = 1 - span(p, a, a + (i === 2 ? .12 : .10));
+      dots[i].style.opacity = span(p, a - .06, a);
+      labels[i].style.opacity = span(p, a + .07, a + .12);
+    });
+
+    for (let i = 0; i < 5; i++) {                        // caption + screen per stage
+      const inn = i ? span(p, i * .2 - .03, i * .2 + .03) : 1;
+      const out = i < 4 ? span(p, i * .2 + .17, i * .2 + .23) : 0;
+      screens[i].style.opacity = inn;                    // later screens cover earlier
+      caps[i].style.opacity = clamp(inn * 2 - 1) * clamp(1 - out * 2);
+    }
+  }
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  calm.addEventListener('change', ask);
+  paint();
+})();
+</script>
+<script>
+/* pines and foreground grass, drawn once */
+(() => {
+  let seed = 5;
+  const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let d = 'M0 600V370';
+  for (let x = 0; x < 1440; x += 26) {
+    const edge = Math.abs(x - 720) / 720, h = 18 + edge * edge * 190 * (.6 + r() * .5), base = 388;
+    d += `L${x} ${base - h * .25}L${x + 7} ${base - h * .55}L${x + 4} ${base - h * .55}L${x + 13} ${base - h}L${x + 22} ${base - h * .55}L${x + 19} ${base - h * .55}L${x + 26} ${base - h * .25}`;
+  }
+  document.getElementById('pines').setAttribute('d', d + 'V600z');
+  let g = 'M0 600V540';
+  for (let x = 0; x < 1440; x += 14) g += `Q${x + 4} ${545 - r() * 20} ${x + 7} ${530 + r() * 12 - (x < 300 || x > 1150 ? 30 : 0)}Q${x + 10} 550 ${x + 14} 550`;
+  document.getElementById('grass').setAttribute('d', g + 'V600z');
+})();
+document.querySelectorAll('[data-get]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('msg').textContent = `This is a demo page, so nothing was downloaded. On the real thing this opens the ${b.dataset.get} store.`;
+}));
+</script>
+<script src="page-bar.js"></script>
+</body>
+</html>

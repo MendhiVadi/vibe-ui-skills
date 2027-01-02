@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumbline, job scheduling for building contractors</title>
+<style>
+:root{--ch:#F6F5F0;--bp:#163A5F;--y:#F2D21B;--br:#B4532A;--ink:#15191D;--sans:"Segoe UI Variable Display","Segoe UI","Avenir Next","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ch);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,56px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:16px 28px;background:var(--bp);color:var(--ch)}
+.mark{font-weight:800;font-size:23px;text-decoration:none;border-left:8px solid var(--y);padding-left:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+nav a{text-decoration:none;padding:6px 0;font-size:16px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px}
+.btn{display:inline-block;font:700 17px var(--sans);background:var(--y);color:var(--ink);border:2px solid var(--ink);padding:13px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--y)}
+.sec{padding-top:96px;padding-bottom:96px}
+.lede{max-width:50ch;margin-top:14px}
+.timeline{list-style:none;margin-top:52px;position:relative}
+.timeline li{display:grid;grid-template-columns:130px 26px 1fr 1fr;gap:20px;position:relative;padding-bottom:38px}
+.timeline li::before{content:"";position:absolute;left:162px;top:6px;bottom:-6px;width:3px;background:var(--bp)}
+.timeline li:last-child::before{display:none}
+.timeline time{font:700 34px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--bp);text-align:right}
+.timeline i{width:17px;height:17px;border:3px solid var(--bp);background:var(--y);margin:7px 0 0 5px;position:relative}
+.timeline h3{font-size:22px}
+.timeline li>p{border-left:4px solid var(--br);padding-left:14px;font-size:16px}
+.replace{background:var(--bp);color:var(--ch)}
+.replace table{width:100%;border-collapse:collapse;margin-top:44px}
+.replace th,.replace td{text-align:left;padding:18px 16px 18px 0;border-bottom:1px solid #f6f5f044;vertical-align:top;font-weight:400}
+.replace thead th{color:var(--y);font-weight:700;border-bottom:2px solid var(--y)}
+.replace tbody th{font-size:21px;width:42%}
+.price-box{display:grid;grid-template-columns:1.2fr .8fr;border:3px solid var(--ink);margin-top:40px;background:#fff}
+.price-box>div{padding:36px}
+.price-box>div+div{background:var(--y);border-left:3px solid var(--ink)}
+input[type=range]{width:100%;accent-color:var(--bp);height:36px;margin-top:14px}
+.big{font:800 clamp(56px,8vw,96px)/1 var(--sans);font-variant-numeric:tabular-nums;display:block}
+label{font-weight:700}
+.price-box ul{margin:22px 0 0 20px}
+.faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px}
+details{border-top:2px solid var(--ink);padding:18px 0}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{font-weight:700;font-size:20px;cursor:pointer}
+details p{margin-top:10px;max-width:60ch}
+.start{background:var(--br);color:#fff}
+.start .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.start form{display:grid;gap:16px}
+.start input,.start select{font:inherit;width:100%;padding:13px;border:2px solid var(--ink);background:var(--ch);color:var(--ink);margin-top:5px}
+.start input:focus-visible,.start :focus-visible{outline-color:var(--y)}
+.start .btn{justify-self:start}
+output.msg{font-weight:700;min-height:1.5em;display:block}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:32px 28px;background:var(--ink);color:var(--ch);font-size:15px}
+@media (max-width:820px){
+.timeline li{grid-template-columns:62px 18px 1fr;gap:10px}
+.timeline li::before{left:82px}
+.timeline time{font-size:20px}
+.timeline i{margin:3px 0 0 0;width:15px;height:15px}
+.timeline li>p{grid-column:3}
+.price-box,.faq,.start .wrap{grid-template-columns:1fr}
+.price-box>div{padding:24px}
+.price-box>div+div{border-left:0;border-top:3px solid var(--ink)}
+.replace th,.replace td{font-size:15px;padding-right:8px}
+.replace tbody th{font-size:16px}
+.sec{padding-top:64px;padding-bottom:64px}
+}
+</style>
+<style data-signature>
+/* tall section, pinned stage, fixed-size board scaled to fit */
+#signature{height:420vh;position:relative;background:#F6F5F0}
+.stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden}
+.board{position:absolute;left:50%;top:50%;width:1120px;height:640px;font-size:16px;line-height:1.3;transform:translate(-50%,-50%) scale(var(--s,1))}
+.frame{position:absolute;inset:-12px;border:3px solid #163A5F;background:#fff;opacity:var(--lock,0)}
+.frag{position:absolute;overflow:hidden;background:#fff;border:2px solid #15191D;padding:8px 10px;box-shadow:0 10px 24px #15191d22;z-index:1}
+.frag b{display:block}
+.frag small{display:block;font-size:15px}
+.bar{display:flex;align-items:center;gap:28px;background:#163A5F;color:#F6F5F0}
+.bar strong{font-size:22px}
+.bar .go{margin-left:auto;background:#F2D21B;color:#15191D;font-weight:700;padding:6px 14px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);padding:0;align-items:center;text-align:center;font-weight:700;background:#F6F5F0}
+.days i{font-style:normal}
+.dot{display:block;width:26px;height:8px;background:#F2D21B;margin-bottom:8px}
+.dot.d1{background:#B4532A}.dot.d2{background:#163A5F}
+.job.out{background:#F2D21B}
+.job.in{background:#dbe5ee}
+.job.pour{background:#B4532A;color:#fff;z-index:3}
+.card svg{display:block;width:100%}
+.map{padding:0}
+.map svg{height:calc(100% - 30px)}
+.map small{padding:5px 10px}
+.invoice dl{display:grid;grid-template-columns:1fr auto;margin-top:8px}
+.invoice em{display:block;font:800 26px/1.2 inherit;font-style:normal;font-size:26px;font-weight:800;border-top:2px solid #15191D;margin-top:6px}
+.note ul{list-style:none;margin-top:8px}
+.note li{padding:5px 0;border-top:1px dashed #15191d66}
+.texts p{margin-top:8px}
+.short{display:none}
+.toast{position:absolute;left:480px;top:8px;width:440px;z-index:4;background:#15191D;color:#F6F5F0;border-left:10px solid #F2D21B;padding:8px 14px;font-weight:700;opacity:var(--said,0)}
+.headline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px;pointer-events:none;z-index:5;opacity:var(--head,1);transform:translateY(var(--lift,0px))}
+.headline>*{pointer-events:auto}
+.headline h1{font-size:clamp(38px,5vw,70px);max-width:16ch}
+.headline p{margin:18px 0 22px;max-width:38ch;font-size:19px}
+/* phone board */
+.phone .board{width:366px;height:664px}
+.phone .long{display:none}
+.phone .short{display:inline}
+.phone .frag{padding:5px 7px;font-size:13px;box-shadow:0 5px 12px #15191d22}
+.phone .bar{gap:10px}
+.phone .bar strong{font-size:18px}
+.phone .days,.phone .map{padding:0}
+.phone .job{padding:5px 4px}
+.phone .crew{display:flex;align-items:center;gap:8px}
+.phone .dot{margin:0}
+.phone .weather svg{height:34px}
+.phone .invoice em{font-size:18px;margin-top:2px}
+.phone .invoice dl{margin-top:2px}
+.phone .note ul{margin-top:2px}
+.phone .note li{padding:1px 0}
+.phone .texts p{margin-top:0}
+.phone .texts p small{display:inline}
+.phone .frag small{font-size:13px}
+.phone .toast{left:0;top:0;width:366px;height:46px;font-size:13px;padding:5px 10px}
+.phone .headline h1{font-size:38px}
+.phone .headline p{font-size:16px}
+@media (prefers-reduced-motion:reduce){
+#signature{height:auto}
+.stage{position:static;height:auto;display:flex;flex-direction:column}
+.headline{position:static;padding:56px 24px 32px}
+.board{position:relative;left:auto;top:auto;flex:none;transform:scale(var(--s,1));transform-origin:0 0;margin:0 0 var(--under,0px) var(--side,12px)}
+}
+</style>
+</head>
+<body>
+<header><a class="mark" href="#top">Plumbline</a><nav aria-label="Main"><a href="#day">A day on site</a><a href="#replaces">What it replaces</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a href="#start">Start</a></nav></header>
+<main id="top">
+<section id="signature" data-capture="scroll" data-frames="8" aria-label="Plumbline schedule coming together">
+<div class="stage">
+<div class="headline"><h1>Every crew, every job, one week you can trust.</h1><p>Scheduling for building firms of 3 to 60 people. When the weather turns, move one job and the rest follows.</p><a class="btn" href="#start">Try it for 30 days</a></div>
+<div class="board" role="img" aria-label="Plumbline week view: three crews with their jobs, a site map, a rain warning, an invoice, a delivery note and messages from site"><div class="frame"></div><div class="frag bar" data-d="0,0,1120,56" data-m="0,0,366,46" data-from=".52,.07,-4,.6,.10,60" data-from-m=".5,.10,-4,.7,.10,30" ><strong>Plumbline</strong><span class="long">Week of 12 January</span><span class="long">3 crews, 7 jobs this week</span><span class="go">Send to crews</span></div><div class="frag days" data-d="180,68,640,40" data-m="0,158,366,28" data-from=".20,.12,6,.65,.14,-50" data-from-m=".3,.20,6,.7,.14,30" ><span>Mon<i class="long"> 12</i></span><span>Tue<i class="long"> 13</i></span><span>Wed<i class="long"> 14</i></span><span>Thu<i class="long"> 15</i></span><span>Fri<i class="long"> 16</i></span></div><div class="frag crew" data-d="0,116,170,104" data-m="0,192,366,22" data-from=".08,.33,-11,.75,.02,-70" data-from-m=".16,.80,-9,.8,.02,20" ><i class="dot d0"></i><b>Okafor</b><small>4 people, van 2</small></div><div class="frag crew" data-d="0,228,170,104" data-m="0,284,366,22" data-from=".10,.74,9,.7,.16,80" data-from-m=".80,.87,8,.8,.16,-20" ><i class="dot d1"></i><b>Varga</b><small>3 people, van 5</small></div><div class="frag crew" data-d="0,340,170,104" data-m="0,376,366,22" data-from=".33,.90,-7,.8,.08,40" data-from-m=".22,.93,-7,.8,.08,30" ><i class="dot d2"></i><b>Lindqvist</b><small>2 people, van 1</small></div><div class="frag job in" data-d="184,122,248,92" data-m="1,216,142,60" data-from=".86,.20,12,.6,.06,60" data-from-m=".78,.17,10,.7,.06,-30" ><b><span class="long">Stair install, 8 Rowan Court</span><span class="short">Stairs</span></b><small>Indoors</small></div><div class="frag job out" data-d="440,122,120,92" data-m="147,216,69,60" data-from=".23,.22,-14,.85,.20,-40" data-from-m=".72,.79,-12,.9,.20,20" data-move="696,122,120,92" data-move-m="294,216,69,60"><b><span class="long">Screed</span><span class="short">Screed</span></b><small>After pour</small></div><div class="frag job in" data-d="696,122,120,92" data-m="294,216,69,60" data-from=".70,.91,8,.7,.12,-60" data-from-m=".50,.86,9,.7,.12,40" data-move="440,122,120,92" data-move-m="147,216,69,60"><b><span class="long">Kitchen fit</span><span class="short">Units</span></b><small>No. 31</small></div><div class="frag job pour" data-d="312,234,120,92" data-m="74,308,69,60" data-from=".91,.52,-9,1.1,.24,80" data-from-m=".64,.93,-10,1,.24,-30" data-move="568,234,120,92" data-move-m="221,308,69,60" data-id="pour"><b><span class="long">Slab pour</span><span class="short">Slab</span></b><small>14 Kiln Lane</small></div><div class="frag job in" data-d="440,234,248,92" data-m="147,308,142,60" data-from=".06,.54,7,.9,.04,-30" data-from-m=".84,.74,7,.8,.04,30" data-move="312,234,248,92" data-move-m="74,308,142,60"><b><span class="long">Drainage, Mill House</span><span class="short">Drains</span></b><small>Covered trench</small></div><div class="frag job out" data-d="184,346,376,92" data-m="1,400,216,60" data-from=".60,.86,-6,.65,.18,70" data-from-m=".24,.86,-6,.6,.18,-40" ><b><span class="long">Strip out, 2 Orchard Row</span><span class="short">Strip out</span></b><small>Bathroom and hall</small></div><div class="frag job in" data-d="568,346,248,92" data-m="221,400,142,60" data-from=".80,.80,11,.8,.22,-50" data-from-m=".40,.77,11,.8,.22,30" ><b><span class="long">Plaster, 3 rooms</span><span class="short">Plaster</span></b><small>Booked with Ola</small></div><div class="frag card weather" data-d="836,68,284,132" data-m="0,54,178,96" data-from=".90,.10,8,.9,.00,-80" data-from-m=".80,.08,8,.8,.00,30" ><b>Tue 13: heavy rain</b><svg viewBox="0 0 250 50" aria-hidden="true"><path d="M10 30a8 8 0 0 1 2-16 12 12 0 0 1 22-2 9 9 0 0 1 2 18z" fill="#aeb9c6"/><path d="M60 30a8 8 0 0 1 2-16 12 12 0 0 1 22-2 9 9 0 0 1 2 18z" fill="#163A5F"/><path d="M67 36l-4 10M76 36l-4 10M85 36l-4 10" stroke="#163A5F" stroke-width="3" stroke-linecap="round"/><path d="M110 30a8 8 0 0 1 2-16 12 12 0 0 1 22-2 9 9 0 0 1 2 18z" fill="#5a7590"/><path d="M117 36l-4 10M126 36l-4 10M135 36l-4 10" stroke="#163A5F" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="16" r="9" fill="#F2D21B" stroke="#15191D" stroke-width="1.5"/><path d="M160 32a8 8 0 0 1 2-16 12 12 0 0 1 22-2 9 9 0 0 1 2 18z" fill="#aeb9c6"/><circle cx="226" cy="16" r="9" fill="#F2D21B" stroke="#15191D" stroke-width="1.5"/></svg><small>14 mm from 10:00. Dry again Thursday.</small></div><div class="frag card map" data-d="836,212,284,228" data-m="188,54,178,96" data-from=".93,.35,-8,.75,.14,70" data-from-m=".20,.08,-8,.7,.14,-30" ><svg viewBox="0 0 284 180" preserveAspectRatio="xMidYMid slice" aria-label="Map of three sites" role="img"><rect width="284" height="180" fill="#d9ddcd"/><path d="M200 0Q170 60 230 100T250 180H284V0Z" fill="#a9c3d4"/><rect x="12" y="58" width="44" height="28" fill="#c3cbb2"/><path d="M0 40L90 54 150 20 284 34M60 0L90 54 74 130M150 20L196 130M0 100L74 88 196 96 284 74" stroke="#fff" stroke-width="7" fill="none"/><g stroke="#15191D" stroke-width="2"><circle cx="90" cy="54" r="11" fill="#F2D21B"/><circle cx="150" cy="96" r="11" fill="#B4532A"/><circle cx="74" cy="118" r="11" fill="#163A5F"/></g></svg><small><span class="long">3 sites, longest drive 22 min</span><span class="short">3 sites, 22 min max</span></small></div><div class="frag card invoice" data-d="180,458,312,176" data-m="0,488,178,112" data-from=".14,.90,10,.8,.10,-40" data-from-m=".76,.20,10,.6,.10,-30" ><b>Invoice 0412</b><small class="long">Orchard Row, stage 2 of 3</small><dl><dt>Labour</dt><dd>£2,140</dd><dt class="long">Materials</dt><dd class="long">£865</dd><dt>Due</dt><dd>23 Jan</dd></dl><em>£3,005</em></div><div class="frag card note" data-d="508,458,312,176" data-m="188,488,178,112" data-from=".47,.93,-5,.9,.16,50" data-from-m=".16,.17,-5,.8,.16,30" ><b>Delivery note</b><small>Kiln Lane, ready-mix</small><ul><li>6.5 m³ C30 concrete</li><li class="long">Mesh A393, 12 sheets</li><li data-when>Tue 13, 07:30</li></ul></div><div class="frag card texts" data-d="836,458,284,176" data-m="0,606,366,62" data-from=".76,.12,-10,.7,.18,40" data-from-m=".5,.94,4,.75,.18,-20" ><b>From site</b><p>“Gate code is 4471.” <small>Dee, 07:12</small></p><p class="long">“Need 2 more bags of adhesive.” <small>Marek, 09:40</small></p></div><p class="toast">Moved for rain: 4 jobs shifted, 2 crews told.</p></div>
+</div>
+</section>
+<section class="sec" id="day"><div class="wrap"><h2>One day on site</h2><p class="lede">A Tuesday in January with three crews out.</p><ol class="timeline"><li><time>06:40</time><i aria-hidden="true"></i><div><h3>The van list is already on their phones</h3><p>Each person sees their own site, start time and gate code.</p></div><p>Replaces the 06:30 ring-round.</p></li><li><time>07:30</time><i aria-hidden="true"></i><div><h3>Concrete arrives</h3><p>The delivery note is pinned to the job. The driver's ticket is photographed against it.</p></div><p>Replaces a pink slip in a glovebox.</p></li><li><time>10:15</time><i aria-hidden="true"></i><div><h3>Rain stops the pour</h3><p>Drag the job to Thursday. Indoor work slides forward and both crews get one message.</p></div><p>Replaces an hour of calls.</p></li><li><time>12:50</time><i aria-hidden="true"></i><div><h3>Extra work agreed</h3><p>The client wants two more sockets. Price it, they tap approve, it joins the invoice.</p></div><p>Replaces an argument in March.</p></li><li><time>15:20</time><i aria-hidden="true"></i><div><h3>Materials for tomorrow</h3><p>Marek adds adhesive and trim to the list. The office orders before the merchant shuts at five.</p></div><p>Replaces a 07:00 detour.</p></li><li><time>17:10</time><i aria-hidden="true"></i><div><h3>Day closed</h3><p>Hours in, photos in, one job marked ready to invoice.</p></div><p>Replaces Friday night timesheets.</p></li></ol></div></section>
+<section class="sec replace" id="replaces"><div class="wrap"><h2>What you can take down</h2><table><thead><tr><th scope="col">What you use now</th><th scope="col">What does the job instead</th></tr></thead><tbody><tr><th scope="row">The whiteboard in the yard</th><td>One week view that the van can see too</td></tr><tr><th scope="row">A group chat with 400 unread</th><td>Notes filed on the job they are about</td></tr><tr><th scope="row">Paper delivery notes</th><td>A photo matched to the order</td></tr><tr><th scope="row">Timesheets on Friday</th><td>Hours tapped in as people leave site</td></tr><tr><th scope="row">The invoice spreadsheet</th><td>Stage invoices built from the schedule</td></tr></tbody></table></div></section>
+<section class="sec" id="pricing"><div class="wrap"><h2>One price per person on the crew</h2><p class="lede">Office staff are free. Billed monthly, cancel any month.</p>
+<div class="price-box"><div><label for="size">People out on site: <span id="n">9</span></label><input id="size" type="range" min="3" max="60" value="9"><ul><li>Week view, map and weather on every job</li><li>Delivery notes, photos and hours</li><li>Invoices built from finished stages</li></ul></div>
+<div><span>Your month</span><span class="big" id="cost">£72</span><span id="rate">£8 a person</span><p style="margin-top:18px"><a class="btn" href="#start" style="background:var(--ch)">Start with this</a></p></div></div></div></section>
+<section class="sec" id="questions" style="padding-top:0"><div class="wrap faq"><h2>Fair questions</h2><div><details open><summary>Does it work with no signal?</summary><p>Yes. Today's jobs, drawings and gate codes are stored on the phone. Changes send when signal returns.</p></details><details><summary>Do subcontractors pay?</summary><p>No. Anyone booked for less than five days in a month is free and sees only their own jobs.</p></details><details><summary>Can I bring my jobs across?</summary><p>Send us a spreadsheet of open jobs. We load it the same working day.</p></details><details><summary>What if we stop?</summary><p>Download every job, photo and invoice as files. There is no leaving fee.</p></details></div></div></section>
+<section class="sec start" id="start"><div class="wrap"><div><h2>Put next week on it</h2><p class="lede">Thirty days free, no card. Bring one crew or all of them.</p></div>
+<form id="signup"><label>Your name<input name="who" required autocomplete="off"></label><label>Firm<input name="firm" required autocomplete="off"></label><label>Email<input type="email" name="email" required autocomplete="off"></label><label>People on site<select name="size"><option>3 to 8</option><option>9 to 20</option><option>21 to 60</option></select></label><button class="btn" type="submit">Set up my week</button><output class="msg" aria-live="polite"></output></form></div></section>
+</main>
+<footer><span>Plumbline. A made-up product for builders who would rather be building.</span><a href="#top">Back to the top</a></footer>
+<script type="application/json" id="brief">{"name":"Scattered pieces assemble into the product",
+"summary":"Loose job cards, crew tags, a map, weather and paperwork float around the headline, fly into one scheduling dashboard as you scroll, then a rained-off job moves and the week reflows.",
+"how":["A 420vh section holds a sticky full-height stage; scroll gives progress p from 0 to 1.",
+"Every fragment is laid out at its final place on a fixed size board, and the board is scaled to fit the screen.",
+"Each fragment has its own start point, turn, size, delay and sideways bend; local progress t = clamp((p - 0.08 - delay) / 0.38).",
+"With e = 1 - (1 - t)^3 the fragment translates from start to zero, unturns, rescales to 1 and bows out by bend * sin(e * pi).",
+"The headline fades and lifts from p 0.10 to 0.30; the board outline fades in from p 0.48 to 0.66.",
+"From p 0.76 to 0.92 the rain-hit job slides two days later and three other jobs slide to fill the gaps."],
+"values":["Section 420vh; board 1120 x 640 (phones 366 x 664); max scale 1.15",
+"Travel: start 0.08 + delay (0 to 0.24), length 0.38, cubic ease out",
+"Headline: opacity 1 - clamp((p - 0.10) / 0.20), lifts 70px",
+"Board outline: clamp((p - 0.48) / 0.18)",
+"Reflow: clamp((p - 0.76) / 0.16) with e*e*(3-2e); moved job lifts 26px at midpoint",
+"Start turns -14 to 12 degrees, start scale 0.6 to 1.1"],
+"frames":["Headline in the middle, fragments scattered round the edges.",
+"Fragments begin to drift inwards and the headline starts to fade.",
+"Headline gone, pieces half way along curved paths.",
+"Most pieces near their slots, board outline faint.",
+"Dashboard almost locked together.",
+"Complete week view with three crews.",
+"Rain: the slab pour is lifted mid move and other jobs are sliding.",
+"Reflowed week with the notice that crews were told."],
+"mobile":"A second set of positions builds a tall, narrow board with short job names and three crew rows.",
+"pitfalls":["Do not animate from absolute screen points. Lay out the finished board first and animate an offset down to zero.",
+"Identical delays and paths look like one zoom. Give every piece its own delay, turn and bend.",
+"Scaling the board makes small text unreadable on phones. Use a separate phone layout."]}</script>
+<script data-signature>
+// Fragments fly from scattered start points into a finished board, then reflow.
+(() => {
+  const section = document.getElementById('signature');
+  const stage = section.querySelector('.stage'), board = stage.querySelector('.board');
+  const frags = [...board.querySelectorAll('.frag')];
+  const pour = board.querySelector('[data-when]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const nums = s => s.split(',').map(Number);
+  let items = [], S = 1, W = 0, H = 0, queued = false;
+
+  function layout() {                       // place the finished board
+    W = stage.clientWidth; H = still ? innerHeight : stage.clientHeight;
+    const phone = W <= 720;
+    stage.classList.toggle('phone', phone);
+    const bw = phone ? 366 : 1120, bh = phone ? 664 : 640;
+    S = Math.min(1.15, (W - 24 - (phone ? 0 : 24)) / (bw + 24), still ? 9 : (H - 40) / (bh + 24));
+    board.style.setProperty('--s', S);
+    board.style.setProperty('--side', (W - bw * S) / 2 + 'px');
+    board.style.setProperty('--under', (bh * S - bh + 60) + 'px');
+    items = frags.map(el => {
+      const d = el.dataset, at = nums(phone ? d.m : d.d);
+      Object.assign(el.style, { left: at[0] + 'px', top: at[1] + 'px', width: at[2] + 'px', height: at[3] + 'px' });
+      const to = d.move ? nums(phone ? d.moveM : d.move) : at;
+      return { el, at, to, from: nums(phone ? d.fromM : d.from) };
+    });
+  }
+
+  function paint() {
+    queued = false;
+    const top = parseFloat(getComputedStyle(stage).top) || 0, box = section.getBoundingClientRect();
+    const p = still ? 1 : clamp((top - box.top) / (box.height - stage.offsetHeight));
+    const move = smooth((p - 0.76) / 0.16);
+    const bw = board.offsetWidth, bh = board.offsetHeight;
+    items.forEach(({ el, at, to, from }) => {
+      const [fx, fy, turn, size, delay, bend] = from;
+      const t = clamp((p - 0.08 - delay) / 0.38), e = 1 - Math.pow(1 - t, 3), k = 1 - e;
+      const sx = (fx - 0.5) * W / S + bw / 2 - (at[0] + at[2] / 2);   // start offset, board units
+      const sy = (fy - 0.5) * H / S + bh / 2 - (at[1] + at[3] / 2);
+      const arc = Math.sin(e * Math.PI) * bend;
+      const lift = el.dataset.id === 'pour' ? Math.sin(move * Math.PI) : 0;
+      const x = sx * k + arc + (to[0] - at[0]) * move;
+      const y = sy * k - arc * 0.4 - lift * 26;
+      el.style.transform = `translate(${x}px,${y}px) rotate(${turn * k - lift * 4}deg) scale(${size + (1 - size) * e})`;
+    });
+    const head = 1 - clamp((p - 0.10) / 0.20);
+    const set = (k, v) => stage.style.setProperty(k, v);
+    set('--head', still ? 1 : head);
+    set('--lift', still ? '0px' : (head - 1) * 70 + 'px');
+    stage.querySelector('.headline').style.visibility = head || still ? 'visible' : 'hidden';
+    set('--lock', clamp((p - 0.48) / 0.18));
+    set('--said', clamp((p - 0.86) / 0.08));
+    pour.textContent = move > 0.5 ? 'Thu 15, 07:30' : 'Tue 13, 07:30';
+  }
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', () => { layout(); request(); });
+  layout(); paint();
+})();
+</script>
+<script>
+(() => {
+  const size = document.getElementById('size');
+  size.addEventListener('input', () => {
+    const n = +size.value, rate = n > 30 ? 6 : n > 12 ? 7 : 8;
+    document.getElementById('n').textContent = n;
+    document.getElementById('cost').textContent = '£' + n * rate;
+    document.getElementById('rate').textContent = '£' + rate + ' a person';
+  });
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.querySelector('output').textContent = 'Done. The setup link for ' + e.target.elements.firm.value + ' would be on its way to you now.';
+  });
+})();
+</script>
+<script src="page-bar.js"></script>
+</body>
+</html>
