@@ -68,7 +68,7 @@ nav{gap:16px}
 </style>
 <style data-signature>
 /* Pinned stage: two clipped halves, each holding a strip of 5 full-size panels */
-#signature{height:500vh;position:relative;border-top:1px solid var(--ink)}
+#signature{height:420vh;position:relative;border-top:1px solid var(--ink)}
 .stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;display:flex}
 .half{flex:1;position:relative;overflow:hidden;min-width:0;min-height:0}
 .half+.half{border-left:1px solid var(--ink);background:#E7EAE8}
@@ -89,6 +89,14 @@ nav{gap:16px}
 .num{grid-row:span 3;font-size:clamp(44px,6vw,84px);font-weight:200;line-height:1;color:var(--red)}
 .card h3{font-size:clamp(20px,2.4vw,30px)}
 .card p{font-size:14px}
+/* Short laptop screens: raise the datum and tighten the card so it clears the drawings */
+@media(min-width:701px) and (max-height:780px){
+ .panel .dw{top:54%;width:min(92%,60vh)}
+ .panel::after{top:54%}
+ .card{width:min(760px,calc(100% - 32px));bottom:12px;padding:10px 18px}
+ .num{font-size:56px}
+ .card h3{font-size:24px}
+}
 /* Phone: halves stack, and the strips travel sideways in opposite directions */
 @media(max-width:700px){
  .stage{flex-direction:column}
@@ -153,7 +161,7 @@ nav{gap:16px}
 <form id="form"><label>Your name<input name="name" required autocomplete="off"></label><label>Email<input type="email" name="email" required autocomplete="off"></label><label>The site<textarea name="site" rows="2" required></textarea></label><button class="send">Send the note</button><output aria-live="polite"></output></form></div></section>
 </main>
 <footer class="wrap"><span>Ines Varga, architect. An invented practice.</span><a href="#signature">Back to the five projects</a></footer>
-<script type="application/json" id="brief">{"name":"Split screen moving in opposite directions","summary":"A pinned screen split in two: building elevations scroll up on the left while their plans scroll down on the right, locking into matched pairs at five stops.","how":["A 500vh section holds a sticky full-height stage with two clipped halves side by side.","Each half has a strip of 5 full-height panels. The left strip is ordered 1 to 5 from the top, the right strip 5 to 1.","Scroll progress p becomes a position s = p * 4. Within each step the fraction is held for the first 20% and last 20% and smoothstepped in between.","One variable --pos drives the left strip by -pos * 100% and the right strip by -(4 - pos) * 100%, so they travel in opposite directions and always meet on the same project.","Drawings hang from a red datum line at 60% of each panel, so at a stop the line runs unbroken across the seam.","A card for the nearest project fades and rises in across the seam when pos is within 0.22 of a whole number."],"values":["Section height 500vh, stage 100vh minus the top bar","5 panels per half, 4 steps between them","Hold 20% at each end of a step, smoothstep over the middle 60%","Card opacity = 1 - distance to nearest stop / 0.22, rise 24px","Datum at 60% of panel height; drawing viewBox 600x520 with ground at y=380 (translate -73.08%)","Phone breakpoint 700px"],"frames":["Project 1: boathouse elevation and plan aligned, card 01 across the seam", "Two thirds of the way to the library: left strip risen, right strip fallen, no card", "Project 2: library pair aligned, card 02 across the seam", "Stair pair almost in place, card 03 fading in", "Stair pair just starting to part, card 03 still showing", "Project 4: chapel pair aligned, card 04", "A third of the way from chapel to market hall, halves offset in opposite directions", "Market hall elevation and plan aligned, card 05"],"mobile":"The halves stack top and bottom and the strips move sideways in opposite directions; the card sits at the bottom and drops its long sentence.","pitfalls":["Giving both strips the same order: they then show different projects at the stops. Reverse the right strip.","No hold at the stops: pairs only align for one pixel of scroll. Keep the 20% dwell on each side.","Centring each drawing by its own box: datum lines will not join. Hang both from the same percentage.","Easing with a timer or lerp: screenshots differ run to run. Keep pos a pure function of scroll."]}</script>
+<script type="application/json" id="brief">{"name":"Split screen moving in opposite directions","summary":"A pinned screen split in two: building elevations scroll up on the left while their plans scroll down on the right, locking into matched pairs at five stops.","how":["A 420vh section holds a sticky full-height stage with two clipped halves side by side.","Each half has a strip of 5 full-height panels. The left strip is ordered 1 to 5 from the top, the right strip 5 to 1.","Scroll progress p becomes a position s = p * 4. Within each step the fraction is held for the first 20% and last 20% and smoothstepped in between.","One variable --pos drives the left strip by -pos * 100% and the right strip by -(4 - pos) * 100%, so they travel in opposite directions and always meet on the same project.","Drawings hang from a red datum line at 60% of each panel, so at a stop the line runs unbroken across the seam.","A card for the nearest project fades and rises in across the seam when pos is within 0.22 of a whole number."],"values":["Section height 420vh, stage 100vh minus the top bar","5 panels per half, 4 steps between them","Hold 20% at each end of a step, smoothstep over the middle 60%","Card opacity = 1 - distance to nearest stop / 0.22, rise 24px","Datum at 60% of panel height; drawing viewBox 600x520 with ground at y=380 (translate -73.08%)","Phone breakpoint 700px"],"frames":["Project 1: boathouse elevation and plan aligned, card 01 across the seam", "Two thirds of the way to the library: left strip risen, right strip fallen, no card", "Project 2: library pair aligned, card 02 across the seam", "Stair pair almost in place, card 03 fading in", "Stair pair just starting to part, card 03 still showing", "Project 4: chapel pair aligned, card 04", "A third of the way from chapel to market hall, halves offset in opposite directions", "Market hall elevation and plan aligned, card 05"],"mobile":"The halves stack top and bottom and the strips move sideways in opposite directions; the card sits at the bottom and drops its long sentence.","pitfalls":["Giving both strips the same order: they then show different projects at the stops. Reverse the right strip.","No hold at the stops: pairs only align for one pixel of scroll. Keep the 20% dwell on each side.","Centring each drawing by its own box: datum lines will not join. Hang both from the same percentage.","Easing with a timer or lerp: screenshots differ run to run. Keep pos a pure function of scroll."]}</script>
 <script data-signature>
 /* Split screen: one number, --pos (0 to 4), drives both strips in opposite directions */
 (()=>{
@@ -195,6 +203,7 @@ document.querySelectorAll('[data-j],[data-v]').forEach(b=>b.addEventListener('cl
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('output').textContent='Thank you, '+e.target.elements.name.value+'. Your note is ready for us. This demo sends nothing.';e.target.reset();});
 })();
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

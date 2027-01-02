@@ -7,16 +7,16 @@
 <style>:root{--tomato:#C7361F;--bone:#F4EAD7;--ink:#23130D;--olive:#6B7030;--butter:#F0C25A;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bone);color:var(--ink);font:18px/1.55 var(--serif);overflow-x:clip}a{color:inherit}:focus-visible{outline:3px solid var(--butter);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}h1,h2,h3{font-weight:400;line-height:1.04;letter-spacing:-.01em}.wrap{max-width:1160px;margin:0 auto;padding:0 28px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px 28px;border-bottom:1px solid #23130d33}.mark{font-size:26px;font-style:italic;text-decoration:none}nav{display:flex;gap:4px 24px;flex-wrap:wrap}nav a{text-decoration:none;font-size:17px;padding:6px 0;border-bottom:1px solid transparent}nav a:hover{border-color:var(--tomato)}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end;padding-top:84px;padding-bottom:64px}h1{font-size:clamp(46px,6.6vw,96px)}h1 em{color:var(--tomato)}.hero p{max-width:34ch;font-size:21px}.btn{display:inline-block;font:inherit;font-size:18px;background:var(--ink);color:var(--bone);border:0;padding:15px 28px;text-decoration:none;cursor:pointer;margin-top:24px}.btn:hover{background:var(--tomato)}.sec{padding-top:104px;padding-bottom:104px}h2{font-size:clamp(38px,5vw,66px)}.menu{columns:2;column-gap:72px;margin-top:48px}.course-block{break-inside:avoid;margin-bottom:44px}.course-block h3{font-size:25px;font-style:italic;color:var(--tomato);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:6px}.line{display:flex;align-items:baseline;gap:10px;padding-top:12px}.line i{flex:1;border-bottom:2px dotted #23130d55}.line b{font-weight:400;font-variant-numeric:oldstyle-nums}.menu small{display:block;font-size:15px;font-style:italic;color:#5a4438}.room{background:var(--olive);color:#fff8ea}.room .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}.room table{width:100%;border-collapse:collapse;margin-top:32px}.room th,.room td{text-align:left;font-weight:400;padding:13px 0;border-bottom:1px solid #fff8ea55}.room td{text-align:right}.room p{margin-top:18px;max-width:44ch}.room svg{width:100%;height:auto}.growers ol{list-style:none;margin-top:52px;border-top:2px solid var(--ink)}.growers li{display:grid;grid-template-columns:130px 1.1fr 1.6fr;gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid #23130d44}.growers .mi{font-size:52px;color:var(--tomato);line-height:1}.growers .mi small{font-size:16px;color:var(--ink);font-style:italic;margin-left:6px}.growers h3{font-size:30px}.book{background:var(--butter)}.book .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}form{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:flex;flex-direction:column;gap:6px;font-size:16px}input,select{font:inherit;padding:12px;border:0;border-bottom:2px solid var(--ink);background:var(--bone);color:var(--ink);width:100%;min-width:0}.full{grid-column:1/-1}.full .btn{margin-top:4px}output{display:block;font-size:20px;font-style:italic;min-height:1.6em}.close{background:var(--ink);color:var(--bone);text-align:center;padding:120px 24px}.close h2{max-width:18ch;margin:0 auto}.close .btn{background:var(--tomato);color:#fff8ea}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:36px 28px;font-size:16px}@media (max-width:820px){.hero,.room .wrap,.book .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:48px}.menu{columns:1}.growers li{grid-template-columns:1fr;gap:8px}form{grid-template-columns:1fr}.sec{padding-top:72px;padding-bottom:72px}}</style>
 <style data-signature>
 /* tall section; the stage inside stays pinned while it scrolls past */
-#signature{height:480vh;background:#C7361F;color:#fff8ea}
+#signature{height:420vh;background:#C7361F;color:#fff8ea}
 .stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden}
 .stage ol{list-style:none}
 /* the wheel face: centred on --cx/--cy (below the screen), turned by --rot */
-.rim{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--r)*2 + var(--d)*1.2);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg))}
-/* each plate rides the circle: rotate out, move up by R, rotate back so food stays upright */
-.plate{position:absolute;left:var(--cx);top:var(--cy);width:var(--d);height:var(--d);z-index:1;
-transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1)) scale(var(--s,1))}
+.rim{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--r)*2 + var(--d)*1.2);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform}
+/* each plate rides the circle (script below). It is drawn once at its largest size and only ever
+   scaled down, so the browser moves a finished picture and it stays sharp */
+.plate{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--d)*var(--big));height:calc(var(--d)*var(--big));z-index:1;will-change:transform}
 /* text cards share one spot and cross-fade */
-.card{position:absolute;z-index:2;left:max(28px,4vw);top:24%;width:min(340px,26vw);opacity:var(--o,0);transform:translateY(var(--y,0px))}
+.card{position:absolute;z-index:2;left:max(28px,4vw);top:24%;width:min(340px,26vw);opacity:0;will-change:transform,opacity}
 .card h3{font-size:clamp(32px,3.6vw,52px);margin:10px 0 16px}
 .course{font-style:italic;font-size:19px}
 .price{font-size:48px;color:#F0C25A;margin-top:18px;line-height:1}
@@ -87,12 +87,12 @@ transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) ro
 <footer><span>Marrow &amp; Vine, 14 Cooper's Row. A made-up restaurant.</span><a href="#top">Back to the top</a></footer>
 <script type="application/json" id="brief">{"name":"Rotating dish wheel",
 "summary":"A huge wheel sunk below the screen carries eight plates, and scrolling turns it one plate at a time while the dish name and price change beside it.",
-"how":["A 480vh section holds a sticky full-height stage; scroll through it gives progress p from 0 to 1.",
+"how":["A 420vh section holds a sticky full-height stage; scroll through it gives progress p from 0 to 1.",
 "t = p * 7 splits the scroll into seven turns; a smoothstep on the middle 70% of each turn makes the wheel rest on every plate.",
 "Each plate gets angle A = (index - position) * 45deg and the transform rotate(A) translateY(-R) rotate(-A), so it travels round the circle but stays upright.",
 "The plate nearest the top scales up to 1.4; its text card fades in and slides up into place.",
 "The rim artwork rotates by -position * 45deg under the plates so the wheel reads as one object."],
-"values":["Section height 480vh; 8 plates; 45deg apart; 7 turns",
+"values":["Section height 420vh; 8 plates; 45deg apart; 7 turns",
 "Detent: e = smoothstep(clamp((frac - 0.15) / 0.7))",
 "Wheel centre x = 70% of width (50% on phones), active plate centre y = 38% of stage (25% on phones)",
 "Radius R = min(0.70 * stage height, 0.44 * width); phone 0.80 * width",
@@ -112,8 +112,10 @@ transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) ro
   const dots = [...stage.querySelectorAll('[data-go]')];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const N = dishes.length, STEP = 360 / N;
+  const parts = dishes.map(li => [li.querySelector('.plate'), li.querySelector('.card')]);
+  const rim = stage.querySelector('.rim');
   const clamp = v => Math.min(1, Math.max(0, v));
-  let phone = false, queued = false;
+  let phone = false, queued = false, R = 0, BIG = 1.4;
 
   function size() {                       // wheel geometry, from the stage size
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -121,6 +123,8 @@ transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) ro
     const r = phone ? w * 0.8 : Math.min(h * 0.70, w * 0.44);
     const d = phone ? Math.min(w * 0.5, h * 0.27) : Math.min(h * 0.35, w * 0.22);
     const top = h * (phone ? 0.25 : 0.38); // where the active plate sits
+    R = r; BIG = phone ? 1.3 : 1.4;       // size of the active plate
+    stage.style.setProperty('--big', BIG);
     const vars = { '--r': r, '--d': d, '--cx': w * (phone ? 0.5 : 0.70), '--cy': top + r };
     for (const k in vars) stage.style.setProperty(k, vars[k] + 'px');
   }
@@ -132,15 +136,16 @@ transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) ro
     const t = p * (N - 1), k = Math.floor(t);
     const f = clamp((t - k - 0.15) / 0.7);          // flat at both ends: the detent
     const pos = k + f * f * (3 - 2 * f);            // 0 .. 7
-    stage.style.setProperty('--rot', -pos * STEP + 'deg');
-    dishes.forEach((li, i) => {
+    rim.style.transform = `translate(-50%,-50%) rotate(${-pos * STEP}deg)`;
+    dishes.forEach((_, i) => {
       let off = i - pos;                            // plates from the top
       off = ((off + N / 2) % N + N) % N - N / 2;    // shortest way round
       const near = clamp(1 - Math.abs(i - pos));
-      li.style.setProperty('--a', off * STEP + 'deg');
-      li.style.setProperty('--s', 1 + near * (phone ? 0.3 : 0.4));
-      li.style.setProperty('--o', clamp(1 - Math.abs(i - pos) * 2.2));
-      li.style.setProperty('--y', (i - pos) * 40 + 'px');
+      const [plate, card] = parts[i], a = off * STEP, s = (1 + near * (BIG - 1)) / BIG;
+      // rotate out, move up by R, rotate back so the food stays upright
+      plate.style.transform = `translate(-50%,-50%) rotate(${a}deg) translateY(${-R}px) rotate(${-a}deg) scale(${s})`;
+      card.style.opacity = clamp(1 - Math.abs(i - pos) * 2.2);
+      card.style.transform = `translateY(${(i - pos) * 40}px)`;
     });
     dots.forEach((b, i) => b.setAttribute('aria-current', i === Math.round(pos)));
   }
@@ -151,7 +156,7 @@ transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) ro
     scrollTo({ top: top + range * i / (N - 1) });
   }));
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-  addEventListener('resize', () => { size(); paint(); });
+  new ResizeObserver(() => { size(); paint(); }).observe(stage);   // also fires when the top bar arrives
   size(); paint();
 })();
 </script>
@@ -162,6 +167,7 @@ document.getElementById('bookform').addEventListener('submit', e => {
   e.target.querySelector('output').textContent = 'Held for ' + f.name.value + ': ' + f.party.value + ' at ' + f.time.value + '. We will ring to confirm.';
 });
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ nav a:hover{border-color:var(--road)}
 .btn.alt{background:var(--paper);color:var(--road)}
 .hero{background:var(--sky);position:relative;padding-top:34px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
-h1{font-size:clamp(46px,7.6vw,106px);padding-bottom:18px}
+h1{font-size:clamp(46px,min(7.6vw,14vh),106px);padding-bottom:18px}
 .hero p{max-width:30em;font-size:19px;margin-bottom:26px}
 .hero .cta{display:flex;gap:16px;flex-wrap:wrap;padding-bottom:56px}
 .hero svg{width:100%;height:auto;display:block}
@@ -259,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
  "how": [
   "Make one 400vh section (not pinned) with a full-size SVG; build one path in pixel coordinates from smooth S-curves whose y only ever increases, and reuse it for tarmac, lane dashes and the red route.",
   "Set the red path's stroke-dasharray to its total length.",
-  "On scroll, take progress p through the section and the target y = p * (height - viewport) + viewport / 2, then binary search getPointAtLength for the length at that y.",
+  "On scroll, take progress p through the section and the target y = p * (height - viewport) + viewport / 2, then look up the length at that y in a table of 400 points measured once with getPointAtLength (measuring on every frame is slow).",
   "Set stroke-dashoffset to total minus that length, move the bike to that point and rotate it by the angle to a point 24px further along.",
   "Add the class 'on' to each stop card once the bike's y passes the card's y."
  ],
@@ -278,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   const stops = [...sec.querySelectorAll('.stop')];
   const AT = [.14, .40, .66, .92];           // where each stop sits, as progress
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let W, H, vh, total, stopY = [], ticking = false;
+  let W, H, vh, total, stopY = [], table = [], ticking = false;
 
   function build() {
     W = sec.clientWidth; H = sec.offsetHeight; vh = innerHeight;
@@ -296,6 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     paths.forEach(p => p.setAttribute('d', d));
     total = drawn.getTotalLength();
     drawn.style.strokeDasharray = total;
+    table = Array.from({ length: 401 }, (_, i) => drawn.getPointAtLength(total * i / 400).y);
     stops.forEach((s, i) => {
       const left = i % 2 ? true : false;          // card goes opposite the bend
       const x = phone ? 140 : left ? R - 400 : L + 100;
@@ -305,13 +306,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     paint();
   }
 
-  function lengthAtY(y) {                        // binary search along the path
-    let a = 0, b = total;
-    for (let i = 0; i < 22; i++) {
-      const m = (a + b) / 2;
-      drawn.getPointAtLength(m).y < y ? a = m : b = m;
-    }
-    return a;
+  function lengthAtY(y) {                        // the path is measured once; here it is only looked up
+    let a = 0, b = 400;
+    while (b - a > 1) { const m = (a + b) >> 1; table[m] < y ? a = m : b = m; }
+    return total * (a + Math.min(1, Math.max(0, (y - table[a]) / (table[b] - table[a] || 1)))) / 400;
   }
 
   function paint() {
@@ -367,6 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   });
 })();
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

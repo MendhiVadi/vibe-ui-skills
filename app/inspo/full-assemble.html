@@ -72,11 +72,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 </style>
 <style data-signature>
 /* tall section, pinned stage, fixed-size board scaled to fit */
-#signature{height:420vh;position:relative;background:#F6F5F0}
+#signature{height:340vh;position:relative;background:#F6F5F0}
 .stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden}
 .board{position:absolute;left:50%;top:50%;width:1120px;height:640px;font-size:16px;line-height:1.3;transform:translate(-50%,-50%) scale(var(--s,1))}
 .frame{position:absolute;inset:-12px;border:3px solid #163A5F;background:#fff;opacity:var(--lock,0)}
 .frag{position:absolute;overflow:hidden;background:#fff;border:2px solid #15191D;padding:8px 10px;box-shadow:0 10px 24px #15191d22;z-index:1}
+.moving .frag{will-change:transform}   /* only while travelling, so text is sharp at rest */
 .frag b{display:block}
 .frag small{display:block;font-size:15px}
 .bar{display:flex;align-items:center;gap:28px;background:#163A5F;color:#F6F5F0}
@@ -155,13 +156,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <footer><span>Plumbline. A made-up product for builders who would rather be building.</span><a href="#top">Back to the top</a></footer>
 <script type="application/json" id="brief">{"name":"Scattered pieces assemble into the product",
 "summary":"Loose job cards, crew tags, a map, weather and paperwork float around the headline, fly into one scheduling dashboard as you scroll, then a rained-off job moves and the week reflows.",
-"how":["A 420vh section holds a sticky full-height stage; scroll gives progress p from 0 to 1.",
+"how":["A 340vh section holds a sticky full-height stage; scroll gives progress p from 0 to 1.",
 "Every fragment is laid out at its final place on a fixed size board, and the board is scaled to fit the screen.",
 "Each fragment has its own start point, turn, size, delay and sideways bend; local progress t = clamp((p - 0.08 - delay) / 0.38).",
 "With e = 1 - (1 - t)^3 the fragment translates from start to zero, unturns, rescales to 1 and bows out by bend * sin(e * pi).",
 "The headline fades and lifts from p 0.10 to 0.30; the board outline fades in from p 0.48 to 0.66.",
 "From p 0.76 to 0.92 the rain-hit job slides two days later and three other jobs slide to fill the gaps."],
-"values":["Section 420vh; board 1120 x 640 (phones 366 x 664); max scale 1.15",
+"values":["Section 340vh; board 1120 x 640 (phones 366 x 664); max scale 1.15",
 "Travel: start 0.08 + delay (0 to 0.24), length 0.38, cubic ease out",
 "Headline: opacity 1 - clamp((p - 0.10) / 0.20), lifts 70px",
 "Board outline: clamp((p - 0.48) / 0.18)",
@@ -215,6 +216,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     const p = still ? 1 : clamp((top - box.top) / (box.height - stage.offsetHeight));
     const move = smooth((p - 0.76) / 0.16);
     const bw = board.offsetWidth, bh = board.offsetHeight;
+    stage.classList.toggle('moving', !still && p > 0 && p < 1 && !(p > 0.66 && p < 0.75));
     items.forEach(({ el, at, to, from }) => {
       const [fx, fy, turn, size, delay, bend] = from;
       const t = clamp((p - 0.08 - delay) / 0.38), e = 1 - Math.pow(1 - t, 3), k = 1 - e;
@@ -238,6 +240,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', () => { layout(); request(); });
+  new ResizeObserver(() => { layout(); request(); }).observe(stage);   // the top bar arrives after the first layout
   layout(); paint();
 })();
 </script>
@@ -256,6 +259,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   });
 })();
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

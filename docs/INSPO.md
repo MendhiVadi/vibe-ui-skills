@@ -1,12 +1,13 @@
 # The /inspo command
 
-`/inspo` opens three pages on your own computer. You look at things moving, press a button on the one you like, and paste the prompt into your AI tool.
+`/inspo` opens four pages on your own computer. You look at things moving, press a button on the one you like, and paste the prompt into your AI tool.
 
 | Page | What is on it |
 |---|---|
 | 1. Landing pages | 12 complete pages, each built around one animation, and 103 smaller ideas |
 | 2. UI elements | Live buttons, menus, toggles, forms, loaders, numbers, icons, dialogs, hover and scroll effects, by type |
 | 3. Colours and designs | What 14 colours usually suggest, then palettes, textures and named styles |
+| 4. Your project | Changes your AI suggests for the project you are in, and the small faults it has already fixed |
 
 ![The landing pages](images/landing.jpg)
 
@@ -22,9 +23,23 @@
    | Any other tool | "Use the inspo skill" |
    | No AI tool | `npx github:MendhiVadi/vibe-ui-skills inspo` in a terminal |
 
-3. Press **Copy prompt** or **Use this**, and paste it into your AI tool.
+3. Hover over a page to see it move. Press **Copy prompt** or **Use this**, and paste it into your AI tool.
 
-One page only: `/inspo landing`, `/inspo elements` or `/inspo colours`. To stop the site: `/inspo stop`. It also stops by itself after two hours unused.
+One page only: `/inspo landing`, `/inspo elements`, `/inspo colours` or `/inspo review`. To stop the site: `/inspo stop`. It also stops by itself after two hours unused.
+
+## Your project
+
+When you run `/inspo` inside a project, your AI tool also:
+
+1. **Fixes small obvious faults.** Buttons with no pressed or focus state, slow or missing transitions, uneven spacing, things nearly in line, menus and dialogs that open behind something, text cut off on a phone. It changes styles and markup only, adds no packages and does not commit. To undo it, discard the changes in git or ask your AI to revert them.
+2. **Reviews the interface** on the strongest model it can use. In Claude Code that is a separate reviewer on a higher model. Other tools may not let a skill choose the model. Then the one you picked does the review, and the page shows which one it was.
+3. **Sends a list to page 4:** three or four animations that suit your product, one or two colour or type changes, and layout fixes. Tick what you want, press **Copy prompt** and paste it back. Nothing on the list is built until you choose it.
+
+![Suggested changes for a project](images/review.jpg)
+
+A stronger model uses more of your plan. Say "/inspo, just browsing" to open the pages only, or "/inspo, do not change anything" to get the list without the fixes.
+
+The review is saved in `~/.vibe-ui/review.json` on your computer, and the next review replaces it. Your AI tool reads your project in the usual way, under its own terms.
 
 ## What the prompt contains
 
@@ -32,7 +47,8 @@ For a full landing page:
 
 - what the animation does, in steps
 - the exact numbers: section height, angles, easing, offsets, times
-- eight labelled frames of it, as files and as links
+- a 60 frames a second video of it, and how to take screenshots from that video before building
+- eight ready-made labelled frames, for an AI that cannot open video
 - the working CSS and JavaScript
 - what changes on a phone, and the mistakes that break the effect
 
@@ -44,7 +60,12 @@ Smaller ideas and UI elements copy their name, timings, CSS and where to find th
 
 ### In ChatGPT or another chat
 
-A coding tool on your computer opens the frames itself. A chat on the web cannot see your files, so on a full page press **Copy frames** as well and paste the picture next to the prompt. The prompt also carries GitHub links for chats that can open them.
+1. Press **Copy prompt** and paste it.
+2. Press **Save video** and attach the video to the same message.
+
+The prompt tells the AI to take about four screenshots a second across the video, look closer where things change quickly, tell you what moves and in what order, and only then build. A coding tool on your computer finds the video by itself, so you can skip step 2.
+
+If your AI cannot open video, press **Copy frames** on the full page and paste that picture instead. The prompt also carries GitHub links to all of it.
 
 ## The 12 pages
 
@@ -75,6 +96,8 @@ Each colour says what it usually suggests, what it is good for, what to be caref
 
 - `app/inspo/full-<id>.html` is one self-contained page. Its animation is in `<style data-signature>` and `<script data-signature>`, and its description in `<script id="brief">`. The prompt is built from those three, so keep them in step.
 - `#signature` says how frames are taken: `data-capture="scroll"`, with optional positions in `data-at="0,7,14"`, or `data-capture="time"` with `data-interval` in seconds.
-- After changing a page, take its frames again: `node tools/capture-frames.cjs <id>`. This needs Chrome or Edge, and Node.js 22 or newer.
+- After changing a page, take its frames and record its video again: `node tools/capture-frames.cjs <id>` and `node tools/record-video.cjs <id>`. Both need Chrome or Edge, and Node.js 22 or newer. The video also needs [ffmpeg](https://ffmpeg.org).
+- Keep it smooth: animate `transform` and `opacity` on the element that moves. Do not drive a big drawing through a CSS variable on its parent, because the browser then restyles and redraws all of it on every frame.
+- `smooth-scroll.js` glides mouse wheel scrolling on the full pages. Touch, keyboard and reduced motion are left to the browser.
 - List a new page in `app/inspo/pages.js`. `node --test test/` checks that every page is complete.
 - `landing-*.html`, `palettes-*.html` and `textures-*.html` are generated. Do not edit them by hand.

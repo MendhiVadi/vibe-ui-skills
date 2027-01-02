@@ -35,7 +35,7 @@ after(() => {
 test('the launch link opens only the known pages, and only with the secret', async () => {
   const site = await server.start({ port: 4890, open: false });
   try {
-    for (const [name, to] of [['', '/'], ['/landing', '/inspo/landing.html'], ['/elements', '/inspo/elements.html'], ['/colours', '/inspo/colours.html']]) {
+    for (const [name, to] of [['', '/'], ['/landing', '/inspo/landing.html'], ['/elements', '/inspo/elements.html'], ['/colours', '/inspo/colours.html'], ['/review', '/inspo/review.html']]) {
       const res = await get(site.openUrl + name);
       assert.equal(res.status, 200, name);
       assert.ok(res.text.includes('url=' + to + '"'), name);
@@ -48,7 +48,19 @@ test('the launch link opens only the known pages, and only with the secret', asy
     assert.equal((await get(site.url + '/inspo/landing.html', key)).status, 200);
     const frame = await get(site.url + '/inspo/frames/wheel-sheet.jpg', key);
     assert.equal(frame.headers['content-type'], 'image/jpeg');
-    for (const bad of ['/inspo/frames/%2e%2e', '/inspo/frames/x.html', '/inspo/a/b']) {
+    const clip = site.url + '/inspo/video/wheel.mp4';
+    const size = fs.statSync(path.join(DIR, 'video', 'wheel.mp4')).size;
+    const whole = await get(clip, key);
+    assert.equal(whole.status, 200);
+    assert.equal(whole.headers['content-type'], 'video/mp4');
+    const part = await get(clip, { ...key, Range: 'bytes=100-199' });
+    assert.equal(part.status, 206);
+    assert.equal(part.headers['content-range'], `bytes 100-199/${size}`);
+    assert.equal(part.headers['content-length'], '100');
+    assert.equal((await get(clip, { ...key, Range: 'bytes=5-' })).headers['content-range'], `bytes 5-${size - 1}/${size}`);
+    assert.equal((await get(clip, { ...key, Range: `bytes=${size}-` })).status, 416);
+    assert.equal((await get(clip)).status, 401, 'videos need the launch link too');
+    for (const bad of ['/inspo/video/x.jpg', '/inspo/frames/%2e%2e', '/inspo/frames/x.html', '/inspo/a/b']) {
       assert.equal((await get(site.url + bad, key)).status, 404, bad);
     }
     assert.ok(JSON.parse((await get(site.url + '/api/inspo', key)).text).app);
@@ -81,7 +93,7 @@ test('the skill starts the site from the saved copy, returns, reuses it and stop
   const first = run(open, '--no-open');
   assert.equal(first.status, 0, first.stdout + first.stderr);
   const links = first.stdout.match(/http:\S+\/open\/\S+/g);
-  assert.equal(links.length, 3);
+  assert.equal(links.length, 4);
   assert.equal((await get(links[0])).status, 200);
   const again = run(open, 'colours', '--no-open');
   assert.equal(again.stdout.match(/http:\S+\/open\/\S+/g)[0], links[2], 'the same site is reused');
@@ -109,6 +121,9 @@ test('every full page is listed, complete and offline', () => {
     assert.equal(count, 8, id);
     for (let i = 1; i <= count; i += 1) assert.ok(fs.existsSync(path.join(DIR, 'frames', `${id}-${i}.jpg`)), `${id}-${i}.jpg`);
     assert.ok(fs.existsSync(path.join(DIR, 'frames', id + '-sheet.jpg')), id + ' sheet');
+    const video = fs.readFileSync(path.join(DIR, 'video', id + '.mp4'));
+    assert.ok(video.length > 100000 && video.toString('latin1', 4, 8) === 'ftyp', id + ' video');
+    assert.ok(html.includes('src="smooth-scroll.js"'), id + ' smooth scrolling');
     assert.ok(/<style data-signature>/.test(html) && /<script data-signature>/.test(html) && html.includes('src="page-bar.js"'), id);
     assert.ok(!/(?:src|href)="(?:https?:)?\/\//.test(html) && !/url\(\s*["']?https?:/.test(html) && !/@import/.test(html), id + ' loads nothing from the web');
     assert.ok(html.includes('prefers-reduced-motion'), id);

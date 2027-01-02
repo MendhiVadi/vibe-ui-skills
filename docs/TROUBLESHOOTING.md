@@ -131,6 +131,11 @@ The assistant or a button may show "This tab is not connected to the local site 
 
 The site runs only while its window is open. Double-click the start script again, or run `vibe-ui start`. Unzip the whole download first; a script run from inside a ZIP cannot find the other files.
 
+## The fourth page stays empty
+
+- The list comes from your AI tool, so it only fills when you run `/inspo` inside a project in that tool. Opening the pages from a terminal does not start a review.
+- If it says nothing has arrived, press **Copy the request** and paste it into your AI tool.
+
 ## /inspo does not open anything
 
 - Check that Node.js is installed: `node --version` should print 18 or higher.

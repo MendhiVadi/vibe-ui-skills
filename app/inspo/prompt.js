@@ -10,8 +10,9 @@ window.InspoPrompt = (function () {
     'What I need from you',
     '- Look at the reference first, then build it in my project, with the framework and styles already there.',
     '- Keep how it moves. Replace the brand, text, colours and drawings with mine. Ask me for anything you need.',
-    '- Keep it smooth (animate transform, opacity and clip-path), make it work at 390 px wide, and show a still version for prefers-reduced-motion.'
+    '- Keep it smooth: animate only transform, opacity and clip-path, set them on the element that moves rather than through variables on a parent, and do not redraw large drawings on every frame. Make it work at 390 px wide, and show a still version for prefers-reduced-motion.'
   ];
+  var HOLD = 0.5, TRAVEL = 8;   // seconds, as in tools/record-video.cjs
   var local = '~/.vibe-ui/app/app';
   var ready = fetch('/api/inspo').then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { if (d && typeof d.app === 'string') local = d.app.replace(/\\/g, '/'); }).catch(function () {});
@@ -63,20 +64,34 @@ window.InspoPrompt = (function () {
   }
 
   function fetchPage(id) {
-    return Promise.all([fetch('/inspo/full-' + id + '.html').then(function (r) { return r.text(); }), ready]).then(function (v) {
-      return readPage(new DOMParser().parseFromString(v[0], 'text/html'), id);
+    var text = function (r) { return r.ok ? r.text() : Promise.reject(new Error('missing')); };
+    return Promise.all([fetch('/inspo/full-' + id + '.html').then(text), fetch('/inspo/smooth-scroll.js').then(text), ready]).then(function (v) {
+      var p = readPage(new DOMParser().parseFromString(v[0], 'text/html'), id);
+      p.glide = v[1].trim();
+      return p;
     });
   }
 
   function page(p) {
-    var b = p.brief, sheet = '/inspo/frames/' + p.id + '-sheet.jpg';
+    var b = p.brief, sheet = '/inspo/frames/' + p.id + '-sheet.jpg', clip = '/inspo/video/' + p.id + '.mp4', name = p.id + '.mp4';
+    var timed = p.sig.mode === 'time';
     var spacing = p.sig.mode === 'time'
       ? 'one every ' + p.sig.interval + ' seconds, with no input'
       : p.sig.at ? 'at the scroll positions given below, as a share of the section' : 'at equal steps of scroll through the section, 0% to 100%';
     return [].concat(
       START + b.name, '',
       'I want this signature animation on my page: ' + b.summary, '',
-      'Frames (' + p.sig.count + ', ' + spacing + ')',
+      'Watch the video first: ' + name,
+      'I may have attached it. If not, it is at ' + local + clip,
+      'or online at ' + RAW + clip,
+      timed ? 'It is 12 seconds long and plays by itself, with no input.'
+        : 'It is 9 seconds long. Scroll goes from 0% at ' + HOLD + ' s to 100% at ' + (HOLD + TRAVEL) + ' s at a steady speed, so scroll % = (seconds - ' + HOLD + ') / ' + TRAVEL + ' x 100.', '',
+      'Take your own screenshots from it before you write any code',
+      '1. Take 4 a second across the whole video, on one sheet: ffmpeg -i ' + name + ' -vf "fps=4,scale=480:-1,tile=6x' + (timed ? 8 : 6) + '" -frames:v 1 sheet.png',
+      '2. Look at them in order. Wherever something changes quickly, take 12 a second around that moment: ffmpeg -ss START -t 1 -i ' + name + ' -vf fps=12 close-%02d.png',
+      '3. Tell me in a few lines what moves, in what order, what overlaps and where it rests. Then build.',
+      'Use any other tool that reads video if you do not have ffmpeg. If you cannot open video at all, say so and use the ready-made frames below.', '',
+      'Ready-made frames (' + p.sig.count + ', ' + spacing + ')',
       'All frames on one sheet: ' + local + sheet,
       'Same sheet online: ' + RAW + sheet,
       'Single frames: same folder, ' + p.id + '-1.jpg to ' + p.id + '-' + p.sig.count + '.jpg',
@@ -86,11 +101,12 @@ window.InspoPrompt = (function () {
       'On a phone', b.mobile || 'Same effect, scaled to fit.', '',
       'Avoid', list(b.pitfalls), '',
       END,
-      '- When it runs, take screenshots at the same points as the frames above and compare them.', '',
+      '- When it runs, take screenshots of your version at the same moments as the video, compare them side by side and fix what differs.', '',
       'Working reference (full page: ' + local + '/inspo/full-' + p.id + '.html, online: ' + RAW + '/inspo/full-' + p.id + '.html)', '',
       'Structure', '```', p.outline, '```',
       'CSS', '```css', p.css, '```',
-      'JavaScript', '```js', p.js, '```'
+      'JavaScript', '```js', p.js, '```',
+      timed ? [] : ['Smooth scrolling for the page (without it, a mouse wheel moves the animation in jumps). Leave it out if my project already has smooth scrolling.', '```js', p.glide, '```']
     ).join('\n');
   }
 

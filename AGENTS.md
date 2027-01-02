@@ -10,7 +10,7 @@ Treat timings and colours marked as estimates as starting points. Respect the pr
 
 | Skill | Reach for it when |
 |---|---|
-| [`inspo`](skills/inspo/SKILL.md) | The user types `/inspo`, wants to look at designs and pick one, or pastes a prompt that starts with "Build this with the /inspo reference" |
+| [`inspo`](skills/inspo/SKILL.md) | The user types `/inspo`, wants to look at designs and pick one, asks what would improve their interface, or pastes a prompt that starts with "Build this with the /inspo reference" |
 
 ### Motion
 

@@ -73,7 +73,7 @@ Usage
   vibe-ui start                Open the local site and keep it running until Ctrl+C
                                  --port <n>  --no-open
                                  --idle <minutes>  stop by itself after that long unused
-  vibe-ui inspo [page...]      Open the three inspiration pages in your browser and return
+  vibe-ui inspo [page...]      Open the four inspiration pages in your browser and return
                                  pages: landing, elements, colours (default: all three)
                                  --no-open  print the links instead
   vibe-ui stop                 Stop a site started earlier
@@ -505,10 +505,10 @@ function openBrowser(url) {
   browser.openBrowser(url, () => out('Open this address in your browser: ' + url));
 }
 
-const INSPO_PAGES = ['landing', 'elements', 'colours'];
+const INSPO_PAGES = ['landing', 'elements', 'colours', 'review'];
 const INSPO_IDLE_MINUTES = 120;
 
-// Opens the three inspiration pages and returns, so an AI agent that runs it is not kept waiting.
+// Opens the four inspiration pages and returns, so an AI agent that runs it is not kept waiting.
 // The site runs in the background and stops by itself when it has not been used for two hours.
 async function runInspo(parsed) {
   const alias = { colors: 'colours', color: 'colours', colour: 'colours', ui: 'elements', pages: 'landing' };
@@ -547,7 +547,7 @@ async function runInspo(parsed) {
     }
   }
 
-  const titles = { landing: 'Landing pages', elements: 'UI elements', colours: 'Colours and designs' };
+  const titles = { landing: 'Landing pages', elements: 'UI elements', colours: 'Colours and designs', review: 'Your project' };
   out(parsed.flags['--no-open'] ? 'Open these links in your browser:' : 'Opening in your browser:');
   for (const page of pages) {
     const link = site.openUrl + '/' + page;

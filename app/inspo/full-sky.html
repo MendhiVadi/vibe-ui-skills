@@ -78,8 +78,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 }
 </style>
 <style data-signature>
-/* 420vh of scroll, one pinned viewport */
-#signature{height:420vh;position:relative}
+/* 360vh of scroll, one pinned viewport */
+#signature{height:360vh;position:relative}
 .pin{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;background:#BFE0EA}
 .pin>*{position:absolute}
 /* Sky: stacked flat layers, each faded in over the one below */
@@ -87,7 +87,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* Sun, stars and constellations */
 .sun{left:0;top:0;width:110px;height:110px;margin:-55px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 0 18px rgba(255,217,138,.35),0 0 0 40px rgba(255,217,138,.15)}
 .stars{inset:0;width:100%;height:100%}
-.cons{left:29%;top:4%;width:41%;height:54%}
+.cons{left:29%;top:3%;width:41%;height:42%}
 .cons polyline{fill:none;stroke:#FFD98A;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
 .cons circle{fill:#fff}
 .cons text{fill:#FFD98A;font:600 15px "Avenir Next","Segoe UI",sans-serif;letter-spacing:.04em}
@@ -248,13 +248,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  "name": "Day turns to night",
  "summary": "A pinned lakeside landscape goes from noon to night as you scroll: the sun arcs down, the sky changes colour, stars come out, constellations draw themselves and a phone shows the matching app screen.",
  "how": [
-  "Pin a full-height scene inside a 420vh section and turn scroll into progress p from 0 to 1.",
+  "Pin a full-height scene inside a 360vh section and turn scroll into progress p from 0 to 1.",
   "Stack five flat sky layers (noon, gold, dusk, indigo, night) and fade each one in over the last in turn; fade a night-coloured copy of every landscape shape in the same way.",
   "Move the sun along an arc from high left of centre to below the ridge line, carry its reflection across the lake, and slide the six land layers up or down by their own depth.",
   "Give each star a magnitude and reveal the brightest first; draw three constellation polylines with pathLength=1 and stroke-dashoffset, then fade their labels.",
   "Split p into five stages and cross-fade the caption and phone screen for each."
  ],
- "values": ["Section height 420vh", "Sky layers fade in over p .14-.30, .30-.48, .46-.64, .62-.80", "Sun: x 38% to 66% of width, y 20% to 80% of height, gone by p .58", "Land depth offsets .02 .04 .065 .09 .12 .16 of viewport height, times (0.5 - p)", "260 stars, appearing from p .45 to .95 by brightness", "Constellations draw over p .66-.76, .74-.84, .82-.94", "Stages change at p .2, .4, .6, .8 with a .06 cross-fade"],
+ "values": ["Section height 360vh", "Sky layers fade in over p .14-.30, .30-.48, .46-.64, .62-.80", "Sun: x 38% to 66% of width, y 20% to 80% of height, gone by p .58", "Land depth offsets .02 .04 .065 .09 .12 .16 of viewport height, times (0.5 - p)", "260 stars, appearing from p .45 to .95 by brightness", "Constellations draw over p .66-.76, .74-.84, .82-.94", "Stages change at p .2, .4, .6, .8 with a .06 cross-fade"],
  "frames":["Noon: pale blue sky, high sun, forecast screen", "Still pale blue, sun sliding right and down", "Golden hour: gold sky, sun near the ridge, sunset countdown screen", "Dusk: orange and violet sky, sun at the ridge, first star screen", "Indigo: bright stars out, lantern and tent lit", "Night: Cassiopeia starting to draw, Lyra screen", "Cassiopeia and Lyra labelled, Cygnus drawing, red-light log screen", "Full night: three labelled constellations, red-light log screen"],
  "mobile": "Caption sits at the top, the phone shrinks and moves to the bottom centre, the sun is smaller.",
  "pitfalls": ["Animating gradient colours repaints everything: stack fixed layers and change only opacity.", "Random stars that move on reload break screenshots: use a seeded generator.", "Land layers cut to the exact height show gaps under parallax: let them hang below the viewport.", "Text over a changing sky loses contrast: keep captions on a solid panel."]
@@ -288,8 +288,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   function paint() {
     ticking = false;
     const W = pin.clientWidth, H = pin.clientHeight;
-    const top = sec.getBoundingClientRect().top + scrollY;
-    const p = calm.matches ? 1 : clamp((scrollY - top) / (sec.offsetHeight - innerHeight));
+    const bar = parseFloat(getComputedStyle(pin).top) || 0;   // height of the bar above the pinned view
+    const p = calm.matches ? 1 : clamp((bar - sec.getBoundingClientRect().top) / (sec.offsetHeight - H));
 
     [[.14, .30], [.30, .48], [.46, .64], [.62, .80]].forEach(([a, b], i) => skies[i].style.opacity = span(p, a, b));
     pin.style.setProperty('--n', span(p, .25, .75));     // night tint on the land
@@ -346,6 +346,7 @@ document.querySelectorAll('[data-get]').forEach(b => b.addEventListener('click',
   document.getElementById('msg').textContent = `This is a demo page, so nothing was downloaded. On the real thing this opens the ${b.dataset.get} store.`;
 }));
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

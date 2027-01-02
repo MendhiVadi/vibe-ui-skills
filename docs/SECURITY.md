@@ -37,6 +37,7 @@ There are two, both optional and separate: the Google Gemini key for the [assist
 | `~/.vibe-ui/config.json` | Voice and assistant settings and the saved keys |
 | `~/.vibe-ui/assistant-usage.json` | The date and the number of assistant requests made that day, so the daily limit survives a restart. No questions or answers |
 | `~/.vibe-ui/app/` | A copy of this app, so `/inspo` works offline. Saved when the `inspo` skill is installed, removed with the last user-level copy of it. Replaced or removed only if it carries our marker file |
+| `~/.vibe-ui/review.json` | The last project review your AI tool sent to the fourth `/inspo` page. The site shows known fields only, as plain text |
 | `~/.vibe-ui/server.json` | Process number, version, port, address, launch secret and start time of the running site, removed when it stops |
 
 No tool settings are edited. Uninstall removes only folders that carry the marker file, and a folder without it is replaced only if you pass `--force`. The `--force` option of `install.ps1` and `install.sh` replaces any folder with a skill's name.

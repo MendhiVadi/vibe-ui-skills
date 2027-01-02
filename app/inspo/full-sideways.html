@@ -62,24 +62,24 @@ footer{background:var(--night);color:var(--foam);padding:34px clamp(18px,5vw,72p
 /* tall section, pinned viewport-height stage */
 #signature{height:450vh;position:relative}
 .stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;background:#BFE3E0}
-/* three skies stacked, later ones faded in by --dusk and --late */
+/* three skies stacked, later ones faded in by the script */
 .sky,.tint{position:absolute;inset:0}
 .sky.day-sky{background:linear-gradient(#9FD3D6,#EAF3EE 62%)}
-.sky.dusk-sky{background:linear-gradient(#5B5C80,#FF6B4A 45%,#EBCB8B 64%);opacity:var(--dusk,0)}
-.sky.night-sky{background:radial-gradient(#EAF3EE 1.2px,transparent 1.8px) 0 0/97px 83px,linear-gradient(#101B33 40%,#24446A 64%);opacity:var(--late,0)}
+.sky.dusk-sky{background:linear-gradient(#5B5C80,#FF6B4A 45%,#EBCB8B 64%);opacity:0}
+.sky.night-sky{background:radial-gradient(#EAF3EE 1.2px,transparent 1.8px) 0 0/97px 83px,linear-gradient(#101B33 40%,#24446A 64%);opacity:0}
 .sun,.moon{position:absolute;right:16%;width:13vh;height:13vh;border-radius:50%}
-.sun{top:9%;background:#FF6B4A;transform:translateY(calc(var(--p,0) * 70vh))}
-.moon{top:8%;background:#EAF3EE;opacity:var(--late,0);transform:translateY(calc((1 - var(--late,0)) * 30vh))}
+.sun{top:9%;background:#FF6B4A}
+.moon{top:8%;background:#EAF3EE;opacity:0}
 /* every layer is a strip wider than the screen; JS sets its translateX */
 .layer{position:absolute;left:0;top:0;height:100%;width:calc(var(--s,1px) * 4800);will-change:transform}
 .layer>svg{display:block;width:100%;height:100%}
 .layer.fore{width:calc(var(--s,1px) * 6600);pointer-events:none}
-.tint{background:#2B3A72;mix-blend-mode:multiply;opacity:calc(var(--late,0) * .8);pointer-events:none}
-.lights{opacity:var(--late,0);pointer-events:none}
+.tint{background:#2B3A72;mix-blend-mode:multiply;opacity:0;pointer-events:none}
+.lights{opacity:0;pointer-events:none}
 /* progress path with a walker */
 .path{position:absolute;left:16px;right:16px;bottom:10px;height:46px;background:#101B33;color:#EAF3EE;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;font:700 14px/1 var(--disp,sans-serif);text-transform:uppercase}
 .path span{padding:0 10px 8px;border-left:3px solid #EBCB8B}
-.walker{position:absolute;left:0;bottom:28px;width:26px;height:42px;transform:translateX(calc(var(--p,0) * var(--run,0px)))}
+.walker{position:absolute;left:0;bottom:28px;width:26px;height:42px;will-change:transform}
 .walker .b{display:none}.walker.step .a{display:none}.walker.step .b{display:block}
 @media (prefers-reduced-motion:reduce){
 #signature{height:auto}.stage{position:relative;top:0;height:640px;overflow-x:auto;overflow-y:hidden}
@@ -241,13 +241,15 @@ footer{background:var(--night);color:var(--foam);padding:34px clamp(18px,5vw,72p
   var layers=[].slice.call(stage.querySelectorAll('[data-depth]'));
   var walker=stage.querySelector('.walker'),path=stage.querySelector('.path');
   var still=matchMedia('(prefers-reduced-motion: reduce)');
-  var s=1,travel=0,queued=false;
+  function one(q){return stage.querySelector(q);}
+  var dusk=one('.dusk-sky'),night=one('.night-sky'),sun=one('.sun'),moon=one('.moon'),tint=one('.tint'),lights=one('.lights');
+  var s=1,travel=0,run=0,queued=false;
   function clamp(v){return v<0?0:v>1?1:v;}
   function measure(){
     s=(still.matches?640:stage.clientHeight)/900;        /* px per art unit */
     stage.style.setProperty('--s',s+'px');
     travel=Math.max(0,4800*s-stage.clientWidth);         /* how far the shore slides */
-    stage.style.setProperty('--run',(path.clientWidth-26)+'px');
+    run=path.clientWidth-26;
     walker.style.left=path.offsetLeft+'px';
     paint();
   }
@@ -259,15 +261,20 @@ footer{background:var(--night);color:var(--foam);padding:34px clamp(18px,5vw,72p
     layers.forEach(function(el){
       el.style.transform='translate3d('+(-p*travel*el.dataset.depth)+'px,0,0)';
     });
-    stage.style.setProperty('--p',p);
-    stage.style.setProperty('--dusk',clamp((p-.26)/.28));   /* Saturday sunset */
-    stage.style.setProperty('--late',clamp((p-.62)/.26));  /* Sunday night */
+    var late=clamp((p-.62)/.26);                           /* Sunday night */
+    dusk.style.opacity=clamp((p-.26)/.28);                 /* Saturday sunset */
+    night.style.opacity=moon.style.opacity=lights.style.opacity=late;
+    tint.style.opacity=late*.8;
+    sun.style.transform='translateY('+p*70+'vh)';
+    moon.style.transform='translateY('+(1-late)*30+'vh)';
+    walker.style.transform='translateX('+p*run+'px)';
     walker.classList.toggle('step',Math.floor(p*90)%2===1);
   }
   addEventListener('scroll',function(){
     if(!queued){queued=true;requestAnimationFrame(paint);}
   },{passive:true});
   addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(stage);   /* the top bar arrives after the first measure */
   still.addEventListener('change',measure);
   measure();
 })();
@@ -282,6 +289,7 @@ footer{background:var(--night);color:var(--foam);padding:34px clamp(18px,5vw,72p
   document.getElementById('letter').addEventListener('submit',function(e){e.preventDefault();document.getElementById('lettermsg').textContent='Done. The first letter goes out in June.';this.reset()});
 })();
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

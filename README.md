@@ -4,19 +4,20 @@
 
 ![Landing pages in /inspo](docs/images/landing.jpg)
 
-`/inspo` opens three pages on your own computer:
+`/inspo` opens four pages on your own computer:
 
 1. **Landing pages:** 12 complete pages, each built around one animation, plus 103 smaller ideas.
 2. **UI elements:** live buttons, menus, toggles, loaders, forms and more, sorted by type.
 3. **Colours and designs:** what each colour usually suggests, with palettes, textures and named styles.
+4. **Your project:** your AI looks through the project you are in, fixes small obvious faults such as buttons that do not react, uneven spacing and menus that open behind things, then lists the bigger changes it suggests. Tick the ones you want.
 
-Everything has a button that copies a ready prompt. For a full page, it gives your AI the steps, the exact values, the working code and eight labelled frames of the animation, so it can see what to build:
+Everything has a button that copies a ready prompt. For a full page, it gives your AI the steps, the exact values, the working code and a video of the animation. The prompt tells your AI to take its own screenshots from the video first, so it understands how the thing moves before it builds:
 
-![Eight frames of a rotating wheel animation](app/inspo/frames/wheel-sheet.jpg)
+![Eight moments of the rotating wheel animation](app/inspo/frames/wheel-sheet.jpg)
 
-| UI elements | Colours and designs |
-|---|---|
-| ![UI elements by type](docs/images/elements.jpg) | ![The colour guide](docs/images/colours.jpg) |
+| UI elements | Colours and designs | Your project |
+|---|---|---|
+| ![UI elements by type](docs/images/elements.jpg) | ![The colour guide](docs/images/colours.jpg) | ![Suggested changes for a project](docs/images/review.jpg) |
 
 [How to use /inspo](docs/INSPO.md), including with Codex and ChatGPT.
 
@@ -152,7 +153,7 @@ For a tool without skill support, copy the `skills/` folder and [`AGENTS.md`](AG
 | `vibe-ui install claude codex` | Install or update. Options: `--all`, `--project`, `--dir <path>`, `--skills a,b`, `--force` |
 | `vibe-ui uninstall claude` | Remove. Options: `--all`, `--project`, `--dir <path>`, `--skills a,b` |
 | `vibe-ui status` | What is installed in each tool's user-level folder |
-| `vibe-ui inspo` | Open the three inspiration pages and return. Add `landing`, `elements` or `colours` for one page, `--no-open` to print the links |
+| `vibe-ui inspo` | Open the four inspiration pages and return. Add `landing`, `elements`, `colours` or `review` for one page, `--no-open` to print the links |
 | `vibe-ui start` | Run the local site. Options: `--port <n>`, `--no-open`, `--idle <minutes>` |
 | `vibe-ui stop` | Stop a site started earlier |
 | `vibe-ui tools` | List supported tools and their folders |

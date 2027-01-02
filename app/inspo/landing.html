@@ -9,7 +9,7 @@
 <body>
 <section class="intro">
   <h1>Landing pages that move</h1>
-  <p>Twelve complete pages, each built around one animation. Open one and scroll it from top to bottom. Copy prompt gives your AI the steps, the exact values, timed frames and the working code.</p>
+  <p>Twelve complete pages, each built around one scroll animation. Hover to watch it, or open it and scroll. Then give your AI the prompt and the video: the prompt tells it to take its own screenshots from the video, so it understands the motion before it builds.</p>
 </section>
 <main>
   <section class="fulls" id="fulls" aria-label="Full landing pages"></section>
@@ -27,26 +27,34 @@
   var el = Inspo.el, still = matchMedia('(prefers-reduced-motion: reduce)');
   var grid = document.getElementById('fulls');
 
-  // Hovering (or focusing) a preview plays the captured frames in order.
+  // A still picture, and on hover or focus the real recording of the animation (60 frames a second).
   function preview(shot, p) {
-    var imgs = [], dots = el('span', 'dots'), timer = 0, at = 0;
-    function add(i) {
-      var img = el('img'); img.alt = ''; img.decoding = 'async';
-      img.src = 'frames/' + p.id + '-' + (i + 1) + '.jpg';
-      shot.insertBefore(img, dots); dots.appendChild(el('i')); imgs.push(img);
+    var img = el('img'); img.alt = ''; img.decoding = 'async'; img.width = 960; img.height = 600;
+    img.src = 'frames/' + p.id + '-' + ((p.cover || 0) + 1) + '.jpg';
+    shot.appendChild(img);
+    var video = null;
+    function play() {
+      if (still.matches || video) return;
+      video = el('video'); video.muted = true; video.loop = true; video.playsInline = true; video.setAttribute('aria-hidden', 'true');
+      video.addEventListener('playing', function () { this.classList.add('on'); });
+      video.src = 'video/' + p.id + '.mp4';
+      shot.appendChild(video);
+      video.play().catch(function () { /* left before it began */ });
     }
-    function show(i) {
-      at = i;
-      imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); dots.children[k].classList.toggle('on', k === i); });
+    function stop() {
+      if (!video) return;
+      var v = video; video = null;
+      v.classList.remove('on');
+      setTimeout(function () { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }, 220);
     }
-    shot.appendChild(dots);
-    var cover = p.cover || 0;
-    for (var i = 0; i < 8; i += 1) add(i);
-    show(cover);
-    function play() { if (timer || still.matches) return; show(0); timer = setInterval(function () { show((at + 1) % imgs.length); }, 420); }
-    function stop() { clearInterval(timer); timer = 0; show(cover); }
-    shot.addEventListener('pointerenter', play); shot.addEventListener('pointerleave', stop);
-    shot.addEventListener('focus', play); shot.addEventListener('blur', stop);
+    shot.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(); });
+    shot.addEventListener('pointerleave', stop);
+    shot.addEventListener('focus', function () { if (shot.matches(':focus-visible')) play(); });
+    shot.addEventListener('blur', stop);
+    // A phone has no hover: the preview nearest the middle of the screen plays.
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) play(); else stop(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(shot);
+    }
   }
 
   INSPO_PAGES.forEach(function (p) {
@@ -56,7 +64,8 @@
     var shot = el('a', 'shot'); shot.href = url; shot.setAttribute('aria-label', 'Open ' + p.name);
     preview(shot, p);
     var h = el('h3'), link = el('a', '', p.name); link.href = url; h.appendChild(link);
-    var acts = el('div', 'acts'), use = el('button', 'use', 'Copy prompt'), open = el('a', '', 'Open page');
+    var acts = el('div', 'acts'), use = el('button', 'use', 'Copy prompt'), open = el('a', '', 'Open page'), clip = el('a', '', 'Save video');
+    clip.href = 'video/' + p.id + '.mp4'; clip.download = p.id + '.mp4'; clip.title = 'Share this video with your AI next to the prompt';
     use.type = 'button'; open.href = url;
     var text = null;
     function prepare() {
@@ -68,7 +77,7 @@
     use.addEventListener('click', function () {
       prepare().then(function (t) { Inspo.copy(t, Inspo.PASTE); }, function () { text = null; Inspo.say('The prompt could not be read. Reload the page.'); });
     });
-    acts.append(use, open);
+    acts.append(use, clip, open);
     card.append(shot, h, el('p', '', p.what), acts);
     if (p.real && p.real.length) {
       var real = el('div', 'real', 'See it elsewhere: ');

@@ -48,16 +48,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 </style>
 <style data-signature>
 /* tall section with a pinned stage; landscape behind, wall in front */
-#signature{height:420vh;position:relative}
+#signature{height:320vh;position:relative}
 .stage{position:sticky;top:var(--bar,0px);height:calc(100vh - var(--bar,0px));overflow:hidden;background:#E9DFD0}
 .land,.wall{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.land{transform:scale(var(--land,1));transform-origin:50% 55%}
+.land{transform-origin:50% 55%}
 /* the wall is vector: JS rescales its group, so the window edge stays sharp */
 .wall{shape-rendering:geometricPrecision}
-.joinery{opacity:var(--bars,1)}
-.intro{opacity:var(--intro,1)}
 /* name and booking line arrive at the end */
-.arrival{opacity:var(--t,1);transform:translateY(calc((1 - var(--t,1)) * 40px))}
 .arrival.off{visibility:hidden}
 @media (prefers-reduced-motion:reduce){
   #signature{height:auto}
@@ -139,14 +136,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  "name": "Zoom through the window",
  "summary": "A plaster wall with one arched window grows around the window centre until you pass through into a dawn estuary, where the layers part and the hotel name arrives.",
  "how": [
-  "A 420vh section pins a viewport stage with a full-screen landscape SVG behind a wall SVG.",
+  "A 320vh section pins a viewport stage with a full-screen landscape SVG behind a wall SVG.",
   "The wall is one path with an arch-shaped hole (evenodd), drawn around 0,0 at the centre of a 200 x 300 window.",
   "Its group gets transform = translate(centre) scale(unit x kMax^z), so the window centre never moves.",
   "kMax is found on resize by growing the scale until the arch covers the screen corners.",
   "Glazing bars fade early; after z reaches 1 the wall is hidden and hills, birds and reeds drift apart while the title rises in."
  ],
  "values": [
-  "Section height 420vh",
+  "Section height 320vh",
   "Window width = min(52% of stage width, 30% of stage height), ratio 2:3 with a semicircle top",
   "Zoom: z = smoothstep(clamp(p / 0.62)); kMax gets 5% extra margin",
   "Landscape scale 1.14 down to 1 with z; glazing bars fade from p 0.16 to 0.34",
@@ -175,7 +172,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 (function(){
   var sec=document.getElementById('signature'),stage=sec.querySelector('.stage');
   var wall=stage.querySelector('.wall'),g=document.getElementById('wallg');
-  var arrival=stage.querySelector('.arrival');
+  var arrival=stage.querySelector('.arrival'),land=stage.querySelector('.land');
+  var bars=stage.querySelectorAll('.joinery'),intro=stage.querySelector('.intro');
   var far=document.getElementById('hills'),birds=document.getElementById('birds');
   var left=document.getElementById('reedsL'),right=document.getElementById('reedsR');
   var still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -206,10 +204,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     var t=ease(clamp((p-0.6)/0.3));      /* 0.6 to 0.9: the layers part */
     g.setAttribute('transform','translate('+W/2+' '+H/2+') scale('+k+')');
     wall.style.visibility=z<1?'visible':'hidden';
-    stage.style.setProperty('--bars',1-clamp((p-0.16)/0.18));
-    stage.style.setProperty('--intro',1-clamp(p/0.1));
-    stage.style.setProperty('--land',1.14-0.14*z);
-    stage.style.setProperty('--t',t);
+    bars.forEach(function(b){b.style.opacity=1-clamp((p-0.16)/0.18);});
+    intro.style.opacity=1-clamp(p/0.1);
+    land.style.transform='scale('+(1.14-0.14*z)+')';
+    arrival.style.opacity=t;
+    arrival.style.transform='translateY('+(1-t)*40+'px)';
     arrival.classList.toggle('off',t===0);
     move(far,0,-26*t);
     move(birds,80*t,18*t);
@@ -220,6 +219,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     if(!queued){queued=true;requestAnimationFrame(paint);}
   },{passive:true});
   addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(stage);   /* the top bar arrives after the first measure */
   still.addEventListener('change',measure);
   measure();
 })();
@@ -232,6 +232,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   document.getElementById('avail').addEventListener('submit',function(e){e.preventDefault();var f=this.elements;document.getElementById('msg').textContent=f.r.value+' is shown as free for '+f.n.value+' night(s) from '+f.d.value+'. This is a demo, so nothing is booked.'});
 })();
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>

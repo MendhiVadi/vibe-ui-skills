@@ -19,16 +19,21 @@
     'a{color:#b9c0c3;text-decoration:none;white-space:nowrap;padding:10px 0}a:hover{color:#fff}' +
     'b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding-left:10px;line-height:1.4}' +
     'button{font:inherit;min-height:34px;padding:0 13px;border-radius:6px;border:1px solid #474e52;background:none;color:#eef0f0;cursor:copy;white-space:nowrap}' +
+    'a.v{flex:none;color:#eef0f0;padding:9px 13px;border-radius:6px;border:1px solid #474e52;line-height:14px}a.v:hover{border-color:#eef0f0}' +
     'button:hover{border-color:#eef0f0}button.p{background:#fff;color:#131516;border-color:#fff}button.p:hover{background:#dfe5ff}' +
     'button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid #8fa8ff;outline-offset:2px}' +
     'p{position:absolute;top:56px;right:14px;margin:0;padding:11px 14px;border-radius:8px;background:#131516;color:#fff;font:500 14px/1.35 "Segoe UI",system-ui,sans-serif;max-width:min(360px,calc(100vw - 28px));box-shadow:0 6px 24px rgb(0 0 0/.3)}p:empty{display:none}' +
-    '@media(max-width:620px){b{display:none}a{flex:1}a i{display:none}}i{font-style:normal}</style>' +
+    '@media(max-width:620px){b,.f{display:none}a{flex:1}a i{display:none}}i{font-style:normal}</style>' +
     '<div class="b"><a href="landing.html">&larr; All<i> landing pages</i></a><b></b>' +
-    '<button type="button" class="f" title="Copies the frames as one picture, for a chat that cannot open links">Copy frames</button>' +
+    '<a class="v" download title="Share this video with your AI next to the prompt">Save video</a>' +
+    '<button type="button" class="f" title="Copies eight frames as one picture, for an AI that cannot open video">Copy frames</button>' +
     '<button type="button" class="p" disabled>Copy prompt</button></div><p role="status"></p>';
   document.body.prepend(hostNode);
 
   var note = root.querySelector('p'), main = root.querySelector('.p'), frames = root.querySelector('.f'), timer = 0, text = '';
+  var clip = root.querySelector('.v');
+  clip.href = 'video/' + id + '.mp4'; clip.setAttribute('download', id + '.mp4');
+  clip.addEventListener('click', function () { say('Video saved to your downloads. Attach it next to the prompt.'); });
   function say(msg) { note.textContent = msg; clearTimeout(timer); timer = setTimeout(function () { note.textContent = ''; }, 5000); }
 
   var script = document.createElement('script');
@@ -44,7 +49,7 @@
 
   main.addEventListener('click', function () {
     navigator.clipboard.writeText(text).then(function () {
-      say('Prompt copied. Paste it into GPT, Claude or your coding tool. In a chat without file access, press Copy frames and paste that too.');
+      say('Prompt copied. In a chat such as ChatGPT, press Save video and attach the video too. The prompt tells it to take its own screenshots from it.');
     }, function () { say('Your browser blocked copying. Allow clipboard access and try again.'); });
   });
 

@@ -3,7 +3,7 @@
 // Shared behaviour of the /inspo pages: top bar, filter, copy buttons and shelves.
 // A page opened inside a shelf (?embed) has no bar of its own and reports to the page around it.
 (function () {
-  var TABS = [['landing.html', 'Landing pages'], ['elements.html', 'UI elements'], ['colours.html', 'Colours', ' and designs']];
+  var TABS = [['landing.html', 'Landing pages'], ['elements.html', 'UI elements'], ['colours.html', 'Colours', ' and designs'], ['review.html', 'Your project']];
   var EMBED = window.parent !== window && /[?&]embed\b/.test(location.search);
   var host = EMBED ? window.parent.Inspo : null;
   var here = location.pathname.split('/').pop();
@@ -83,8 +83,6 @@
   function addUse(card) {
     var meta = card.querySelector('.meta');
     if (!meta || meta.querySelector('.use')) return;
-    var row = meta.querySelector('.row');
-    if (!row) { row = el('div', 'row'); meta.appendChild(row); }
     var b = el('button', 'use', 'Use this'); b.type = 'button';
     b.addEventListener('click', function () {
       var text = meta.querySelector(':scope > span:not(.steal)');
@@ -102,7 +100,7 @@
         code: all || surface ? '' : InspoPrompt.rulesFor(document, card.id)
       }), PASTE);
     });
-    row.appendChild(b);
+    meta.appendChild(b);
   }
 
   // ---------- shelves ----------
@@ -142,7 +140,7 @@
       if (!frame.hidden) fit(frame);
       none.hidden = Boolean(area.querySelector('iframe:not([hidden])'));
     }
-    function pick(tab, focus) {
+    function mark(tab, focus) {
       current = tab;
       bar.querySelectorAll('button').forEach(function (b) {
         var on = b.dataset.id === tab.id;
@@ -150,6 +148,9 @@
         b.tabIndex = on ? 0 : -1;
         if (on && focus) b.focus();
       });
+    }
+    function pick(tab, focus) {
+      mark(tab, focus);
       none.hidden = true;
       area.replaceChildren.apply(area, tab.frames.map(load));
     }
@@ -157,7 +158,7 @@
       var b = el('button', '', tab.label);
       b.type = 'button'; b.dataset.id = tab.id; b.setAttribute('role', 'tab');
       if (tab.count) b.appendChild(el('small', '', String(tab.count)));
-      b.addEventListener('click', function () { if (current !== tab) { pick(tab); remember(tab.id); } });
+      b.addEventListener('click', function () { if (current !== tab || !area.firstChild) { pick(tab); remember(tab.id); } });
       bar.appendChild(b);
     });
     bar.addEventListener('keydown', function (e) {
@@ -171,9 +172,19 @@
 
     var wanted = decodeURIComponent(location.hash.slice(1));
     var first = tabs.find(function (t) { return t.id === wanted; });
-    pick(first || tabs[0]);
+    // A shelf far below the screen waits: its many moving examples would slow the top of the page.
+    if (first || !('IntersectionObserver' in window)) pick(first || tabs[0]);
+    else {
+      mark(tabs[0]);
+      var near = new IntersectionObserver(function (es) {
+        if (!es.some(function (en) { return en.isIntersecting; })) return;
+        near.disconnect();
+        if (!area.firstChild) pick(current);
+      }, { rootMargin: '500px' });
+      near.observe(root);
+    }
     if (first) requestAnimationFrame(function () { root.scrollIntoView(); });
-    shelves.push({ filter: function (q) { query = q; area.querySelectorAll('iframe').forEach(apply); } });
+    shelves.push({ filter: function (q) { query = q; if (q && !area.firstChild) pick(current); area.querySelectorAll('iframe').forEach(apply); } });
   }
 
   // ---------- start ----------

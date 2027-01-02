@@ -59,11 +59,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   transform:scale(var(--scale,1));transform-origin:50% 0;
   overflow:hidden;border:2px solid #111;border-radius:14px;will-change:transform}
 /* a gap of scroll before each following sheet */
-.sheet + .sheet{margin-top:26vh}
+.sheet + .sheet{margin-top:8vh}
 /* the darkening veil sits on top and only changes opacity */
 .sheet::after{content:"";position:absolute;inset:0;background:#111;opacity:var(--veil,0);pointer-events:none}
 /* holds the finished stack on screen before it scrolls away */
-.hold{height:22vh}
+.hold{height:8vh}
 @media (prefers-reduced-motion:reduce){
   .sheet{position:static;height:auto;min-height:0;transform:none;margin:0 0 20px}
   .sheet + .sheet{margin-top:0}.sheet::after,.hold{display:none}}
@@ -166,7 +166,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
  "values": [
   "Stick offset 14px per sheet, first at bar + 18px",
   "Sheet height 100vh - bar - 98px (min 520px), radius 14px, 2px border",
-  "Gap between sheets 26vh; hold after the last 22vh",
+  "Gap between sheets 8vh; hold after the last 8vh",
   "Scale 1 down to 0.92 (0.02 per covering sheet), transform-origin 50% 0",
   "Veil #111 at 0.07 per covering sheet, 0.28 maximum"
  ],
@@ -218,6 +218,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     if(!queued){queued=true;requestAnimationFrame(paint);}
   },{passive:true});
   addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(sheets[0]);   /* the top bar arrives after the first measure */
   still.addEventListener('change',measure);
   measure();
 })();
@@ -225,6 +226,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <script>
 document.getElementById('enq').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='Thanks, '+this.elements.name.value.trim()+'. This is a demo form, so nothing was sent.';this.reset()});
 </script>
+<script src="smooth-scroll.js"></script>
 <script src="page-bar.js"></script>
 </body>
 </html>
