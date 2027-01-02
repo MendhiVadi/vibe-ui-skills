@@ -2,7 +2,7 @@
 
 ## What it does
 
-The assistant is a chat panel on every page of the local site. Ask it, in words or by voice, which effect, texture, palette or style to use for what you are building. It answers in a sentence or two and points at up to eight live tiles in the gallery, each with a short reason. **Show me** on a tile's card takes you to it and outlines it. It can also read its answers aloud.
+The assistant is a chat panel on the pages of the local site, except the `/inspo` pages. Ask it, in words or by voice, which effect, texture, palette or style to use for what you are building. It answers in a sentence or two and points at up to eight live tiles in the gallery, each with a short reason. **Show me** on a tile's card takes you to it and outlines it. It can also read its answers aloud.
 
 Open it with the round microphone button in the bottom right corner. Type and press Enter, or press the microphone inside the panel and speak. Escape closes the panel.
 

@@ -332,7 +332,7 @@ HTTP server through the `custom` provider with an `http://127.0.0.1` base URL.
 
 ## Assistant
 
-A chat panel on every page of the local site that answers "which effect should I use?" in words and
+A chat panel on the local site (not on the `/inspo` pages) that answers "which effect should I use?" in words and
 by pointing at gallery tiles. It can be spoken to and can read its answers aloud. It needs the
 person's own Google Gemini API key, saved from the Settings page.
 
